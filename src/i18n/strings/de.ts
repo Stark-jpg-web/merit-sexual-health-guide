@@ -340,6 +340,7 @@ export const de: StringDict = {
   'urgent.form.since': 'vor',
   'urgent.bookSoon': 'Bald einen Termin vereinbaren',
   'urgent.waNow': 'Jetzt WhatsApp',
+  'urgent.print': 'Drucken / Als PDF speichern',
   'opt.خلال 24 ساعة': 'Innerhalb von 24 Stunden',
   'opt.24–48 ساعة': '24–48 Stunden',
   'opt.48–72 ساعة': '48–72 Stunden',
@@ -431,6 +432,7 @@ export const de: StringDict = {
   'sources.kicker': 'Wissenschaftliche Quellen',
   'sources.countSuffix': 'Quellen',
   'sources.lastReview': 'Letzte medizinische Prüfung:',
+  'sources.itemLastReviewed': 'Zuletzt geprüft',
   'sources.notReviewedYet': 'Noch nicht erfolgt',
   'sources.callout':
     'Diese Version stützt sich auf die Faktenblätter und Empfehlungen der Weltgesundheitsorganisation und der Centers for Disease Control and Prevention. Eine Fachärztin oder ein Facharzt muss die medizinischen Inhalte prüfen, insbesondere Angaben zu Diagnose, Behandlung, Impfungen und zur Verfügbarkeit von Angeboten in Ägypten, bevor die Version zur endgültigen Veröffentlichung freigegeben wird.',

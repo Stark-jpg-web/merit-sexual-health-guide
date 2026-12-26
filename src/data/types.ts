@@ -45,7 +45,8 @@ export interface GuideSection {
   testNameCopy?: { label: string; value: string }[];
   sourceIds?: string[];
   symptomTags?: string[];
-  reviewDate?: string;
+  /** ISO date (YYYY-MM-DD) when this section was last medically reviewed. */
+  lastReviewed?: string;
   readingMinutes: number;
   searchKeywords: string;
   isInfection?: boolean;
@@ -57,7 +58,8 @@ export interface SourceItem {
   title: string;
   url: string;
   note?: string;
-  lastChecked?: string;
+  /** ISO date (YYYY-MM-DD) when this source was last reviewed. */
+  lastReviewed?: string;
 }
 
 export interface WindowPeriodItem {
