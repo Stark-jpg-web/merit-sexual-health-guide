@@ -33,6 +33,10 @@ export interface ContentBundle {
   mobileChips: { id: string; label: string }[];
 }
 
+type ContentData = Omit<ContentBundle, 'guideMap' | 'sourceMap'>;
+type LocaleModule = Record<string, any>;
+type LocaleModuleLoader = () => Promise<LocaleModule>;
+
 function build(
   guideSections: GuideSection[],
   categoryMeta: ContentBundle['categoryMeta'],
@@ -61,9 +65,7 @@ function build(
   };
 }
 
-type TranslatedContentData = Omit<ContentBundle, 'guideMap' | 'sourceMap'>;
-
-function buildTranslated(data: TranslatedContentData): ContentBundle {
+function buildTranslated(data: ContentData): ContentBundle {
   return build(
     data.guideSections,
     data.categoryMeta,
@@ -76,6 +78,38 @@ function buildTranslated(data: TranslatedContentData): ContentBundle {
     data.tocGroups,
     data.mobileChips,
   );
+}
+
+function createCuratedLoader(
+  suffix: 'EN' | 'FR' | 'ES' | 'DE' | 'TR',
+  guideLoader: LocaleModuleLoader,
+  summaryLoader: LocaleModuleLoader,
+  testingLoader: LocaleModuleLoader,
+  sourcesLoader: LocaleModuleLoader,
+  navigationLoader: LocaleModuleLoader,
+): () => Promise<ContentBundle> {
+  return async () => {
+    const [guide, summaries, testing, sources, navigation] = await Promise.all([
+      guideLoader(),
+      summaryLoader(),
+      testingLoader(),
+      sourcesLoader(),
+      navigationLoader(),
+    ]);
+
+    return build(
+      guide[`GUIDE_SECTIONS_${suffix}`],
+      guide[`CATEGORY_META_${suffix}`],
+      guide[`SYMPTOM_FILTER_CHIPS_${suffix}`],
+      summaries[`QUICK_SUMMARIES_${suffix}`],
+      testing[`HIV_WINDOW_PERIODS_${suffix}`],
+      testing[`GENERATION_WINDOWS_${suffix}`],
+      testing[`TESTING_METHODS_${suffix}`],
+      sources[`SOURCES_${suffix}`],
+      navigation[`TOC_GROUPS_${suffix}`],
+      navigation[`MOBILE_GUIDE_CHIPS_${suffix}`],
+    );
+  };
 }
 
 export const CONTENT_AR: ContentBundle = build(
@@ -91,54 +125,76 @@ export const CONTENT_AR: ContentBundle = build(
   MOBILE_GUIDE_CHIPS,
 );
 
-async function loadEnglishContent(): Promise<ContentBundle> {
-  const [guide, summaries, testing, sources, navigation] = await Promise.all([
-    import('./en/guideSections'),
-    import('./en/quickSummaries'),
-    import('./en/testingData'),
-    import('./en/sources'),
-    import('./en/navigation'),
-  ]);
+const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> = {
+  en: createCuratedLoader(
+    'EN',
+    () => import('./en/guideSections'),
+    () => import('./en/quickSummaries'),
+    () => import('./en/testingData'),
+    () => import('./en/sources'),
+    () => import('./en/navigation'),
+  ),
+  fr: createCuratedLoader(
+    'FR',
+    () => import('./fr/guideSections'),
+    () => import('./fr/quickSummaries'),
+    () => import('./fr/testingData'),
+    () => import('./fr/sources'),
+    () => import('./fr/navigation'),
+  ),
+  es: createCuratedLoader(
+    'ES',
+    () => import('./es/guideSections'),
+    () => import('./es/quickSummaries'),
+    () => import('./es/testingData'),
+    () => import('./es/sources'),
+    () => import('./es/navigation'),
+  ),
+  de: createCuratedLoader(
+    'DE',
+    () => import('./de/guideSections'),
+    () => import('./de/quickSummaries'),
+    () => import('./de/testingData'),
+    () => import('./de/sources'),
+    () => import('./de/navigation'),
+  ),
+  tr: createCuratedLoader(
+    'TR',
+    () => import('./tr/guideSections'),
+    () => import('./tr/quickSummaries'),
+    () => import('./tr/testingData'),
+    () => import('./tr/sources'),
+    () => import('./tr/navigation'),
+  ),
+};
 
-  return build(
-    guide.GUIDE_SECTIONS_EN,
-    guide.CATEGORY_META_EN,
-    guide.SYMPTOM_FILTER_CHIPS_EN,
-    summaries.QUICK_SUMMARIES_EN,
-    testing.HIV_WINDOW_PERIODS_EN,
-    testing.GENERATION_WINDOWS_EN,
-    testing.TESTING_METHODS_EN,
-    sources.SOURCES_EN,
-    navigation.TOC_GROUPS_EN,
-    navigation.MOBILE_GUIDE_CHIPS_EN,
-  );
-}
-
-const TRANSLATED_CONTENT_LOADERS: Partial<Record<LangCode, () => Promise<TranslatedContentData>>> = {
-  fr: async () => (await import('./fr')).CONTENT_FR_DATA as TranslatedContentData,
-  ur: async () => (await import('./ur')).CONTENT_UR_DATA as TranslatedContentData,
-  es: async () => (await import('./es')).CONTENT_ES_DATA as TranslatedContentData,
-  zh: async () => (await import('./zh')).CONTENT_ZH_DATA as TranslatedContentData,
-  hi: async () => (await import('./hi')).CONTENT_HI_DATA as TranslatedContentData,
+const MACHINE_TRANSLATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentData>>> = {
+  ur: async () => (await import('./ur')).CONTENT_UR_DATA as ContentData,
+  zh: async () => (await import('./zh')).CONTENT_ZH_DATA as ContentData,
+  hi: async () => (await import('./hi')).CONTENT_HI_DATA as ContentData,
 };
 
 const contentPromises: Partial<Record<LangCode, Promise<ContentBundle>>> = {};
 
-/** Load non-Arabic medical bundles only when selected to keep the initial app chunk small. */
+/** Load each locale only on demand to keep the initial app bundle small. */
 export function loadContent(lang: LangCode): Promise<ContentBundle> {
   if (lang === 'ar') return Promise.resolve(CONTENT_AR);
   if (contentPromises[lang]) return contentPromises[lang]!;
-  if (lang === 'en') {
-    contentPromises.en = loadEnglishContent();
-    return contentPromises.en;
+
+  const curatedLoader = CURATED_LOADERS[lang];
+  if (curatedLoader) {
+    contentPromises[lang] = curatedLoader();
+    return contentPromises[lang]!;
   }
 
-  const loader = TRANSLATED_CONTENT_LOADERS[lang];
-  if (!loader) return Promise.resolve(CONTENT_AR);
+  const translatedLoader = MACHINE_TRANSLATED_LOADERS[lang];
+  if (translatedLoader) {
+    contentPromises[lang] = translatedLoader().then(buildTranslated);
+    return contentPromises[lang]!;
+  }
 
-  const promise = loader().then(buildTranslated);
-  contentPromises[lang] = promise;
-  return promise;
+  // Languages without a reviewed content bundle remain disabled in the switcher.
+  return Promise.resolve(CONTENT_AR);
 }
 
 // Keep the Arabic maps referenced so tree-shaking never drops them.

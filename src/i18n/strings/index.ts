@@ -3,15 +3,18 @@ import { en } from './en';
 
 export type StringDict = Record<string, string>;
 
-/** English stays in the entry chunk; other dictionaries load only when selected. */
+// Keep English in the entry bundle and load other locale dictionaries on demand.
 export const STRINGS: Partial<Record<LangCode, StringDict>> = { en };
 
 const loaders: Partial<Record<LangCode, () => Promise<StringDict>>> = {
   fr: async () => (await import('./fr')).fr,
-  ur: async () => (await import('./ur')).ur,
   es: async () => (await import('./es')).es,
+  de: async () => (await import('./de')).de,
+  tr: async () => (await import('./tr')).tr,
+  ur: async () => (await import('./ur')).ur,
   zh: async () => (await import('./zh')).zh,
   hi: async () => (await import('./hi')).hi,
+  sw: async () => (await import('./sw')).sw,
 };
 
 const promises: Partial<Record<LangCode, Promise<StringDict>>> = {};

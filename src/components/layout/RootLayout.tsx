@@ -85,7 +85,7 @@ export function RootLayout({
         {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
       </a>
 
-      {lang !== 'ar' && lang !== 'en' && (
+      {(lang === 'ur' || lang === 'zh' || lang === 'hi') && (
         <aside
           lang={lang}
           dir={dir}

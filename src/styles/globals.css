@@ -144,12 +144,16 @@
 /* Locale-aware font stacks for each script; direction is set from the active locale. */
 html[lang='fr'],
 html[lang='es'],
+html[lang='de'],
+html[lang='tr'],
 html[lang='en'] {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html[lang='fr'] .font-brand,
 html[lang='es'] .font-brand,
+html[lang='de'] .font-brand,
+html[lang='tr'] .font-brand,
 html[lang='en'] .font-brand {
   font-family: 'Inter', system-ui, sans-serif;
 }
@@ -182,12 +186,6 @@ html[lang='zh'] .font-brand {
 
 html[lang='zh'] :is(h1, h2, h3, h4) {
   line-height: 1.35;
-}
-
-/* Mirror directional icons when the interface changes between RTL and LTR. */
-[dir='ltr'] .direction-arrow,
-[dir='ltr'] .direction-chevron {
-  transform: scaleX(-1);
 }
 
 .hero-gradient {

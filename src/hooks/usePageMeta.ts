@@ -9,13 +9,10 @@ interface PageMeta {
 
 export function usePageMeta({ title, description }: PageMeta) {
   const { t, lang } = useI18n();
-  const initiativeName = t('site.initiativeName', SITE_CONFIG.initiativeName);
-  const guideTitle = t('site.guideTitle', SITE_CONFIG.guideTitle);
-
   useEffect(() => {
-    document.title = title
-      ? `${title} | ${initiativeName}`
-      : `${guideTitle} | ${initiativeName}`;
+    const initiative = t('site.initiativeName', SITE_CONFIG.initiativeName);
+    const guideTitle = t('site.guideTitle', SITE_CONFIG.guideTitle);
+    document.title = title ? `${title} | ${initiative}` : `${guideTitle} | ${initiative}`;
 
     if (description) {
       let meta = document.querySelector('meta[name="description"]');
@@ -26,5 +23,5 @@ export function usePageMeta({ title, description }: PageMeta) {
       }
       meta.setAttribute('content', description);
     }
-  }, [title, description, initiativeName, guideTitle, lang]);
+  }, [title, description, t, lang]);
 }

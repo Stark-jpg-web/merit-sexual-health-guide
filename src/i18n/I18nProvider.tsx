@@ -22,6 +22,8 @@ import { CONTENT_AR, loadContent, type ContentBundle } from './content';
 
 const STORAGE_KEY = 'merit-lang';
 const LOADING_LABELS: Partial<Record<LangCode, string>> = {
+  de: 'Leitfaden wird geladen…',
+  tr: 'Rehber yükleniyor…',
   fr: 'Chargement du guide…',
   ur: 'گائیڈ لوڈ ہو رہی ہے…',
   es: 'Cargando la guía…',
@@ -44,9 +46,8 @@ const I18nContext = createContext<I18nValue | null>(null);
 function readStoredLang(): LangCode {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && LANGUAGES.some((language) => language.code === saved)) {
-      return saved as LangCode;
-    }
+    const language = LANGUAGES.find((item) => item.code === saved);
+    if (language?.translated) return language.code;
   } catch {
     /* ignore restricted localStorage */
   }
@@ -92,7 +93,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback(
     (code: LangCode) => {
-      if (code === lang && contentReady) return;
+      if (!getLanguage(code).translated || (code === lang && contentReady)) return;
       const currentRequest = ++requestId.current;
       setContentReady(false);
 
@@ -133,7 +134,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       dir,
       setLang,
       t,
-      hasContent: contentReady,
+      hasContent: contentReady && getLanguage(lang).translated,
       contentReady,
       content,
     }),

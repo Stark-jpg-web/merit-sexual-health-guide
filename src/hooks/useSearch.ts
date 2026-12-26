@@ -4,6 +4,10 @@ import { buildSnippet, normalizeArabic } from '../utils/normalizeArabic';
 import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
 import { STATIC_PAGES_EN } from '../i18n/content/en/search';
+import { STATIC_PAGES_FR } from '../i18n/content/fr/search';
+import { STATIC_PAGES_ES } from '../i18n/content/es/search';
+import { STATIC_PAGES_DE } from '../i18n/content/de/search';
+import { STATIC_PAGES_TR } from '../i18n/content/tr/search';
 
 export interface SearchResult {
   id: string;
@@ -17,7 +21,7 @@ export interface SearchResult {
   isPage?: boolean;
 }
 
-const STATIC_PAGE_KEYS: Record<string, { title: string; description: string }> = {
+const STATIC_PAGE_TRANSLATION_KEYS: Record<string, { title: string; description: string }> = {
   testing: { title: 'testing.title', description: 'testing.metaDescription' },
   prevention: { title: 'prevention.title', description: 'prevention.metaDescription' },
   urgent: { title: 'urgent.title', description: 'urgent.metaDescription' },
@@ -139,21 +143,32 @@ export function useSearch(query: string): SearchResult[] {
         isPage: false,
       };
     });
-    const pageSources = lang === 'ar'
-      ? STATIC_PAGES
-      : STATIC_PAGES_EN.map((page) => {
-          const keys = STATIC_PAGE_KEYS[page.id];
-          const title = keys ? t(keys.title, page.title) : page.title;
-          const text = keys ? t(keys.description, page.text) : page.text;
-          return {
-            ...page,
-            title,
-            text,
-            subtitle: pageLabel,
-            keywords: `${page.keywords} ${title} ${text}`,
-          };
-        });
-    const pages = pageSources.map((p) => ({
+    const pageSet =
+      lang === 'en'
+        ? STATIC_PAGES_EN
+        : lang === 'fr'
+          ? STATIC_PAGES_FR
+          : lang === 'es'
+            ? STATIC_PAGES_ES
+            : lang === 'de'
+              ? STATIC_PAGES_DE
+              : lang === 'tr'
+                ? STATIC_PAGES_TR
+                : lang === 'ar'
+                  ? STATIC_PAGES
+                  : STATIC_PAGES_EN.map((page) => {
+                      const keys = STATIC_PAGE_TRANSLATION_KEYS[page.id];
+                      const title = keys ? t(keys.title, page.title) : page.title;
+                      const text = keys ? t(keys.description, page.text) : page.text;
+                      return {
+                        ...page,
+                        title,
+                        text,
+                        subtitle: pageLabel,
+                        keywords: `${page.keywords} ${title} ${text}`,
+                      };
+                    });
+    const pages = pageSet.map((p) => ({
       id: p.id,
       title: p.title,
       subtitle: p.subtitle,

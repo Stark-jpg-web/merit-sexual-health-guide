@@ -1,10 +1,9 @@
-import type { LangCode } from './languages';
+import { LANGUAGES, type LangCode } from './languages';
 
-/**
- * Languages whose full content is ready. Arabic is the source. Add a code here
- * once its content bundle and UI strings exist; the switcher disables the rest.
- */
-export const READY_LANGS: LangCode[] = ['ar', 'en', 'fr', 'ur', 'es', 'zh', 'hi'];
+/** Only enable locales with both a UI dictionary and a content bundle. */
+export const READY_LANGS: LangCode[] = LANGUAGES
+  .filter((language) => language.translated)
+  .map((language) => language.code);
 
 export function isReady(code: LangCode): boolean {
   return READY_LANGS.includes(code);
