@@ -455,4 +455,9 @@ export const fr: StringDict = {
   'search.errorTitle': 'La recherche n\u2019a pas pu aboutir',
   'search.errorBody': 'Une erreur est survenue lors de la recherche dans le guide. Veuillez effacer la recherche et réessayer.',
   'search.errorClear': 'Effacer et réessayer',
+  'offline.available': 'Disponible hors ligne',
+  'offline.readingSaved': 'Hors ligne — lecture du guide enregistré',
+  'offline.uncachedTitle': 'Cette page n’est pas enregistrée pour une lecture hors ligne',
+  'offline.uncachedBody':
+    'Vous êtes actuellement hors ligne et cette page n’est pas encore en cache. Connectez-vous à internet et réessayez pour la charger.',
 };

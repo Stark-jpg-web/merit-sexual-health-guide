@@ -453,4 +453,9 @@ export const tr: StringDict = {
   'search.errorTitle': 'Arama tamamlanamadı',
   'search.errorBody': 'Rehberde arama yapılırken bir hata oluştu. Lütfen aramayı temizleyip tekrar deneyin.',
   'search.errorClear': 'Aramayı temizle ve tekrar dene',
+  'offline.available': 'Çevrimdışı kullanılabilir',
+  'offline.readingSaved': 'Çevrimdışı — kayıtlı rehber okunuyor',
+  'offline.uncachedTitle': 'Bu sayfa çevrimdışı kullanım için önbelleğe alınmamış',
+  'offline.uncachedBody':
+    'Şu anda çevrimdışısınız ve bu sayfa henüz önbelleğe alınmamış. Yüklemek için internete bağlanın ve tekrar deneyin.',
 };

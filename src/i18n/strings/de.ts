@@ -455,4 +455,9 @@ export const de: StringDict = {
   'search.errorTitle': 'Suche konnte nicht abgeschlossen werden',
   'search.errorBody': 'Beim Durchsuchen des Leitfadens ist ein Fehler aufgetreten. Bitte löschen Sie die Suche und versuchen Sie es erneut.',
   'search.errorClear': 'Suche löschen und erneut versuchen',
+  'offline.available': 'Offline verfügbar',
+  'offline.readingSaved': 'Offline — gespeicherter Leitfaden wird angezeigt',
+  'offline.uncachedTitle': 'Diese Seite ist nicht für die Offline-Nutzung gespeichert',
+  'offline.uncachedBody':
+    'Sie sind derzeit offline und diese Seite ist noch nicht zwischengespeichert. Stellen Sie eine Internetverbindung her und versuchen Sie es erneut.',
 };
