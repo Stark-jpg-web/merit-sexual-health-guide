@@ -43,13 +43,23 @@ export const es: StringDict = {
   'nav.allFree': 'Todos los servicios de la Iniciativa Merit son gratuitos y totalmente confidenciales.',
   'strip.label': 'Navegación rápida',
   'root.skip': 'Ir al contenido principal',
+  'root.loading': 'Cargando la página',
   'root.toc': 'Abrir el índice de la guía',
   'root.tocShort': 'Índice',
   'switcher.label': 'Idioma',
   'switcher.soon': 'Próximamente',
+  'locale.autoNotice': 'Esta es una traducción automática que aún no ha sido revisada por un profesional médico con dominio del idioma. En caso de urgencia o después de una posible exposición reciente, busque atención médica directamente.',
   'crumb.label': 'Ruta de navegación',
   'crumb.home': 'Inicio',
   'crumb.guide': 'Guía de infecciones',
+
+  'font.label': 'Tamaño del texto',
+  'font.smaller': 'Texto más pequeño',
+  'font.default': 'Tamaño predeterminado',
+  'font.larger': 'Texto más grande',
+  'guide.fallbackBadge': 'Se muestra en árabe — traducción incompleta',
+  'search.popular': 'Lo más buscado',
+  'search.popularNote': 'Una lista elegida de los términos más solicitados',
 
   // ---- footer --------------------------------------------------------------
   'footer.sections': 'Secciones de la guía',
@@ -374,7 +384,7 @@ export const es: StringDict = {
     'El sitio en sí no guarda ningún dato de salud ni personal. El cuestionario de la página de urgencia no se almacena en el sitio: tus respuestas se envían por WhatsApp, y WhatsApp muestra tu número de teléfono al destinatario. El sitio no usa rastreadores publicitarios ni herramientas de analítica de terceros.',
   'privacy.point.3.title': 'Conservación y eliminación de los datos de contacto',
   'privacy.point.3.text':
-    'Si decides contactarnos por WhatsApp, teléfono o X, la conservación y la eliminación de los mensajes dependen también de las políticas de esas plataformas. En este sitio, la elección de apariencia (claro/oscuro/auto) se guarda solo de forma local en tu navegador (localStorage).',
+    'Si decides contactarnos por WhatsApp, teléfono o X, la conservación y la eliminación de los mensajes dependen también de las políticas de esas plataformas. En este sitio, tus elecciones — apariencia (claro/oscuro/auto), idioma de la interfaz y tamaño del texto — se guardan solo de forma local en tu navegador (localStorage) y nunca se envían a ningún sitio.',
   'privacy.point.4.title': 'Los límites de la confidencialidad cuando la ley obliga a revelar',
   'privacy.point.4.text':
     'La iniciativa se compromete a la mayor confidencialidad posible, reconociendo a la vez los límites legales en los que la ley puede exigir revelar información en casos excepcionales concretos.',

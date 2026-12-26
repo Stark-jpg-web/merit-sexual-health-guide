@@ -43,13 +43,23 @@ export const tr: StringDict = {
   'nav.allFree': 'Merit Girişimi’nin tüm hizmetleri ücretsizdir ve tamamen gizlidir.',
   'strip.label': 'Hızlı gezinme',
   'root.skip': 'Ana içeriğe geç',
+  'root.loading': 'Sayfa yükleniyor',
   'root.toc': 'Rehberin içindekiler bölümünü aç',
   'root.tocShort': 'İçindekiler',
   'switcher.label': 'Dil',
   'switcher.soon': 'Yakında',
+  'locale.autoNotice': 'Bu, henüz akıcı düzeyde Türkçe bilen bir sağlık profesyoneli tarafından incelenmemiş otomatik bir çeviridir. Acil bir durumda veya olası yakın tarihli bir maruziyetten sonra doğrudan tıbbi yardıma başvurun.',
   'crumb.label': 'Sayfa yolu',
   'crumb.home': 'Ana sayfa',
   'crumb.guide': 'Enfeksiyon rehberi',
+
+  'font.label': 'Yazı boyutu',
+  'font.smaller': 'Daha küçük yazı',
+  'font.default': 'Varsayılan boyut',
+  'font.larger': 'Daha büyük yazı',
+  'guide.fallbackBadge': 'Arapça gösteriliyor — çeviri tamamlanmadı',
+  'search.popular': 'En çok arananlar',
+  'search.popularNote': 'En çok aranan terimlerden seçilmiş bir liste',
 
   // ---- footer --------------------------------------------------------------
   'footer.sections': 'Rehber bölümleri',
@@ -374,7 +384,7 @@ export const tr: StringDict = {
     'Sitenin kendisi hiçbir sağlık veya kişisel veri kaydetmez. Acil sayfasındaki anket sitede saklanmaz: yanıtlarınız WhatsApp üzerinden gönderilir ve WhatsApp telefon numaranızı alıcıya gösterir. Site reklam izleyicileri veya üçüncü taraf analiz araçları kullanmaz.',
   'privacy.point.3.title': 'İletişim verilerinin saklanması ve silinmesi',
   'privacy.point.3.text':
-    'WhatsApp, telefon veya X üzerinden bize ulaşmayı seçerseniz, mesajların saklanması ve silinmesi bu platformların politikalarına da bağlıdır. Bu sitede görünüm seçimi (açık/koyu/otomatik) yalnızca tarayıcınızda yerel olarak saklanır (localStorage).',
+    'WhatsApp, telefon veya X üzerinden bize ulaşmayı seçerseniz, mesajların saklanması ve silinmesi bu platformların politikalarına da bağlıdır. Bu sitede seçimleriniz — görünüm (açık/koyu/otomatik), arayüz dili ve yazı boyutu — yalnızca tarayıcınızda yerel olarak saklanır (localStorage) ve hiçbir yere gönderilmez.',
   'privacy.point.4.title': 'Kanun açıklama gerektirdiğinde gizliliğin sınırları',
   'privacy.point.4.text':
     'Girişim mümkün olan en yüksek gizliliği taahhüt eder; aynı zamanda kanunun belirli istisnai durumlarda bilgi açıklanmasını isteyebileceği yasal sınırları da kabul eder.',

@@ -254,3 +254,15 @@ mark.search-mark {
 .skip-link:focus {
   top: 12px;
 }
+
+/* Reading size: three steps around the default, applied to the whole page so
+   the same rule serves RTL and LTR. Set from the font size control. */
+html[data-font-scale='sm'] body {
+  zoom: 0.94;
+}
+html[data-font-scale='lg'] body {
+  zoom: 1.08;
+}
+html[data-font-scale='xl'] body {
+  zoom: 1.16;
+}

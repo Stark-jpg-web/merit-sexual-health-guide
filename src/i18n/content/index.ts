@@ -80,6 +80,27 @@ function buildTranslated(data: ContentData): ContentBundle {
   );
 }
 
+/**
+ * Fill any missing translated piece from the Arabic source. Guide sections,
+ * quick summaries and references are matched by slug/id, so a language that has
+ * not translated a section yet shows the Arabic one instead of nothing.
+ */
+function withArabicFallback(bundle: ContentBundle): ContentBundle {
+  const bySlug = new Map(bundle.guideSections.map((section) => [section.slug, section]));
+  const guideSections = GUIDE_SECTIONS.map((ar) => bySlug.get(ar.slug) ?? ar);
+  const quickSummaries = { ...QUICK_SUMMARIES, ...bundle.quickSummaries };
+  const sourceById = new Map(bundle.sources.map((source) => [source.id, source]));
+  const sources = SOURCES.map((ar) => sourceById.get(ar.id) ?? ar);
+  return {
+    ...bundle,
+    guideSections,
+    guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
+    quickSummaries,
+    sources,
+    sourceMap: Object.fromEntries(sources.map((source) => [source.id, source])),
+  };
+}
+
 function createCuratedLoader(
   suffix: 'EN' | 'FR' | 'ES' | 'DE' | 'TR',
   guideLoader: LocaleModuleLoader,
@@ -183,13 +204,13 @@ export function loadContent(lang: LangCode): Promise<ContentBundle> {
 
   const curatedLoader = CURATED_LOADERS[lang];
   if (curatedLoader) {
-    contentPromises[lang] = curatedLoader();
+    contentPromises[lang] = curatedLoader().then(withArabicFallback);
     return contentPromises[lang]!;
   }
 
   const translatedLoader = MACHINE_TRANSLATED_LOADERS[lang];
   if (translatedLoader) {
-    contentPromises[lang] = translatedLoader().then(buildTranslated);
+    contentPromises[lang] = translatedLoader().then(buildTranslated).then(withArabicFallback);
     return contentPromises[lang]!;
   }
 

@@ -5,6 +5,7 @@ import { BrandLogo } from '../ui/BrandLogo';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { QuickExitButton } from '../ui/QuickExitButton';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { FontSizeControl } from '../ui/FontSizeControl';
 import { useI18n } from '../../i18n/I18nProvider';
 
 const NAV_LABEL_KEYS: Record<string, string> = {
@@ -104,6 +105,10 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           </button>
 
           <LanguageSwitcher />
+
+          <div className="hidden sm:block">
+            <FontSizeControl />
+          </div>
 
           <ThemeToggle />
 

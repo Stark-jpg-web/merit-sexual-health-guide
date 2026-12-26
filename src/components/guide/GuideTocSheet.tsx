@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useContent } from '../../i18n/useContent';
@@ -24,8 +24,16 @@ export function GuideTocSheet({
   const [filter, setFilter] = useState('');
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const listRef = useRef<HTMLDivElement>(null);
 
   useBodyScrollLock(open);
+
+  /* Bring the section you are reading into view when the sheet opens. */
+  useEffect(() => {
+    if (!open) return;
+    const el = listRef.current?.querySelector<HTMLElement>('[data-active="true"]');
+    if (el) el.scrollIntoView({ block: 'center' });
+  }, [open, activeId, pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -85,7 +93,7 @@ export function GuideTocSheet({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto thin-scroll p-4 space-y-5">
+        <div ref={listRef} className="flex-1 overflow-y-auto thin-scroll p-4 space-y-5">
           {TOC_GROUPS.map((group) => {
             const items = group.items.filter(
               (it) =>
@@ -118,8 +126,12 @@ export function GuideTocSheet({
                         key={item.id}
                         type="button"
                         onClick={handleClick}
-                        className={`w-full text-start py-3 px-2 flex items-center justify-between gap-2 text-[14.5px] transition ${
-                          isActive ? 'text-primary font-bold' : 'text-text font-medium'
+                        data-active={isActive ? 'true' : undefined}
+                        aria-current={isActive ? 'true' : undefined}
+                        className={`w-full text-start py-3 px-2.5 rounded-lg flex items-center justify-between gap-2 text-[14.5px] transition ${
+                          isActive
+                            ? 'bg-accent-soft text-primary font-bold'
+                            : 'text-text font-medium hover:bg-surface-muted'
                         }`}
                       >
                         <span>{item.label}</span>

@@ -43,13 +43,23 @@ export const de: StringDict = {
   'nav.allFree': 'Alle Angebote der Merit-Initiative sind kostenlos und vollständig vertraulich.',
   'strip.label': 'Schnellnavigation',
   'root.skip': 'Zum Hauptinhalt springen',
+  'root.loading': 'Seite wird geladen',
   'root.toc': 'Inhaltsverzeichnis des Leitfadens öffnen',
   'root.tocShort': 'Inhalt',
   'switcher.label': 'Sprache',
   'switcher.soon': 'Demnächst',
+  'locale.autoNotice': 'Dies ist eine automatische Übersetzung, die noch nicht von einer fließend deutschsprachigen medizinischen Fachkraft geprüft wurde. In einem Notfall oder nach einer möglichen kürzlichen Exposition suchen Sie bitte direkt medizinische Hilfe.',
   'crumb.label': 'Brotkrümelnavigation',
   'crumb.home': 'Startseite',
   'crumb.guide': 'Leitfaden Infektionen',
+
+  'font.label': 'Schriftgröße',
+  'font.smaller': 'Kleinerer Text',
+  'font.default': 'Standardgröße',
+  'font.larger': 'Größerer Text',
+  'guide.fallbackBadge': 'Auf Arabisch angezeigt — Übersetzung unvollständig',
+  'search.popular': 'Am häufigsten gesucht',
+  'search.popularNote': 'Eine Auswahl der meistgesuchten Begriffe',
 
   // ---- footer --------------------------------------------------------------
   'footer.sections': 'Abschnitte des Leitfadens',
@@ -374,7 +384,7 @@ export const de: StringDict = {
     'Die Website selbst speichert keine Gesundheits- oder persönlichen Daten. Der Fragebogen auf der Notfallseite wird nicht auf der Website gespeichert: Ihre Antworten werden über WhatsApp gesendet, und WhatsApp zeigt Ihre Telefonnummer beim Empfänger an. Die Website verwendet keine Werbetracker und keine Analysewerkzeuge Dritter.',
   'privacy.point.3.title': 'Aufbewahrung und Löschung von Kontaktdaten',
   'privacy.point.3.text':
-    'Wenn Sie uns über WhatsApp, Telefon oder X kontaktieren, hängen Aufbewahrung und Löschung der Nachrichten auch von den Richtlinien dieser Plattformen ab. Auf dieser Website wird die Darstellungswahl (hell/dunkel/auto) nur lokal in Ihrem Browser gespeichert (localStorage).',
+    'Wenn Sie uns über WhatsApp, Telefon oder X kontaktieren, hängen Aufbewahrung und Löschung der Nachrichten auch von den Richtlinien dieser Plattformen ab. Auf dieser Website werden Ihre Auswahl — Darstellung (hell/dunkel/auto), Sprache der Oberfläche und Schriftgröße — nur lokal in Ihrem Browser gespeichert (localStorage) und niemals irgendwohin gesendet.',
   'privacy.point.4.title': 'Die Grenzen der Vertraulichkeit, wenn das Gesetz eine Offenlegung verlangt',
   'privacy.point.4.text':
     'Die Initiative verpflichtet sich zu größtmöglicher Vertraulichkeit und erkennt zugleich die rechtlichen Grenzen an, innerhalb derer das Gesetz in bestimmten Ausnahmefällen eine Offenlegung von Informationen verlangen kann.',

@@ -27,9 +27,9 @@ export function MobileSectionStrip() {
             to={item.to}
             end={item.end}
             className={({ isActive }) =>
-              `inline-flex items-center justify-center px-1 text-[12.5px] text-center border-b-2 transition ${
+              `relative mx-0.5 my-1 inline-flex items-center justify-center px-1 rounded-lg text-[12.5px] text-center border-b-2 transition ${
                 isActive
-                  ? 'border-primary text-primary font-bold'
+                  ? 'border-primary bg-accent-soft text-primary font-bold'
                   : item.to === '/urgent'
                     ? 'border-transparent text-urgent-text font-medium'
                     : 'border-transparent text-text-muted hover:text-text font-medium'
