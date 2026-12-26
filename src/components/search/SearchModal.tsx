@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
-import { useSearch, type SearchResult } from '../../hooks/useSearch';
+import { useSearchState, type SearchResult } from '../../hooks/useSearch';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useI18n } from '../../i18n/I18nProvider';
 
 interface SearchModalProps {
@@ -67,17 +68,23 @@ export function SearchModal({
   const { t } = useI18n();
   const [query, setQuery] = useState(initialQuery);
   const [activeIdx, setActiveIdx] = useState(0);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-  const results = useSearch(query);
+  const { results, error: searchError } = useSearchState(query);
 
   useBodyScrollLock(open);
+  useFocusTrap({
+    active: open,
+    containerRef: panelRef,
+    onEscape: onClose,
+    initialFocusRef: inputRef,
+  });
 
   useEffect(() => {
     if (open) {
       setQuery(initialQuery);
       setActiveIdx(0);
-      window.setTimeout(() => inputRef.current?.focus(), 40);
     }
   }, [open, initialQuery]);
 
@@ -98,22 +105,12 @@ export function SearchModal({
   }, [results]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || searchError || results.length === 0) return;
     const onKey = (e: KeyboardEvent) => {
-      if (results.length === 0) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          onClose();
-        }
-        return;
-      }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      } else if (e.key === 'ArrowDown' && results.length) {
+      if (e.key === 'ArrowDown') {
         e.preventDefault();
         setActiveIdx((i) => (i + 1) % results.length);
-      } else if (e.key === 'ArrowUp' && results.length) {
+      } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         setActiveIdx((i) => (i - 1 + results.length) % results.length);
       } else if (e.key === 'Enter' && results[activeIdx]) {
@@ -124,7 +121,7 @@ export function SearchModal({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, results, activeIdx, navigate, onClose]);
+  }, [open, searchError, results, activeIdx, navigate, onClose]);
 
   if (!open) return null;
 
@@ -143,7 +140,11 @@ export function SearchModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-2xl border border-border bg-surface shadow-modal overflow-hidden">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-full max-w-2xl rounded-2xl border border-border bg-surface shadow-modal overflow-hidden outline-none"
+      >
         <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-border">
           <Search
             className="w-5 h-5 text-text-muted shrink-0"
@@ -182,7 +183,25 @@ export function SearchModal({
           className="max-h-[58vh] overflow-y-auto thin-scroll divide-y divide-border"
           aria-live="polite"
         >
-          {!query.trim() ? (
+          {searchError ? (
+            <div className="px-5 py-8 text-center space-y-2" role="alert">
+              <p className="m-0 text-base font-bold text-text">
+                {t('search.errorTitle', 'تعذّر إتمام البحث')}
+              </p>
+              <p className="m-0 text-sm text-text-muted">
+                {t('search.errorBody', 'حدث خطأ أثناء البحث في الدليل. يرجى مسح البحث والمحاولة مرة أخرى.')}
+              </p>
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="mt-2 px-4 py-2 rounded-xl bg-primary text-primary-ink text-sm font-bold"
+                >
+                  {t('search.errorClear', 'مسح البحث والمحاولة مجدداً')}
+                </button>
+              )}
+            </div>
+          ) : !query.trim() ? (
             <div className="px-4 py-4 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-bold text-text">

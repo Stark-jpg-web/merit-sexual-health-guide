@@ -40,6 +40,8 @@ interface I18nValue {
   hasContent: boolean;
   contentReady: boolean;
   content: ContentBundle;
+  loadError: boolean;
+  clearLoadError: () => void;
 }
 
 const I18nContext = createContext<I18nValue | null>(null);
@@ -60,8 +62,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<ContentBundle>(CONTENT_AR);
   const [dictionary, setDictionary] = useState<StringDict>(() => STRINGS[readStoredLang()] ?? {});
   const [contentReady, setContentReady] = useState(() => readStoredLang() === 'ar');
+  const [loadError, setLoadError] = useState(false);
   const requestId = useRef(0);
   const dir = dirOf(lang);
+
+  const clearLoadError = useCallback(() => setLoadError(false), []);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -72,6 +77,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (lang === 'ar') {
       setContent(CONTENT_AR);
+      setLoadError(false);
       setContentReady(true);
       return;
     }
@@ -82,12 +88,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         if (currentRequest !== requestId.current) return;
         setContent(bundle);
         setDictionary(strings);
+        setLoadError(false);
         setContentReady(true);
       })
       .catch(() => {
         if (currentRequest !== requestId.current) return;
         setLangState(DEFAULT_LANG);
         setContent(CONTENT_AR);
+        setLoadError(true);
         setContentReady(true);
       });
   }, []);
@@ -96,6 +104,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     (code: LangCode) => {
       if (!getLanguage(code).translated || (code === lang && contentReady)) return;
       const currentRequest = ++requestId.current;
+      setLoadError(false);
       setContentReady(false);
 
       Promise.all([loadContent(code), loadStrings(code)])
@@ -104,6 +113,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
           setContent(bundle);
           setDictionary(strings);
           setLangState(code);
+          setLoadError(false);
           setContentReady(true);
           try {
             localStorage.setItem(STORAGE_KEY, code);
@@ -115,6 +125,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
           if (currentRequest !== requestId.current) return;
           setLangState(DEFAULT_LANG);
           setContent(CONTENT_AR);
+          setLoadError(true);
           setContentReady(true);
         });
     },
@@ -138,8 +149,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       hasContent: contentReady && getLanguage(lang).translated,
       contentReady,
       content,
+      loadError,
+      clearLoadError,
     }),
-    [lang, dir, setLang, t, contentReady, content],
+    [lang, dir, setLang, t, contentReady, content, loadError, clearLoadError],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

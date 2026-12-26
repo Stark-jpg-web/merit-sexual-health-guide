@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BookCheck,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { QuickExitButton } from '../ui/QuickExitButton';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
@@ -39,16 +40,9 @@ const DRAWER_LINKS: { to: string; label: string; icon: typeof Home; end?: boolea
 
 export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
   const { t } = useI18n();
+  const panelRef = useRef<HTMLDivElement>(null);
   useBodyScrollLock(open);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useFocusTrap({ active: open, containerRef: panelRef, onEscape: onClose });
 
   if (!open) return null;
 
@@ -59,7 +53,11 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
       aria-modal="true"
       aria-label={t('nav.menuNavLabel', 'قائمة التنقل')}
     >
-      <div className="w-[300px] max-w-[85vw] h-full bg-surface border-e border-border shadow-modal flex flex-col">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-[300px] max-w-[85vw] h-full bg-surface border-e border-border shadow-modal flex flex-col outline-none"
+      >
         <div className="h-[60px] px-4 border-b border-border flex items-center justify-between">
           <strong className="font-brand font-bold text-xl text-text">
             {t('site.brandName', SITE_CONFIG.brandName)}
@@ -133,6 +131,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
 
       <button
         type="button"
+        tabIndex={-1}
         aria-label={t('nav.closeMenu', 'إغلاق القائمة')}
         className="flex-1 bg-black/45 cursor-default"
         onClick={onClose}

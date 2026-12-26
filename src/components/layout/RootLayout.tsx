@@ -24,7 +24,7 @@ export function RootLayout({
   onSelectGuideAnchor,
   onOpenSearchRef,
 }: RootLayoutProps) {
-  const { t, lang, dir, contentReady } = useI18n();
+  const { t, lang, dir, contentReady, loadError, clearLoadError } = useI18n();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitial, setSearchInitial] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -93,6 +93,29 @@ export function RootLayout({
       />
 
       <MobileSectionStrip />
+
+      {loadError && (
+        <div
+          role="alert"
+          className="border-b border-border bg-urgent-soft text-urgent-text"
+        >
+          <div className="max-w-[1200px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3 text-sm">
+            <span>
+              {t(
+                'error.langLoadFailed',
+                'تعذّر تحميل اللغة المختارة، لذلك عُرض المحتوى باللغة العربية.',
+              )}
+            </span>
+            <button
+              type="button"
+              onClick={clearLoadError}
+              className="shrink-0 px-2.5 py-1 rounded-lg border border-urgent-text/30 text-xs font-bold hover:bg-surface/40 transition"
+            >
+              {t('error.dismiss', 'إغلاق')}
+            </button>
+          </div>
+        </div>
+      )}
 
       <main id="main-content" className="flex-1 min-w-0">
         {children}

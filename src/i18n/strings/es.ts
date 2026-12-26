@@ -445,4 +445,13 @@ export const es: StringDict = {
   'nf.home': 'Volver al inicio',
   'nf.search': 'Buscar',
   'common.loadingPage': 'Cargando página…',
+  'error.sectionTitle': 'No se pudo cargar esta sección',
+  'error.sectionBody': 'Ocurrió un error al cargar este contenido. Inténtalo de nuevo o vuelve a la página de inicio.',
+  'error.retry': 'Intentar de nuevo',
+  'error.backHome': 'Volver al inicio',
+  'error.langLoadFailed': 'No se pudo cargar el idioma seleccionado, por lo que el contenido se muestra en árabe.',
+  'error.dismiss': 'Cerrar',
+  'search.errorTitle': 'No se pudo completar la búsqueda',
+  'search.errorBody': 'Ocurrió un error al buscar en la guía. Borra la búsqueda e inténtalo de nuevo.',
+  'search.errorClear': 'Borrar búsqueda y reintentar',
 };

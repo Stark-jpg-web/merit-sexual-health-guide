@@ -445,4 +445,13 @@ export const de: StringDict = {
   'nf.home': 'Zurück zur Startseite',
   'nf.search': 'Suchen',
   'common.loadingPage': 'Seite wird geladen…',
+  'error.sectionTitle': 'Dieser Abschnitt konnte nicht geladen werden',
+  'error.sectionBody': 'Beim Laden dieses Inhalts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder kehren Sie zur Startseite zurück.',
+  'error.retry': 'Erneut versuchen',
+  'error.backHome': 'Zurück zur Startseite',
+  'error.langLoadFailed': 'Die gewählte Sprache konnte nicht geladen werden; der Inhalt wird auf Arabisch angezeigt.',
+  'error.dismiss': 'Schließen',
+  'search.errorTitle': 'Suche konnte nicht abgeschlossen werden',
+  'search.errorBody': 'Beim Durchsuchen des Leitfadens ist ein Fehler aufgetreten. Bitte löschen Sie die Suche und versuchen Sie es erneut.',
+  'search.errorClear': 'Suche löschen und erneut versuchen',
 };

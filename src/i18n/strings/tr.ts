@@ -443,4 +443,13 @@ export const tr: StringDict = {
   'nf.home': 'Ana sayfaya dön',
   'nf.search': 'Ara',
   'common.loadingPage': 'Sayfa yükleniyor…',
+  'error.sectionTitle': 'Bu bölüm yüklenemedi',
+  'error.sectionBody': 'Bu içerik yüklenirken bir hata oluştu. Lütfen tekrar deneyin veya ana sayfaya dönün.',
+  'error.retry': 'Tekrar dene',
+  'error.backHome': 'Ana sayfaya dön',
+  'error.langLoadFailed': 'Seçilen dil yüklenemedi, bu nedenle içerik Arapça olarak gösteriliyor.',
+  'error.dismiss': 'Kapat',
+  'search.errorTitle': 'Arama tamamlanamadı',
+  'search.errorBody': 'Rehberde arama yapılırken bir hata oluştu. Lütfen aramayı temizleyip tekrar deneyin.',
+  'search.errorClear': 'Aramayı temizle ve tekrar dene',
 };
