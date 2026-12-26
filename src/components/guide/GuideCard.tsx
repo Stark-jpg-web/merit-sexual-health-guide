@@ -127,7 +127,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-border bg-surface hover:border-primary text-primary text-[12.5px] font-bold transition"
             >
               <span>{t('card.standalone', 'صفحة مستقلة')}</span>
-              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+              <ArrowLeft className="direction-arrow w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
             </Link>
           )}
         </div>

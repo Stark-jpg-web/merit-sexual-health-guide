@@ -55,25 +55,20 @@ export default function AboutPage() {
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {SITE_CONFIG.initiativeName}
+          {t('site.initiativeName', SITE_CONFIG.initiativeName)}
         </h1>
         <p className="text-lg font-bold text-primary m-0">
-          «{SITE_CONFIG.slogan}»
+          «{t('site.slogan', SITE_CONFIG.slogan)}»
         </p>
       </div>
 
       <section className="merit-card p-6 sm:p-7 space-y-3 text-[15.5px] leading-[1.95] text-text">
         <h2 className="text-xl font-bold m-0 text-primary">{t('about.mission', 'رسالتنا')}</h2>
         <p className="m-0">
-          قررنا نحن <strong>{SITE_CONFIG.initiativeName}</strong>، بعد تلقي أسئلة
-          متكررة حول ماهية العدوى
-          المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل
-          بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.
+          {t('about.missionIntro', 'قررنا نحن مبادرة ميريت، بعد تلقي أسئلة متكررة حول ماهية العدوى المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.')}
         </p>
         <p className="m-0">
-          يهدف هذا الدليل إلى تقديم معرفة أولية موثوقة تساعد القارئ على فهم
-          العدوى، والتعرف إلى الأعراض المحتملة، ومعرفة متى يحتاج إلى الفحص أو
-          الاستشارة الطبية، بعيداً عن التخويف والوصم.
+          {t('about.missionBody', 'يهدف هذا الدليل إلى تقديم معرفة أولية موثوقة تساعد القارئ على فهم العدوى، والتعرف إلى الأعراض المحتملة، ومعرفة متى يحتاج إلى الفحص أو الاستشارة الطبية، بعيداً عن التخويف والوصم.')}
         </p>
       </section>
 
@@ -112,7 +107,7 @@ export default function AboutPage() {
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
         >
           <span>{t('about.contactCta', 'تواصل معنا بسرية')}</span>
-          <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+          <ArrowLeft className="direction-arrow w-4 h-4" strokeWidth={2} aria-hidden="true" />
         </Link>
         <Link
           to="/privacy"

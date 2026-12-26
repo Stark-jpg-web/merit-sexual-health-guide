@@ -30,7 +30,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
               )}
               {!isLast && (
                 <ChevronLeft
-                  className="w-3.5 h-3.5 text-text-subtle shrink-0"
+                  className="direction-chevron w-3.5 h-3.5 text-text-subtle shrink-0"
                   aria-hidden="true"
                 />
               )}

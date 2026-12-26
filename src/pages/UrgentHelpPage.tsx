@@ -93,16 +93,16 @@ export default function UrgentHelpPage() {
           <div className="flex items-center gap-2.5 text-urgent-text">
             <TriangleAlert className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
             <h2 id="urgent-now-heading" className="text-xl font-bold m-0">
-              عاجل (اذهب فوراً)
+              {t('urgent.nowHeading', 'عاجل (اذهب فوراً)')}
             </h2>
           </div>
           <div className="space-y-2">
             <h3 className="text-[15px] font-bold m-0 text-urgent-text">
-              علامات تستدعي التوجه الفوري إلى الطوارئ
+              {t('urgent.signsHeading', 'علامات تستدعي التوجه الفوري إلى الطوارئ')}
             </h3>
             <ul className="list-disc ps-6 m-0 space-y-2 text-[14.5px] leading-relaxed text-text">
-              {URGENT_ITEMS.map((item) => (
-                <li key={item}>{item}</li>
+              {URGENT_ITEMS.map((item, index) => (
+                <li key={item}>{t(`urgent.item.${index}`, item)}</li>
               ))}
             </ul>
           </div>
@@ -226,30 +226,28 @@ export default function UrgentHelpPage() {
             </h2>
           </div>
           <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed">
-            {SOON_ITEMS.map((item) => (
-              <li key={item}>{item}</li>
+            {SOON_ITEMS.map((item, index) => (
+              <li key={item}>{t(`urgent.soon.${index}`, item)}</li>
             ))}
           </ul>
         </section>
       </div>
 
       <Callout tone="info">
-        لا تنتظر ظهور الأعراض لإجراء الفحص إذا كان هناك تعرض يستدعي ذلك؛ كثير من
-        العدوى قد تكون بلا أعراض.
+        {t('urgent.noWait', 'لا تنتظر ظهور الأعراض لإجراء الفحص إذا كان هناك تعرض يستدعي ذلك؛ فكثير من العدوى قد تكون بلا أعراض.')}
       </Callout>
 
       <section className="merit-card bg-band p-6 space-y-4">
         <h2 className="text-lg font-bold text-text m-0">
-          قنوات التواصل السريع مع مبادرة ميريت
+          {t('urgent.contactTitle', 'قنوات التواصل السريع مع مبادرة ميريت')}
         </h2>
         <p className="text-sm text-text-muted m-0">
-          في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة
-          أو التوجيه السري المجاني يمكنك التواصل معنا مباشرة:
+          {t('urgent.contactBody', 'في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة أو التوجيه السري المجاني يمكنك التواصل معنا مباشرة:')}
         </p>
         <div className="flex flex-wrap gap-3">
           <a
             href={buildWhatsappUrl(
-              'مرحباً، أحتاج إلى توجيه طبي عاجل وسري بخصوص تعرض محتمل أو أعراض.',
+              t('urgent.contactMessage', 'مرحباً، أحتاج إلى توجيه طبي عاجل وسري بخصوص تعرض محتمل أو أعراض.'),
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -266,7 +264,7 @@ export default function UrgentHelpPage() {
           >
             <XLogoIcon className="w-4 h-4" />
             <span>
-              <bdi dir="ltr">{SITE_CONFIG.xHandle}</bdi> على X
+              <bdi dir="ltr">{SITE_CONFIG.xHandle}</bdi> {t('home.onX', 'على X')}
             </span>
           </a>
         </div>

@@ -99,7 +99,7 @@ export function GuideTocSidebar({
               >
                 <span>{group.title}</span>
                 {isCollapsed ? (
-                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ChevronLeft className="direction-chevron w-3.5 h-3.5" aria-hidden="true" />
                 ) : (
                   <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
                 )}
@@ -164,7 +164,7 @@ export function GuideTocSidebar({
 
       <div className="p-3.5 border-t border-border bg-band text-[12px] space-y-2">
         <p className="m-0 text-text-muted leading-relaxed">
-          {SITE_CONFIG.statusBadge} · {SITE_CONFIG.lastPrepared}
+          {t('site.statusBadge', SITE_CONFIG.statusBadge)} · {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
         </p>
         <button
           type="button"

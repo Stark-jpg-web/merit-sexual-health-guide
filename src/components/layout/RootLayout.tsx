@@ -24,7 +24,7 @@ export function RootLayout({
   onSelectGuideAnchor,
   onOpenSearchRef,
 }: RootLayoutProps) {
-  const { t } = useI18n();
+  const { t, lang, dir, contentReady } = useI18n();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitial, setSearchInitial] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,11 +69,32 @@ export function RootLayout({
     }
   }, [pathname, hash]);
 
+  if (!contentReady) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-bg px-5 text-text" lang={lang} dir={dir}>
+        <div className="merit-card px-6 py-4 text-center" role="status" aria-live="polite">
+          {t('root.loading', 'جاري تحميل الصفحة')}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-bg text-text">
       <a href="#main-content" className="skip-link">
         {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
       </a>
+
+      {lang !== 'ar' && lang !== 'en' && (
+        <aside
+          lang={lang}
+          dir={dir}
+          aria-label={t('locale.autoNotice', 'تنبيه بشأن الترجمة الآلية')}
+          className="border-b border-note-border bg-note-bg px-4 py-2 text-note-text text-[12.5px] leading-relaxed"
+        >
+          <div className="mx-auto max-w-[1200px]">{t('locale.autoNotice', 'هذه ترجمة آلية لم يراجعها بعد مختص طبي يتقن اللغة. في حالات الطوارئ أو بعد تعرض محتمل حديث، اطلب الرعاية الطبية مباشرة.')}</div>
+        </aside>
+      )}
 
       <PepUrgentBar />
 

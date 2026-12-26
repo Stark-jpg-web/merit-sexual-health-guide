@@ -52,7 +52,7 @@ export default function TopicDetailPage() {
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink font-bold"
         >
           <span>{t('topic.openGuide', 'فتح دليل العدوى')}</span>
-          <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+          <ArrowLeft className="direction-arrow w-4 h-4" strokeWidth={2} aria-hidden="true" />
         </Link>
       </div>
     );
@@ -113,7 +113,7 @@ export default function TopicDetailPage() {
                 className="merit-card p-4 flex items-center gap-3 hover:border-primary transition"
               >
                 <ArrowRight
-                  className="w-5 h-5 text-primary shrink-0"
+                  className="direction-arrow w-5 h-5 text-primary shrink-0"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
@@ -144,7 +144,7 @@ export default function TopicDetailPage() {
                   </strong>
                 </div>
                 <ArrowLeft
-                  className="w-5 h-5 text-primary shrink-0"
+                  className="direction-arrow w-5 h-5 text-primary shrink-0"
                   strokeWidth={2}
                   aria-hidden="true"
                 />

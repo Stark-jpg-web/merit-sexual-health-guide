@@ -200,7 +200,7 @@ export function SearchModal({
                     </p>
                   </div>
                   <ArrowLeft
-                    className="w-4 h-4 text-primary shrink-0"
+                    className="direction-arrow w-4 h-4 text-primary shrink-0"
                     strokeWidth={2}
                     aria-hidden="true"
                   />

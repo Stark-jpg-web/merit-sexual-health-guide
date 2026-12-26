@@ -1,8 +1,7 @@
 import { useI18n } from './I18nProvider';
-import { getContent, type ContentBundle } from './content';
+import type { ContentBundle } from './content';
 
-/** Content bundle for the active language (Arabic is the source and the fallback). */
+/** Content bundle for the active language (loaded before switching locale). */
 export function useContent(): ContentBundle {
-  const { lang } = useI18n();
-  return getContent(lang);
+  return useI18n().content;
 }

@@ -14,15 +14,6 @@ import {
 import { SOURCES, SOURCE_MAP } from '../../data/sources';
 import { MOBILE_GUIDE_CHIPS, TOC_GROUPS } from '../../config/navigation';
 import type { LangCode } from '../languages';
-import { GUIDE_SECTIONS_EN, CATEGORY_META_EN, SYMPTOM_FILTER_CHIPS_EN } from './en/guideSections';
-import { QUICK_SUMMARIES_EN } from './en/quickSummaries';
-import {
-  GENERATION_WINDOWS_EN,
-  HIV_WINDOW_PERIODS_EN,
-  TESTING_METHODS_EN,
-} from './en/testingData';
-import { SOURCES_EN } from './en/sources';
-import { MOBILE_GUIDE_CHIPS_EN, TOC_GROUPS_EN } from './en/navigation';
 
 export interface ContentBundle {
   guideSections: GuideSection[];
@@ -56,7 +47,7 @@ function build(
 ): ContentBundle {
   return {
     guideSections,
-    guideMap: Object.fromEntries(guideSections.map((s) => [s.slug, s])),
+    guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
     categoryMeta,
     symptomChips,
     quickSummaries,
@@ -64,10 +55,27 @@ function build(
     generationWindows,
     testingMethods,
     sources,
-    sourceMap: Object.fromEntries(sources.map((s) => [s.id, s])),
+    sourceMap: Object.fromEntries(sources.map((source) => [source.id, source])),
     tocGroups,
     mobileChips,
   };
+}
+
+type TranslatedContentData = Omit<ContentBundle, 'guideMap' | 'sourceMap'>;
+
+function buildTranslated(data: TranslatedContentData): ContentBundle {
+  return build(
+    data.guideSections,
+    data.categoryMeta,
+    data.symptomChips,
+    data.quickSummaries,
+    data.windowPeriods,
+    data.generationWindows,
+    data.testingMethods,
+    data.sources,
+    data.tocGroups,
+    data.mobileChips,
+  );
 }
 
 export const CONTENT_AR: ContentBundle = build(
@@ -83,21 +91,54 @@ export const CONTENT_AR: ContentBundle = build(
   MOBILE_GUIDE_CHIPS,
 );
 
-export const CONTENT_EN: ContentBundle = build(
-  GUIDE_SECTIONS_EN,
-  CATEGORY_META_EN,
-  SYMPTOM_FILTER_CHIPS_EN,
-  QUICK_SUMMARIES_EN,
-  HIV_WINDOW_PERIODS_EN,
-  GENERATION_WINDOWS_EN,
-  TESTING_METHODS_EN,
-  SOURCES_EN,
-  TOC_GROUPS_EN,
-  MOBILE_GUIDE_CHIPS_EN,
-);
+async function loadEnglishContent(): Promise<ContentBundle> {
+  const [guide, summaries, testing, sources, navigation] = await Promise.all([
+    import('./en/guideSections'),
+    import('./en/quickSummaries'),
+    import('./en/testingData'),
+    import('./en/sources'),
+    import('./en/navigation'),
+  ]);
 
-export function getContent(lang: LangCode): ContentBundle {
-  return lang === 'en' ? CONTENT_EN : CONTENT_AR;
+  return build(
+    guide.GUIDE_SECTIONS_EN,
+    guide.CATEGORY_META_EN,
+    guide.SYMPTOM_FILTER_CHIPS_EN,
+    summaries.QUICK_SUMMARIES_EN,
+    testing.HIV_WINDOW_PERIODS_EN,
+    testing.GENERATION_WINDOWS_EN,
+    testing.TESTING_METHODS_EN,
+    sources.SOURCES_EN,
+    navigation.TOC_GROUPS_EN,
+    navigation.MOBILE_GUIDE_CHIPS_EN,
+  );
+}
+
+const TRANSLATED_CONTENT_LOADERS: Partial<Record<LangCode, () => Promise<TranslatedContentData>>> = {
+  fr: async () => (await import('./fr')).CONTENT_FR_DATA as TranslatedContentData,
+  ur: async () => (await import('./ur')).CONTENT_UR_DATA as TranslatedContentData,
+  es: async () => (await import('./es')).CONTENT_ES_DATA as TranslatedContentData,
+  zh: async () => (await import('./zh')).CONTENT_ZH_DATA as TranslatedContentData,
+  hi: async () => (await import('./hi')).CONTENT_HI_DATA as TranslatedContentData,
+};
+
+const contentPromises: Partial<Record<LangCode, Promise<ContentBundle>>> = {};
+
+/** Load non-Arabic medical bundles only when selected to keep the initial app chunk small. */
+export function loadContent(lang: LangCode): Promise<ContentBundle> {
+  if (lang === 'ar') return Promise.resolve(CONTENT_AR);
+  if (contentPromises[lang]) return contentPromises[lang]!;
+  if (lang === 'en') {
+    contentPromises.en = loadEnglishContent();
+    return contentPromises.en;
+  }
+
+  const loader = TRANSLATED_CONTENT_LOADERS[lang];
+  if (!loader) return Promise.resolve(CONTENT_AR);
+
+  const promise = loader().then(buildTranslated);
+  contentPromises[lang] = promise;
+  return promise;
 }
 
 // Keep the Arabic maps referenced so tree-shaking never drops them.

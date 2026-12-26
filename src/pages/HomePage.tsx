@@ -290,7 +290,7 @@ export default function HomePage({
                 }`}
               >
                 {t('home.learnMore', 'اعرف أكثر')}
-                <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                <ArrowLeft className="direction-arrow w-4 h-4" strokeWidth={2} aria-hidden="true" />
               </span>
             </Link>
           ))}
@@ -308,7 +308,7 @@ export default function HomePage({
             className="text-sm font-bold text-primary hover:underline underline-offset-4 inline-flex items-center gap-1"
           >
             {t('home.openFullGuide', 'فتح الدليل الكامل')}
-            <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            <ArrowLeft className="direction-arrow w-4 h-4" strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
 
@@ -405,7 +405,7 @@ export default function HomePage({
             className="text-primary font-bold hover:underline underline-offset-4 inline-flex items-center gap-1"
           >
             {t('home.readAbout', 'اقرأ عن المبادرة')}
-            <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            <ArrowLeft className="direction-arrow w-4 h-4" strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
       </section>
