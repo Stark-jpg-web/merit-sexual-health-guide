@@ -72,7 +72,6 @@ export const sw: StringDict = {
   "common.top": "Rudi juu",
   "common.waLabel": "Wasiliana nasi kwa siri kwenye WhatsApp",
   "common.waTitle": "Tutumie ujumbe kwenye WhatsApp",
-  "quickExit.label": "Toka haraka kwa faragha",
   "theme.choose": "Chagua mwonekano wa tovuti",
   "theme.toLight": "Badilisha hadi hali ya mwanga",
   "theme.toDark": "Badilisha hadi hali ya giza",

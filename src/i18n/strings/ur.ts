@@ -73,7 +73,6 @@ export const ur: StringDict = {
   "common.top": "اوپر واپس",
   "common.waLabel": "ہم سے رازداری سے WhatsApp",
   "common.waTitle": "ہمیں WhatsApp",
-  "quickExit.label": "رازداری کے لیے فوری ایگزٹ",
   "theme.choose": "سائٹ کی ظاہری شکل کا انتخاب کریں",
   "theme.toLight": "لائٹ موڈ",
   "theme.toDark": "ڈارک موڈ",

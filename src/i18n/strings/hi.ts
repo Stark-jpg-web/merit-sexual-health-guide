@@ -73,7 +73,6 @@ export const hi: StringDict = {
   "common.top": "शीर्ष पर वापस जाएँ",
   "common.waLabel": "हमसे व्हाट्सएप",
   "common.waTitle": "हमें व्हाट्सएप",
-  "quickExit.label": "गोपनीयता के लिए त्वरित निकास",
   "theme.choose": "साइट उपस्थिति",
   "theme.toLight": "लाइट मोड",
   "theme.toDark": "डार्क मोड",

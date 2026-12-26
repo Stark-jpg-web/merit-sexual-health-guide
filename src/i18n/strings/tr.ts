@@ -83,7 +83,6 @@ export const tr: StringDict = {
   'common.top': 'Başa dön',
   'common.waLabel': 'WhatsApp üzerinden gizli iletişim',
   'common.waTitle': 'Bize WhatsApp’tan yazın',
-  'quickExit.label': 'Gizlilik için hızlı çıkış',
   'theme.choose': 'Sitenin görünümünü seçin',
   'theme.toLight': 'Açık moda geç',
   'theme.toDark': 'Koyu moda geç',

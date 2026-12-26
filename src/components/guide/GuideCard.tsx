@@ -41,8 +41,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     }
   };
 
-  const hasSources = (section.sourceIds || []).length > 0;
-
   return (
     <article
       id={section.id}
@@ -242,15 +240,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         </div>
       )}
 
-      {/* Citations moved to the page-level references block; the review date stays here. */}
-      {hasSources && (
-        <div className="pt-3 border-t border-border/80 text-[12px] text-text-subtle">
-          {t('card.reviewDateLabel', 'تاريخ المراجعة الطبية للقسم:')}{' '}
-          {section.lastReviewed
-            ? section.lastReviewed
-            : t('card.underReview', 'قيد المراجعة الطبية')}
-        </div>
-      )}
     </article>
   );
 }

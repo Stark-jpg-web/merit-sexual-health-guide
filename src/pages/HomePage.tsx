@@ -214,11 +214,15 @@ export default function HomePage({
             <span>
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
             </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
-              {SITE_CONFIG.lastMedicalReview || t('sources.notReviewedYet', 'لم تتم بعد')}
-            </span>
+            {SITE_CONFIG.lastMedicalReview && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
+                  {SITE_CONFIG.lastMedicalReview}
+                </span>
+              </>
+            )}
           </div>
         </div>
       </section>

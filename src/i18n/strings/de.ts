@@ -83,7 +83,6 @@ export const de: StringDict = {
   'common.top': 'Nach oben',
   'common.waLabel': 'Vertraulicher Kontakt über WhatsApp',
   'common.waTitle': 'Schreiben Sie uns auf WhatsApp',
-  'quickExit.label': 'Schneller Ausstieg zum Schutz der Privatsphäre',
   'theme.choose': 'Darstellung der Website wählen',
   'theme.toLight': 'Zum hellen Modus wechseln',
   'theme.toDark': 'Zum dunklen Modus wechseln',

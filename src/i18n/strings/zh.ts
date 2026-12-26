@@ -73,7 +73,6 @@ export const zh: StringDict = {
   "common.top": "返回顶部",
   "common.waLabel": "通过 WhatsApp",
   "common.waTitle": "在 WhatsApp",
-  "quickExit.label": "快速退出隐私",
   "theme.choose": "选择站点外观",
   "theme.toLight": "切换到灯光模式",
   "theme.toDark": "切换到深色模式",

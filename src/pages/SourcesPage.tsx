@@ -45,17 +45,17 @@ export default function SourcesPage() {
               <span dir="ltr" className="break-all">
                 {src.url}
               </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {t('sources.itemLastReviewed', 'آخر مراجعة')}:{' '}
-                {src.lastReviewed ? (
-                  <time dateTime={src.lastReviewed} dir="ltr">
-                    {src.lastReviewed}
-                  </time>
-                ) : (
-                  t('sources.notReviewedYet', 'لم تتم بعد')
-                )}
-              </span>
+              {src.lastReviewed && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {t('sources.itemLastReviewed', 'آخر مراجعة')}:{' '}
+                    <time dateTime={src.lastReviewed} dir="ltr">
+                      {src.lastReviewed}
+                    </time>
+                  </span>
+                </>
+              )}
             </div>
           </li>
         ))}
@@ -83,9 +83,16 @@ export default function SourcesPage() {
         </h1>
         <p className="text-[15px] text-text-muted m-0">
           {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
-          {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)} ·{' '}
-          {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
-          {SITE_CONFIG.lastMedicalReview || t('sources.notReviewedYet', 'لم تتم بعد')}
+          {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
+          {SITE_CONFIG.lastMedicalReview && (
+            <>
+              {' · '}
+              {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
+              <time dateTime={SITE_CONFIG.lastMedicalReview} dir="ltr">
+                {SITE_CONFIG.lastMedicalReview}
+              </time>
+            </>
+          )}
         </p>
       </div>
 
