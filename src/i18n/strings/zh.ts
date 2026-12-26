@@ -271,7 +271,7 @@ export const zh: StringDict = {
   "urgent.contactTitle": "与 Merit Initiative",
   "urgent.contactBody": "在紧急情况下，立即前往最近的医院或紧急服务机构。如需免费的保密建议或指导，请直接联系我们：",
   "urgent.contactMessage": "您好，我需要有关可能的暴露或症状的紧急、保密的指导。",
-  "urgent.form.title": "关于暴露的快速调查问卷（可选）",
+  "urgent.form.title": "快速医疗咨询（通过 WhatsApp）",
   "urgent.form.subtitle": "回答以下问题，以便我们通过 WhatsApp 发送您的答案并提供快速指导。",
   "urgent.form.when": "曝光是什么时候发生的？",
   "urgent.form.protected": "性受到保护了吗？",

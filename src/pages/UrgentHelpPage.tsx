@@ -131,7 +131,7 @@ export default function UrgentHelpPage() {
         >
           <div className="space-y-1.5">
             <h2 id="urgent-form-heading" className="text-xl font-bold m-0 text-text">
-              {t('urgent.form.title', 'استبيان سريع عن التعرض (اختياري)')}
+              {t('urgent.form.title', 'استشارة طبية سريعة (عن طريق واتس اب)')}
             </h2>
             <p className="text-[13px] text-text-muted m-0">
               {t(

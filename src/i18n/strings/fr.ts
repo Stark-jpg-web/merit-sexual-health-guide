@@ -321,7 +321,7 @@ export const fr: StringDict = {
   'urgent.contactTitle': 'Contacter rapidement et en toute confidentialité l’Initiative Merit',
   'urgent.contactBody': 'En cas d’urgence critique, rendez-vous immédiatement à l’hôpital ou au service d’urgence le plus proche. Pour des conseils ou une orientation gratuits et confidentiels, contactez-nous directement :',
   'urgent.contactMessage': 'Bonjour, j’ai besoin d’un conseil urgent et confidentiel au sujet d’une exposition possible ou de symptômes.',
-  'urgent.form.title': 'Questionnaire rapide sur l\u2019exposition (facultatif)',
+  'urgent.form.title': 'Consultation médicale rapide (via WhatsApp)',
   'urgent.form.subtitle':
     'Répondez aux questions suivantes pour que nous envoyions vos réponses sur WhatsApp avec des consignes rapides.',
   'urgent.form.when': 'Quand l\u2019exposition a-t-elle eu lieu ?',

@@ -321,7 +321,7 @@ export const de: StringDict = {
   'urgent.contactTitle': 'Schneller vertraulicher Kontakt mit der Merit Initiative',
   'urgent.contactBody': 'Gehen Sie in einem kritischen Notfall sofort zum nächstgelegenen Krankenhaus oder Notdienst. Für kostenlose vertrauliche Beratung oder Orientierung kontaktieren Sie uns direkt:',
   'urgent.contactMessage': 'Hallo, ich brauche dringend vertrauliche Beratung zu einer möglichen Exposition oder zu Symptomen.',
-  'urgent.form.title': 'Kurzer Fragebogen zur Exposition (optional)',
+  'urgent.form.title': 'Schnelle medizinische Beratung (über WhatsApp)',
   'urgent.form.subtitle':
     'Beantworten Sie die folgenden Fragen, damit wir Ihre Antworten mit schnellen Hinweisen über WhatsApp senden können.',
   'urgent.form.when': 'Wann ist die Exposition passiert?',

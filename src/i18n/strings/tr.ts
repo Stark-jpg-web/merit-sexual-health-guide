@@ -321,7 +321,7 @@ export const tr: StringDict = {
   'urgent.contactTitle': 'Merit Initiative ile hızlı ve gizli iletişim',
   'urgent.contactBody': 'Kritik bir acil durumda hemen en yakın hastaneye veya acil servise gidin. Ücretsiz ve gizli danışmanlık ya da yönlendirme için doğrudan bizimle iletişime geçin:',
   'urgent.contactMessage': 'Merhaba, olası bir maruziyet veya belirtiler hakkında acil ve gizli yönlendirmeye ihtiyacım var.',
-  'urgent.form.title': 'Maruz kalma hakkında kısa anket (isteğe bağlı)',
+  'urgent.form.title': 'Hızlı tıbbi danışmanlık (WhatsApp üzerinden)',
   'urgent.form.subtitle':
     'Yanıtlarınızı hızlı yönergelerle WhatsApp üzerinden gönderebilmemiz için aşağıdaki soruları yanıtlayın.',
   'urgent.form.when': 'Maruz kalma ne zaman oldu?',

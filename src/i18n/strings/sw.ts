@@ -270,7 +270,7 @@ export const sw: StringDict = {
   "urgent.contactTitle": "Mawasiliano ya siri ya haraka na Merit Initiative",
   "urgent.contactBody": "Katika dharura mbaya, nenda kwenye hospitali iliyo karibu nawe au huduma ya dharura mara moja. Kwa ushauri wa siri bila malipo au mwongozo, wasiliana nasi moja kwa moja:",
   "urgent.contactMessage": "Hujambo, ninahitaji mwongozo wa dharura na wa siri kuhusu kukaribiana au dalili zinazowezekana.",
-  "urgent.form.title": "Hojaji ya haraka kuhusu kufichua (si lazima)",
+  "urgent.form.title": "Ushauri wa haraka wa matibabu (kupitia WhatsApp)",
   "urgent.form.subtitle": "Jibu maswali yafuatayo ili tuweze kutuma majibu yako kwenye WhatsApp kwa mwongozo wa haraka.",
   "urgent.form.when": "mfiduo ulitokea lini?",
   "urgent.form.protected": "Je, ngono ililindwa?",
