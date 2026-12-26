@@ -366,6 +366,16 @@ export default function HomePage({
                 </span>
               ))}
             </div>
+            <p className="m-0 text-[12.5px] text-text-subtle leading-relaxed">
+              {t('site.labDiscount', SITE_CONFIG.labDiscountNote)}
+            </p>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline"
+            >
+              <span>{t('home.servicesLink', 'اعرف كل الخدمات')}</span>
+              <ForwardArrow className="w-3.5 h-3.5" strokeWidth={2} />
+            </Link>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">

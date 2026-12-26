@@ -4,6 +4,7 @@ import { Callout } from '../components/guide/Callout';
 import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 
 export default function TestingPage() {
@@ -163,7 +164,10 @@ export default function TestingPage() {
             {t('testing.freeTestTitle', 'هل تريد فحصاً مجانياً؟')}
           </h2>
           <p className="m-0 mt-1 text-sm text-text-muted">
-            {t('testing.freeTestBody', 'تواصل بسرية لمعرفة الخدمة المناسبة.')}
+            {t('testing.freeTestBody', 'تحليل HIV وتحليل الزهري مجاناً من مبادرة ميريت، وبسرية تامة.')}
+          </p>
+          <p className="m-0 mt-1 text-[12.5px] text-text-subtle leading-relaxed">
+            {t('site.labDiscount', SITE_CONFIG.labDiscountNote)}
           </p>
         </div>
         <a

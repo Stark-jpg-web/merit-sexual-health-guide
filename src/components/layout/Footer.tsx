@@ -40,6 +40,9 @@ export function Footer() {
               <Link to="/urgent" className="hover:text-white transition">
                 {t('footer.urgent', 'متى أطلب المساعدة؟')}
               </Link>
+              <Link to="/services" className="hover:text-white transition">
+                {t('footer.services', 'خدماتنا')}
+              </Link>
               <Link to="/sources" className="hover:text-white transition">
                 {t('footer.sources', 'المراجع الطبية')}
               </Link>
@@ -95,6 +98,12 @@ export function Footer() {
                 </a>
               </p>
             </div>
+            <p className="m-0 text-[12.5px] font-bold text-white">
+              {t('footer.allFree', 'كل الخدمات مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والمعالج النفسي.')}
+            </p>
+            <p className="m-0 text-[12.5px] opacity-85">
+              {t('footer.labDiscount', 'خصم حتى 60% على أي تحليل في معمل خارجي.')}
+            </p>
             <p className="m-0 text-[12.5px] opacity-75 pt-1">
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}

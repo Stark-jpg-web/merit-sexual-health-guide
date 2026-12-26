@@ -134,7 +134,7 @@ export default function PreventionPage() {
           <p className="m-0 text-sm text-text-muted">
             {t(
             'prevention.packBody',
-            'تقدم مبادرة ميريت حزمة وقائية مجانية وبسرية تامة دون مشاركة بياناتك.',
+            'PEP وPrEP والواقي والمزلق مجاناً من مبادرة ميريت، وبسرية تامة دون مشاركة بياناتك.',
           )}
           </p>
         </div>

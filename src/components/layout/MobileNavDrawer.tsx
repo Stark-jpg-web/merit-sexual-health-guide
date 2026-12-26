@@ -10,6 +10,7 @@ import {
   Microscope,
   ShieldPlus,
   TriangleAlert,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
@@ -31,6 +32,7 @@ const DRAWER_LINKS: { to: string; label: string; icon: typeof Home; end?: boolea
   { to: '/testing', label: 'الفحوصات وفترة النافذة', icon: Microscope, key: 'nav.testingFull' },
   { to: '/prevention', label: 'الوقاية واللقاحات', icon: ShieldPlus, key: 'nav.preventionFull' },
   { to: '/urgent', label: 'متى أطلب المساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true, key: 'nav.urgentFull' },
+  { to: '/services', label: 'خدماتنا', icon: Sparkles, key: 'nav.services' },
   { to: '/sources', label: 'المراجع الطبية', icon: BookCheck, key: 'nav.sources' },
   { to: '/about', label: 'من نحن', icon: Info, key: 'nav.about' },
   { to: '/contact', label: 'تواصل معنا', icon: MessageCircle, key: 'nav.contact' },
@@ -119,7 +121,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
             <LanguageSwitcher variant="full" />
           </div>
           <p className="m-0 text-xs text-text-subtle leading-relaxed">
-            {t('nav.allFree', 'جميع خدمات مبادرة ميريت مجانية وبسرية تامة.')}
+            {t('nav.allFree', 'كل خدمات مبادرة ميريت مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والنفسي.')}
           </p>
         </div>
       </div>
