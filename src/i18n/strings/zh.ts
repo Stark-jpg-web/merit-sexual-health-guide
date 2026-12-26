@@ -373,5 +373,9 @@ export const zh: StringDict = {
   "error.dismiss": "关闭",
   "search.errorTitle": "无法完成搜索",
   "search.errorBody": "搜索指南时出错。请清除搜索内容后重试。",
-  "search.errorClear": "清除搜索并重试"
+  "search.errorClear": "清除搜索并重试",
+  "offline.available": "可离线阅读",
+  "offline.readingSaved": "离线模式 — 正在阅读已保存的指南",
+  "offline.uncachedTitle": "此页面尚未缓存以供离线使用",
+  "offline.uncachedBody": "您当前处于离线状态，且此页面尚未缓存。请连接网络后重试加载。"
 };

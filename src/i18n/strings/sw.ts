@@ -370,5 +370,9 @@ export const sw: StringDict = {
   "error.dismiss": "Funga",
   "search.errorTitle": "Utafutaji haukuweza kukamilika",
   "search.errorBody": "Hitilafu imetokea wakati wa kutafuta kwenye mwongozo. Tafadhali futa utafutaji na ujaribu tena.",
-  "search.errorClear": "Futa na ujaribu tena"
+  "search.errorClear": "Futa na ujaribu tena",
+  "offline.available": "Inapatikana bila mtandao",
+  "offline.readingSaved": "Nje ya mtandao — unasoma mwongozo uliohifadhiwa",
+  "offline.uncachedTitle": "Ukurasa huu haujahifadhiwa kwa matumizi ya nje ya mtandao",
+  "offline.uncachedBody": "Huna muunganisho wa intaneti kwa sasa na ukurasa huu bado haujahifadhiwa. Unganisha na intaneti kisha ujaribu tena kuupakia."
 };

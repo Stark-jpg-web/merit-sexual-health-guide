@@ -456,4 +456,9 @@ export const en: StringDict = {
   'search.errorTitle': 'Search could not be completed',
   'search.errorBody': 'Something went wrong while searching the guide. Please clear your search and try again.',
   'search.errorClear': 'Clear search and try again',
+  'offline.available': 'Available offline',
+  'offline.readingSaved': 'Offline — reading saved guide',
+  'offline.uncachedTitle': 'This page is not cached for offline use',
+  'offline.uncachedBody':
+    'You are currently offline and this page is not cached yet. Connect to the internet and try again to load it.',
 };
