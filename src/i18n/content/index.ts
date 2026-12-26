@@ -191,6 +191,29 @@ function withArabicFallback(bundle: ContentBundle): ContentBundle {
   };
 }
 
+/**
+ * Slugs whose text is being shown in the Arabic source because this language
+ * has not translated them yet. Empty for Arabic itself.
+ */
+export function fallbackSectionSlugs(lang: LangCode): Set<string> {
+  if (lang === 'ar') return new Set();
+  const bundle =
+    lang === 'en'
+      ? CONTENT_EN
+      : lang === 'fr'
+        ? CONTENT_FR
+        : lang === 'es'
+          ? CONTENT_ES
+          : lang === 'de'
+            ? CONTENT_DE
+            : lang === 'tr'
+              ? CONTENT_TR
+              : null;
+  if (!bundle) return new Set(GUIDE_SECTIONS.map((s) => s.slug));
+  const translated = new Set(bundle.guideSections.map((s) => s.slug));
+  return new Set(GUIDE_SECTIONS.filter((s) => !translated.has(s.slug)).map((s) => s.slug));
+}
+
 export function getContent(lang: LangCode): ContentBundle {
   if (lang === 'en') return withArabicFallback(CONTENT_EN);
   if (lang === 'fr') return withArabicFallback(CONTENT_FR);

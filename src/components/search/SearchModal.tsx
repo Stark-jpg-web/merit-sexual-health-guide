@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
-import { useSearch } from '../../hooks/useSearch';
+import { useSearch, type SearchResult } from '../../hooks/useSearch';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useI18n } from '../../i18n/I18nProvider';
 
@@ -12,16 +12,52 @@ interface SearchModalProps {
   onClose: () => void;
 }
 
-const SUGGESTIONS: { key: string; ar: string }[] = [
+/**
+ * The most searched terms are a fixed, hand-picked list of what people look
+ * for on this guide. Nothing here is measured or stored: the site has no
+ * analytics, and the visitor's own searches are never written to the device.
+ */
+const POPULAR_TERMS: { key: string; ar: string }[] = [
+  { key: 'home.chip.syphilis', ar: 'الزهري' },
   { key: 'home.chip.burning', ar: 'حرقان البول' },
   { key: 'home.chip.discharge', ar: 'إفرازات' },
   { key: 'home.chip.hiv', ar: 'HIV' },
   { key: 'home.chip.hpv', ar: 'HPV' },
-  { key: 'home.chip.syphilis', ar: 'الزهري' },
   { key: 'home.chip.mpox', ar: 'Mpox' },
   { key: 'search.chip.pep', ar: 'PEP' },
   { key: 'search.chip.bv', ar: 'BV' },
 ];
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function Highlight({ text, query }: { text: string; query: string }) {
+  const parts = useMemo(() => {
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(escapeRegExp);
+    if (!terms.length) return [text];
+    const re = new RegExp(`(${terms.join('|')})`, 'gi');
+    return text.split(re);
+  }, [text, query]);
+
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <mark key={i} className="bg-accent-soft text-primary rounded px-0.5">
+            {part}
+          </mark>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
 
 export function SearchModal({
   open,
@@ -48,6 +84,18 @@ export function SearchModal({
   useEffect(() => {
     setActiveIdx(0);
   }, [query]);
+
+  /* Results grouped under their section, keeping the flat order for the keyboard. */
+  const groups = useMemo(() => {
+    const map = new Map<string, { result: SearchResult; index: number }[]>();
+    results.forEach((result, index) => {
+      const label = result.categoryLabel;
+      const list = map.get(label) ?? [];
+      list.push({ result, index });
+      map.set(label, list);
+    });
+    return Array.from(map, ([label, items]) => ({ label, items }));
+  }, [results]);
 
   useEffect(() => {
     if (!open) return;
@@ -130,29 +178,37 @@ export function SearchModal({
           </button>
         </div>
 
-        <div className="px-4 py-2.5 flex flex-wrap items-center gap-2 border-b border-border bg-band text-[13px]">
-          <span className="text-text-muted font-medium">{t('search.suggestions', 'مقترحات:')}</span>
-          {SUGGESTIONS.map((s) => (
-            <button
-              key={s.key}
-              type="button"
-              onClick={() => setQuery(t(s.key, s.ar))}
-              className="px-2.5 py-0.5 rounded-full bg-surface border border-border text-primary hover:bg-accent-soft font-bold transition"
-            >
-              {t(s.key, s.ar)}
-            </button>
-          ))}
-        </div>
-
         <div
           className="max-h-[58vh] overflow-y-auto thin-scroll divide-y divide-border"
           aria-live="polite"
         >
           {!query.trim() ? (
-            <div className="px-5 py-8 text-center text-sm text-text-muted">
-              {t('search.hintBefore', 'اكتب اسم العدوى (مثل الزهري أو')}{' '}
-              <bdi dir="ltr">HIV</bdi>
-              {t('search.hintAfter', ')، أو العَرَض (مثل حرقان البول أو قرحة)، أو الاختصار الإنجليزي للوصول السريع.')}
+            <div className="px-4 py-4 space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[13px] font-bold text-text">
+                  {t('search.popular', 'الأكثر بحثًا')}
+                </span>
+                <span className="text-[11.5px] text-text-subtle">
+                  {t('search.popularNote', 'قائمة مختارة من أكثر المصطلحات طلبًا')}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {POPULAR_TERMS.map((term) => (
+                  <button
+                    key={term.key}
+                    type="button"
+                    onClick={() => setQuery(t(term.key, term.ar))}
+                    className="px-3 py-1 rounded-full bg-surface border border-border text-primary hover:bg-accent-soft text-[13px] font-bold transition"
+                  >
+                    {t(term.key, term.ar)}
+                  </button>
+                ))}
+              </div>
+              <p className="m-0 pt-1 text-[13px] text-text-muted leading-relaxed">
+                {t('search.hintBefore', 'اكتب اسم العدوى (مثل الزهري أو')}{' '}
+                <bdi dir="ltr">HIV</bdi>
+                {t('search.hintAfter', ')، أو العَرَض (مثل حرقان البول أو قرحة)، أو الاختصار الإنجليزي للوصول السريع.')}
+              </p>
             </div>
           ) : results.length === 0 ? (
             <div className="px-5 py-8 text-center">
@@ -169,42 +225,47 @@ export function SearchModal({
               <div className="px-4 py-2 bg-surface-muted text-xs font-bold text-text-muted">
                 {t('search.count', 'عدد النتائج:')} {results.length}
               </div>
-              {results.map((r, idx) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => handleGo(r.route)}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  className={`w-full text-start px-4 py-3.5 flex items-center justify-between gap-3 transition ${
-                    idx === activeIdx ? 'bg-accent-soft/70' : 'hover:bg-surface-muted/60'
-                  }`}
-                >
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <strong className="text-[15px] font-bold text-text">
-                        {r.title}
-                      </strong>
-                      {r.englishTag && (
-                        <span
-                          dir="ltr"
-                          className="text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-primary"
-                        >
-                          {r.englishTag}
-                        </span>
-                      )}
-                      <span className="text-[11.5px] text-text-subtle">
-                        {r.categoryLabel}
-                      </span>
-                    </div>
-                    <p className="m-0 text-[13px] text-text-muted line-clamp-2 leading-relaxed">
-                      {r.snippet}
-                    </p>
+              {groups.map((group) => (
+                <div key={group.label}>
+                  <div className="px-4 py-1.5 bg-band text-[11.5px] font-bold text-text-subtle">
+                    {group.label}
                   </div>
-                  <ForwardArrow
-                    className="w-4 h-4 text-primary shrink-0"
-                    strokeWidth={2}
-                  />
-                </button>
+                  {group.items.map(({ result: r, index: idx }) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => handleGo(r.route)}
+                      onMouseEnter={() => setActiveIdx(idx)}
+                      aria-current={idx === activeIdx ? 'true' : undefined}
+                      className={`w-full text-start px-4 py-3.5 flex items-center justify-between gap-3 transition border-b border-border/60 ${
+                        idx === activeIdx ? 'bg-accent-soft/70' : 'hover:bg-surface-muted/60'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <strong className="text-[15px] font-bold text-text">
+                            <Highlight text={r.title} query={query} />
+                          </strong>
+                          {r.englishTag && (
+                            <span
+                              dir="ltr"
+                              className="text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-primary"
+                            >
+                              {r.englishTag}
+                            </span>
+                          )}
+                        </div>
+                        <p className="m-0 text-[13px] text-text-muted line-clamp-2 leading-relaxed">
+                          <Highlight text={r.snippet} query={query} />
+                        </p>
+                      </div>
+                      <ForwardArrow
+                        className="w-4 h-4 text-primary shrink-0"
+                        strokeWidth={2}
+                      />
+                    </button>
+                  ))}
+                </div>
               ))}
             </>
           )}
