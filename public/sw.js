@@ -40,6 +40,7 @@ self.addEventListener('install', (event) => {
         ? PRECACHE_URLS.map((path) => resolveUrl(path))
         : [];
       await cache.addAll(urls);
+      await cache.put(new Request(resolveUrl('./__sw_build__')), new Response(String(Date.now())));
 
       // Also cache the directory root ('./') when index.html is served there (e.g. GitHub Pages).
       try {
@@ -53,22 +54,34 @@ self.addEventListener('install', (event) => {
       }
     }),
   );
-  // Note: we intentionally do NOT call self.skipWaiting() here so open tabs
-  // running an older bundle never lose their lazy-loaded chunks mid-session.
+  // Take over on the next load after a deploy instead of waiting for every tab
+  // to close. The previous cache generation is kept in activate() so a tab still
+  // running the old bundle can still resolve its lazy chunks.
+  event.waitUntil(self.skipWaiting());
 });
+
+async function buildStamp(cacheName) {
+  try {
+    const cache = await caches.open(cacheName);
+    const response = await cache.match(resolveUrl('./__sw_build__'));
+    return response ? Number(await response.text()) || 0 : 0;
+  } catch {
+    return 0;
+  }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
-            .map((key) => caches.delete(key)),
-        ),
-      )
-      .then(() => self.clients.claim()),
+    (async () => {
+      const keys = await caches.keys();
+      const older = keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME);
+      const stamped = await Promise.all(older.map(async (key) => ({ key, stamp: await buildStamp(key) })));
+      // Keep the newest previous generation as a safety net for open tabs that
+      // still lazy-load chunks from the old build; drop everything older.
+      stamped.sort((a, b) => b.stamp - a.stamp);
+      await Promise.all(stamped.slice(1).map(({ key }) => caches.delete(key)));
+      await self.clients.claim();
+    })(),
   );
 });
 
@@ -78,6 +91,23 @@ self.addEventListener('message', (event) => {
   }
 });
 
+async function matchAnyGeneration(request) {
+  const keys = (await caches.keys()).filter((key) => key.startsWith(CACHE_PREFIX));
+  for (const key of keys) {
+    const hit = await (await caches.open(key)).match(request);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function offlineFallback() {
+  return new Response(OFFLINE_FALLBACK_HTML, {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -86,45 +116,54 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.href.startsWith(self.registration.scope)) return;
 
+  // Navigations are network-first: a deploy must reach the visitor on the next
+  // load. The cache is only the fallback, so offline reading still works.
   if (request.mode === 'navigate') {
     event.respondWith(
       (async () => {
         const cache = await caches.open(CACHE_NAME);
-        const cached =
-          (await cache.match(request)) ||
-          (await cache.match(resolveUrl('./'))) ||
-          (await cache.match(resolveUrl('./app.html')));
-        if (cached) return cached;
-
         try {
-          const networkResponse = await fetch(request);
-          if (networkResponse.ok) {
-            await cache.put(request, networkResponse.clone());
+          const networkResponse = await fetch(request, { cache: 'no-store' });
+          if (!networkResponse || !networkResponse.ok) throw new Error('shell status ' + (networkResponse && networkResponse.status));
+          await cache.put(request, networkResponse.clone());
+          // Keep the offline shell in step with what the network just served.
+          for (const shellUrl of [resolveUrl('./'), resolveUrl('./app.html')]) {
+            await cache.put(shellUrl, networkResponse.clone());
           }
           return networkResponse;
         } catch {
-          return new Response(OFFLINE_FALLBACK_HTML, {
-            status: 503,
-            statusText: 'Service Unavailable',
-            headers: { 'Content-Type': 'text/html; charset=utf-8' },
-          });
+          const cached =
+            (await cache.match(request)) ||
+            (await cache.match(resolveUrl('./'))) ||
+            (await cache.match(resolveUrl('./app.html'))) ||
+            (await matchAnyGeneration(request));
+          return cached || offlineFallback();
         }
       })(),
     );
     return;
   }
 
+  // Hashed assets are immutable, so cache-first is still right for them.
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request);
       if (cached) return cached;
 
-      const networkResponse = await fetch(request);
-      if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-        await cache.put(request, networkResponse.clone());
+      try {
+        const networkResponse = await fetch(request);
+        if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+          await cache.put(request, networkResponse.clone());
+          return networkResponse;
+        }
+        const previous = await matchAnyGeneration(request);
+        return previous || networkResponse;
+      } catch {
+        const previous = await matchAnyGeneration(request);
+        if (previous) return previous;
+        throw new Error('offline and not cached: ' + url.pathname);
       }
-      return networkResponse;
     })(),
   );
 });
