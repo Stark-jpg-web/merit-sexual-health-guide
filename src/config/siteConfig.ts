@@ -1,4 +1,6 @@
 export const SITE_CONFIG = {
+  /** Canonical public address, printed on shared images. */
+  siteUrl: 'https://merithealth-eg.github.io/merit-sexual-health-guide/',
   brandName: 'ميريت',
   initiativeName: 'مبادرة ميريت',
   guideTitle: 'دليل الصحة الجنسية',

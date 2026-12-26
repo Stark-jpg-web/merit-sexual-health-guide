@@ -1,7 +1,16 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Copy, Link2 } from 'lucide-react';
+import { Copy, Link2, Share2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
+import { SITE_CONFIG } from '../../config/siteConfig';
+import {
+  type AnswerBlock,
+  getCleanSiteAddress,
+  renderAnswerCardBlob,
+  shareOrDownloadImage,
+} from '../../utils/shareAnswerImage';
+import { ShareImageModal } from './ShareImageModal';
 import { useContent, useFallbackSlugs } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useToast } from '../../hooks/useToast';
@@ -16,11 +25,79 @@ interface GuideCardProps {
 
 export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
-  const { t } = useI18n();
+  const { t, lang, dir } = useI18n();
   const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES } = useContent();
   const fallbackSlugs = useFallbackSlugs();
   const isFallback = fallbackSlugs.has(section.slug);
   const cat = CATEGORY_META[section.category];
+
+  const [sharingKey, setSharingKey] = useState<string | null>(null);
+  const [fallbackImage, setFallbackImage] = useState<{
+    url: string;
+    blob: Blob;
+    filename: string;
+    title: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const url = fallbackImage?.url;
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [fallbackImage]);
+
+  const handleShareAnswer = async (opts: {
+    key: string;
+    question: string;
+    answerBlocks: AnswerBlock[];
+    sectionName: string;
+  }) => {
+    if (sharingKey) return;
+    setSharingKey(opts.key);
+    try {
+      const blob = await renderAnswerCardBlob({
+        question: opts.question,
+        answerBlocks: opts.answerBlocks,
+        sectionName: opts.sectionName,
+        initiativeName: t('site.initiativeName', SITE_CONFIG.initiativeName),
+        siteAddress: getCleanSiteAddress(),
+        disclaimer: t('site.disclaimer', SITE_CONFIG.disclaimer),
+        accentColor: cat.colorVar,
+        lang,
+        dir,
+      });
+      // Neutral name: the file must not reveal the topic in chats or the gallery.
+      const outcome = await shareOrDownloadImage(blob, 'merit-info.png');
+      if (outcome.method === 'fallback' && outcome.objectUrl) {
+        setFallbackImage({
+          url: outcome.objectUrl,
+          blob,
+          filename: 'merit-info.png',
+          title: opts.question,
+        });
+      }
+    } catch {
+      showToast(t('shareImage.error', 'تعذر إنشاء الصورة. حاول مرة أخرى.'));
+    } finally {
+      setSharingKey(null);
+    }
+  };
+
+  /** Section body as image blocks, keeping the callout as a callout. */
+  const sectionBlocks: AnswerBlock[] = [
+    { type: 'paragraph', text: section.summary },
+    ...(section.paragraphs ?? []).map((text) => ({ type: 'paragraph' as const, text })),
+    ...(section.callout
+      ? [
+          {
+            type: 'callout' as const,
+            text: section.callout.text,
+            tone: section.callout.tone,
+            title: section.callout.title,
+          },
+        ]
+      : []),
+  ];
 
   const handleCopyLink = async () => {
     const url = `${window.location.origin}${window.location.pathname}#/guide/${section.slug}`;
@@ -117,6 +194,24 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         <div className="flex items-center gap-2 shrink-0 flex-wrap">
           <button
             type="button"
+            disabled={sharingKey === 'main'}
+            onClick={() =>
+              handleShareAnswer({
+                key: 'main',
+                question: section.title,
+                answerBlocks: sectionBlocks,
+                sectionName: cat.label,
+              })
+            }
+            aria-label={`${t('card.shareImageAria', 'مشاركة كصورة:')} ${section.title}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-surface-muted hover:bg-accent-soft text-text-muted hover:text-primary text-[12.5px] font-bold transition disabled:opacity-60"
+          >
+            <Share2 className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+            <span>{t('card.shareImage', 'مشاركة كصورة')}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleCopyLink}
             aria-label={`${t('card.shareLink', 'مشاركة رابط')} ${section.title}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-surface-muted hover:bg-accent-soft text-text-muted hover:text-primary text-[12.5px] font-bold transition"
@@ -183,9 +278,47 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {/* Subsections */}
       {section.subsections?.map((sub, i) => (
         <div key={i} className="space-y-2.5 max-w-[70ch] pt-1">
-          <h3 className="text-[17px] font-bold text-primary m-0">
-            {sub.title}
-          </h3>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-[17px] font-bold text-primary m-0 min-w-0">
+              {sub.title}
+            </h3>
+            <button
+              type="button"
+              disabled={sharingKey === `sub-${i}`}
+              onClick={() =>
+                handleShareAnswer({
+                  key: `sub-${i}`,
+                  question: sub.title,
+                  sectionName: section.title,
+                  answerBlocks: [
+                    ...(sub.paragraphs ?? []).map((text) => ({
+                      type: 'paragraph' as const,
+                      text,
+                    })),
+                    ...(sub.bullets ?? []).map((text) => ({
+                      type: 'bullet' as const,
+                      text,
+                    })),
+                    ...(sub.note
+                      ? [
+                          {
+                            type: 'callout' as const,
+                            text: sub.note.text,
+                            tone: sub.note.tone,
+                            title: sub.note.title,
+                          },
+                        ]
+                      : []),
+                  ],
+                })
+              }
+              aria-label={`${t('card.shareImageAria', 'مشاركة كصورة:')} ${sub.title}`}
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border bg-surface-muted hover:bg-accent-soft text-text-muted hover:text-primary text-[12px] font-bold transition disabled:opacity-60"
+            >
+              <Share2 className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+              <span>{t('card.shareImage', 'مشاركة كصورة')}</span>
+            </button>
+          </div>
           {sub.paragraphs?.map((p, idx) => (
             <p key={idx} className="m-0 text-[15px] leading-[1.9] text-text">
               {p}
@@ -240,6 +373,13 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         </div>
       )}
 
+      <ShareImageModal
+        imageUrl={fallbackImage?.url ?? null}
+        blob={fallbackImage?.blob ?? null}
+        filename={fallbackImage?.filename ?? 'merit-info.png'}
+        title={fallbackImage?.title ?? ''}
+        onClose={() => setFallbackImage(null)}
+      />
     </article>
   );
 }
