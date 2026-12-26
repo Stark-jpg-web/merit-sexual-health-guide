@@ -102,7 +102,7 @@ export function Footer() {
               {t('footer.allFree', 'كل الخدمات مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والمعالج النفسي.')}
             </p>
             <p className="m-0 text-[12.5px] opacity-85">
-              {t('footer.labDiscount', 'خصم حتى 60% على تحاليل المعامل الخارجية.')}
+              {t('footer.labDiscount', 'خصم حتى 60% على أي تحليل في معمل خارجي.')}
             </p>
             <p className="m-0 text-[12.5px] opacity-75 pt-1">
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
