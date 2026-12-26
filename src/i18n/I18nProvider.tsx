@@ -3,7 +3,9 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -15,21 +17,29 @@ import {
   type Direction,
   type LangCode,
 } from './languages';
-import { STRINGS } from './strings';
+import { loadStrings, STRINGS, type StringDict } from './strings';
+import { CONTENT_AR, loadContent, type ContentBundle } from './content';
 
 const STORAGE_KEY = 'merit-lang';
+const LOADING_LABELS: Partial<Record<LangCode, string>> = {
+  de: 'Leitfaden wird geladen…',
+  tr: 'Rehber yükleniyor…',
+  fr: 'Chargement du guide…',
+  ur: 'گائیڈ لوڈ ہو رہی ہے…',
+  es: 'Cargando la guía…',
+  zh: '正在加载指南…',
+  hi: 'गाइड लोड हो रही है…',
+  sw: 'Inapakia mwongozo…',
+};
 
 interface I18nValue {
   lang: LangCode;
   dir: Direction;
   setLang: (code: LangCode) => void;
-  /**
-   * Translate a UI string. `ar` is the Arabic source text that stays in the
-   * component, so an untranslated key falls back to exactly the Arabic wording.
-   */
   t: (key: string, ar: string) => string;
-  /** True when the active language has a full content translation. */
   hasContent: boolean;
+  contentReady: boolean;
+  content: ContentBundle;
 }
 
 const I18nContext = createContext<I18nValue | null>(null);
@@ -37,7 +47,8 @@ const I18nContext = createContext<I18nValue | null>(null);
 function readStoredLang(): LangCode {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && LANGUAGES.some((l) => l.code === saved)) return saved as LangCode;
+    const language = LANGUAGES.find((item) => item.code === saved);
+    if (language?.translated) return language.code;
   } catch {
     /* ignore restricted localStorage */
   }
@@ -46,32 +57,76 @@ function readStoredLang(): LangCode {
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<LangCode>(() => readStoredLang());
-
+  const [content, setContent] = useState<ContentBundle>(CONTENT_AR);
+  const [dictionary, setDictionary] = useState<StringDict>(() => STRINGS[readStoredLang()] ?? {});
+  const [contentReady, setContentReady] = useState(() => readStoredLang() === 'ar');
+  const requestId = useRef(0);
   const dir = dirOf(lang);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.lang = lang;
     root.dir = dir;
   }, [lang, dir]);
 
-  const setLang = useCallback((code: LangCode) => {
-    setLangState(code);
-    try {
-      localStorage.setItem(STORAGE_KEY, code);
-    } catch {
-      /* ignore restricted localStorage */
+  useEffect(() => {
+    if (lang === 'ar') {
+      setContent(CONTENT_AR);
+      setContentReady(true);
+      return;
     }
+
+    const currentRequest = ++requestId.current;
+    Promise.all([loadContent(lang), loadStrings(lang)])
+      .then(([bundle, strings]) => {
+        if (currentRequest !== requestId.current) return;
+        setContent(bundle);
+        setDictionary(strings);
+        setContentReady(true);
+      })
+      .catch(() => {
+        if (currentRequest !== requestId.current) return;
+        setLangState(DEFAULT_LANG);
+        setContent(CONTENT_AR);
+        setContentReady(true);
+      });
   }, []);
+
+  const setLang = useCallback(
+    (code: LangCode) => {
+      if (!getLanguage(code).translated || (code === lang && contentReady)) return;
+      const currentRequest = ++requestId.current;
+      setContentReady(false);
+
+      Promise.all([loadContent(code), loadStrings(code)])
+        .then(([bundle, strings]) => {
+          if (currentRequest !== requestId.current) return;
+          setContent(bundle);
+          setDictionary(strings);
+          setLangState(code);
+          setContentReady(true);
+          try {
+            localStorage.setItem(STORAGE_KEY, code);
+          } catch {
+            /* ignore restricted localStorage */
+          }
+        })
+        .catch(() => {
+          if (currentRequest !== requestId.current) return;
+          setLangState(DEFAULT_LANG);
+          setContent(CONTENT_AR);
+          setContentReady(true);
+        });
+    },
+    [lang, contentReady],
+  );
 
   const t = useCallback(
     (key: string, ar: string) => {
       if (lang === DEFAULT_LANG) return ar;
-      const dict = STRINGS[lang];
-      const value = dict ? dict[key] : undefined;
-      return value ?? ar;
+      return dictionary[key] ?? (key === 'root.loading' ? LOADING_LABELS[lang] : undefined) ?? ar;
     },
-    [lang],
+    [lang, dictionary],
   );
 
   const value = useMemo<I18nValue>(
@@ -80,18 +135,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       dir,
       setLang,
       t,
-      hasContent: getLanguage(lang).translated,
+      hasContent: contentReady && getLanguage(lang).translated,
+      contentReady,
+      content,
     }),
-    [lang, dir, setLang, t],
+    [lang, dir, setLang, t, contentReady, content],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n(): I18nValue {
-  const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error('useI18n must be used inside I18nProvider');
-  return ctx;
+  const context = useContext(I18nContext);
+  if (!context) throw new Error('useI18n must be used inside I18nProvider');
+  return context;
 }
 
 export function useLangMeta() {

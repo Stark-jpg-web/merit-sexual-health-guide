@@ -34,7 +34,7 @@ export default function ContactPage() {
       <div className="space-y-2 pb-4 border-b border-border">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <MessageCircle className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>{SITE_CONFIG.initiativeName}</span>
+          <span>{t('site.initiativeName', SITE_CONFIG.initiativeName)}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('contact.title', 'تواصل معنا')}
@@ -92,7 +92,7 @@ export default function ContactPage() {
       <Callout tone="safe" title={t('contact.privacyTitle', 'خصوصيتك أولاً')}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
-            {SITE_CONFIG.privacySummary}
+            {t('site.privacySummary', SITE_CONFIG.privacySummary)}
           </span>
           <Link
             to="/privacy"

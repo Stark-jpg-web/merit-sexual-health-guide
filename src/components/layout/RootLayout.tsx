@@ -24,7 +24,7 @@ export function RootLayout({
   onSelectGuideAnchor,
   onOpenSearchRef,
 }: RootLayoutProps) {
-  const { t } = useI18n();
+  const { t, lang, dir, contentReady } = useI18n();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitial, setSearchInitial] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,6 +68,16 @@ export function RootLayout({
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, [pathname, hash]);
+
+  if (!contentReady) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-bg px-5 text-text" lang={lang} dir={dir}>
+        <div className="merit-card px-6 py-4 text-center" role="status" aria-live="polite">
+          {t('root.loading', 'جاري تحميل الصفحة')}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-text">

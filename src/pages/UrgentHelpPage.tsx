@@ -103,24 +103,47 @@ export default function UrgentHelpPage() {
           <div className="flex items-center gap-2.5 text-urgent-text">
             <TriangleAlert className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
             <h2 id="urgent-now-heading" className="text-xl font-bold m-0">
-              عاجل (اذهب فوراً)
+              {t('urgent.nowHeading', 'عاجل (اذهب فوراً)')}
             </h2>
           </div>
           <div className="space-y-2">
             <h3 className="text-[15px] font-bold m-0 text-urgent-text">
-              علامات تستدعي التوجه الفوري إلى الطوارئ
+              {t('urgent.signsHeading', 'علامات تستدعي التوجه الفوري إلى الطوارئ')}
             </h3>
             <ul className="list-disc ps-6 m-0 space-y-2 text-[14.5px] leading-relaxed text-text">
-              {URGENT_ITEMS.map((item) => (
-                <li key={item}>{item}</li>
+              {URGENT_ITEMS.map((item, index) => (
+                <li key={item}>{t(`urgent.item.${index}`, item)}</li>
               ))}
             </ul>
           </div>
-          <div className="pt-1 border-t border-urgent-border/40">
-            <h3 className="text-[15px] font-bold m-0 mt-3 mb-1 text-urgent-text">
-              {t('urgent.form.title', 'استبيان سريع عن التعرض (اختياري)')}
-            </h3>
-            <p className="text-[13px] text-text-muted m-0 mb-3">
+        </section>
+
+        <section
+          aria-labelledby="book-soon-heading"
+          className="merit-card bg-note-bg border-s-4 border-s-note-border p-6 space-y-4 text-note-text"
+        >
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <h2 id="book-soon-heading" className="text-xl font-bold m-0">
+              {t('urgent.bookSoon', 'احجز تقييماً قريباً')}
+            </h2>
+          </div>
+          <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed">
+            {SOON_ITEMS.map((item, index) => (
+              <li key={item}>{t(`urgent.soon.${index}`, item)}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="urgent-form-heading"
+          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-5 shadow-soft"
+        >
+          <div className="space-y-1.5">
+            <h2 id="urgent-form-heading" className="text-xl font-bold m-0 text-text">
+              {t('urgent.form.title', 'استشارة طبية سريعة (عن طريق واتس اب)')}
+            </h2>
+            <p className="text-[13px] text-text-muted m-0">
               {t(
                 'urgent.form.subtitle',
                 'أجب عن الأسئلة التالية لنرسل لك إجاباتك على واتساب مع توجيه سريع.',
@@ -224,42 +247,23 @@ export default function UrgentHelpPage() {
             </button>
           </form>
         </section>
-
-        <section
-          aria-labelledby="book-soon-heading"
-          className="merit-card bg-note-bg border-s-4 border-s-note-border p-6 space-y-4 text-note-text"
-        >
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <h2 id="book-soon-heading" className="text-xl font-bold m-0">
-              {t('urgent.bookSoon', 'احجز تقييماً قريباً')}
-            </h2>
-          </div>
-          <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed">
-            {SOON_ITEMS.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
       </div>
 
       <Callout tone="info">
-        لا تنتظر ظهور الأعراض لإجراء الفحص إذا كان هناك تعرض يستدعي ذلك؛ كثير من
-        العدوى قد تكون بلا أعراض.
+        {t('urgent.noWait', 'لا تنتظر ظهور الأعراض لإجراء الفحص إذا كان هناك تعرض يستدعي ذلك؛ فكثير من العدوى قد تكون بلا أعراض.')}
       </Callout>
 
       <section className="merit-card bg-band p-6 space-y-4">
         <h2 className="text-lg font-bold text-text m-0">
-          قنوات التواصل السريع مع مبادرة ميريت
+          {t('urgent.contactTitle', 'قنوات التواصل السريع مع مبادرة ميريت')}
         </h2>
         <p className="text-sm text-text-muted m-0">
-          في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة
-          أو التوجيه السري المجاني يمكنك التواصل معنا مباشرة:
+          {t('urgent.contactBody', 'في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة أو التوجيه السري المجاني يمكنك التواصل معنا مباشرة:')}
         </p>
         <div className="flex flex-wrap gap-3">
           <a
             href={buildWhatsappUrl(
-              'مرحباً، أحتاج إلى توجيه طبي عاجل وسري بخصوص تعرض محتمل أو أعراض.',
+              t('urgent.contactMessage', 'مرحباً، أحتاج إلى توجيه طبي عاجل وسري بخصوص تعرض محتمل أو أعراض.'),
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -276,7 +280,7 @@ export default function UrgentHelpPage() {
           >
             <XLogoIcon className="w-4 h-4" />
             <span>
-              <bdi dir="ltr">{SITE_CONFIG.xHandle}</bdi> على X
+              <bdi dir="ltr">{SITE_CONFIG.xHandle}</bdi> {t('home.onX', 'على X')}
             </span>
           </a>
         </div>

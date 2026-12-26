@@ -21,6 +21,16 @@ export interface SearchResult {
   isPage?: boolean;
 }
 
+const STATIC_PAGE_TRANSLATION_KEYS: Record<string, { title: string; description: string }> = {
+  testing: { title: 'testing.title', description: 'testing.metaDescription' },
+  prevention: { title: 'prevention.title', description: 'prevention.metaDescription' },
+  urgent: { title: 'urgent.title', description: 'urgent.metaDescription' },
+  contact: { title: 'contact.title', description: 'contact.metaDescription' },
+  privacy: { title: 'privacy.title', description: 'privacy.metaDescription' },
+  sources: { title: 'sources.title', description: 'sources.metaDescription' },
+  about: { title: 'about.title', description: 'about.metaDescription' },
+};
+
 const STATIC_PAGES = [
   {
     id: 'testing',
@@ -144,7 +154,20 @@ export function useSearch(query: string): SearchResult[] {
               ? STATIC_PAGES_DE
               : lang === 'tr'
                 ? STATIC_PAGES_TR
-                : STATIC_PAGES;
+                : lang === 'ar'
+                  ? STATIC_PAGES
+                  : STATIC_PAGES_EN.map((page) => {
+                      const keys = STATIC_PAGE_TRANSLATION_KEYS[page.id];
+                      const title = keys ? t(keys.title, page.title) : page.title;
+                      const text = keys ? t(keys.description, page.text) : page.text;
+                      return {
+                        ...page,
+                        title,
+                        text,
+                        subtitle: pageLabel,
+                        keywords: `${page.keywords} ${title} ${text}`,
+                      };
+                    });
     const pages = pageSet.map((p) => ({
       id: p.id,
       title: p.title,

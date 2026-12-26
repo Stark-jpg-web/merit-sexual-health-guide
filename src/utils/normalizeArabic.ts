@@ -10,6 +10,7 @@ export function normalizeArabic(input: string, foldTaMarbuta = true): string {
     .normalize('NFD')
     .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // diacritics + tatweel
     .replace(/[أإآٱ]/g, 'ا')
+    .replace(/([A-Za-z])[\u0300-\u036f]+/g, '$1') // fold Latin accents without stripping Indic vowel marks
     .replace(/ى/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
