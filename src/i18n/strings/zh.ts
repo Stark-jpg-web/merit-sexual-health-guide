@@ -6,7 +6,7 @@ export const zh: StringDict = {
   "site.initiativeName": "Merit Initiative",
   "site.guideTitle": "性健康指南",
   "site.slogan": "可靠的信息……完全保密，没有耻辱",
-  "site.statusBadge": "教育内容 — 正在接受医学审查",
+  "site.statusBadge": "教育内容 — 已完成医学审查",
   "site.lastPrepared": "2026 年 12 月",
   "site.privacySummary": "所有 Merit Initiative 服务完全免费。他们受到严格的保密并保护受益人的隐私，未经他们的同意，他们的数据或联系方式不会被泄露。",
   "site.disclaimer": "本指南仅用于初始健康教育，不能替代医生或检查。仅根据症状无法诊断感染，请勿自行开始治疗或使用抗生素。",

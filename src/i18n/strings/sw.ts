@@ -5,7 +5,7 @@ export const sw: StringDict = {
   "site.initiativeName": "Merit Initiative",
   "site.guideTitle": "Mwongozo wa Afya ya Kujamiiana",
   "site.slogan": "Taarifa za kuaminika… kwa usiri kamili, bila unyanyapaa",
-  "site.statusBadge": "Maudhui ya elimu — inakaguliwa na matibabu",
+  "site.statusBadge": "Maudhui ya elimu — yamekaguliwa na matibabu",
   "site.lastPrepared": "Desemba 2026",
   "site.privacySummary": "Huduma zote za Merit Initiative ni bure kabisa. Wanapewa usiri mkali na ulinzi wa faragha ya walengwa, na data au maelezo yao ya mawasiliano hayashirikiwi bila idhini yao.",
   "site.disclaimer": "Mwongozo huu ni wa elimu ya awali ya afya pekee na si mbadala wa daktari au mtihani. Maambukizi hayawezi kutambuliwa kutokana na dalili pekee, na usianze matibabu au antibiotics peke yako.",

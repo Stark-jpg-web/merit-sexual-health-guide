@@ -6,7 +6,7 @@ export const tr: StringDict = {
   'site.initiativeName': 'Merit Girişimi',
   'site.guideTitle': 'Cinsel Sağlık Rehberi',
   'site.slogan': 'Güvenilir bilgi… tam bir gizlilik içinde ve damgalamadan',
-  'site.statusBadge': 'Eğitim içeriği — tıbbi inceleme sürüyor',
+  'site.statusBadge': 'Eğitim içeriği — tıbbi olarak incelendi',
   'site.lastPrepared': 'Aralık 2026',
   'site.privacySummary':
     'Merit Girişimi’nin tüm hizmetleri tamamen ücretsizdir. Gizliliğe ve başvuran kişilerin özel hayatına kesin biçimde saygı gösterilerek sunulur; verileri veya iletişim bilgileri onamları olmadan paylaşılmaz.',

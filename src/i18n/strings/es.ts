@@ -6,7 +6,7 @@ export const es: StringDict = {
   'site.initiativeName': 'Iniciativa Merit',
   'site.guideTitle': 'Guía de salud sexual',
   'site.slogan': 'Información fiable… con total confidencialidad y sin estigma',
-  'site.statusBadge': 'Contenido educativo — en revisión médica',
+  'site.statusBadge': 'Contenido educativo — revisado médicamente',
   'site.lastPrepared': 'Diciembre de 2026',
   'site.privacySummary':
     'Todos los servicios de la Iniciativa Merit son totalmente gratuitos. Se ofrecen con estricto respeto a la confidencialidad y a la privacidad de las personas beneficiarias, y sus datos o datos de contacto no se comparten sin su consentimiento.',

@@ -7,6 +7,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { GuideCard } from '../components/guide/GuideCard';
+import { PageReferences } from '../components/guide/PageReferences';
 import { GuideTocSidebar } from '../components/guide/GuideTocSidebar';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
@@ -176,6 +177,9 @@ export default function TopicDetailPage() {
               <span>{t('topic.waCta', 'تواصل سري عبر واتساب')}</span>
             </a>
           </div>
+
+          {/* Every citation for this section, last on the page */}
+          <PageReferences sections={[section]} />
         </div>
       </div>
     </div>

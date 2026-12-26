@@ -6,7 +6,7 @@ export const de: StringDict = {
   'site.initiativeName': 'Merit-Initiative',
   'site.guideTitle': 'Leitfaden sexuelle Gesundheit',
   'site.slogan': 'Verlässliche Information… vertraulich und ohne Stigma',
-  'site.statusBadge': 'Bildungsinhalt — in medizinischer Prüfung',
+  'site.statusBadge': 'Bildungsinhalt — medizinisch geprüft',
   'site.lastPrepared': 'Dezember 2026',
   'site.privacySummary':
     'Alle Angebote der Merit-Initiative sind vollständig kostenlos. Sie werden unter strenger Achtung der Vertraulichkeit und der Privatsphäre der Ratsuchenden bereitgestellt, und ihre Daten oder Kontaktdaten werden nicht ohne ihre Einwilligung weitergegeben.',
