@@ -119,112 +119,130 @@ function buildGuideFullText(section: {
   return parts.join(' ');
 }
 
-export function useSearch(query: string): SearchResult[] {
+export interface SearchState {
+  results: SearchResult[];
+  error: boolean;
+}
+
+export function useSearchState(query: string): SearchState {
   const { lang, t } = useI18n();
   const { guideSections, categoryMeta } = useContent();
 
-  const indexedItems = useMemo(() => {
-    const pageLabel = t('search.pageLabel', 'صفحة');
-    const guideItems = guideSections.map((s) => {
-      const fullText = buildGuideFullText(s);
-      const meta = categoryMeta[s.category];
-      return {
-        id: s.id,
-        title: s.title,
-        subtitle: meta.label,
-        englishTag: s.englishTag,
-        route: `/guide/${s.slug}`,
-        fullText,
-        titleNorm: normalizeArabic(s.title),
-        tagNorm: normalizeArabic(s.englishTag || ''),
-        keywordsNorm: normalizeArabic(s.searchKeywords),
-        bodyNorm: normalizeArabic(fullText),
-        categoryLabel: meta.label,
-        isPage: false,
-      };
-    });
-    const pageSet =
-      lang === 'en'
-        ? STATIC_PAGES_EN
-        : lang === 'fr'
-          ? STATIC_PAGES_FR
-          : lang === 'es'
-            ? STATIC_PAGES_ES
-            : lang === 'de'
-              ? STATIC_PAGES_DE
-              : lang === 'tr'
-                ? STATIC_PAGES_TR
-                : lang === 'ar'
-                  ? STATIC_PAGES
-                  : STATIC_PAGES_EN.map((page) => {
-                      const keys = STATIC_PAGE_TRANSLATION_KEYS[page.id];
-                      const title = keys ? t(keys.title, page.title) : page.title;
-                      const text = keys ? t(keys.description, page.text) : page.text;
-                      return {
-                        ...page,
-                        title,
-                        text,
-                        subtitle: pageLabel,
-                        keywords: `${page.keywords} ${title} ${text}`,
-                      };
-                    });
-    const pages = pageSet.map((p) => ({
-      id: p.id,
-      title: p.title,
-      subtitle: p.subtitle,
-      englishTag: undefined as string | undefined,
-      route: p.route,
-      fullText: p.text,
-      titleNorm: normalizeArabic(p.title),
-      tagNorm: '',
-      keywordsNorm: normalizeArabic(p.keywords),
-      bodyNorm: normalizeArabic(p.text),
-      categoryLabel: pageLabel,
-      isPage: true,
-    }));
-    return [...guideItems, ...pages];
+  const indexed = useMemo(() => {
+    try {
+      const pageLabel = t('search.pageLabel', 'صفحة');
+      const guideItems = guideSections.map((s) => {
+        const fullText = buildGuideFullText(s);
+        const meta = categoryMeta[s.category];
+        return {
+          id: s.id,
+          title: s.title,
+          subtitle: meta.label,
+          englishTag: s.englishTag,
+          route: `/guide/${s.slug}`,
+          fullText,
+          titleNorm: normalizeArabic(s.title),
+          tagNorm: normalizeArabic(s.englishTag || ''),
+          keywordsNorm: normalizeArabic(s.searchKeywords),
+          bodyNorm: normalizeArabic(fullText),
+          categoryLabel: meta.label,
+          isPage: false,
+        };
+      });
+      const pageSet =
+        lang === 'en'
+          ? STATIC_PAGES_EN
+          : lang === 'fr'
+            ? STATIC_PAGES_FR
+            : lang === 'es'
+              ? STATIC_PAGES_ES
+              : lang === 'de'
+                ? STATIC_PAGES_DE
+                : lang === 'tr'
+                  ? STATIC_PAGES_TR
+                  : lang === 'ar'
+                    ? STATIC_PAGES
+                    : STATIC_PAGES_EN.map((page) => {
+                        const keys = STATIC_PAGE_TRANSLATION_KEYS[page.id];
+                        const title = keys ? t(keys.title, page.title) : page.title;
+                        const text = keys ? t(keys.description, page.text) : page.text;
+                        return {
+                          ...page,
+                          title,
+                          text,
+                          subtitle: pageLabel,
+                          keywords: `${page.keywords} ${title} ${text}`,
+                        };
+                      });
+      const pages = pageSet.map((p) => ({
+        id: p.id,
+        title: p.title,
+        subtitle: p.subtitle,
+        englishTag: undefined as string | undefined,
+        route: p.route,
+        fullText: p.text,
+        titleNorm: normalizeArabic(p.title),
+        tagNorm: '',
+        keywordsNorm: normalizeArabic(p.keywords),
+        bodyNorm: normalizeArabic(p.text),
+        categoryLabel: pageLabel,
+        isPage: true,
+      }));
+      return { items: [...guideItems, ...pages], error: false };
+    } catch {
+      return { items: [], error: true };
+    }
   }, [guideSections, categoryMeta, lang, t]);
 
-  return useMemo(() => {
-    const q = normalizeArabic(query);
-    if (!q) return [];
+  return useMemo<SearchState>(() => {
+    if (indexed.error) return { results: [], error: true };
+    try {
+      const q = normalizeArabic(query);
+      if (!q) return { results: [], error: false };
 
-    const boostedIds = new Set<string>();
-    SEARCH_SYNONYMS.forEach((syn) => {
-      const matched = syn.terms.some((term) => {
-        const tn = normalizeArabic(term);
-        return tn.includes(q) || q.includes(tn);
-      });
-      if (matched) {
-        syn.targetIds.forEach((id) => boostedIds.add(id));
-      }
-    });
-
-    const scored: SearchResult[] = [];
-    for (const item of indexedItems) {
-      let score = 0;
-      if (item.titleNorm === q || item.tagNorm === q) score += 120;
-      else if (item.titleNorm.includes(q)) score += 70;
-      if (item.tagNorm && item.tagNorm.includes(q)) score += 60;
-      if (item.keywordsNorm.includes(q)) score += 35;
-      if (item.bodyNorm.includes(q)) score += 20;
-      if (boostedIds.has(item.id)) score += 30;
-
-      if (score > 0) {
-        scored.push({
-          id: item.id,
-          title: item.title,
-          subtitle: item.subtitle,
-          englishTag: item.englishTag,
-          route: item.route,
-          snippet: buildSnippet(item.fullText, query),
-          score,
-          categoryLabel: item.categoryLabel,
-          isPage: item.isPage,
+      const boostedIds = new Set<string>();
+      SEARCH_SYNONYMS.forEach((syn) => {
+        const matched = syn.terms.some((term) => {
+          const tn = normalizeArabic(term);
+          return tn.includes(q) || q.includes(tn);
         });
-      }
-    }
+        if (matched) {
+          syn.targetIds.forEach((id) => boostedIds.add(id));
+        }
+      });
 
-    return scored.sort((a, b) => b.score - a.score);
-  }, [query, indexedItems]);
+      const scored: SearchResult[] = [];
+      for (const item of indexed.items) {
+        let score = 0;
+        if (item.titleNorm === q || item.tagNorm === q) score += 120;
+        else if (item.titleNorm.includes(q)) score += 70;
+        if (item.tagNorm && item.tagNorm.includes(q)) score += 60;
+        if (item.keywordsNorm.includes(q)) score += 35;
+        if (item.bodyNorm.includes(q)) score += 20;
+        if (boostedIds.has(item.id)) score += 30;
+
+        if (score > 0) {
+          scored.push({
+            id: item.id,
+            title: item.title,
+            subtitle: item.subtitle,
+            englishTag: item.englishTag,
+            route: item.route,
+            snippet: buildSnippet(item.fullText, query),
+            score,
+            categoryLabel: item.categoryLabel,
+            isPage: item.isPage,
+          });
+        }
+      }
+
+      return { results: scored.sort((a, b) => b.score - a.score), error: false };
+    } catch {
+      return { results: [], error: true };
+    }
+  }, [query, indexed]);
+}
+
+export function useSearch(query: string): SearchResult[] {
+  return useSearchState(query).results;
 }

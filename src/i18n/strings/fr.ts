@@ -447,4 +447,13 @@ export const fr: StringDict = {
   'nf.home': 'Retour à l\u2019accueil',
   'nf.search': 'Rechercher',
   'common.loadingPage': 'Chargement de la page…',
+  'error.sectionTitle': 'Impossible de charger cette section',
+  'error.sectionBody': 'Une erreur est survenue lors du chargement de ce contenu. Veuillez réessayer ou revenir à la page d\u2019accueil.',
+  'error.retry': 'Réessayer',
+  'error.backHome': 'Retour à l\u2019accueil',
+  'error.langLoadFailed': 'Impossible de charger la langue sélectionnée ; le contenu est affiché en arabe.',
+  'error.dismiss': 'Fermer',
+  'search.errorTitle': 'La recherche n\u2019a pas pu aboutir',
+  'search.errorBody': 'Une erreur est survenue lors de la recherche dans le guide. Veuillez effacer la recherche et réessayer.',
+  'search.errorClear': 'Effacer et réessayer',
 };

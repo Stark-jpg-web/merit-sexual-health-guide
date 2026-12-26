@@ -4,6 +4,7 @@ import { Search, X } from 'lucide-react';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { normalizeArabic } from '../../utils/normalizeArabic';
 
 interface GuideTocSheetProps {
@@ -24,9 +25,17 @@ export function GuideTocSheet({
   const [filter, setFilter] = useState('');
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const filterInputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
   useBodyScrollLock(open);
+  useFocusTrap({
+    active: open,
+    containerRef: panelRef,
+    onEscape: onClose,
+    initialFocusRef: filterInputRef,
+  });
 
   /* Bring the section you are reading into view when the sheet opens. */
   useEffect(() => {
@@ -34,15 +43,6 @@ export function GuideTocSheet({
     const el = listRef.current?.querySelector<HTMLElement>('[data-active="true"]');
     if (el) el.scrollIntoView({ block: 'center' });
   }, [open, activeId, pathname]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -57,12 +57,17 @@ export function GuideTocSheet({
     >
       <button
         type="button"
-        aria-label="إغلاق الفهرس"
+        tabIndex={-1}
+        aria-label={t('toc.close', 'إغلاق الفهرس')}
         className="flex-1 cursor-default"
         onClick={onClose}
       />
 
-      <div className="bg-surface border-t border-border rounded-t-3xl max-h-[80vh] flex flex-col shadow-modal overflow-hidden">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="bg-surface border-t border-border rounded-t-3xl max-h-[80vh] flex flex-col shadow-modal overflow-hidden outline-none"
+      >
         <div className="px-4 py-3.5 border-b border-border flex items-center justify-between">
           <strong className="text-base font-bold text-text">{t('toc.label', 'فهرس الدليل')}</strong>
           <button
@@ -83,6 +88,7 @@ export function GuideTocSheet({
               aria-hidden="true"
             />
             <input
+              ref={filterInputRef}
               type="search"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}

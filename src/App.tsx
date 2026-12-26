@@ -1,9 +1,10 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './hooks/useToast';
 import { I18nProvider, useI18n } from './i18n/I18nProvider';
 import { RootLayout } from './components/layout/RootLayout';
+import { SectionErrorBoundary } from './components/ui/SectionErrorBoundary';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const GuidePage = lazy(() => import('./pages/GuidePage'));
@@ -33,6 +34,47 @@ function PageLoader() {
       <div className="h-4 w-full max-w-xl rounded-lg bg-surface-muted animate-pulse" />
       <div className="h-40 w-full rounded-2xl bg-surface-muted animate-pulse" />
     </div>
+  );
+}
+
+function AppRoutes({
+  onOpenSearch,
+  onActiveAnchorChange,
+}: {
+  onOpenSearch: (q?: string) => void;
+  onActiveAnchorChange: (id: string) => void;
+}) {
+  const { pathname } = useLocation();
+
+  return (
+    <SectionErrorBoundary resetKey={pathname}>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route
+            path="/"
+            element={<HomePage onOpenSearch={onOpenSearch} />}
+          />
+          <Route
+            path="/guide"
+            element={
+              <GuidePage onActiveAnchorChange={onActiveAnchorChange} />
+            }
+          />
+          <Route path="/guide/:slug" element={<TopicDetailPage />} />
+          <Route path="/testing" element={<TestingPage />} />
+          <Route path="/prevention" element={<PreventionPage />} />
+          <Route path="/urgent" element={<UrgentHelpPage />} />
+          <Route path="/sources" element={<SourcesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route
+            path="*"
+            element={<NotFoundPage onOpenSearch={onOpenSearch} />}
+          />
+        </Routes>
+      </Suspense>
+    </SectionErrorBoundary>
   );
 }
 
@@ -66,32 +108,10 @@ export default function App() {
             onSelectGuideAnchor={handleSelectGuideAnchor}
             onOpenSearchRef={handleSetOpenSearch}
           >
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route
-                  path="/"
-                  element={<HomePage onOpenSearch={handleOpenSearch} />}
-                />
-                <Route
-                  path="/guide"
-                  element={
-                    <GuidePage onActiveAnchorChange={setActiveGuideAnchor} />
-                  }
-                />
-                <Route path="/guide/:slug" element={<TopicDetailPage />} />
-                <Route path="/testing" element={<TestingPage />} />
-                <Route path="/prevention" element={<PreventionPage />} />
-                <Route path="/urgent" element={<UrgentHelpPage />} />
-                <Route path="/sources" element={<SourcesPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/privacy" element={<PrivacyPage />} />
-                <Route
-                  path="*"
-                  element={<NotFoundPage onOpenSearch={handleOpenSearch} />}
-                />
-              </Routes>
-            </Suspense>
+            <AppRoutes
+              onOpenSearch={handleOpenSearch}
+              onActiveAnchorChange={setActiveGuideAnchor}
+            />
           </RootLayout>
         </HashRouter>
         </ToastProvider>

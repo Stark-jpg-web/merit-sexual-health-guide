@@ -447,4 +447,13 @@ export const en: StringDict = {
   'nf.home': 'Back to home',
   'nf.search': 'Search',
   'common.loadingPage': 'Loading page…',
+  'error.sectionTitle': 'Could not load this section',
+  'error.sectionBody': 'Something went wrong while loading this content. Please try again or return to the home page.',
+  'error.retry': 'Try again',
+  'error.backHome': 'Back to home',
+  'error.langLoadFailed': 'Could not load the selected language, so the content is shown in Arabic.',
+  'error.dismiss': 'Close',
+  'search.errorTitle': 'Search could not be completed',
+  'search.errorBody': 'Something went wrong while searching the guide. Please clear your search and try again.',
+  'search.errorClear': 'Clear search and try again',
 };

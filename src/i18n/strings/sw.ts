@@ -361,5 +361,14 @@ export const sw: StringDict = {
   "nf.body": "Kiungo kinaweza kuwa kimebadilika au hakijakamilika. Unaweza kutafuta mwongozo au kurudi kwenye ukurasa wa nyumbani.",
   "nf.home": "Rudi nyumbani",
   "nf.search": "Tafuta",
-  "common.loadingPage": "Inapakia ukurasa…"
+  "common.loadingPage": "Inapakia ukurasa…",
+  "error.sectionTitle": "Sehemu hii haikuweza kupakiwa",
+  "error.sectionBody": "Hitilafu imetokea wakati wa kupakia maudhui haya. Tafadhali jaribu tena au rudi kwenye ukurasa wa nyumbani.",
+  "error.retry": "Jaribu tena",
+  "error.backHome": "Rudi nyumbani",
+  "error.langLoadFailed": "Lugha iliyochaguliwa haikuweza kupakiwa, kwa hivyo maudhui yanaonyeshwa kwa Kiarabu.",
+  "error.dismiss": "Funga",
+  "search.errorTitle": "Utafutaji haukuweza kukamilika",
+  "search.errorBody": "Hitilafu imetokea wakati wa kutafuta kwenye mwongozo. Tafadhali futa utafutaji na ujaribu tena.",
+  "search.errorClear": "Futa na ujaribu tena"
 };

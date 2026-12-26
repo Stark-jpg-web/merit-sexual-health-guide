@@ -364,5 +364,14 @@ export const zh: StringDict = {
   "nf.body": "该链接可能已更改或不完整。您可以搜索指南或返回主页。",
   "nf.home": "回到首页",
   "nf.search": "搜索",
-  "common.loadingPage": "正在加载页面…"
+  "common.loadingPage": "正在加载页面…",
+  "error.sectionTitle": "无法加载此部分",
+  "error.sectionBody": "加载此内容时出错。请重试或返回首页。",
+  "error.retry": "重试",
+  "error.backHome": "返回首页",
+  "error.langLoadFailed": "无法加载所选语言，因此内容以阿拉伯语显示。",
+  "error.dismiss": "关闭",
+  "search.errorTitle": "无法完成搜索",
+  "search.errorBody": "搜索指南时出错。请清除搜索内容后重试。",
+  "search.errorClear": "清除搜索并重试"
 };
