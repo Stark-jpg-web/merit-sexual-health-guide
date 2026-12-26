@@ -14,35 +14,6 @@ import {
 import { SOURCES, SOURCE_MAP } from '../../data/sources';
 import { MOBILE_GUIDE_CHIPS, TOC_GROUPS } from '../../config/navigation';
 import type { LangCode } from '../languages';
-import { GUIDE_SECTIONS_EN, CATEGORY_META_EN, SYMPTOM_FILTER_CHIPS_EN } from './en/guideSections';
-import { QUICK_SUMMARIES_EN } from './en/quickSummaries';
-import {
-  GENERATION_WINDOWS_EN,
-  HIV_WINDOW_PERIODS_EN,
-  TESTING_METHODS_EN,
-} from './en/testingData';
-import { SOURCES_EN } from './en/sources';
-import { MOBILE_GUIDE_CHIPS_EN, TOC_GROUPS_EN } from './en/navigation';
-import { GUIDE_SECTIONS_FR, CATEGORY_META_FR, SYMPTOM_FILTER_CHIPS_FR } from './fr/guideSections';
-import { QUICK_SUMMARIES_FR } from './fr/quickSummaries';
-import { GENERATION_WINDOWS_FR, HIV_WINDOW_PERIODS_FR, TESTING_METHODS_FR } from './fr/testingData';
-import { SOURCES_FR } from './fr/sources';
-import { MOBILE_GUIDE_CHIPS_FR, TOC_GROUPS_FR } from './fr/navigation';
-import { GUIDE_SECTIONS_ES, CATEGORY_META_ES, SYMPTOM_FILTER_CHIPS_ES } from './es/guideSections';
-import { QUICK_SUMMARIES_ES } from './es/quickSummaries';
-import { GENERATION_WINDOWS_ES, HIV_WINDOW_PERIODS_ES, TESTING_METHODS_ES } from './es/testingData';
-import { SOURCES_ES } from './es/sources';
-import { MOBILE_GUIDE_CHIPS_ES, TOC_GROUPS_ES } from './es/navigation';
-import { GUIDE_SECTIONS_DE, CATEGORY_META_DE, SYMPTOM_FILTER_CHIPS_DE } from './de/guideSections';
-import { QUICK_SUMMARIES_DE } from './de/quickSummaries';
-import { GENERATION_WINDOWS_DE, HIV_WINDOW_PERIODS_DE, TESTING_METHODS_DE } from './de/testingData';
-import { SOURCES_DE } from './de/sources';
-import { MOBILE_GUIDE_CHIPS_DE, TOC_GROUPS_DE } from './de/navigation';
-import { GUIDE_SECTIONS_TR, CATEGORY_META_TR, SYMPTOM_FILTER_CHIPS_TR } from './tr/guideSections';
-import { QUICK_SUMMARIES_TR } from './tr/quickSummaries';
-import { GENERATION_WINDOWS_TR, HIV_WINDOW_PERIODS_TR, TESTING_METHODS_TR } from './tr/testingData';
-import { SOURCES_TR } from './tr/sources';
-import { MOBILE_GUIDE_CHIPS_TR, TOC_GROUPS_TR } from './tr/navigation';
 
 export interface ContentBundle {
   guideSections: GuideSection[];
@@ -62,6 +33,10 @@ export interface ContentBundle {
   mobileChips: { id: string; label: string }[];
 }
 
+type ContentData = Omit<ContentBundle, 'guideMap' | 'sourceMap'>;
+type LocaleModule = Record<string, any>;
+type LocaleModuleLoader = () => Promise<LocaleModule>;
+
 function build(
   guideSections: GuideSection[],
   categoryMeta: ContentBundle['categoryMeta'],
@@ -76,7 +51,7 @@ function build(
 ): ContentBundle {
   return {
     guideSections,
-    guideMap: Object.fromEntries(guideSections.map((s) => [s.slug, s])),
+    guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
     categoryMeta,
     symptomChips,
     quickSummaries,
@@ -84,9 +59,77 @@ function build(
     generationWindows,
     testingMethods,
     sources,
-    sourceMap: Object.fromEntries(sources.map((s) => [s.id, s])),
+    sourceMap: Object.fromEntries(sources.map((source) => [source.id, source])),
     tocGroups,
     mobileChips,
+  };
+}
+
+function buildTranslated(data: ContentData): ContentBundle {
+  return build(
+    data.guideSections,
+    data.categoryMeta,
+    data.symptomChips,
+    data.quickSummaries,
+    data.windowPeriods,
+    data.generationWindows,
+    data.testingMethods,
+    data.sources,
+    data.tocGroups,
+    data.mobileChips,
+  );
+}
+
+/**
+ * Fill any missing translated piece from the Arabic source. Guide sections,
+ * quick summaries and references are matched by slug/id, so a language that has
+ * not translated a section yet shows the Arabic one instead of nothing.
+ */
+function withArabicFallback(bundle: ContentBundle): ContentBundle {
+  const bySlug = new Map(bundle.guideSections.map((section) => [section.slug, section]));
+  const guideSections = GUIDE_SECTIONS.map((ar) => bySlug.get(ar.slug) ?? ar);
+  const quickSummaries = { ...QUICK_SUMMARIES, ...bundle.quickSummaries };
+  const sourceById = new Map(bundle.sources.map((source) => [source.id, source]));
+  const sources = SOURCES.map((ar) => sourceById.get(ar.id) ?? ar);
+  return {
+    ...bundle,
+    guideSections,
+    guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
+    quickSummaries,
+    sources,
+    sourceMap: Object.fromEntries(sources.map((source) => [source.id, source])),
+  };
+}
+
+function createCuratedLoader(
+  suffix: 'EN' | 'FR' | 'ES' | 'DE' | 'TR',
+  guideLoader: LocaleModuleLoader,
+  summaryLoader: LocaleModuleLoader,
+  testingLoader: LocaleModuleLoader,
+  sourcesLoader: LocaleModuleLoader,
+  navigationLoader: LocaleModuleLoader,
+): () => Promise<ContentBundle> {
+  return async () => {
+    const [guide, summaries, testing, sources, navigation] = await Promise.all([
+      guideLoader(),
+      summaryLoader(),
+      testingLoader(),
+      sourcesLoader(),
+      navigationLoader(),
+    ]);
+
+    return build(
+      guide[`GUIDE_SECTIONS_${suffix}`],
+      guide[`CATEGORY_META_${suffix}`],
+      guide[`SYMPTOM_FILTER_CHIPS_${suffix}`],
+      summaries[`QUICK_SUMMARIES_${suffix}`],
+      testing[`HIV_WINDOW_PERIODS_${suffix}`],
+      testing[`GENERATION_WINDOWS_${suffix}`],
+      testing[`TESTING_METHODS_${suffix}`],
+      sources[`SOURCES_${suffix}`],
+      navigation[`TOC_GROUPS_${suffix}`],
+      navigation[`MOBILE_GUIDE_CHIPS_${suffix}`],
+    );
   };
 }
 
@@ -103,124 +146,77 @@ export const CONTENT_AR: ContentBundle = build(
   MOBILE_GUIDE_CHIPS,
 );
 
-export const CONTENT_EN: ContentBundle = build(
-  GUIDE_SECTIONS_EN,
-  CATEGORY_META_EN,
-  SYMPTOM_FILTER_CHIPS_EN,
-  QUICK_SUMMARIES_EN,
-  HIV_WINDOW_PERIODS_EN,
-  GENERATION_WINDOWS_EN,
-  TESTING_METHODS_EN,
-  SOURCES_EN,
-  TOC_GROUPS_EN,
-  MOBILE_GUIDE_CHIPS_EN,
-);
+const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> = {
+  en: createCuratedLoader(
+    'EN',
+    () => import('./en/guideSections'),
+    () => import('./en/quickSummaries'),
+    () => import('./en/testingData'),
+    () => import('./en/sources'),
+    () => import('./en/navigation'),
+  ),
+  fr: createCuratedLoader(
+    'FR',
+    () => import('./fr/guideSections'),
+    () => import('./fr/quickSummaries'),
+    () => import('./fr/testingData'),
+    () => import('./fr/sources'),
+    () => import('./fr/navigation'),
+  ),
+  es: createCuratedLoader(
+    'ES',
+    () => import('./es/guideSections'),
+    () => import('./es/quickSummaries'),
+    () => import('./es/testingData'),
+    () => import('./es/sources'),
+    () => import('./es/navigation'),
+  ),
+  de: createCuratedLoader(
+    'DE',
+    () => import('./de/guideSections'),
+    () => import('./de/quickSummaries'),
+    () => import('./de/testingData'),
+    () => import('./de/sources'),
+    () => import('./de/navigation'),
+  ),
+  tr: createCuratedLoader(
+    'TR',
+    () => import('./tr/guideSections'),
+    () => import('./tr/quickSummaries'),
+    () => import('./tr/testingData'),
+    () => import('./tr/sources'),
+    () => import('./tr/navigation'),
+  ),
+};
 
-export const CONTENT_FR: ContentBundle = build(
-  GUIDE_SECTIONS_FR,
-  CATEGORY_META_FR,
-  SYMPTOM_FILTER_CHIPS_FR,
-  QUICK_SUMMARIES_FR,
-  HIV_WINDOW_PERIODS_FR,
-  GENERATION_WINDOWS_FR,
-  TESTING_METHODS_FR,
-  SOURCES_FR,
-  TOC_GROUPS_FR,
-  MOBILE_GUIDE_CHIPS_FR,
-);
+const MACHINE_TRANSLATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentData>>> = {
+  ur: async () => (await import('./ur')).CONTENT_UR_DATA as ContentData,
+  zh: async () => (await import('./zh')).CONTENT_ZH_DATA as ContentData,
+  hi: async () => (await import('./hi')).CONTENT_HI_DATA as ContentData,
+  sw: async () => (await import('./sw')).CONTENT_SW_DATA as ContentData,
+};
 
-export const CONTENT_ES: ContentBundle = build(
-  GUIDE_SECTIONS_ES,
-  CATEGORY_META_ES,
-  SYMPTOM_FILTER_CHIPS_ES,
-  QUICK_SUMMARIES_ES,
-  HIV_WINDOW_PERIODS_ES,
-  GENERATION_WINDOWS_ES,
-  TESTING_METHODS_ES,
-  SOURCES_ES,
-  TOC_GROUPS_ES,
-  MOBILE_GUIDE_CHIPS_ES,
-);
+const contentPromises: Partial<Record<LangCode, Promise<ContentBundle>>> = {};
 
-export const CONTENT_DE: ContentBundle = build(
-  GUIDE_SECTIONS_DE,
-  CATEGORY_META_DE,
-  SYMPTOM_FILTER_CHIPS_DE,
-  QUICK_SUMMARIES_DE,
-  HIV_WINDOW_PERIODS_DE,
-  GENERATION_WINDOWS_DE,
-  TESTING_METHODS_DE,
-  SOURCES_DE,
-  TOC_GROUPS_DE,
-  MOBILE_GUIDE_CHIPS_DE,
-);
+/** Load each locale only on demand to keep the initial app bundle small. */
+export function loadContent(lang: LangCode): Promise<ContentBundle> {
+  if (lang === 'ar') return Promise.resolve(CONTENT_AR);
+  if (contentPromises[lang]) return contentPromises[lang]!;
 
-export const CONTENT_TR: ContentBundle = build(
-  GUIDE_SECTIONS_TR,
-  CATEGORY_META_TR,
-  SYMPTOM_FILTER_CHIPS_TR,
-  QUICK_SUMMARIES_TR,
-  HIV_WINDOW_PERIODS_TR,
-  GENERATION_WINDOWS_TR,
-  TESTING_METHODS_TR,
-  SOURCES_TR,
-  TOC_GROUPS_TR,
-  MOBILE_GUIDE_CHIPS_TR,
-);
+  const curatedLoader = CURATED_LOADERS[lang];
+  if (curatedLoader) {
+    contentPromises[lang] = curatedLoader().then(withArabicFallback);
+    return contentPromises[lang]!;
+  }
 
-/**
- * Fill any missing translated piece from the Arabic source. Guide sections,
- * quick summaries and references are matched by slug/id, so a language that has
- * not translated a section yet shows the Arabic one instead of nothing. Medical
- * text is never machine-translated in the browser: a section either has a
- * written translation or falls back to the reviewed Arabic.
- */
-function withArabicFallback(bundle: ContentBundle): ContentBundle {
-  const bySlug = new Map(bundle.guideSections.map((s) => [s.slug, s]));
-  const guideSections = GUIDE_SECTIONS.map((ar) => bySlug.get(ar.slug) ?? ar);
-  const quickSummaries = { ...QUICK_SUMMARIES, ...bundle.quickSummaries };
-  const sourceById = new Map(bundle.sources.map((s) => [s.id, s]));
-  const sources = SOURCES.map((ar) => sourceById.get(ar.id) ?? ar);
-  return {
-    ...bundle,
-    guideSections,
-    guideMap: Object.fromEntries(guideSections.map((s) => [s.slug, s])),
-    quickSummaries,
-    sources,
-    sourceMap: Object.fromEntries(sources.map((s) => [s.id, s])),
-  };
-}
+  const translatedLoader = MACHINE_TRANSLATED_LOADERS[lang];
+  if (translatedLoader) {
+    contentPromises[lang] = translatedLoader().then(buildTranslated).then(withArabicFallback);
+    return contentPromises[lang]!;
+  }
 
-/**
- * Slugs whose text is being shown in the Arabic source because this language
- * has not translated them yet. Empty for Arabic itself.
- */
-export function fallbackSectionSlugs(lang: LangCode): Set<string> {
-  if (lang === 'ar') return new Set();
-  const bundle =
-    lang === 'en'
-      ? CONTENT_EN
-      : lang === 'fr'
-        ? CONTENT_FR
-        : lang === 'es'
-          ? CONTENT_ES
-          : lang === 'de'
-            ? CONTENT_DE
-            : lang === 'tr'
-              ? CONTENT_TR
-              : null;
-  if (!bundle) return new Set(GUIDE_SECTIONS.map((s) => s.slug));
-  const translated = new Set(bundle.guideSections.map((s) => s.slug));
-  return new Set(GUIDE_SECTIONS.filter((s) => !translated.has(s.slug)).map((s) => s.slug));
-}
-
-export function getContent(lang: LangCode): ContentBundle {
-  if (lang === 'en') return withArabicFallback(CONTENT_EN);
-  if (lang === 'fr') return withArabicFallback(CONTENT_FR);
-  if (lang === 'es') return withArabicFallback(CONTENT_ES);
-  if (lang === 'de') return withArabicFallback(CONTENT_DE);
-  if (lang === 'tr') return withArabicFallback(CONTENT_TR);
-  return CONTENT_AR;
+  // Languages without a reviewed content bundle remain disabled in the switcher.
+  return Promise.resolve(CONTENT_AR);
 }
 
 // Keep the Arabic maps referenced so tree-shaking never drops them.

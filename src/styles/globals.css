@@ -6,7 +6,6 @@
   /* أرقام غربية (0-9) في كل الموقع: تعطيل الأشكال المحلية للخط حتى لا يستبدل
      الجهاز الأرقام الغربية بأرقام عربية-هندية (٠١٢٣). */
   html {
-    font-feature-settings: 'locl' 0;
     font-variant-numeric: lining-nums;
   }
 }
@@ -140,6 +139,55 @@
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+}
+
+/* Locale-aware font stacks for each script; direction is set from the active locale. */
+html[lang='fr'],
+html[lang='es'],
+html[lang='de'],
+html[lang='tr'],
+html[lang='en'],
+html[lang='sw'] {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html[lang='fr'] .font-brand,
+html[lang='es'] .font-brand,
+html[lang='de'] .font-brand,
+html[lang='tr'] .font-brand,
+html[lang='en'] .font-brand,
+html[lang='sw'] .font-brand {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html[lang='ur'] {
+  font-family: 'Noto Naskh Arabic', 'Tajawal', serif;
+  line-height: 1.95;
+}
+
+html[lang='ur'] .font-brand {
+  font-family: 'Noto Naskh Arabic', serif;
+}
+
+html[lang='hi'] {
+  font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+}
+
+html[lang='hi'] .font-brand {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+html[lang='zh'] {
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.8;
+}
+
+html[lang='zh'] .font-brand {
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+html[lang='zh'] :is(h1, h2, h3, h4) {
+  line-height: 1.35;
 }
 
 .hero-gradient {

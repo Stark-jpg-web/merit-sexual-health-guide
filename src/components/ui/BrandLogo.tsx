@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../config/siteConfig';
+import { useI18n } from '../../i18n/I18nProvider';
 
 interface BrandLogoProps {
   compact?: boolean;
@@ -12,12 +13,14 @@ export function BrandLogo({
   onClick,
   inverted = false,
 }: BrandLogoProps) {
+  const { t } = useI18n();
+
   return (
     <Link
       to="/"
       onClick={onClick}
       className="inline-flex items-center gap-2.5 shrink-0 rounded-xl focus-visible:outline-primary"
-      aria-label={`${SITE_CONFIG.initiativeName} — ${SITE_CONFIG.guideTitle}`}
+      aria-label={`${t('site.initiativeName', SITE_CONFIG.initiativeName)} — ${t('site.guideTitle', SITE_CONFIG.guideTitle)}`}
     >
       <span className="leading-tight">
         <span
@@ -25,7 +28,7 @@ export function BrandLogo({
             inverted ? 'text-white' : 'text-text'
           }`}
         >
-          {SITE_CONFIG.brandName}
+          {t('site.brandName', SITE_CONFIG.brandName)}
         </span>
         {!compact && (
           <span
@@ -33,7 +36,7 @@ export function BrandLogo({
               inverted ? 'text-white/75' : 'text-text-muted'
             }`}
           >
-            {SITE_CONFIG.guideTitle}
+            {t('site.guideTitle', SITE_CONFIG.guideTitle)}
           </span>
         )}
       </span>
