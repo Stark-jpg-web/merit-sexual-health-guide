@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Copy, ExternalLink, Link2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
-import { useContent } from '../../i18n/useContent';
+import { useContent, useFallbackSlugs } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
@@ -22,6 +22,8 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     sourceMap: SOURCE_MAP,
     quickSummaries: QUICK_SUMMARIES,
   } = useContent();
+  const fallbackSlugs = useFallbackSlugs();
+  const isFallback = fallbackSlugs.has(section.slug);
   const cat = CATEGORY_META[section.category];
 
   const handleCopyLink = async () => {
@@ -80,6 +82,15 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                     {section.kicker}
                   </span>
                 </>
+              )}
+              {isFallback && (
+                <span
+                  lang="ar"
+                  dir="rtl"
+                  className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-note-bg text-note-text border border-note-border/50"
+                >
+                  {t('guide.fallbackBadge', 'يُعرض بالعربية — الترجمة لم تكتمل')}
+                </span>
               )}
             </div>
 

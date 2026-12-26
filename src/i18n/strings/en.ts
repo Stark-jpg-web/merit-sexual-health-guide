@@ -51,6 +51,14 @@ export const en: StringDict = {
   'crumb.home': 'Home',
   'crumb.guide': 'Infection guide',
 
+  'font.label': 'Text size',
+  'font.smaller': 'Smaller text',
+  'font.default': 'Default size',
+  'font.larger': 'Larger text',
+  'guide.fallbackBadge': 'Shown in Arabic — translation not finished',
+  'search.popular': 'Most searched',
+  'search.popularNote': 'A hand-picked list of the most requested terms',
+
   // ---- footer --------------------------------------------------------------
   'footer.sections': 'Guide sections',
   'footer.guide': 'Infection guide',
@@ -368,7 +376,7 @@ export const en: StringDict = {
     'The site itself does not store any health or personal data. The urgent page questionnaire is not stored on the site: your answers are sent via WhatsApp, and WhatsApp shows your phone number to the recipient. The site does not use advertising trackers or third-party analytics.',
   'privacy.point.3.title': 'How contact data is kept and deleted',
   'privacy.point.3.text':
-    'If you choose to contact us via WhatsApp, phone or X, the retention and deletion of messages is also governed by those platforms\u2019 policies. On this site itself, the appearance choice (light/dark/auto) is stored only locally in your browser (localStorage).',
+    'If you choose to contact us via WhatsApp, phone or X, the retention and deletion of messages is also governed by those platforms’ policies. On this site itself, your choices — appearance (light/dark/auto), interface language and text size — are stored only locally in your browser (localStorage) and are never sent anywhere.',
   'privacy.point.4.title': 'The limits of confidentiality when the law requires disclosure',
   'privacy.point.4.text':
     'The initiative is committed to the greatest possible confidentiality, while acknowledging the legal limits under which the law may require disclosure of information in specific exceptional cases.',

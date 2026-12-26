@@ -17,6 +17,7 @@ import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { QuickExitButton } from '../ui/QuickExitButton';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { FontSizeControl } from '../ui/FontSizeControl';
 import { useI18n } from '../../i18n/I18nProvider';
 
 interface MobileNavDrawerProps {
@@ -111,6 +112,12 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
               {t('nav.theme', 'مظهر الموقع')}
             </span>
             <ThemeToggle variant="segmented" />
+          </div>
+          <div>
+            <span className="block text-xs font-bold text-text-muted mb-2">
+              {t('font.label', 'حجم الخط')}
+            </span>
+            <FontSizeControl variant="segmented" />
           </div>
           <div>
             <span className="block text-xs font-bold text-text-muted mb-2">

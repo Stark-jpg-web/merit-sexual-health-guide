@@ -51,6 +51,14 @@ export const fr: StringDict = {
   'crumb.home': 'Accueil',
   'crumb.guide': 'Guide des infections',
 
+  'font.label': 'Taille du texte',
+  'font.smaller': 'Réduire le texte',
+  'font.default': 'Taille par défaut',
+  'font.larger': 'Agrandir le texte',
+  'guide.fallbackBadge': 'Affiché en arabe — traduction incomplète',
+  'search.popular': 'Les plus recherchés',
+  'search.popularNote': 'Une liste choisie des termes les plus demandés',
+
   // ---- footer --------------------------------------------------------------
   'footer.sections': 'Sections du guide',
   'footer.guide': 'Guide des infections',
@@ -368,7 +376,7 @@ export const fr: StringDict = {
     'Le site lui-même n\u2019enregistre aucune donnée de santé ou personnelle. Le questionnaire de la page urgence n\u2019est pas stocké sur le site : vos réponses sont envoyées via WhatsApp, et WhatsApp affiche votre numéro de téléphone au destinataire. Le site n\u2019utilise ni traceurs publicitaires ni outils d\u2019analyse tiers.',
   'privacy.point.3.title': 'Conservation et suppression des données de contact',
   'privacy.point.3.text':
-    'Si vous choisissez de nous contacter via WhatsApp, par téléphone ou sur X, la conservation et la suppression des messages relèvent aussi des politiques de ces plateformes. Sur ce site, le choix d\u2019apparence (clair/sombre/auto) est stocké uniquement en local dans votre navigateur (localStorage).',
+    'Si vous choisissez de nous contacter via WhatsApp, par téléphone ou sur X, la conservation et la suppression des messages relèvent aussi des politiques de ces plateformes. Sur ce site, vos choix — apparence (clair/sombre/auto), langue de l’interface et taille du texte — sont stockés uniquement en local dans votre navigateur (localStorage) et ne sont jamais envoyés.',
   'privacy.point.4.title': 'Les limites de la confidentialité lorsque la loi impose la divulgation',
   'privacy.point.4.text':
     'L\u2019initiative s\u2019engage à la plus grande confidentialité possible, tout en reconnaissant les limites légales dans lesquelles la loi peut exiger la divulgation d\u2019informations dans des cas exceptionnels précis.',
