@@ -1,32 +1,8 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nProvider';
-
-const DISMISS_KEY = 'merit-pep-bar-dismissed';
 
 export function PepUrgentBar() {
   const { t } = useI18n();
-  const { pathname } = useLocation();
-  const [dismissed, setDismissed] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem(DISMISS_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
-
-  // Always show on /urgent unless explicitly dismissed, hide only if dismissed on other pages
-  if (dismissed && pathname !== '/urgent') return null;
-
-  const handleDismiss = () => {
-    setDismissed(true);
-    try {
-      sessionStorage.setItem(DISMISS_KEY, '1');
-    } catch {
-      // Ignore restricted sessionStorage
-    }
-  };
 
   return (
     <div
@@ -50,16 +26,6 @@ export function PepUrgentBar() {
           >
             {t('pep.cta', 'ماذا أفعل الآن؟')}
           </Link>
-          {pathname !== '/urgent' && (
-            <button
-              type="button"
-              onClick={handleDismiss}
-              aria-label={t('pep.dismiss', 'إخفاء تنبيه PEP')}
-              className="p-1 rounded-lg opacity-85 hover:opacity-100 hover:bg-white/15 transition"
-            >
-              <X className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            </button>
-          )}
         </div>
       </div>
     </div>
