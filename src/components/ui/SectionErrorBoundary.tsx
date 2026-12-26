@@ -13,28 +13,36 @@ interface SectionErrorBoundaryState {
 }
 
 function SectionErrorFallback({
+  isOffline,
   onRetry,
   onReset,
 }: {
+  isOffline: boolean;
   onRetry: () => void;
   onReset: () => void;
 }) {
   const { t } = useI18n();
+
+  const title = isOffline
+    ? t('offline.uncachedTitle', 'هذه الصفحة غير محفوظة للاستخدام دون إنترنت')
+    : t('error.sectionTitle', 'تعذّر تحميل هذا القسم');
+  const body = isOffline
+    ? t(
+        'offline.uncachedBody',
+        'لا يوجد اتصال بالإنترنت حالياً، وهذه الصفحة غير متوفرة في الذاكرة المؤقتة بعد. اتصل بالإنترنت وأعد المحاولة لتحميلها.',
+      )
+    : t(
+        'error.sectionBody',
+        'حدث خطأ أثناء تحميل المحتوى. يرجى المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.',
+      );
 
   return (
     <div
       className="max-w-[720px] mx-auto px-4 py-16 text-center space-y-4"
       role="alert"
     >
-      <h1 className="text-2xl font-bold text-text m-0">
-        {t('error.sectionTitle', 'تعذّر تحميل هذا القسم')}
-      </h1>
-      <p className="text-text-muted m-0">
-        {t(
-          'error.sectionBody',
-          'حدث خطأ أثناء تحميل المحتوى. يرجى المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.',
-        )}
-      </p>
+      <h1 className="text-2xl font-bold text-text m-0">{title}</h1>
+      <p className="text-text-muted m-0">{body}</p>
       <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
         <button
           type="button"
@@ -96,8 +104,11 @@ export class SectionErrorBoundary extends Component<
 
   render() {
     if (this.state.hasError) {
+      const isOffline =
+        typeof navigator !== 'undefined' && navigator.onLine === false;
       return (
         <SectionErrorFallback
+          isOffline={isOffline}
           onRetry={this.handleRetry}
           onReset={this.handleReset}
         />

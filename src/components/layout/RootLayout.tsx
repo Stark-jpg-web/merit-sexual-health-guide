@@ -8,8 +8,9 @@ import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
 import { SearchModal } from '../search/SearchModal';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
-import { List } from 'lucide-react';
+import { List, WifiOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useOfflineStatus } from '../../hooks/useOfflineStatus';
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -25,6 +26,7 @@ export function RootLayout({
   onOpenSearchRef,
 }: RootLayoutProps) {
   const { t, lang, dir, contentReady, loadError, clearLoadError } = useI18n();
+  const { isOnline, offlineReady } = useOfflineStatus();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchInitial, setSearchInitial] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -113,6 +115,23 @@ export function RootLayout({
             >
               {t('error.dismiss', 'إغلاق')}
             </button>
+          </div>
+        </div>
+      )}
+
+      {!isOnline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="border-b border-border bg-accent-soft text-primary"
+        >
+          <div className="max-w-[1200px] mx-auto px-4 py-2 flex items-center gap-2 text-xs sm:text-sm font-medium">
+            <WifiOff className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span>
+              {offlineReady
+                ? t('offline.readingSaved', 'وضع عدم الاتصال — تقرأ النسخة المحفوظة')
+                : t('offline.uncachedTitle', 'هذه الصفحة غير محفوظة للاستخدام دون إنترنت')}
+            </span>
           </div>
         </div>
       )}

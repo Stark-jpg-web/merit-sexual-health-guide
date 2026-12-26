@@ -456,4 +456,9 @@ export const es: StringDict = {
   'search.errorTitle': 'No se pudo completar la búsqueda',
   'search.errorBody': 'Ocurrió un error al buscar en la guía. Borra la búsqueda e inténtalo de nuevo.',
   'search.errorClear': 'Borrar búsqueda y reintentar',
+  'offline.available': 'Disponible sin conexión',
+  'offline.readingSaved': 'Sin conexión — leyendo la guía guardada',
+  'offline.uncachedTitle': 'Esta página no está guardada para usar sin conexión',
+  'offline.uncachedBody':
+    'No tienes conexión a internet en este momento y esta página aún no está en caché. Conéctate a internet e inténtalo de nuevo para cargarla.',
 };

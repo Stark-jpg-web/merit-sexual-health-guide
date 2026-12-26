@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
+import { CheckCircle2, WifiOff } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useOfflineStatus } from '../../hooks/useOfflineStatus';
 
 export function Footer() {
   const { t } = useI18n();
+  const { isOnline, offlineReady } = useOfflineStatus();
 
   return (
     <footer className="print:hidden bg-footer-bg text-footer-text pt-12 pb-28 px-4">
@@ -96,6 +99,26 @@ export function Footer() {
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
             </p>
+            {(offlineReady || !isOnline) && (
+              <p
+                className="m-0 inline-flex items-center gap-1.5 text-[12px] text-white/90 bg-white/10 px-2.5 py-1 rounded-full w-fit"
+                role="status"
+                data-testid="offline-status"
+              >
+                {isOnline ? (
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <WifiOff className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                )}
+                <span>
+                  {isOnline
+                    ? t('offline.available', 'متاح للقراءة دون إنترنت')
+                    : offlineReady
+                      ? t('offline.readingSaved', 'وضع عدم الاتصال — تقرأ النسخة المحفوظة')
+                      : t('offline.uncachedTitle', 'هذه الصفحة غير محفوظة للاستخدام دون إنترنت')}
+                </span>
+              </p>
+            )}
             <div className="pt-2 max-w-[240px]">
               <ThemeToggle variant="segmented" />
             </div>
