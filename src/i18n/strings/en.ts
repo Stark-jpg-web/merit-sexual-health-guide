@@ -435,4 +435,5 @@ export const en: StringDict = {
     'The link may have changed or been incomplete. You can search the guide or go back to the home page.',
   'nf.home': 'Back to home',
   'nf.search': 'Search',
+  'common.loadingPage': 'Loading page…',
 };
