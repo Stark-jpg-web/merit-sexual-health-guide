@@ -12,6 +12,7 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/guide', label: 'العدوى', shortLabel: 'العدوى' },
   { to: '/testing', label: 'الفحوصات', shortLabel: 'الفحوصات' },
   { to: '/prevention', label: 'الوقاية', shortLabel: 'الوقاية' },
+  { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
   { to: '/urgent', label: 'الطوارئ', shortLabel: 'الطوارئ' },
   { to: '/contact', label: 'تواصل معنا', shortLabel: 'تواصل معنا' },
   { to: '/about', label: 'من نحن', shortLabel: 'من نحن' },

@@ -11,6 +11,7 @@ const GuidePage = lazy(() => import('./pages/GuidePage'));
 const TopicDetailPage = lazy(() => import('./pages/TopicDetailPage'));
 const TestingPage = lazy(() => import('./pages/TestingPage'));
 const PreventionPage = lazy(() => import('./pages/PreventionPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const UrgentHelpPage = lazy(() => import('./pages/UrgentHelpPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -63,6 +64,7 @@ function AppRoutes({
           <Route path="/guide/:slug" element={<TopicDetailPage />} />
           <Route path="/testing" element={<TestingPage />} />
           <Route path="/prevention" element={<PreventionPage />} />
+          <Route path="/services" element={<ServicesPage />} />
           <Route path="/urgent" element={<UrgentHelpPage />} />
           <Route path="/sources" element={<SourcesPage />} />
           <Route path="/about" element={<AboutPage />} />
