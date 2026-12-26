@@ -434,7 +434,7 @@ export const de: StringDict = {
   'sources.itemLastReviewed': 'Zuletzt geprüft',
   'sources.notReviewedYet': 'Noch nicht erfolgt',
   'sources.callout':
-    'Diese Version stützt sich auf die Faktenblätter und Empfehlungen der Weltgesundheitsorganisation und der Centers for Disease Control and Prevention. Eine Fachärztin oder ein Facharzt muss die medizinischen Inhalte prüfen, insbesondere Angaben zu Diagnose, Behandlung, Impfungen und zur Verfügbarkeit von Angeboten in Ägypten, bevor die Version zur endgültigen Veröffentlichung freigegeben wird.',
+    'Diese Version stützt sich auf die Faktenblätter und Empfehlungen der Weltgesundheitsorganisation und der Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'Weltgesundheitsorganisation (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

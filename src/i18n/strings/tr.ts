@@ -432,7 +432,7 @@ export const tr: StringDict = {
   'sources.itemLastReviewed': 'Son inceleme',
   'sources.notReviewedYet': 'Henüz yapılmadı',
   'sources.callout':
-    'Bu sürüm Dünya Sağlık Örgütü ile Centers for Disease Control and Prevention bilgi notlarına ve önerilerine dayanır. Sürümün son yayın için onaylanmasından önce bir uzman hekimin tıbbi içeriği, özellikle tanı, tedavi, aşılar ve Mısır’daki hizmetlerin mevcudiyeti ayrıntılarını incelemesi gerekir.',
+    'Bu sürüm Dünya Sağlık Örgütü ile Centers for Disease Control and Prevention bilgi notlarına ve önerilerine dayanır.',
   'sources.whoGroup': 'Dünya Sağlık Örgütü (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

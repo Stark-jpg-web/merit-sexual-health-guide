@@ -95,10 +95,15 @@ export default function AboutPage() {
           <br />
           <strong>{t('about.preparedLabel', 'تاريخ آخر إعداد:')}</strong>{' '}
           {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
-          <br />
-          <strong>{t('about.reviewLabel', 'تاريخ آخر مراجعة طبية:')}</strong>{' '}
-          {SITE_CONFIG.lastMedicalReview ||
-            t('about.notReviewed', 'لم تتم بعد (يُحدّث بعد مراجعة طبيب متخصص)')}
+          {SITE_CONFIG.lastMedicalReview && (
+            <>
+              <br />
+              <strong>{t('about.reviewLabel', 'تاريخ آخر مراجعة طبية:')}</strong>{' '}
+              <time dateTime={SITE_CONFIG.lastMedicalReview} dir="ltr">
+                {SITE_CONFIG.lastMedicalReview}
+              </time>
+            </>
+          )}
         </p>
       </Callout>
 

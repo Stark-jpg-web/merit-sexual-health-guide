@@ -434,7 +434,7 @@ export const es: StringDict = {
   'sources.itemLastReviewed': 'Última revisión',
   'sources.notReviewedYet': 'Aún no realizada',
   'sources.callout':
-    'Esta versión se apoya en las fichas y recomendaciones de la Organización Mundial de la Salud y de los Centers for Disease Control and Prevention. Un médico especialista debe revisar el contenido médico, en particular los detalles del diagnóstico, el tratamiento, las vacunas y la disponibilidad de servicios en Egipto, antes de aprobar la versión para su publicación final.',
+    'Esta versión se apoya en las fichas y recomendaciones de la Organización Mundial de la Salud y de los Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'Organización Mundial de la Salud (OMS)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

@@ -434,7 +434,7 @@ export const en: StringDict = {
   'sources.itemLastReviewed': 'Last reviewed',
   'sources.notReviewedYet': 'Not yet done',
   'sources.callout':
-    'This version draws on fact sheets and guidelines from the World Health Organization and the Centers for Disease Control and Prevention. A specialist doctor should review the medical content, especially the details of diagnosis, treatment, vaccines and service availability in Egypt, before the version is approved for final publication.',
+    'This version draws on fact sheets and guidelines from the World Health Organization and the Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'World Health Organization (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

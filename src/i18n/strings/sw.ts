@@ -354,7 +354,7 @@ export const sw: StringDict = {
   "sources.itemLastReviewed": "Ilipitiwa mwisho",
   "sources.notReviewedYet": "Bado haijakamilika",
   "urgent.print": "Chapisha / Hifadhi kama PDF",
-  "sources.callout": "Toleo hili linatumia karatasi za ukweli na miongozo kutoka Shirika la Afya Ulimwenguni na Vituo vya Kudhibiti na Kuzuia Magonjwa. Daktari bingwa anapaswa kukagua maudhui ya matibabu, hasa maelezo ya uchunguzi, matibabu, chanjo na upatikanaji wa huduma nchini Misri, kabla ya toleo hilo kuidhinishwa kuchapishwa mara ya mwisho.",
+  "sources.callout": "Toleo hili linatumia karatasi za ukweli na miongozo kutoka Shirika la Afya Ulimwenguni na Vituo vya Kudhibiti na Kuzuia Magonjwa.",
   "sources.whoGroup": "Shirika la Afya Duniani (WHO)",
   "sources.cdcGroup": "Vituo vya Kudhibiti na Kuzuia Magonjwa (CDC)",
   "nf.title": "Ukurasa haujapatikana",
