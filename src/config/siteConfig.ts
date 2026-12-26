@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   phoneHref: 'tel:01155890128',
   xHandle: '@XErinW1',
   xUrl: 'https://x.com/XErinW1',
-  xNeedsConfirmation: true,
+  xNeedsConfirmation: false,
   defaultWhatsappMessage:
     'مرحباً، أريد التواصل بخصوص دليل الصحة الجنسية لمبادرة ميريت.',
   freeServices: [
