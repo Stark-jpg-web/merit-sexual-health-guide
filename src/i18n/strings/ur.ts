@@ -51,6 +51,7 @@ export const ur: StringDict = {
   "font.smaller": "چھوٹا متن",
   "font.default": "پہلے سے طے شدہ سائز",
   "font.larger": "بڑا متن",
+  "font.extraLarge": "بہت بڑا متن",
   "guide.fallbackBadge": "عربی میں دکھایا گیا — ترجمہ مکمل نہیں",
   "search.popular": "سب سے زیادہ تلاش کیے گئے",
   "search.popularNote": "سب سے زیادہ درخواست کردہ اصطلاحات کی منتخب فہرست",

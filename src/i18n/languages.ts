@@ -23,7 +23,7 @@ export const LANGUAGES: LanguageMeta[] = [
   { code: 'ur', label: 'اردو', dir: 'rtl', short: 'UR', translated: true },
   { code: 'zh', label: '中文', dir: 'ltr', short: 'ZH', translated: true },
   { code: 'hi', label: 'हिन्दी', dir: 'ltr', short: 'HI', translated: true },
-  { code: 'sw', label: 'Kiswahili', dir: 'ltr', short: 'SW', translated: false },
+  { code: 'sw', label: 'Kiswahili', dir: 'ltr', short: 'SW', translated: true },
 ];
 
 export const DEFAULT_LANG: LangCode = 'ar';

@@ -57,6 +57,7 @@ export const fr: StringDict = {
   'font.smaller': 'Réduire le texte',
   'font.default': 'Taille par défaut',
   'font.larger': 'Agrandir le texte',
+  'font.extraLarge': 'Texte très grand',
   'guide.fallbackBadge': 'Affiché en arabe — traduction incomplète',
   'search.popular': 'Les plus recherchés',
   'search.popularNote': 'Une liste choisie des termes les plus demandés',

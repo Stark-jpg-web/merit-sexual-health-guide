@@ -57,6 +57,7 @@ export const tr: StringDict = {
   'font.smaller': 'Daha küçük yazı',
   'font.default': 'Varsayılan boyut',
   'font.larger': 'Daha büyük yazı',
+  'font.extraLarge': 'Çok büyük yazı',
   'guide.fallbackBadge': 'Arapça gösteriliyor — çeviri tamamlanmadı',
   'search.popular': 'En çok arananlar',
   'search.popularNote': 'En çok aranan terimlerden seçilmiş bir liste',

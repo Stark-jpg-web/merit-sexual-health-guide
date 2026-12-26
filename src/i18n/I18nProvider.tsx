@@ -29,6 +29,7 @@ const LOADING_LABELS: Partial<Record<LangCode, string>> = {
   es: 'Cargando la guía…',
   zh: '正在加载指南…',
   hi: 'गाइड लोड हो रही है…',
+  sw: 'Inapakia mwongozo…',
 };
 
 interface I18nValue {

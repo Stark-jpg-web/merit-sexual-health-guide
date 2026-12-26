@@ -146,7 +146,8 @@ html[lang='fr'],
 html[lang='es'],
 html[lang='de'],
 html[lang='tr'],
-html[lang='en'] {
+html[lang='en'],
+html[lang='sw'] {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -154,7 +155,8 @@ html[lang='fr'] .font-brand,
 html[lang='es'] .font-brand,
 html[lang='de'] .font-brand,
 html[lang='tr'] .font-brand,
-html[lang='en'] .font-brand {
+html[lang='en'] .font-brand,
+html[lang='sw'] .font-brand {
   font-family: 'Inter', system-ui, sans-serif;
 }
 

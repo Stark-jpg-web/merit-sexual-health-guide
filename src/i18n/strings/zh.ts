@@ -51,6 +51,7 @@ export const zh: StringDict = {
   "font.smaller": "较小文字",
   "font.default": "默认大小",
   "font.larger": "较大文字",
+  "font.extraLarge": "特大文字",
   "guide.fallbackBadge": "以阿拉伯语显示——翻译尚未完成",
   "search.popular": "最常搜索",
   "search.popularNote": "最常被查询的术语精选列表",

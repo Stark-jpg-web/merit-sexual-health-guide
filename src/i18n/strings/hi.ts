@@ -51,6 +51,7 @@ export const hi: StringDict = {
   "font.smaller": "छोटा पाठ",
   "font.default": "डिफ़ॉल्ट आकार",
   "font.larger": "बड़ा पाठ",
+  "font.extraLarge": "बहुत बड़ा पाठ",
   "guide.fallbackBadge": "अरबी में दिखाया गया — अनुवाद अधूरा है",
   "search.popular": "सबसे अधिक खोजे गए",
   "search.popularNote": "सबसे अधिक पूछे जाने वाले शब्दों की चुनी हुई सूची",

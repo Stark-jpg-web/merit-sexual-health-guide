@@ -193,6 +193,7 @@ const MACHINE_TRANSLATED_LOADERS: Partial<Record<LangCode, () => Promise<Content
   ur: async () => (await import('./ur')).CONTENT_UR_DATA as ContentData,
   zh: async () => (await import('./zh')).CONTENT_ZH_DATA as ContentData,
   hi: async () => (await import('./hi')).CONTENT_HI_DATA as ContentData,
+  sw: async () => (await import('./sw')).CONTENT_SW_DATA as ContentData,
 };
 
 const contentPromises: Partial<Record<LangCode, Promise<ContentBundle>>> = {};

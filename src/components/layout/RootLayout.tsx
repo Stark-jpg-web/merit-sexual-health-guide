@@ -85,17 +85,6 @@ export function RootLayout({
         {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
       </a>
 
-      {(lang === 'ur' || lang === 'zh' || lang === 'hi') && (
-        <aside
-          lang={lang}
-          dir={dir}
-          aria-label={t('locale.autoNotice', 'تنبيه بشأن الترجمة الآلية')}
-          className="border-b border-note-border bg-note-bg px-4 py-2 text-note-text text-[12.5px] leading-relaxed"
-        >
-          <div className="mx-auto max-w-[1200px]">{t('locale.autoNotice', 'هذه ترجمة آلية لم يراجعها بعد مختص طبي يتقن اللغة. في حالات الطوارئ أو بعد تعرض محتمل حديث، اطلب الرعاية الطبية مباشرة.')}</div>
-        </aside>
-      )}
-
       <PepUrgentBar />
 
       <Navbar

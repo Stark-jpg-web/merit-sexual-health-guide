@@ -106,11 +106,34 @@ export default function UrgentHelpPage() {
               ))}
             </ul>
           </div>
-          <div className="pt-1 border-t border-urgent-border/40">
-            <h3 className="text-[15px] font-bold m-0 mt-3 mb-1 text-urgent-text">
+        </section>
+
+        <section
+          aria-labelledby="book-soon-heading"
+          className="merit-card bg-note-bg border-s-4 border-s-note-border p-6 space-y-4 text-note-text"
+        >
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <h2 id="book-soon-heading" className="text-xl font-bold m-0">
+              {t('urgent.bookSoon', 'احجز تقييماً قريباً')}
+            </h2>
+          </div>
+          <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed">
+            {SOON_ITEMS.map((item, index) => (
+              <li key={item}>{t(`urgent.soon.${index}`, item)}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="urgent-form-heading"
+          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-5 shadow-soft"
+        >
+          <div className="space-y-1.5">
+            <h2 id="urgent-form-heading" className="text-xl font-bold m-0 text-text">
               {t('urgent.form.title', 'استبيان سريع عن التعرض (اختياري)')}
-            </h3>
-            <p className="text-[13px] text-text-muted m-0 mb-3">
+            </h2>
+            <p className="text-[13px] text-text-muted m-0">
               {t(
                 'urgent.form.subtitle',
                 'أجب عن الأسئلة التالية لنرسل لك إجاباتك على واتساب مع توجيه سريع.',
@@ -213,23 +236,6 @@ export default function UrgentHelpPage() {
               <span>{t('urgent.form.submit', 'إرسال الإجابات عبر واتساب')}</span>
             </button>
           </form>
-        </section>
-
-        <section
-          aria-labelledby="book-soon-heading"
-          className="merit-card bg-note-bg border-s-4 border-s-note-border p-6 space-y-4 text-note-text"
-        >
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <h2 id="book-soon-heading" className="text-xl font-bold m-0">
-              {t('urgent.bookSoon', 'احجز تقييماً قريباً')}
-            </h2>
-          </div>
-          <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed">
-            {SOON_ITEMS.map((item, index) => (
-              <li key={item}>{t(`urgent.soon.${index}`, item)}</li>
-            ))}
-          </ul>
         </section>
       </div>
 
