@@ -363,8 +363,6 @@ export const zh: StringDict = {
   "about.missionBody.0": "在反复收到有关性传播感染是什么、如何传播以及感染与疾病之间的区别的问题后，Merit Initiative 用简单的语言编写了本指南，以便更容易获取和理解健康信息。",
   "about.missionBody.1": "本指南旨在提供可靠的初步知识，帮助读者了解感染、识别可能的症状并了解何时需要检测或医疗建议，而不使用危言耸听的语言或污名化。",
   "about.mission": "我们的使命",
-  "about.missionIntro": "在反复收到有关性传播感染、其传播方式以及感染与疾病之间的区别的问题后，Merit Initiative 以通俗易懂的语言编写了本指南，以使健康信息更容易获取和理解。",
-  "about.missionBody": "本指南旨在提供可靠的初步知识，帮助读者了解感染、识别可能的症状，并了解何时可能需要测试或医疗建议，而无需恐吓策略或耻辱。",
   "about.values": "我们的核心价值观",
   "about.value.0.title": "简化的科学信息",
   "about.value.0.text": "提供清晰、可靠的阿拉伯语初步知识，没有复杂性或恐吓策略。",

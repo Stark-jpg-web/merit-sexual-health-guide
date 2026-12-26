@@ -20,10 +20,12 @@ export const LANGUAGES: LanguageMeta[] = [
   { code: 'es', label: 'Español', dir: 'ltr', short: 'ES', translated: true },
   { code: 'de', label: 'Deutsch', dir: 'ltr', short: 'DE', translated: true },
   { code: 'tr', label: 'Türkçe', dir: 'ltr', short: 'TR', translated: true },
-  { code: 'ur', label: 'اردو', dir: 'rtl', short: 'UR', translated: true },
-  { code: 'zh', label: '中文', dir: 'ltr', short: 'ZH', translated: true },
-  { code: 'hi', label: 'हिन्दी', dir: 'ltr', short: 'HI', translated: true },
   { code: 'sw', label: 'Kiswahili', dir: 'ltr', short: 'SW', translated: true },
+  // Machine-translated drafts, kept in the repo but not offered in the switcher
+  // until a fluent clinician reviews them. Flip to true to publish a language.
+  { code: 'ur', label: 'اردو', dir: 'rtl', short: 'UR', translated: false },
+  { code: 'zh', label: '中文', dir: 'ltr', short: 'ZH', translated: false },
+  { code: 'hi', label: 'हिन्दी', dir: 'ltr', short: 'HI', translated: false },
 ];
 
 export const DEFAULT_LANG: LangCode = 'ar';
