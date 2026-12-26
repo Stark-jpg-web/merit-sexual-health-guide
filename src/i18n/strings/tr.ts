@@ -442,4 +442,5 @@ export const tr: StringDict = {
     'Bağlantı değişmiş veya eksik olabilir. Rehberde arama yapabilir ya da ana sayfaya dönebilirsiniz.',
   'nf.home': 'Ana sayfaya dön',
   'nf.search': 'Ara',
+  'common.loadingPage': 'Sayfa yükleniyor…',
 };

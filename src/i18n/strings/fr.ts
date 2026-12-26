@@ -444,4 +444,5 @@ export const fr: StringDict = {
     'Le lien a peut-être changé ou était incomplet. Vous pouvez rechercher dans le guide ou revenir à la page d\u2019accueil.',
   'nf.home': 'Retour à l\u2019accueil',
   'nf.search': 'Rechercher',
+  'common.loadingPage': 'Chargement de la page…',
 };

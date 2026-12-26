@@ -363,5 +363,6 @@ export const ur: StringDict = {
   "nf.heading": "جو صفحہ آپ تلاش کر رہے ہیں وہ موجود نہیں ہے",
   "nf.body": "لنک تبدیل یا نامکمل ہو سکتا ہے۔ آپ گائیڈ کو تلاش کر سکتے ہیں یا ہوم پیج پر واپس جا سکتے ہیں۔",
   "nf.home": "گھر واپس",
-  "nf.search": "Search"
+  "nf.search": "Search",
+  "common.loadingPage": "صفحہ لوڈ ہو رہا ہے…"
 };

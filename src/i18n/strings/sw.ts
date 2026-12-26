@@ -360,5 +360,6 @@ export const sw: StringDict = {
   "nf.heading": "Ukurasa unaotafuta haupo",
   "nf.body": "Kiungo kinaweza kuwa kimebadilika au hakijakamilika. Unaweza kutafuta mwongozo au kurudi kwenye ukurasa wa nyumbani.",
   "nf.home": "Rudi nyumbani",
-  "nf.search": "Tafuta"
+  "nf.search": "Tafuta",
+  "common.loadingPage": "Inapakia ukurasa…"
 };

@@ -363,5 +363,6 @@ export const zh: StringDict = {
   "nf.heading": "您要查找的页面不存在",
   "nf.body": "该链接可能已更改或不完整。您可以搜索指南或返回主页。",
   "nf.home": "回到首页",
-  "nf.search": "搜索"
+  "nf.search": "搜索",
+  "common.loadingPage": "正在加载页面…"
 };
