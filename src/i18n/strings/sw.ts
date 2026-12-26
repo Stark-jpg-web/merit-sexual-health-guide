@@ -293,7 +293,7 @@ export const sw: StringDict = {
   "urgent.form.wounds": "Je, kulikuwa na majeraha yoyote, au majeraha ya awali?",
   "urgent.form.type": "Mfiduo ulifanyikaje?",
   "urgent.form.customPlaceholder": "Kwa mfano: siku 3 zilizopita",
-  "urgent.form.within72": "Nenda mara moja kwenye huduma ya matibabu iliyo karibu nawe kwa tathmini ya PEP, na usisubiri jibu la WhatsApp.",
+  "urgent.form.within72": "Nenda mara moja kwenye huduma ya matibabu iliyo karibu nawe kwa tathmini ya PEP. Merit pia hutoa PEP: tutumie ujumbe kwa WhatsApp 01155890128. Kila saa ni muhimu.",
   "urgent.form.over72": "Dirisha la PEP limepita, lakini muone daktari akuwekee ratiba ya upimaji.",
   "urgent.form.privacy": "Majibu yako hayajahifadhiwa kwenye tovuti; hutumwa kupitia WhatsApp, ambayo inaonyesha nambari yako ya simu kwa mpango huo.",
   "urgent.form.submit": "Tuma majibu kwenye WhatsApp",

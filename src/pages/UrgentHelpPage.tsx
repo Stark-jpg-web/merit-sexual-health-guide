@@ -221,7 +221,7 @@ export default function UrgentHelpPage() {
               <p className="m-0 rounded-xl border border-urgent-border bg-urgent-soft px-4 py-3 text-[14px] font-bold text-urgent-text">
                 {t(
                   'urgent.form.within72',
-                  'توجّه فوراً لأقرب خدمة طبية لتقييم PEP، ولا تنتظر الرد على واتساب.',
+                  'توجّه فوراً لأقرب خدمة طبية لتقييم PEP. ومبادرة ميريت تصرف PEP: كلمنا على واتساب 01155890128، وكل ساعة تفرق.',
                 )}
               </p>
             )}

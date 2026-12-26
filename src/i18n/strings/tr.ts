@@ -345,7 +345,7 @@ export const tr: StringDict = {
   'urgent.form.wounds': 'Yara var mıydı ya da önceden yara var mıydı?',
   'urgent.form.type': 'Maruz kalma nasıl oldu?',
   'urgent.form.customPlaceholder': 'Örneğin: 3 gün önce',
-  'urgent.form.within72': 'PEP değerlendirmesi için hemen en yakın sağlık kuruluşuna gidin ve WhatsApp’tan yanıt beklemeyin.',
+  'urgent.form.within72': 'PEP değerlendirmesi için hemen en yakın sağlık kuruluşuna gidin. Merit de PEP sağlıyor: WhatsApp’tan 01155890128 numarasına yazın. Her saat önemlidir.',
   'urgent.form.over72': 'PEP süresi geçmiş, ancak test takvimini belirlemek için bir hekime başvurun.',
   'urgent.form.privacy':
     'Yanıtlarınız sitede kaydedilmez; WhatsApp üzerinden gönderilir ve WhatsApp telefon numaranızı girişime gösterir.',

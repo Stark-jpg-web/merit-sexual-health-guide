@@ -345,7 +345,7 @@ export const es: StringDict = {
   'urgent.form.wounds': '¿Hubo heridas, o heridas anteriores?',
   'urgent.form.type': '¿Cómo ocurrió la exposición?',
   'urgent.form.customPlaceholder': 'Por ejemplo: hace 3 días',
-  'urgent.form.within72': 'Acude de inmediato al servicio médico más cercano para una evaluación PEP, y no esperes una respuesta por WhatsApp.',
+  'urgent.form.within72': 'Acude de inmediato al servicio médico más cercano para una evaluación PEP. Merit también dispensa la PEP: escríbenos por WhatsApp al 01155890128. Cada hora cuenta.',
   'urgent.form.over72': 'El plazo de la PEP ya pasó, pero consulta a un médico para fijar el calendario de pruebas.',
   'urgent.form.privacy':
     'Tus respuestas no se guardan en el sitio; se envían por WhatsApp, que muestra tu número de teléfono a la iniciativa.',

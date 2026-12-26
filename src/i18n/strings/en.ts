@@ -345,7 +345,7 @@ export const en: StringDict = {
   'urgent.form.wounds': 'Were there any wounds, or previous wounds?',
   'urgent.form.type': 'How did the exposure happen?',
   'urgent.form.customPlaceholder': 'For example: 3 days ago',
-  'urgent.form.within72': 'Go immediately to the nearest medical service for a PEP assessment, and do not wait for a WhatsApp reply.',
+  'urgent.form.within72': 'Go immediately to the nearest medical service for a PEP assessment. Merit also dispenses PEP: message us on WhatsApp 01155890128. Every hour counts.',
   'urgent.form.over72': 'The PEP window has passed, but see a doctor to set the testing schedule.',
   'urgent.form.privacy':
     'Your answers are not saved on the site; they are sent via WhatsApp, which shows your phone number to the initiative.',

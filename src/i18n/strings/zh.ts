@@ -294,7 +294,7 @@ export const zh: StringDict = {
   "urgent.form.wounds": "是否有任何伤口，或以前的伤口？",
   "urgent.form.type": "曝光是如何发生的？",
   "urgent.form.customPlaceholder": "例如：3 天前",
-  "urgent.form.within72": "立即前往最近的医疗服务机构进行 PEP 评估，不要等待 WhatsApp 回复。",
+  "urgent.form.within72": "立即前往最近的医疗服务机构进行 PEP 评估。Merit 也提供 PEP：在 WhatsApp 上联系我们 01155890128。每一小时都很重要。",
   "urgent.form.over72": "PEP 窗口已过，但请去看医生以设定测试时间表。",
   "urgent.form.privacy": "您的答案不会保存在网站上；它们是通过 WhatsApp 发送的，WhatsApp 会向该倡议显示您的电话号码。",
   "urgent.form.submit": "在 WhatsApp",
