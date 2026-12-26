@@ -35,6 +35,8 @@ export const fr: StringDict = {
   'services.cta': 'Demander sur WhatsApp',
   'services.metaDescription': 'Tous les services de Merit au même endroit : services gratuits et réduction sur les analyses de laboratoire.',
   'home.servicesLink': 'Voir tous les services',
+  'home.heroLead': 'Commencez par une question : exposition dans les 72 dernières heures, besoin de dépistage ou de prévention, ou le guide complet ?',
+  'home.showAll': 'Afficher toutes les sections et raccourcis',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Accueil',
@@ -60,6 +62,7 @@ export const fr: StringDict = {
   'nav.searchPlaceholder': 'Rechercher dans le guide...',
   'nav.allFree': 'Tous les services Merit sont gratuits : PEP, PrEP, préservatifs, lubrifiant, test VIH, test de la syphilis, consultation, dermatologue, médecin interniste et psychothérapeute.',
   'nav.services': 'Services',
+  'nav.backToTop': 'Retour en haut',
   'strip.label': 'Navigation rapide',
   'root.skip': 'Aller au contenu principal',
   'root.loading': 'Chargement de la page',
@@ -77,7 +80,6 @@ export const fr: StringDict = {
   'font.default': 'Taille par défaut',
   'font.larger': 'Agrandir le texte',
   'font.extraLarge': 'Texte très grand',
-  'guide.fallbackBadge': 'Affiché en arabe — traduction incomplète',
   'search.popular': 'Les plus recherchés',
   'search.popularNote': 'Une liste choisie des termes les plus demandés',
 
@@ -183,6 +185,7 @@ export const fr: StringDict = {
   'guide.title': 'Guide des infections sexuellement transmissibles',
   'guide.subtitle':
     'Des informations simples et fiables sur les infections virales, bactériennes et parasitaires et sur les affections similaires.',
+  'guide.fallbackNotice': 'Certaines sections de ce guide ne sont pas encore traduites et s’affichent en arabe.',
   'guide.showToc': 'Afficher l\u2019index',
   'guide.filterBySymptom': 'Filtrer par symptôme',
   'guide.filterNote': 'Ces filtres servent uniquement à un accès rapide à l\u2019information,',

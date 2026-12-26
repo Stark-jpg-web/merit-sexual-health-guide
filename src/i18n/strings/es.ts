@@ -35,6 +35,8 @@ export const es: StringDict = {
   'services.cta': 'Solicitar por WhatsApp',
   'services.metaDescription': 'Todos los servicios de Merit en un solo lugar: servicios gratuitos y descuento en análisis de laboratorio.',
   'home.servicesLink': 'Ver todos los servicios',
+  'home.heroLead': 'Empieza por una pregunta: ¿exposición en las últimas 72 horas, buscas pruebas o prevención, o quieres la guía completa?',
+  'home.showAll': 'Ver todas las secciones y atajos',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Inicio',
@@ -60,6 +62,7 @@ export const es: StringDict = {
   'nav.searchPlaceholder': 'Buscar en la guía...',
   'nav.allFree': 'Todos los servicios de Merit son gratuitos: PEP, PrEP, preservativos, lubricante, prueba del VIH, prueba de sífilis, consulta, dermatólogo, médico internista y psicoterapeuta.',
   'nav.services': 'Servicios',
+  'nav.backToTop': 'Volver arriba',
   'strip.label': 'Navegación rápida',
   'root.skip': 'Ir al contenido principal',
   'root.loading': 'Cargando la página',
@@ -77,7 +80,6 @@ export const es: StringDict = {
   'font.default': 'Tamaño predeterminado',
   'font.larger': 'Texto más grande',
   'font.extraLarge': 'Texto muy grande',
-  'guide.fallbackBadge': 'Se muestra en árabe — traducción incompleta',
   'search.popular': 'Lo más buscado',
   'search.popularNote': 'Una lista elegida de los términos más solicitados',
 
@@ -183,6 +185,7 @@ export const es: StringDict = {
   'guide.title': 'Guía de infecciones de transmisión sexual',
   'guide.subtitle':
     'Información sencilla y fiable sobre las infecciones virales, bacterianas y parasitarias y sobre las afecciones similares.',
+  'guide.fallbackNotice': 'Algunas secciones de esta guía aún no están traducidas y se muestran en árabe.',
   'guide.showToc': 'Mostrar el índice',
   'guide.filterBySymptom': 'Filtrar por síntoma',
   'guide.filterNote': 'Estos filtros sirven solo para un acceso rápido a la información,',

@@ -35,6 +35,8 @@ export const de: StringDict = {
   'services.cta': 'Per WhatsApp anfragen',
   'services.metaDescription': 'Alle Angebote von Merit an einem Ort: kostenlose Angebote und Rabatt auf Laboruntersuchungen.',
   'home.servicesLink': 'Alle Angebote ansehen',
+  'home.heroLead': 'Beginnen Sie mit einer Frage: Exposition in den letzten 72 Stunden, Test oder Vorbeugung, oder der ganze Leitfaden?',
+  'home.showAll': 'Alle Bereiche und Abkürzungen anzeigen',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Startseite',
@@ -60,6 +62,7 @@ export const de: StringDict = {
   'nav.searchPlaceholder': 'Im Leitfaden suchen...',
   'nav.allFree': 'Alle Leistungen von Merit sind kostenlos: PEP, PrEP, Kondome, Gleitgel, HIV-Test, Syphilis-Test, Beratung, Hautarzt, Internist und Psychotherapeut.',
   'nav.services': 'Angebote',
+  'nav.backToTop': 'Nach oben',
   'strip.label': 'Schnellnavigation',
   'root.skip': 'Zum Hauptinhalt springen',
   'root.loading': 'Seite wird geladen',
@@ -77,7 +80,6 @@ export const de: StringDict = {
   'font.default': 'Standardgröße',
   'font.larger': 'Größerer Text',
   'font.extraLarge': 'Sehr großer Text',
-  'guide.fallbackBadge': 'Auf Arabisch angezeigt — Übersetzung unvollständig',
   'search.popular': 'Am häufigsten gesucht',
   'search.popularNote': 'Eine Auswahl der meistgesuchten Begriffe',
 
@@ -183,6 +185,7 @@ export const de: StringDict = {
   'guide.title': 'Leitfaden sexuell übertragbarer Infektionen',
   'guide.subtitle':
     'Einfache und verlässliche Informationen zu viralen, bakteriellen und parasitären Infektionen und zu ähnlichen Erkrankungen.',
+  'guide.fallbackNotice': 'Einige Abschnitte dieses Leitfadens sind noch nicht übersetzt und werden auf Arabisch angezeigt.',
   'guide.showToc': 'Inhaltsverzeichnis anzeigen',
   'guide.filterBySymptom': 'Nach Symptom filtern',
   'guide.filterNote': 'Diese Filter dienen nur dem schnellen Zugriff auf Informationen,',

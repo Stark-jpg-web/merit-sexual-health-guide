@@ -11,7 +11,7 @@ import {
   shareOrDownloadImage,
 } from '../../utils/shareAnswerImage';
 import { ShareImageModal } from './ShareImageModal';
-import { useContent, useFallbackSlugs } from '../../i18n/useContent';
+import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
@@ -27,8 +27,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
   const { t, lang, dir } = useI18n();
   const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES } = useContent();
-  const fallbackSlugs = useFallbackSlugs();
-  const isFallback = fallbackSlugs.has(section.slug);
   const cat = CATEGORY_META[section.category];
 
   const FREE_BADGES: Record<string, { key: string; fallback: string }> = {
@@ -162,15 +160,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                     {section.kicker}
                   </span>
                 </>
-              )}
-              {isFallback && (
-                <span
-                  lang="ar"
-                  dir="rtl"
-                  className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-note-bg text-note-text border border-note-border/50"
-                >
-                  {t('guide.fallbackBadge', 'يُعرض بالعربية — الترجمة لم تكتمل')}
-                </span>
               )}
             </div>
 

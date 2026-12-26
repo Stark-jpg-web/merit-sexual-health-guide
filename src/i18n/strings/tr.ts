@@ -35,6 +35,8 @@ export const tr: StringDict = {
   'services.cta': 'WhatsApp’tan iste',
   'services.metaDescription': 'Merit’in tüm hizmetleri tek yerde: ücretsiz hizmetler ve laboratuvar testlerinde indirim.',
   'home.servicesLink': 'Tüm hizmetleri gör',
+  'home.heroLead': 'Tek bir soruyla başlayın: son 72 saat içinde mi, test veya korunma mı arıyorsunuz, yoksa tüm rehberi mi?',
+  'home.showAll': 'Tüm bölümleri ve kısayolları göster',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Ana sayfa',
@@ -60,6 +62,7 @@ export const tr: StringDict = {
   'nav.searchPlaceholder': 'Rehberde ara...',
   'nav.allFree': 'Merit’in tüm hizmetleri ücretsiz: PEP, PrEP, prezervatif, kayganlaştırıcı, HIV testi, sifiliz testi, danışmanlık, dermatolog, dahiliye doktoru ve terapist.',
   'nav.services': 'Hizmetler',
+  'nav.backToTop': 'Başa dön',
   'strip.label': 'Hızlı gezinme',
   'root.skip': 'Ana içeriğe geç',
   'root.loading': 'Sayfa yükleniyor',
@@ -77,7 +80,6 @@ export const tr: StringDict = {
   'font.default': 'Varsayılan boyut',
   'font.larger': 'Daha büyük yazı',
   'font.extraLarge': 'Çok büyük yazı',
-  'guide.fallbackBadge': 'Arapça gösteriliyor — çeviri tamamlanmadı',
   'search.popular': 'En çok arananlar',
   'search.popularNote': 'En çok aranan terimlerden seçilmiş bir liste',
 
@@ -183,6 +185,7 @@ export const tr: StringDict = {
   'guide.title': 'Cinsel yolla bulaşan enfeksiyonlar rehberi',
   'guide.subtitle':
     'Viral, bakteriyel ve paraziter enfeksiyonlar ile benzer durumlar hakkında sade ve güvenilir bilgiler.',
+  'guide.fallbackNotice': 'Bu rehberin bazı bölümleri henüz çevrilmedi ve Arapça gösteriliyor.',
   'guide.showToc': 'İçindekileri göster',
   'guide.filterBySymptom': 'Belirtiye göre filtrele',
   'guide.filterNote': 'Bu filtreler yalnızca bilgiye hızlı erişim içindir,',
