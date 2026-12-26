@@ -220,3 +220,31 @@ html[data-font-scale='lg'] body {
 html[data-font-scale='xl'] body {
   zoom: 1.16;
 }
+
+@media print {
+  :root,
+  [data-theme='dark'],
+  .dark {
+    --bg: #ffffff;
+    --band: #f7fafa;
+    --surface: #ffffff;
+    --surface-muted: #f4f7f7;
+    --text: #111827;
+    --text-muted: #374151;
+    --text-subtle: #4b5563;
+    --border: #d1d5db;
+    --shadow: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    zoom: 1 !important;
+  }
+
+  .merit-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

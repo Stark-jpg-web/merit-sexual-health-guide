@@ -71,7 +71,7 @@ export function RootLayout({
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-text">
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" className="skip-link print:hidden">
         {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
       </a>
 
@@ -95,7 +95,7 @@ export function RootLayout({
           type="button"
           onClick={() => setTocSheetOpen(true)}
           aria-label={t('root.toc', 'فتح فهرس الدليل')}
-          className="lg:hidden fixed bottom-24 start-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-ink text-[13px] font-bold shadow-soft"
+          className="print:hidden lg:hidden fixed bottom-24 start-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-ink text-[13px] font-bold shadow-soft"
         >
           <List className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
           <span>{t('root.tocShort', 'الفهرس')}</span>

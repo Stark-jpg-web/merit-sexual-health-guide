@@ -177,10 +177,16 @@ export const CONTENT_TR: ContentBundle = build(
  */
 function withArabicFallback(bundle: ContentBundle): ContentBundle {
   const bySlug = new Map(bundle.guideSections.map((s) => [s.slug, s]));
-  const guideSections = GUIDE_SECTIONS.map((ar) => bySlug.get(ar.slug) ?? ar);
+  const guideSections = GUIDE_SECTIONS.map((ar) => {
+    const tr = bySlug.get(ar.slug);
+    return tr ? { ...tr, lastReviewed: tr.lastReviewed ?? ar.lastReviewed } : ar;
+  });
   const quickSummaries = { ...QUICK_SUMMARIES, ...bundle.quickSummaries };
   const sourceById = new Map(bundle.sources.map((s) => [s.id, s]));
-  const sources = SOURCES.map((ar) => sourceById.get(ar.id) ?? ar);
+  const sources = SOURCES.map((ar) => {
+    const tr = sourceById.get(ar.id);
+    return tr ? { ...tr, lastReviewed: tr.lastReviewed ?? ar.lastReviewed } : ar;
+  });
   return {
     ...bundle,
     guideSections,

@@ -331,6 +331,7 @@ export const es: StringDict = {
   'urgent.form.since': 'hace',
   'urgent.bookSoon': 'Pedir cita cuanto antes',
   'urgent.waNow': 'WhatsApp ahora',
+  'urgent.print': 'Imprimir / Guardar como PDF',
   'opt.خلال 24 ساعة': 'Dentro de las 24 horas',
   'opt.24–48 ساعة': '24–48 horas',
   'opt.48–72 ساعة': '48–72 horas',
@@ -422,6 +423,7 @@ export const es: StringDict = {
   'sources.kicker': 'Fuentes científicas',
   'sources.countSuffix': 'referencias',
   'sources.lastReview': 'Última revisión médica:',
+  'sources.itemLastReviewed': 'Última revisión',
   'sources.notReviewedYet': 'Aún no realizada',
   'sources.callout':
     'Esta versión se apoya en las fichas y recomendaciones de la Organización Mundial de la Salud y de los Centers for Disease Control and Prevention. Un médico especialista debe revisar el contenido médico, en particular los detalles del diagnóstico, el tratamiento, las vacunas y la disponibilidad de servicios en Egipto, antes de aprobar la versión para su publicación final.',

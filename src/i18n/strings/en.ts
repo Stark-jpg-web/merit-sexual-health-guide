@@ -331,6 +331,7 @@ export const en: StringDict = {
   'urgent.form.since': 'since',
   'urgent.bookSoon': 'Book an assessment soon',
   'urgent.waNow': 'WhatsApp now',
+  'urgent.print': 'Print / Save as PDF',
   'opt.خلال 24 ساعة': 'Within 24 hours',
   'opt.24–48 ساعة': '24–48 hours',
   'opt.48–72 ساعة': '48–72 hours',
@@ -422,6 +423,7 @@ export const en: StringDict = {
   'sources.kicker': 'Scientific sources',
   'sources.countSuffix': 'references',
   'sources.lastReview': 'Last medical review:',
+  'sources.itemLastReviewed': 'Last reviewed',
   'sources.notReviewedYet': 'Not yet done',
   'sources.callout':
     'This version draws on fact sheets and guidelines from the World Health Organization and the Centers for Disease Control and Prevention. A specialist doctor should review the medical content, especially the details of diagnosis, treatment, vaccines and service availability in Egypt, before the version is approved for final publication.',

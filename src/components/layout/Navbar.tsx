@@ -27,7 +27,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
   const { t } = useI18n();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
+    <header className="print:hidden sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
       <div className="max-w-[1200px] mx-auto px-3 sm:px-4 h-[60px] lg:h-[68px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
         {/* Start side (Right in RTL): Menu button (mobile) + desktop nav tabs */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">

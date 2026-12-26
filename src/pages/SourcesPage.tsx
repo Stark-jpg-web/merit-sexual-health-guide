@@ -41,8 +41,21 @@ export default function SourcesPage() {
               />
               <span>{src.title}</span>
             </a>
-            <div className="text-[12px] text-text-subtle mt-0.5 ps-6" dir="ltr">
-              {src.url}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
+              <span dir="ltr" className="break-all">
+                {src.url}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {t('sources.itemLastReviewed', 'آخر مراجعة')}:{' '}
+                {src.lastReviewed ? (
+                  <time dateTime={src.lastReviewed} dir="ltr">
+                    {src.lastReviewed}
+                  </time>
+                ) : (
+                  t('sources.notReviewedYet', 'لم تتم بعد')
+                )}
+              </span>
             </div>
           </li>
         ))}

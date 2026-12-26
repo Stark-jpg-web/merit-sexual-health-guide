@@ -21,7 +21,7 @@ export function FloatingActions() {
   };
 
   return (
-    <div className="fixed bottom-5 end-5 z-30 flex flex-col items-center gap-3 pointer-events-none">
+    <div className="print:hidden fixed bottom-5 end-5 z-30 flex flex-col items-center gap-3 pointer-events-none">
       <button
         type="button"
         onClick={scrollToTop}

@@ -268,8 +268,8 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           </div>
           <span className="text-[12px] text-text-subtle">
             {t('card.reviewDateLabel', 'تاريخ المراجعة الطبية للقسم:')}{' '}
-            {section.reviewDate
-              ? section.reviewDate
+            {section.lastReviewed
+              ? section.lastReviewed
               : t('card.underReview', 'قيد المراجعة الطبية')}
           </span>
         </div>
