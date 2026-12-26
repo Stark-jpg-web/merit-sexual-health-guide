@@ -1,0 +1,48 @@
+import type { GuideSection } from '../types';
+import { introSection } from './intro';
+import { sexualHealthSection } from './sexual-health';
+import { stiStdSection } from './sti-std';
+import { hivSection } from './hiv';
+import { havSection } from './hav';
+import { hbvSection } from './hbv';
+import { hcvSection } from './hcv';
+import { mpoxSection } from './mpox';
+import { syphilisSection } from './syphilis';
+import { hpvSection } from './hpv';
+import { herpesSection } from './herpes';
+import { chlamydiaSection } from './chlamydia';
+import { gonorrheaSection } from './gonorrhea';
+import { mgenSection } from './mgen';
+import { chancroidSection } from './chancroid';
+import { lgvSection } from './lgv';
+import { trichSection } from './trich';
+import { otherSection } from './other';
+import { lookalikesSection } from './lookalikes';
+
+export { CATEGORY_META, SYMPTOM_FILTER_CHIPS } from './meta';
+
+export const GUIDE_SECTIONS: GuideSection[] = [
+  introSection,
+  sexualHealthSection,
+  stiStdSection,
+  hivSection,
+  havSection,
+  hbvSection,
+  hcvSection,
+  mpoxSection,
+  syphilisSection,
+  hpvSection,
+  herpesSection,
+  chlamydiaSection,
+  gonorrheaSection,
+  mgenSection,
+  chancroidSection,
+  lgvSection,
+  trichSection,
+  otherSection,
+  lookalikesSection,
+];
+
+export const GUIDE_MAP: Record<string, GuideSection> = Object.fromEntries(
+  GUIDE_SECTIONS.map((s) => [s.slug, s]),
+);

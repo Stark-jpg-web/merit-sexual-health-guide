@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './hooks/useToast';
-import { I18nProvider } from './i18n/I18nProvider';
+import { I18nProvider, useI18n } from './i18n/I18nProvider';
 import { RootLayout } from './components/layout/RootLayout';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -18,13 +18,17 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageLoader() {
+  const { t } = useI18n();
+  const label = t('common.loadingPage', 'جاري تحميل الصفحة…');
+
   return (
     <div
       className="max-w-[960px] mx-auto px-4 py-16 space-y-4"
       role="status"
       aria-live="polite"
-      aria-label="جاري تحميل الصفحة"
+      aria-label={label}
     >
+      <p className="text-sm text-text-muted">{label}</p>
       <div className="h-8 w-56 rounded-xl bg-surface-muted animate-pulse" />
       <div className="h-4 w-full max-w-xl rounded-lg bg-surface-muted animate-pulse" />
       <div className="h-40 w-full rounded-2xl bg-surface-muted animate-pulse" />
