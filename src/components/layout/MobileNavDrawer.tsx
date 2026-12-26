@@ -119,7 +119,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
             <LanguageSwitcher variant="full" />
           </div>
           <p className="m-0 text-xs text-text-subtle leading-relaxed">
-            {t('nav.allFree', 'جميع خدمات مبادرة ميريت مجانية وبسرية تامة.')}
+            {t('nav.allFree', 'كل خدمات مبادرة ميريت مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، والاستشارة.')}
           </p>
         </div>
       </div>

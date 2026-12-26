@@ -95,6 +95,9 @@ export function Footer() {
                 </a>
               </p>
             </div>
+            <p className="m-0 text-[12.5px] font-bold text-white">
+              {t('footer.allFree', 'كل الخدمات مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، والاستشارة.')}
+            </p>
             <p className="m-0 text-[12.5px] opacity-75 pt-1">
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}

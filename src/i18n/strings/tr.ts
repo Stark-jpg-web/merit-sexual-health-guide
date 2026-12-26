@@ -14,9 +14,13 @@ export const tr: StringDict = {
     'Bu rehber ilk sağlık eğitimi içindir; ne hekimin ne de testin yerini tutar. Bir enfeksiyon yalnızca belirtilere bakılarak teşhis edilemez; kendi başınıza tedaviye veya antibiyotiğe başlamayın.',
   'site.footerDisclaimer':
     'Bu site başlangıç düzeyinde eğitim materyalidir; kendi kendine teşhis veya tedavi yazılması için değildir. Acil bir durumda ya da yakın zamanda bir maruz kalma olduysa doğrudan tıbbi yardıma başvurun.',
-  'site.free.0': 'Ücretsiz test',
-  'site.free.1': 'Ücretsiz koruma kiti',
-  'site.free.2': 'Ücretsiz ve gizli danışmanlık',
+  'site.free.0': 'PEP — temas sonrası profilaksi (ücretsiz)',
+  'site.free.1': 'PrEP — temas öncesi profilaksi (ücretsiz)',
+  'site.free.2': 'Prezervatif (ücretsiz)',
+  'site.free.3': 'Kayganlaştırıcı (ücretsiz)',
+  'site.free.4': 'HIV testi (ücretsiz)',
+  'site.free.5': 'Sifiliz testi (ücretsiz)',
+  'site.free.6': 'Gizli danışmanlık (ücretsiz)',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Ana sayfa',
@@ -40,7 +44,7 @@ export const tr: StringDict = {
   'nav.theme': 'Görünüm',
   'nav.search': 'Rehberde ara',
   'nav.searchPlaceholder': 'Rehberde ara...',
-  'nav.allFree': 'Merit Girişimi’nin tüm hizmetleri ücretsizdir ve tamamen gizlidir.',
+  'nav.allFree': 'Merit’in tüm hizmetleri ücretsiz: PEP, PrEP, prezervatif, kayganlaştırıcı, HIV testi, sifiliz testi ve danışmanlık.',
   'strip.label': 'Hızlı gezinme',
   'root.skip': 'Ana içeriğe geç',
   'root.loading': 'Sayfa yükleniyor',
@@ -185,6 +189,10 @@ export const tr: StringDict = {
   'card.testName': 'Test adı',
   'card.shareLink': 'Bağlantıyı paylaş:',
   'card.copyLink': 'Bağlantıyı kopyala',
+  'footer.allFree': 'Tüm hizmetler ücretsiz: PEP, PrEP, prezervatif, kayganlaştırıcı, HIV testi, sifiliz testi, danışmanlık.',
+  'card.freeBadgeHiv': 'PEP, PrEP ve HIV testi Merit’te ücretsiz',
+  'card.freeBadgeSyphilis': 'Sifiliz testi Merit’te ücretsiz',
+  'card.freeBadgeTest': 'Merit’te ücretsiz test',
   'card.shareImage': 'Görsel olarak paylaş',
   'card.shareImageAria': 'Görsel olarak paylaş:',
   'shareImage.modalTitle': 'Paylaşmak için görseli kaydedin',
@@ -266,7 +274,7 @@ export const tr: StringDict = {
     'Sağlık uzmanınızın belirlediği tekrar test takvimini izleyin; bu, test türüne ve maruz kalma tarihine bağlıdır.',
   'testing.sampleTypes': 'Örnek türleri ve testler',
   'testing.freeTestTitle': 'Ücretsiz test ister misiniz?',
-  'testing.freeTestBody': 'Size uygun hizmeti öğrenmek için gizli biçimde bize ulaşın.',
+  'testing.freeTestBody': 'HIV ve sifiliz testleri Merit’te ücretsizdir ve gizlilikle yapılır.',
   'testing.waMessage': 'Merhaba, ücretsiz test ve durumuma uygun testler hakkında bilgi almak istiyorum.',
   'testing.waCta': 'WhatsApp’tan iletişime geç',
 
@@ -301,7 +309,7 @@ export const tr: StringDict = {
     'viral yükü saptanamayan düzeye indirebilir; saptanamazlık sürdüğü sürece virüs cinsel yolla bulaşmaz.',
   'prevention.packTitle': 'Ücretsiz koruma kiti isteyin',
   'prevention.packBody':
-    'Merit Girişimi, verilerinizi paylaşmadan, tam bir gizlilik içinde ücretsiz koruma kiti sunar.',
+    'PEP, PrEP, prezervatif ve kayganlaştırıcı Merit’te ücretsizdir; gizlilikle ve verileriniz paylaşılmadan.',
   'prevention.waMessage':
     'Merhaba, Merit Girişimi’nden ücretsiz koruma kiti istemek için bilgi almak istiyorum.',
   'prevention.waCta': 'WhatsApp',

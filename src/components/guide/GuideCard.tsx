@@ -31,6 +31,17 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const isFallback = fallbackSlugs.has(section.slug);
   const cat = CATEGORY_META[section.category];
 
+  const FREE_BADGES: Record<string, { key: string; fallback: string }> = {
+    hiv: { key: 'card.freeBadgeHiv', fallback: 'PEP وPrEP وتحليل HIV مجاناً من مبادرة ميريت' },
+    syphilis: { key: 'card.freeBadgeSyphilis', fallback: 'تحليل الزهري مجاناً من مبادرة ميريت' },
+  };
+  const NO_SERVICE_SLUGS = new Set(['intro', 'sti-std', 'sexual-health', 'lookalikes', 'meta', 'other']);
+  const freeBadge =
+    FREE_BADGES[section.slug] ??
+    (NO_SERVICE_SLUGS.has(section.slug)
+      ? null
+      : { key: 'card.freeBadgeTest', fallback: 'تحليل مجاني من مبادرة ميريت' });
+
   const [sharingKey, setSharingKey] = useState<string | null>(null);
   const [fallbackImage, setFallbackImage] = useState<{
     url: string;
@@ -187,6 +198,12 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                   </span>
                 )}
               </h2>
+            )}
+
+            {freeBadge && (
+              <span className="inline-flex mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent-soft text-primary">
+                {t(freeBadge.key, freeBadge.fallback)}
+              </span>
             )}
           </div>
         </div>

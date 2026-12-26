@@ -14,9 +14,13 @@ export const de: StringDict = {
     'Dieser Leitfaden dient der ersten Gesundheitsaufklärung und ersetzt weder den Arzt noch einen Test. Eine Infektion lässt sich nicht allein anhand von Symptomen feststellen, und beginnen Sie keine Behandlung oder Antibiotika auf eigene Faust.',
   'site.footerDisclaimer':
     'Diese Website ist einführendes Bildungsmaterial und dient nicht der Selbstdiagnose oder der Verordnung einer Behandlung. Bei einem Notfall oder einer möglichen Exposition suchen Sie bitte direkt medizinische Hilfe.',
-  'site.free.0': 'Kostenloser Test',
-  'site.free.1': 'Kostenloses Präventionsset',
-  'site.free.2': 'Kostenlose und vertrauliche Beratung',
+  'site.free.0': 'PEP — Postexpositionsprophylaxe (kostenlos)',
+  'site.free.1': 'PrEP — Präexpositionsprophylaxe (kostenlos)',
+  'site.free.2': 'Kondome (kostenlos)',
+  'site.free.3': 'Gleitgel (kostenlos)',
+  'site.free.4': 'HIV-Test (kostenlos)',
+  'site.free.5': 'Syphilis-Test (kostenlos)',
+  'site.free.6': 'Vertrauliche Beratung (kostenlos)',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Startseite',
@@ -40,7 +44,7 @@ export const de: StringDict = {
   'nav.theme': 'Darstellung',
   'nav.search': 'Im Leitfaden suchen',
   'nav.searchPlaceholder': 'Im Leitfaden suchen...',
-  'nav.allFree': 'Alle Angebote der Merit-Initiative sind kostenlos und vollständig vertraulich.',
+  'nav.allFree': 'Alle Leistungen von Merit sind kostenlos: PEP, PrEP, Kondome, Gleitgel, HIV-Test, Syphilis-Test und Beratung.',
   'strip.label': 'Schnellnavigation',
   'root.skip': 'Zum Hauptinhalt springen',
   'root.loading': 'Seite wird geladen',
@@ -185,6 +189,10 @@ export const de: StringDict = {
   'card.testName': 'Testname',
   'card.shareLink': 'Link teilen zu',
   'card.copyLink': 'Link kopieren',
+  'footer.allFree': 'Alle Leistungen kostenlos: PEP, PrEP, Kondome, Gleitgel, HIV-Test, Syphilis-Test, Beratung.',
+  'card.freeBadgeHiv': 'PEP, PrEP und HIV-Test kostenlos bei Merit',
+  'card.freeBadgeSyphilis': 'Syphilis-Test kostenlos bei Merit',
+  'card.freeBadgeTest': 'Kostenloser Test bei Merit',
   'card.shareImage': 'Als Bild teilen',
   'card.shareImageAria': 'Als Bild teilen:',
   'shareImage.modalTitle': 'Bild zum Teilen speichern',
@@ -266,7 +274,7 @@ export const de: StringDict = {
     'Folgen Sie dem Nachtest-Zeitplan Ihrer Ärztin oder Ihres Arztes, abhängig von der Testart und dem Datum der Exposition.',
   'testing.sampleTypes': 'Probenarten und Tests',
   'testing.freeTestTitle': 'Möchten Sie einen kostenlosen Test?',
-  'testing.freeTestBody': 'Kontaktieren Sie uns vertraulich, um das passende Angebot zu erfahren.',
+  'testing.freeTestBody': 'HIV- und Syphilis-Tests sind bei Merit kostenlos und vertraulich.',
   'testing.waMessage': 'Hallo, ich möchte mich über einen kostenlosen Test und die zu meiner Situation passenden Tests informieren.',
   'testing.waCta': 'Über WhatsApp kontaktieren',
 
@@ -301,7 +309,7 @@ export const de: StringDict = {
     'lebt, kann die Viruslast auf ein nicht nachweisbares Niveau senken; solange die Nichtnachweisbarkeit besteht, wird das Virus sexuell nicht übertragen.',
   'prevention.packTitle': 'Ein kostenloses Präventionsset anfragen',
   'prevention.packBody':
-    'Die Merit-Initiative bietet ein kostenloses Präventionsset vollständig vertraulich an, ohne Ihre Daten weiterzugeben.',
+    'PEP, PrEP, Kondome und Gleitgel sind bei Merit kostenlos, vertraulich und ohne Weitergabe Ihrer Daten.',
   'prevention.waMessage':
     'Hallo, ich möchte mich nach einem kostenlosen Präventionsset der Merit-Initiative erkundigen.',
   'prevention.waCta': 'WhatsApp',

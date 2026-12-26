@@ -207,7 +207,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     callout: {
       tone: 'urgent',
       title: 'Exposition possible au cours des 72 dernières heures ?',
-      text: 'N\u2019attendez pas l\u2019apparition de symptômes ou d\u2019un résultat de test ; rendez-vous immédiatement dans un service médical pour évaluer la nécessité d\u2019une PEP. Chaque heure compte.',
+      text: 'N’attendez pas l’apparition de symptômes ou d’un résultat de test ; écrivez-nous tout de suite sur WhatsApp au 01155890128 pour évaluer la nécessité d’une PEP. Merit fournit la PEP gratuitement. Chaque heure compte.',
     },
     testNameCopy: [
       { label: 'Test d\u2019acide nucléique', value: 'VIH NAT' },

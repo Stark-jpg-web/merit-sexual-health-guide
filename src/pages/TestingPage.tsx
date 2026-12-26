@@ -163,7 +163,7 @@ export default function TestingPage() {
             {t('testing.freeTestTitle', 'هل تريد فحصاً مجانياً؟')}
           </h2>
           <p className="m-0 mt-1 text-sm text-text-muted">
-            {t('testing.freeTestBody', 'تواصل بسرية لمعرفة الخدمة المناسبة.')}
+            {t('testing.freeTestBody', 'تحليل HIV وتحليل الزهري مجاناً من مبادرة ميريت، وبسرية تامة.')}
           </p>
         </div>
         <a

@@ -14,9 +14,13 @@ export const en: StringDict = {
     'This guide is for initial health education only and is not a substitute for a doctor or a test. An infection cannot be diagnosed from symptoms alone, and do not start treatment or antibiotics on your own.',
   'site.footerDisclaimer':
     'This site is initial educational material and is not used for self-diagnosis or for prescribing treatment. In an emergency or after a recent exposure, seek medical care directly.',
-  'site.free.0': 'Free test',
-  'site.free.1': 'Free prevention pack',
-  'site.free.2': 'Free confidential consultation',
+  'site.free.0': 'PEP — post-exposure prophylaxis (free)',
+  'site.free.1': 'PrEP — pre-exposure prophylaxis (free)',
+  'site.free.2': 'Condoms (free)',
+  'site.free.3': 'Lubricant (free)',
+  'site.free.4': 'HIV test (free)',
+  'site.free.5': 'Syphilis test (free)',
+  'site.free.6': 'Confidential consultation (free)',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Home',
@@ -40,7 +44,7 @@ export const en: StringDict = {
   'nav.theme': 'Appearance',
   'nav.search': 'Search the guide',
   'nav.searchPlaceholder': 'Search the guide...',
-  'nav.allFree': 'All Merit Initiative services are free and fully confidential.',
+  'nav.allFree': 'All Merit services are free: PEP, PrEP, condoms, lubricant, HIV test, syphilis test and consultation.',
   'strip.label': 'Quick navigation',
   'root.skip': 'Skip to main content',
   'root.loading': 'Loading page',
@@ -185,6 +189,10 @@ export const en: StringDict = {
   'card.testName': 'Test name',
   'card.shareLink': 'Share the link to',
   'card.copyLink': 'Copy link',
+  'footer.allFree': 'All services free: PEP, PrEP, condoms, lubricant, HIV test, syphilis test, consultation.',
+  'card.freeBadgeHiv': 'PEP, PrEP and HIV test free from Merit',
+  'card.freeBadgeSyphilis': 'Syphilis test free from Merit',
+  'card.freeBadgeTest': 'Free test from Merit',
   'card.shareImage': 'Share as image',
   'card.shareImageAria': 'Share as image:',
   'shareImage.modalTitle': 'Save image to share',
@@ -266,7 +274,7 @@ export const en: StringDict = {
     'Follow the retesting schedule your care provider sets, according to the test type and the date of exposure.',
   'testing.sampleTypes': 'Sample types and tests',
   'testing.freeTestTitle': 'Would you like a free test?',
-  'testing.freeTestBody': 'Contact us confidentially to find the right service.',
+  'testing.freeTestBody': 'HIV and syphilis tests are free from Merit, in full confidence.',
   'testing.waMessage': 'Hello, I would like to ask about a free test and the right testing for my situation.',
   'testing.waCta': 'Contact us on WhatsApp',
 
@@ -301,7 +309,7 @@ export const en: StringDict = {
     'can lower the viral load to an undetectable level; while undetectability continues, the virus is not transmitted sexually.',
   'prevention.packTitle': 'Request a free prevention pack',
   'prevention.packBody':
-    'The Merit Initiative offers a free prevention pack in full confidence, without sharing your data.',
+    'PEP, PrEP, condoms and lubricant are free from Merit, confidentially and without sharing your data.',
   'prevention.waMessage':
     'Hello, I would like to ask about requesting a free prevention pack from the Merit Initiative.',
   'prevention.waCta': 'WhatsApp',

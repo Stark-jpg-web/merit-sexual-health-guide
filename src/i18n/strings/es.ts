@@ -14,9 +14,13 @@ export const es: StringDict = {
     'Esta guía sirve para educación sanitaria inicial y no sustituye al médico ni a una prueba. Una infección no puede diagnosticarse solo por los síntomas, y no empiece un tratamiento ni antibióticos por su cuenta.',
   'site.footerDisclaimer':
     'Este sitio es material educativo inicial y no sirve para autodiagnóstico ni para recetar un tratamiento. En caso de urgencia o de exposición reciente, busque atención médica directamente.',
-  'site.free.0': 'Prueba gratuita',
-  'site.free.1': 'Kit de prevención gratuito',
-  'site.free.2': 'Consulta gratuita y confidencial',
+  'site.free.0': 'PEP — profilaxis postexposición (gratis)',
+  'site.free.1': 'PrEP — profilaxis preexposición (gratis)',
+  'site.free.2': 'Preservativos (gratis)',
+  'site.free.3': 'Lubricante (gratis)',
+  'site.free.4': 'Prueba del VIH (gratis)',
+  'site.free.5': 'Prueba de sífilis (gratis)',
+  'site.free.6': 'Consulta confidencial (gratis)',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Inicio',
@@ -40,7 +44,7 @@ export const es: StringDict = {
   'nav.theme': 'Apariencia',
   'nav.search': 'Buscar en la guía',
   'nav.searchPlaceholder': 'Buscar en la guía...',
-  'nav.allFree': 'Todos los servicios de la Iniciativa Merit son gratuitos y totalmente confidenciales.',
+  'nav.allFree': 'Todos los servicios de Merit son gratuitos: PEP, PrEP, preservativos, lubricante, prueba del VIH, prueba de sífilis y consulta.',
   'strip.label': 'Navegación rápida',
   'root.skip': 'Ir al contenido principal',
   'root.loading': 'Cargando la página',
@@ -185,6 +189,10 @@ export const es: StringDict = {
   'card.testName': 'Nombre de la prueba',
   'card.shareLink': 'Compartir el enlace a',
   'card.copyLink': 'Copiar el enlace',
+  'footer.allFree': 'Todos los servicios gratuitos: PEP, PrEP, preservativos, lubricante, prueba del VIH, prueba de sífilis, consulta.',
+  'card.freeBadgeHiv': 'PEP, PrEP y prueba del VIH gratis en Merit',
+  'card.freeBadgeSyphilis': 'Prueba de sífilis gratis en Merit',
+  'card.freeBadgeTest': 'Prueba gratuita en Merit',
   'card.shareImage': 'Compartir como imagen',
   'card.shareImageAria': 'Compartir como imagen:',
   'shareImage.modalTitle': 'Guarda la imagen para compartir',
@@ -266,7 +274,7 @@ export const es: StringDict = {
     'Sigue el calendario de repetición que indique tu profesional sanitario, según el tipo de prueba y la fecha de la exposición.',
   'testing.sampleTypes': 'Tipos de muestra y pruebas',
   'testing.freeTestTitle': '¿Quieres una prueba gratuita?',
-  'testing.freeTestBody': 'Contáctanos de forma confidencial para saber qué servicio te corresponde.',
+  'testing.freeTestBody': 'Las pruebas del VIH y de sífilis son gratuitas en Merit, con total confidencialidad.',
   'testing.waMessage': 'Hola, quiero informarme sobre una prueba gratuita y las pruebas adecuadas a mi situación.',
   'testing.waCta': 'Contactar por WhatsApp',
 
@@ -301,7 +309,7 @@ export const es: StringDict = {
     'puede reducir la carga viral a un nivel indetectable; mientras se mantiene la indetectabilidad, el virus no se transmite sexualmente.',
   'prevention.packTitle': 'Pedir un kit de prevención gratuito',
   'prevention.packBody':
-    'La Iniciativa Merit ofrece un kit de prevención gratuito con total confidencialidad, sin compartir tus datos.',
+    'PEP, PrEP, preservativos y lubricante son gratuitos en Merit, con confidencialidad y sin compartir tus datos.',
   'prevention.waMessage':
     'Hola, quiero informarme para pedir un kit de prevención gratuito a la Iniciativa Merit.',
   'prevention.waCta': 'WhatsApp',
