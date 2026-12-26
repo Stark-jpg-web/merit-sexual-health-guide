@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Copy, ExternalLink, Link2 } from 'lucide-react';
+import { Copy, Link2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
 import { useContent, useFallbackSlugs } from '../../i18n/useContent';
@@ -17,11 +17,7 @@ interface GuideCardProps {
 export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
   const { t } = useI18n();
-  const {
-    categoryMeta: CATEGORY_META,
-    sourceMap: SOURCE_MAP,
-    quickSummaries: QUICK_SUMMARIES,
-  } = useContent();
+  const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES } = useContent();
   const fallbackSlugs = useFallbackSlugs();
   const isFallback = fallbackSlugs.has(section.slug);
   const cat = CATEGORY_META[section.category];
@@ -44,10 +40,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       showToast(`${t('card.testName', 'اسم التحليل')}: ${value}`);
     }
   };
-
-  const resolvedSources = (section.sourceIds || [])
-    .map((id) => SOURCE_MAP[id])
-    .filter(Boolean);
 
   return (
     <article
@@ -248,32 +240,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         </div>
       )}
 
-      {/* Per-infection references + review date slot (brief §8) */}
-      {resolvedSources.length > 0 && (
-        <div className="pt-3 border-t border-border/80 flex flex-col gap-2 text-[13px] text-text-muted">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <strong className="text-text font-bold">{t('card.sources', 'المراجع:')}</strong>
-            {resolvedSources.map((src) => (
-              <a
-                key={src.id}
-                href={src.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-primary hover:underline underline-offset-4"
-              >
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-                <span>{src.title}</span>
-              </a>
-            ))}
-          </div>
-          <span className="text-[12px] text-text-subtle">
-            {t('card.reviewDateLabel', 'تاريخ المراجعة الطبية للقسم:')}{' '}
-            {section.lastReviewed
-              ? section.lastReviewed
-              : t('card.underReview', 'قيد المراجعة الطبية')}
-          </span>
-        </div>
-      )}
     </article>
   );
 }

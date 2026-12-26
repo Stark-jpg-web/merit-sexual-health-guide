@@ -7,6 +7,7 @@ import { GuideCategory } from '../data/types';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { GuideCard } from '../components/guide/GuideCard';
+import { PageReferences } from '../components/guide/PageReferences';
 import { GuideTocSidebar } from '../components/guide/GuideTocSidebar';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 
@@ -270,6 +271,11 @@ export default function GuidePage({
               ))}
             </div>
           )}
+
+          {/* Every citation for the sections above, collected once at the bottom */}
+          <div className="mt-6">
+            <PageReferences sections={filteredSections} />
+          </div>
         </div>
       </div>
     </div>

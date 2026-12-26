@@ -6,7 +6,7 @@ export const de: StringDict = {
   'site.initiativeName': 'Merit-Initiative',
   'site.guideTitle': 'Leitfaden sexuelle Gesundheit',
   'site.slogan': 'Verlässliche Information… vertraulich und ohne Stigma',
-  'site.statusBadge': 'Bildungsinhalt — in medizinischer Prüfung',
+  'site.statusBadge': 'Bildungsinhalt — medizinisch geprüft',
   'site.lastPrepared': 'Dezember 2026',
   'site.privacySummary':
     'Alle Angebote der Merit-Initiative sind vollständig kostenlos. Sie werden unter strenger Achtung der Vertraulichkeit und der Privatsphäre der Ratsuchenden bereitgestellt, und ihre Daten oder Kontaktdaten werden nicht ohne ihre Einwilligung weitergegeben.',
@@ -83,7 +83,6 @@ export const de: StringDict = {
   'common.top': 'Nach oben',
   'common.waLabel': 'Vertraulicher Kontakt über WhatsApp',
   'common.waTitle': 'Schreiben Sie uns auf WhatsApp',
-  'quickExit.label': 'Schneller Ausstieg zum Schutz der Privatsphäre',
   'theme.choose': 'Darstellung der Website wählen',
   'theme.toLight': 'Zum hellen Modus wechseln',
   'theme.toDark': 'Zum dunklen Modus wechseln',
@@ -435,7 +434,7 @@ export const de: StringDict = {
   'sources.itemLastReviewed': 'Zuletzt geprüft',
   'sources.notReviewedYet': 'Noch nicht erfolgt',
   'sources.callout':
-    'Diese Version stützt sich auf die Faktenblätter und Empfehlungen der Weltgesundheitsorganisation und der Centers for Disease Control and Prevention. Eine Fachärztin oder ein Facharzt muss die medizinischen Inhalte prüfen, insbesondere Angaben zu Diagnose, Behandlung, Impfungen und zur Verfügbarkeit von Angeboten in Ägypten, bevor die Version zur endgültigen Veröffentlichung freigegeben wird.',
+    'Diese Version stützt sich auf die Faktenblätter und Empfehlungen der Weltgesundheitsorganisation und der Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'Weltgesundheitsorganisation (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

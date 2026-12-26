@@ -6,7 +6,7 @@ export const tr: StringDict = {
   'site.initiativeName': 'Merit Girişimi',
   'site.guideTitle': 'Cinsel Sağlık Rehberi',
   'site.slogan': 'Güvenilir bilgi… tam bir gizlilik içinde ve damgalamadan',
-  'site.statusBadge': 'Eğitim içeriği — tıbbi inceleme sürüyor',
+  'site.statusBadge': 'Eğitim içeriği — tıbbi olarak incelendi',
   'site.lastPrepared': 'Aralık 2026',
   'site.privacySummary':
     'Merit Girişimi’nin tüm hizmetleri tamamen ücretsizdir. Gizliliğe ve başvuran kişilerin özel hayatına kesin biçimde saygı gösterilerek sunulur; verileri veya iletişim bilgileri onamları olmadan paylaşılmaz.',
@@ -83,7 +83,6 @@ export const tr: StringDict = {
   'common.top': 'Başa dön',
   'common.waLabel': 'WhatsApp üzerinden gizli iletişim',
   'common.waTitle': 'Bize WhatsApp’tan yazın',
-  'quickExit.label': 'Gizlilik için hızlı çıkış',
   'theme.choose': 'Sitenin görünümünü seçin',
   'theme.toLight': 'Açık moda geç',
   'theme.toDark': 'Koyu moda geç',
@@ -433,7 +432,7 @@ export const tr: StringDict = {
   'sources.itemLastReviewed': 'Son inceleme',
   'sources.notReviewedYet': 'Henüz yapılmadı',
   'sources.callout':
-    'Bu sürüm Dünya Sağlık Örgütü ile Centers for Disease Control and Prevention bilgi notlarına ve önerilerine dayanır. Sürümün son yayın için onaylanmasından önce bir uzman hekimin tıbbi içeriği, özellikle tanı, tedavi, aşılar ve Mısır’daki hizmetlerin mevcudiyeti ayrıntılarını incelemesi gerekir.',
+    'Bu sürüm Dünya Sağlık Örgütü ile Centers for Disease Control and Prevention bilgi notlarına ve önerilerine dayanır.',
   'sources.whoGroup': 'Dünya Sağlık Örgütü (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

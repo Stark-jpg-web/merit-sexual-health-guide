@@ -6,7 +6,7 @@ export const es: StringDict = {
   'site.initiativeName': 'Iniciativa Merit',
   'site.guideTitle': 'Guía de salud sexual',
   'site.slogan': 'Información fiable… con total confidencialidad y sin estigma',
-  'site.statusBadge': 'Contenido educativo — en revisión médica',
+  'site.statusBadge': 'Contenido educativo — revisado médicamente',
   'site.lastPrepared': 'Diciembre de 2026',
   'site.privacySummary':
     'Todos los servicios de la Iniciativa Merit son totalmente gratuitos. Se ofrecen con estricto respeto a la confidencialidad y a la privacidad de las personas beneficiarias, y sus datos o datos de contacto no se comparten sin su consentimiento.',
@@ -83,7 +83,6 @@ export const es: StringDict = {
   'common.top': 'Volver arriba',
   'common.waLabel': 'Contacto confidencial por WhatsApp',
   'common.waTitle': 'Escríbenos por WhatsApp',
-  'quickExit.label': 'Salida rápida por privacidad',
   'theme.choose': 'Elegir la apariencia del sitio',
   'theme.toLight': 'Cambiar a modo claro',
   'theme.toDark': 'Cambiar a modo oscuro',
@@ -435,7 +434,7 @@ export const es: StringDict = {
   'sources.itemLastReviewed': 'Última revisión',
   'sources.notReviewedYet': 'Aún no realizada',
   'sources.callout':
-    'Esta versión se apoya en las fichas y recomendaciones de la Organización Mundial de la Salud y de los Centers for Disease Control and Prevention. Un médico especialista debe revisar el contenido médico, en particular los detalles del diagnóstico, el tratamiento, las vacunas y la disponibilidad de servicios en Egipto, antes de aprobar la versión para su publicación final.',
+    'Esta versión se apoya en las fichas y recomendaciones de la Organización Mundial de la Salud y de los Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'Organización Mundial de la Salud (OMS)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

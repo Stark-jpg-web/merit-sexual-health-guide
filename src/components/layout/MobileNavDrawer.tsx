@@ -16,7 +16,6 @@ import { SITE_CONFIG } from '../../config/siteConfig';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ThemeToggle } from '../ui/ThemeToggle';
-import { QuickExitButton } from '../ui/QuickExitButton';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { FontSizeControl } from '../ui/FontSizeControl';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -70,10 +69,6 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
           >
             <X className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           </button>
-        </div>
-
-        <div className="p-3 border-b border-border bg-band">
-          <QuickExitButton withLabel tone="danger" />
         </div>
 
         <nav

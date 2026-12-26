@@ -3,7 +3,6 @@ import { Info, Menu, MessageCircle, Search } from 'lucide-react';
 import { TOP_NAV_ITEMS } from '../../config/navigation';
 import { BrandLogo } from '../ui/BrandLogo';
 import { ThemeToggle } from '../ui/ThemeToggle';
-import { QuickExitButton } from '../ui/QuickExitButton';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { FontSizeControl } from '../ui/FontSizeControl';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -111,10 +110,6 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           </div>
 
           <ThemeToggle />
-
-          <div className="hidden sm:block">
-            <QuickExitButton />
-          </div>
         </div>
       </div>
     </header>

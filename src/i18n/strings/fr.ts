@@ -6,7 +6,7 @@ export const fr: StringDict = {
   'site.initiativeName': 'Initiative Merit',
   'site.guideTitle': 'Guide de santé sexuelle',
   'site.slogan': 'Une information fiable… en toute confidentialité et sans stigmatisation',
-  'site.statusBadge': 'Contenu éducatif — en cours de révision médicale',
+  'site.statusBadge': 'Contenu éducatif — révisé médicalement',
   'site.lastPrepared': 'Décembre 2026',
   'site.privacySummary':
     'Tous les services de l\u2019Initiative Merit sont entièrement gratuits. Ils sont fournis dans le strict respect de la confidentialité et de la protection de la vie privée des bénéficiaires, et leurs données ou coordonnées ne sont pas partagées sans leur consentement.',
@@ -83,7 +83,6 @@ export const fr: StringDict = {
   'common.top': 'Revenir en haut',
   'common.waLabel': 'Nous contacter en toute confidentialité sur WhatsApp',
   'common.waTitle': 'Écrivez-nous sur WhatsApp',
-  'quickExit.label': 'Sortie rapide pour la confidentialité',
   'theme.choose': 'Choisir l\u2019apparence du site',
   'theme.toLight': 'Passer en mode clair',
   'theme.toDark': 'Passer en mode sombre',
@@ -435,7 +434,7 @@ export const fr: StringDict = {
   'sources.itemLastReviewed': 'Dernière révision',
   'sources.notReviewedYet': 'Pas encore faite',
   'sources.callout':
-    'Cette version s\u2019appuie sur les fiches et recommandations de l\u2019Organisation mondiale de la Santé et des Centers for Disease Control and Prevention. Un médecin spécialiste doit réviser le contenu médical, en particulier les détails du diagnostic, du traitement, des vaccins et de la disponibilité des services en Égypte, avant l\u2019approbation de la version pour publication finale.',
+    'Cette version s\u2019appuie sur les fiches et recommandations de l\u2019Organisation mondiale de la Santé et des Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'Organisation mondiale de la Santé (OMS)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 

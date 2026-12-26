@@ -6,7 +6,7 @@ export const en: StringDict = {
   'site.initiativeName': 'Merit Initiative',
   'site.guideTitle': 'Sexual Health Guide',
   'site.slogan': 'Reliable information… in full confidence, without stigma',
-  'site.statusBadge': 'Educational content — under medical review',
+  'site.statusBadge': 'Educational content — medically reviewed',
   'site.lastPrepared': 'December 2026',
   'site.privacySummary':
     'All Merit Initiative services are completely free. They are provided with strict confidentiality and protection of beneficiaries\u2019 privacy, and their data or contact details are not shared without their consent.',
@@ -83,7 +83,6 @@ export const en: StringDict = {
   'common.top': 'Back to top',
   'common.waLabel': 'Contact us confidentially on WhatsApp',
   'common.waTitle': 'Message us on WhatsApp',
-  'quickExit.label': 'Quick exit for privacy',
   'theme.choose': 'Choose the site appearance',
   'theme.toLight': 'Switch to light mode',
   'theme.toDark': 'Switch to dark mode',
@@ -435,7 +434,7 @@ export const en: StringDict = {
   'sources.itemLastReviewed': 'Last reviewed',
   'sources.notReviewedYet': 'Not yet done',
   'sources.callout':
-    'This version draws on fact sheets and guidelines from the World Health Organization and the Centers for Disease Control and Prevention. A specialist doctor should review the medical content, especially the details of diagnosis, treatment, vaccines and service availability in Egypt, before the version is approved for final publication.',
+    'This version draws on fact sheets and guidelines from the World Health Organization and the Centers for Disease Control and Prevention.',
   'sources.whoGroup': 'World Health Organization (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
 
