@@ -1,5 +1,6 @@
 import { SourceItem } from './types';
 
+// Optional `lastReviewed` (ISO YYYY-MM-DD) is left unset until verified by a reviewer.
 export const SOURCES: SourceItem[] = [
   // WHO (4)
   {

@@ -340,6 +340,7 @@ export const tr: StringDict = {
   'urgent.form.since': 'önce:',
   'urgent.bookSoon': 'Kısa sürede randevu alın',
   'urgent.waNow': 'Şimdi WhatsApp',
+  'urgent.print': 'Yazdır / PDF olarak kaydet',
   'opt.خلال 24 ساعة': '24 saat içinde',
   'opt.24–48 ساعة': '24–48 saat',
   'opt.48–72 ساعة': '48–72 saat',
@@ -429,6 +430,7 @@ export const tr: StringDict = {
   'sources.kicker': 'Bilimsel kaynaklar',
   'sources.countSuffix': 'kaynak',
   'sources.lastReview': 'Son tıbbi inceleme:',
+  'sources.itemLastReviewed': 'Son inceleme',
   'sources.notReviewedYet': 'Henüz yapılmadı',
   'sources.callout':
     'Bu sürüm Dünya Sağlık Örgütü ile Centers for Disease Control and Prevention bilgi notlarına ve önerilerine dayanır. Sürümün son yayın için onaylanmasından önce bir uzman hekimin tıbbi içeriği, özellikle tanı, tedavi, aşılar ve Mısır’daki hizmetlerin mevcudiyeti ayrıntılarını incelemesi gerekir.',

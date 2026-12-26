@@ -87,10 +87,16 @@ function buildTranslated(data: ContentData): ContentBundle {
  */
 function withArabicFallback(bundle: ContentBundle): ContentBundle {
   const bySlug = new Map(bundle.guideSections.map((section) => [section.slug, section]));
-  const guideSections = GUIDE_SECTIONS.map((ar) => bySlug.get(ar.slug) ?? ar);
+  const guideSections = GUIDE_SECTIONS.map((ar) => {
+    const translated = bySlug.get(ar.slug);
+    return translated ? { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed } : ar;
+  });
   const quickSummaries = { ...QUICK_SUMMARIES, ...bundle.quickSummaries };
   const sourceById = new Map(bundle.sources.map((source) => [source.id, source]));
-  const sources = SOURCES.map((ar) => sourceById.get(ar.id) ?? ar);
+  const sources = SOURCES.map((ar) => {
+    const translated = sourceById.get(ar.id);
+    return translated ? { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed } : ar;
+  });
   return {
     ...bundle,
     guideSections,
@@ -214,6 +220,7 @@ export function loadContent(lang: LangCode): Promise<ContentBundle> {
     contentPromises[lang] = translatedLoader().then(buildTranslated).then(withArabicFallback);
     return contentPromises[lang]!;
   }
+
 
   // Languages without a reviewed content bundle remain disabled in the switcher.
   return Promise.resolve(CONTENT_AR);
