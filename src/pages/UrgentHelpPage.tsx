@@ -16,11 +16,12 @@ const URGENT_ITEMS = [
 ];
 
 const QUICK_SIGNS = [
-  'تعرض محتمل لـ HIV خلال آخر 72 ساعة: تقييم PEP عاجل.',
-  'اعتداء جنسي حديث.',
-  'ألم شديد مفاجئ في الخصية أو أسفل البطن، أو حمى مع ألم بالحوض.',
-  'تغير مفاجئ في الرؤية أو السمع، أو صداع شديد مع أعراض عصبية.',
-  'قرحة أو إفرازات أو حرقان شديد جديد: تقييم سريع.',
+  'ألم في الصدر.',
+  'صعوبة في التنفس.',
+  'ألم شديد في البطن.',
+  'حمّى عالية.',
+  'نزيف.',
+  'تورم وألم في الخصية.',
 ];
 
 const SOON_ITEMS = [
@@ -123,31 +124,44 @@ export default function UrgentHelpPage() {
         <p className="m-0 text-[14.5px] leading-[1.7] text-urgent-text">
           {t(
             'urgent.quick.intro',
-            'لو أي علامة من اللي تحت موجودة، متستناش: كل ساعة تفرق. ابعتلنا على واتساب وهنوجهك للخطوة الصح، أو اذهب لأقرب طوارئ.',
+            'العلامات دي مش بتستنى. لو عندك أي واحدة منها، الطوارئ الأول — مش واتساب.',
           )}
         </p>
 
-        <ul className="list-disc ps-6 m-0 space-y-1.5 text-[14.5px] leading-relaxed text-text">
+        <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] font-bold leading-relaxed text-urgent-text">
           {QUICK_SIGNS.map((item, index) => (
             <li key={item}>{t(`urgent.quick.sign.${index}`, item)}</li>
           ))}
         </ul>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-          <a
-            href={buildWhatsappUrl(
-              t('urgent.quick.waMessage', 'مرحباً، محتاج استشارة طبية سريعة بخصوص حالة عاجلة.'),
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-[15px] font-bold transition hover:opacity-95"
-          >
-            <WhatsAppIcon className="w-5 h-5" />
-            <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
-          </a>
-          <span className="text-[12.5px] text-text-subtle">
-            {t('urgent.quick.note', 'الرسالة توصل على واتساب مبادرة ميريت مباشرة.')}
-          </span>
+        <a
+          href="tel:123"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-urgent-bg text-white text-[14.5px] font-bold transition hover:opacity-95"
+        >
+          <TriangleAlert className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          <span>{t('urgent.quick.emergencyCta', 'روح الطوارئ أو اتصل ١٢٣ دلوقتي')}</span>
+        </a>
+
+        <div className="border-t border-urgent-border/40 pt-4 space-y-2.5">
+          <p className="m-0 text-[14px] font-bold text-text">
+            {t('urgent.quick.questions', 'للأسئلة: التوقيت، PEP، الخصوصية، التحليل')}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href={buildWhatsappUrl(
+                t('urgent.quick.waMessage', 'مرحباً، محتاج استشارة طبية سريعة بخصوص حالة عاجلة.'),
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-[15px] font-bold transition hover:opacity-95"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
+            </a>
+            <span className="text-[12.5px] text-text-subtle">
+              {t('urgent.quick.note', 'الرسالة توصل على واتساب مبادرة ميريت مباشرة.')}
+            </span>
+          </div>
         </div>
       </section>
 
