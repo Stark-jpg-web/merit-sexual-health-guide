@@ -253,6 +253,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         bullets: [
           'IgM anti-HAV: its presence in the blood means a recent or current infection.',
           'Total anti-HAV: its presence with no IgM anti-HAV means immunity from a past infection or from vaccination, not a current infection.',
+          'The vaccine is recommended for those at higher risk: men who have sex with men, people who use drugs, people with chronic liver disease or HIV, travellers to areas where the virus spreads, and household contacts of an infected person. Two doses over 6 months.',
         ],
         note: {
           tone: 'note',
@@ -322,6 +323,12 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'It is diagnosed with an appropriate blood test, and the doctor may request markers such as HBsAg, anti-HBc and anti-HBs to determine the state of the infection and of immunity.',
           'Having no symptoms does not prevent transmission of the virus, which is why testing and vaccination matter.',
         ],
+        bullets: [
+          'Vaccination is available for adults: 3 doses over 6 months (0, 1 and 6) with most vaccines, and some vaccines need only two doses; follow your doctor\'s schedule.',
+          'A pregnant woman needs an HBsAg test, and a baby born to a mother carrying the virus receives the vaccine with immunoglobulin in the first hours after birth.',
+          'An unvaccinated partner exposed sexually to someone with the infection needs prompt vaccination, and sometimes immunoglobulin, as the doctor assesses.',
+          'Incubation averages 90 days (60 to 150), so a very early test may not show the infection; the doctor sets when to retest.',
+        ],
       },
       {
         title: 'Treatment',
@@ -383,6 +390,10 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         paragraphs: [
           'Testing usually starts with anti-HCV antibodies, and if positive an HCV RNA test is used to show whether there is an active infection.',
           'Modern oral treatments cure more than 95% of cases in many settings. There is no approved vaccine for hepatitis C yet; prevention means avoiding shared injecting equipment and blood-contaminated instruments.',
+        ],
+        bullets: [
+          'Window period: HCV RNA shows up about 1 to 2 weeks after exposure, while anti-HCV antibodies can take 8 to 11 weeks; an early negative does not rule out infection.',
+          'In Egypt the "100 Million Seha" campaign expanded free hepatitis C testing and treatment, and the World Health Organization validated Egypt as the first country to reach the "gold tier" on the path to eliminating the virus (2023).',
         ],
       },
     ],
@@ -483,6 +494,10 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'Diagnosis usually relies on blood tests such as RPR or VDRL together with a suitable confirmatory test, and the doctor determines the stage and the treatment. Penicillin is the main treatment, and the plan differs by stage, pregnancy and health status. The infection is curable, but damage that occurred before treatment may not fully reverse.',
           'Treatment and follow-up are best done with a specialist doctor, because penicillin allergy is possible; in that case the doctor prescribes a suitable alternative.',
         ],
+        bullets: [
+          'In pregnancy, penicillin is the only treatment with proven efficacy, and if there is a penicillin allergy, desensitisation is done in hospital and then penicillin is given; it is not replaced with another drug in pregnancy.',
+          'In primary syphilis the blood test can be negative in the first days of the sore; if the sore is suspicious and the test negative, the doctor repeats the test or relies on the clinical exam.',
+        ],
       },
     ],
     callout: {
@@ -527,6 +542,10 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Treatment and prevention',
         paragraphs: [
           'No medicine removes the virus directly. Warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection. There is no single approved test that detects all HPV types in everyone; cervical screening is used according to age and local guidelines.',
+        ],
+        bullets: [
+          'Regular cervical screening is recommended from age 21 to 65: a smear every 3 years, or an HPV test every 5 years, according to local guidance.',
+          'Vaccination is recommended for girls and boys at 11-12, can start from age 9, and is available up to 26 for those who did not have it younger; above 26 the decision is made with the doctor.',
         ],
       },
     ],
@@ -611,6 +630,11 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'A nucleic acid amplification test (NAAT) is usually used. The sample should be taken from the site of exposure (genitals, rectum or throat), because a urine test alone is not always enough if there was oral or anal exposure.',
           'Chlamydia is treatable with antibiotics chosen by the doctor. Partners should be assessed and treated when needed, and sex should be avoided until treatment is completed as the doctor instructs.',
         ],
+        bullets: [
+          'Retest about 3 months after treatment, even if the partner was treated.',
+          'Partners from the last 60 days need testing and preventive treatment, and should avoid sex until their treatment is complete.',
+          'At diagnosis, HIV, gonorrhoea and syphilis are tested too.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Chlamydia test', value: 'Chlamydia NAAT' }],
@@ -650,6 +674,11 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Diagnosis and treatment',
         paragraphs: [
           'It is usually diagnosed with a NAAT from the site of exposure (genitals, throat or rectum); a urine test alone is not always enough. The doctor determines treatment according to the latest guidelines and resistance patterns, and testing for chlamydia may also be needed.',
+        ],
+        bullets: [
+          'Retest about 3 months after treatment, even if the partner was treated.',
+          'Partners from the last 60 days need testing and preventive treatment, and should avoid sex until their treatment is complete.',
+          'At diagnosis, HIV, chlamydia and syphilis are tested too.',
         ],
       },
     ],
@@ -762,6 +791,11 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Testing',
         paragraphs: [
           'Trichomoniasis is diagnosed with a laboratory test on a sample or swab (such as NAAT), and testing for other sexually transmitted infections at the same time may also be done.',
+        ],
+        bullets: [
+          'In women, the test is repeated about 3 months after treatment.',
+          'In women the multi-dose regimen (metronidazole 500 mg twice daily for 7 days) is better than a single dose.',
+          'Trichomoniasis raises the risk of HIV infection about 1.5-fold.',
         ],
       },
       {
