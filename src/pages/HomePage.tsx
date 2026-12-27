@@ -424,7 +424,7 @@ export default function HomePage({
             <div className="flex flex-wrap gap-2 pt-1">
               {SITE_CONFIG.freeServices.map((srv, i) => (
                 <span
-                  key={srv}
+                  key={`${i}-${srv}`}
                   className="px-3.5 py-1 rounded-full bg-surface border border-border text-[13px] font-bold text-primary"
                 >
                   {t(`site.free.${i}`, srv)}
