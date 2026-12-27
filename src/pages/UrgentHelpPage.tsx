@@ -15,6 +15,15 @@ const URGENT_ITEMS = [
   'اعتداء جنسي حديث: رعاية عاجلة تشمل PEP والوقاية من التهاب الكبد B ومنع الحمل الطارئ.',
 ];
 
+const QUICK_SIGNS = [
+  'ألم في الصدر.',
+  'صعوبة في التنفس.',
+  'ألم شديد في البطن.',
+  'حمّى عالية.',
+  'نزيف.',
+  'تورم وألم في الخصية.',
+];
+
 const SOON_ITEMS = [
   'إفرازات غير معتادة.',
   'حرقان مستمر عند التبول.',
@@ -94,6 +103,42 @@ export default function UrgentHelpPage() {
           <span>{t('urgent.print', 'طباعة / حفظ كـ PDF')}</span>
         </button>
       </div>
+
+      <section
+        id="quick-consult"
+        aria-labelledby="quick-consult-heading"
+        className="merit-card border-s-4 border-urgent-border bg-urgent-soft p-5 sm:p-6 space-y-4 scroll-anchor"
+      >
+        <div className="flex items-start gap-2.5">
+          <TriangleAlert className="w-6 h-6 shrink-0 mt-0.5 text-urgent-text" strokeWidth={2} aria-hidden="true" />
+          <div className="min-w-0">
+            <h2 id="quick-consult-heading" className="text-xl font-bold m-0 text-urgent-text">
+              {t('urgent.quick.title', 'متى أطلب المساعدة الطبية')}
+            </h2>
+            <p className="m-0 mt-0.5 text-[13px] font-bold text-urgent-text/80">
+              {t('urgent.quick.kicker', 'استشارة طبية سريعة')}
+            </p>
+          </div>
+        </div>
+
+        <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] font-bold leading-relaxed text-urgent-text">
+          {QUICK_SIGNS.map((item, index) => (
+            <li key={item}>{t(`urgent.quick.sign.${index}`, item)}</li>
+          ))}
+        </ul>
+
+        <a
+          href={buildWhatsappUrl(
+            t('urgent.quick.waMessage', 'مرحباً، محتاج استشارة طبية سريعة بخصوص حالة عاجلة.'),
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-[15px] font-bold transition hover:opacity-95"
+        >
+          <WhatsAppIcon className="w-5 h-5" />
+          <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
+        </a>
+      </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <section
