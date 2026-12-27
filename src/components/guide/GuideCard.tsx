@@ -137,7 +137,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <span
-            className="w-11 h-11 rounded-2xl bg-surface-muted flex items-center justify-center shrink-0 mt-0.5"
+            className="w-10 h-10 rounded-md border border-border bg-surface-muted flex items-center justify-center shrink-0 mt-0.5"
             style={{ color: cat.colorVar }}
           >
             <GuideIcon name={section.icon} className="w-6 h-6" strokeWidth={2} />
@@ -169,7 +169,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 {section.englishTag && (
                   <span
                     dir="ltr"
-                    className="text-xs sm:text-sm font-bold font-latin px-3 py-0.5 rounded-full bg-accent-soft text-primary"
+                    className="text-xs sm:text-sm font-bold font-latin px-3 py-0.5 rounded bg-accent-soft text-primary"
                   >
                     {section.englishTag}
                   </span>
@@ -181,7 +181,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 {section.englishTag && (
                   <span
                     dir="ltr"
-                    className="text-xs font-bold font-latin px-2.5 py-0.5 rounded-full bg-accent-soft text-primary"
+                    className="text-xs font-bold font-latin px-2.5 py-0.5 rounded bg-accent-soft text-primary"
                   >
                     {section.englishTag}
                   </span>
@@ -190,7 +190,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
             )}
 
             {freeBadge && (
-              <span className="inline-flex mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent-soft text-primary">
+              <span className="inline-flex mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded bg-accent-soft text-primary">
                 {t(freeBadge.key, freeBadge.fallback)}
               </span>
             )}
@@ -240,7 +240,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
 
       {/* Quick summary: الأعراض / الفحص / العلاج / اللقاح */}
       {QUICK_SUMMARIES[section.slug] && (
-        <div className="rounded-2xl bg-surface-muted border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
+        <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
           {(
             [
               [t('quick.symptoms', 'الأعراض'), QUICK_SUMMARIES[section.slug].symptoms],

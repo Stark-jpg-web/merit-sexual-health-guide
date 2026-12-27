@@ -98,7 +98,7 @@ export default function UrgentHelpPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <section
           aria-labelledby="urgent-now-heading"
-          className="merit-card bg-urgent-soft border-urgent-border border-s-4 p-5 sm:p-6 space-y-5 shadow-soft"
+          className="merit-card bg-urgent-soft border-urgent-border border-s-4 p-5 sm:p-6 space-y-5"
         >
           <div className="flex items-center gap-2.5 text-urgent-text">
             <TriangleAlert className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -174,7 +174,7 @@ export default function UrgentHelpPage() {
 
         <section
           aria-labelledby="urgent-form-heading"
-          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-5 shadow-soft"
+          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-5"
         >
           <div className="space-y-1.5">
             <h2 id="urgent-form-heading" className="text-xl font-bold m-0 text-text">
