@@ -480,4 +480,7 @@ export const hi: StringDict = {
   "home.qa.prevention.sub": "भरोसे के साथ खुद को बचाएँ",
   "home.qa.uu.title": "U=U",
   "home.qa.uu.sub": "अपता नहीं = संक्रामक नहीं",
+  "home.uu.title": "U=U क्या है?",
+  "home.uu.body": "U=U का मतलब है Undetectable = Untransmittable (अपता नहीं = संक्रामक नहीं)। एचआईवी के साथ जी रहा व्यक्ति जो इलाज जारी रखता है और वायरल लोड अपता बनाए रखता है, वह अपने यौन साथियों को एचआईवी नहीं पहुँचाता। वायरल लोड रक्त जाँच से मापा जाता है और डॉक्टर तय करते हैं कि अपता स्तर कब पहुँचा है।",
+  "home.uu.source": "स्रोत: CDC — Undetectable = Untransmittable",
 };

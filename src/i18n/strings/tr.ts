@@ -561,4 +561,7 @@ export const tr: StringDict = {
   'home.qa.prevention.sub': 'Kendinizi güvenle koruyun',
   'home.qa.uu.title': 'U=U',
   'home.qa.uu.sub': 'Saptanamaz = bulaştırmaz',
+  'home.uu.title': 'U=U nedir?',
+  'home.uu.body': 'U=U, Undetectable = Untransmittable (saptanamaz = bulaştırmaz) demektir. HIV ile yaşayan ve tedavisini sürdürüp saptanamayan viral yükü koruyan bir kişi, HIV\'i cinsel partnerlerine bulaştırmaz. Viral yük kan testiyle ölçülür ve saptanamayan düzeye ne zaman ulaşıldığına hekim karar verir.',
+  'home.uu.source': 'Kaynak: CDC — Undetectable = Untransmittable',
 };
