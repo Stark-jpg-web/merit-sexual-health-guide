@@ -10,7 +10,7 @@ export function PepUrgentBar() {
       aria-label={t('pep.regionLabel', 'تنبيه عاجل بشأن التعرض الصحي وطلب المساعدة')}
       className="print:hidden bg-urgent-bg text-white px-4 py-2.5"
     >
-      <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-2.5 text-[13.5px]">
+      <div className="max-w-[1120px] mx-auto flex flex-wrap items-center justify-between gap-2.5 text-[13.5px]">
         <p className="m-0 flex-1 min-w-[200px] leading-relaxed">
           <strong className="font-bold">
             {t('pep.titleBefore', 'تعرض محتمل لـ')} <bdi dir="ltr">HIV</bdi>{' '}

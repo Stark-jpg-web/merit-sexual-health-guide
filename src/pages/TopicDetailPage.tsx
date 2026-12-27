@@ -61,7 +61,7 @@ export default function TopicDetailPage() {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 py-6 sm:py-8">
+    <div className="max-w-[1120px] mx-auto px-4 py-6 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <Breadcrumb
           items={[

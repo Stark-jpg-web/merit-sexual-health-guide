@@ -38,11 +38,8 @@ const ICON_GRID_ITEMS: { to: string; label: string; icon: typeof BookOpen; urgen
 
 const QUICK_CHIPS: { key: string; ar: string }[] = [
   { key: 'home.chip.burning', ar: 'حرقان البول' },
-  { key: 'home.chip.discharge', ar: 'إفرازات' },
   { key: 'home.chip.hiv', ar: 'HIV' },
-  { key: 'home.chip.hpv', ar: 'HPV' },
-  { key: 'home.chip.syphilis', ar: 'الزهري' },
-  { key: 'home.chip.mpox', ar: 'Mpox' },
+  { key: 'home.chip.syphilis', ar: 'الزّهري' },
 ];
 
 const INTENT_CARDS = [
@@ -112,43 +109,30 @@ export default function HomePage({
 
   return (
     <div className="space-y-8 sm:space-y-10 pb-12">
-      {/* Friendly Calm Hero */}
-      <section className="max-w-[1200px] mx-auto px-4 pt-6 sm:pt-8">
-        <div className="hero-gradient rounded-3xl px-6 sm:px-10 py-9 sm:py-12 text-white shadow-soft">
-          <div className="text-center mb-6">
-            <p className="font-brand font-extrabold text-[34px] sm:text-[46px] leading-tight m-0">
-              {t('site.brandName', SITE_CONFIG.brandName)}
-            </p>
-            <p className="m-0 mt-1.5 text-[13px] font-bold text-[#CDEAEA]">
-              {t('home.badge', 'محتوى تثقيفي مجاني وسري')}
-            </p>
-            <div className="mx-auto mt-4 h-px w-20 bg-white/25" aria-hidden="true" />
-          </div>
+      {/* Calm editorial hero: flat surface, one search, three ways in */}
+      <section className="max-w-[1120px] mx-auto px-4 pt-6 sm:pt-8">
+        <div className="hero-surface rounded-none sm:rounded-xl px-5 sm:px-8 py-7 lg:py-10">
+          <p className="m-0 mb-3 text-sm font-medium text-[var(--hero-muted)]">
+            {t('home.trustLine', 'محتوى طبي مراجَع · سري 100%')}
+          </p>
 
-          <h1 className="font-brand font-extrabold text-3xl sm:text-[42px] leading-[1.55] m-0 mb-2">
+          <h1 className="font-brand font-extrabold text-[28px] sm:text-[36px] leading-[1.30] sm:leading-[1.20] m-0 mb-2 text-[var(--hero-text)]">
             {t('site.guideTitle', SITE_CONFIG.guideTitle)}
           </h1>
 
-          <p className="text-lg sm:text-xl font-bold m-0 mb-4 text-[#D5F3EF]">
+          <p className="text-[17px] sm:text-[18px] leading-[1.65] m-0 mb-5 max-w-[60ch] text-[var(--hero-muted)]">
             «{t('site.slogan', SITE_CONFIG.slogan)}»
-          </p>
-
-          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-5 max-w-2xl text-[#E4F4F3]">
-            {t(
-              'home.heroLead',
-              'ابدأ بسؤال واحد: هل تعرّضت خلال 72 ساعة، أم تبحث عن فحص أو وقاية، أم تريد الدليل كاملاً؟',
-            )}
           </p>
 
           <form
             onSubmit={handleHeroSearch}
             role="search"
-            className="flex flex-col sm:flex-row max-w-xl rounded-2xl overflow-hidden shadow-lg bg-white"
+            className="flex items-stretch max-w-xl rounded-lg overflow-hidden border border-[var(--text-subtle)] bg-[var(--surface)]"
           >
-            <div className="flex items-center flex-1 min-w-0 px-3.5">
+            <div className="flex items-center flex-1 min-w-0 px-3">
               <Search
-                className="w-5 h-5 text-[#4C6B73] shrink-0"
-                strokeWidth={2}
+                className="w-5 h-5 shrink-0 text-[var(--text-muted)]"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
               <input
@@ -157,58 +141,39 @@ export default function HomePage({
                 onChange={(e) => setHeroQuery(e.target.value)}
                 placeholder={t('home.searchPlaceholder', 'ابحث عن عدوى أو عرض...')}
                 aria-label={t('home.searchAria', 'ابحث في دليل الصحة الجنسية')}
-                className="flex-1 min-w-0 px-3 py-3.5 text-[13px] sm:text-[15px] outline-none bg-transparent text-[#15333C] placeholder:text-[#6B868D]"
+                className="flex-1 min-w-0 px-2.5 py-3 text-base outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
             </div>
             <button
               type="submit"
-              className="px-6 py-3.5 text-[15px] font-bold shrink-0 bg-[#147A7E] hover:bg-[#0E6063] text-white transition"
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-4 shrink-0 bg-[var(--primary-hover)] hover:bg-[var(--primary)] text-[var(--on-primary)] text-sm font-bold transition"
             >
+              <Search className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
               {t('home.searchNow', 'بحث الآن')}
             </button>
           </form>
 
-          <div className="text-[13px] mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[#CDEAEA]">
-            <span>{t('home.try', 'جرّب:')}</span>
-            {QUICK_CHIPS.map((chip, idx) => (
-              <span key={chip.key} className="inline-flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenSearch(t(chip.key, chip.ar))}
-                  className="underline underline-offset-4 font-bold hover:text-white transition"
-                >
-                  {t(chip.key, chip.ar)}
-                </button>
-                {idx < QUICK_CHIPS.length - 1 && <span aria-hidden="true">·</span>}
-              </span>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {QUICK_CHIPS.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => onOpenSearch(t(chip.key, chip.ar))}
+                className="inline-flex items-center min-h-9 rounded-lg bg-[var(--chip-bg)] px-3 text-[13px] font-medium text-[var(--chip-text)] transition hover:opacity-90"
+              >
+                {t(chip.key, chip.ar)}
+              </button>
             ))}
-          </div>
-
-          <div className="text-[12.5px] mt-5 opacity-90 flex flex-wrap gap-x-3 gap-y-1">
-            <span>{t('site.statusBadge', SITE_CONFIG.statusBadge)}</span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
-            </span>
-            {SITE_CONFIG.lastMedicalReview && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')}{' '}
-                  {SITE_CONFIG.lastMedicalReview}
-                </span>
-              </>
-            )}
           </div>
         </div>
       </section>
 
       {/* Three decisions: what brought the visitor here */}
-      <section className="max-w-[1200px] mx-auto px-4">
+      <section className="max-w-[1120px] mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <Link
             to="/urgent"
-            className="merit-card bg-urgent-soft border-urgent-border p-5 flex flex-col gap-2.5 transition hover:-translate-y-0.5"
+            className="merit-card bg-urgent-soft border-urgent-border p-5 flex flex-col gap-2.5 transition"
           >
             <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-urgent-text">
               <Clock3 className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
@@ -270,7 +235,7 @@ export default function HomePage({
       </section>
 
       {/* Everything else, folded away so the first screen stays calm */}
-      <section className="max-w-[1200px] mx-auto px-4">
+      <section className="max-w-[1120px] mx-auto px-4">
         <details className="merit-card overflow-hidden group">
           <summary className="cursor-pointer list-none px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
             <span className="text-[15px] font-bold text-text">
@@ -367,7 +332,7 @@ export default function HomePage({
       </section>
 
       {/* Browse by Category */}
-      <section className="max-w-[1200px] mx-auto px-4">
+      <section className="max-w-[1120px] mx-auto px-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h2 className="text-xl font-bold m-0 text-text">
             {t('home.browseByCategory', 'تصفّح الدليل حسب التصنيف')}
@@ -411,7 +376,7 @@ export default function HomePage({
       </section>
 
       {/* Free Services Strip */}
-      <section className="max-w-[1200px] mx-auto px-4">
+      <section className="max-w-[1120px] mx-auto px-4">
         <div className="merit-card bg-band p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="space-y-3 max-w-xl">
             <h2 className="text-xl sm:text-2xl font-bold m-0 text-text">
@@ -469,7 +434,7 @@ export default function HomePage({
       </section>
 
       {/* Gentle Disclaimer & Founder Note */}
-      <section className="max-w-[1200px] mx-auto px-4 space-y-4">
+      <section className="max-w-[1120px] mx-auto px-4 space-y-4">
         <Callout tone="note" title={t('home.disclaimerTitle', 'تنبيه طبي لطيف')}>
           {t('site.disclaimer', SITE_CONFIG.disclaimer)}
         </Callout>

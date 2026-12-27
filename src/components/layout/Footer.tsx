@@ -12,7 +12,7 @@ export function Footer() {
 
   return (
     <footer className="print:hidden bg-footer-bg text-footer-text pt-12 pb-28 px-4">
-      <div className="max-w-[1200px] mx-auto">
+      <div className="max-w-[1120px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15 text-[14px]">
           <div className="space-y-3">
             <strong className="font-brand font-bold text-white text-2xl block">
@@ -108,6 +108,11 @@ export function Footer() {
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
             </p>
+            {SITE_CONFIG.lastMedicalReview && (
+              <p className="m-0 text-[12.5px] opacity-75">
+                {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')} {SITE_CONFIG.lastMedicalReview}
+              </p>
+            )}
             {(offlineReady || !isOnline) && (
               <p
                 className="m-0 inline-flex items-center gap-1.5 text-[12px] text-white/90 bg-white/10 px-2.5 py-1 rounded-full w-fit"
