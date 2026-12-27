@@ -137,7 +137,7 @@ export default function UrgentHelpPage() {
 
         <section
           aria-labelledby="assault-heading"
-          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-4 shadow-soft"
+          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-4"
         >
           <div className="flex items-center gap-2.5 text-primary">
             <AlertCircle className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -277,7 +277,7 @@ export default function UrgentHelpPage() {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold shadow-soft transition hover:opacity-95"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold transition hover:opacity-95"
             >
               <Send className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
               <span>{t('urgent.form.submit', 'إرسال الإجابات عبر واتساب')}</span>
@@ -313,7 +313,7 @@ export default function UrgentHelpPage() {
             href={SITE_CONFIG.xUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F1419] border border-[#0F1419] text-white text-sm font-bold transition hover:bg-black shadow-soft"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F1419] border border-[#0F1419] text-white text-sm font-bold transition hover:bg-black"
           >
             <XLogoIcon className="w-4 h-4" />
             <span>
