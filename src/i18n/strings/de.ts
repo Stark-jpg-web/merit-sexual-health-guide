@@ -546,4 +546,11 @@ export const de: StringDict = {
   'urgent.assault.6': 'Bitten Sie um psychologische Unterstützung oder eine Überweisung; Sie müssen in diesem Moment keine rechtliche Entscheidung treffen.',
   'urgent.assaultCalloutTitle': 'Ihr Recht auf Versorgung',
   'urgent.assaultCalloutBody': 'Sie haben Anspruch auf medizinische Versorgung und psychologische Unterstützung, ohne die Polizei einzuschalten. Eine Anzeige ist Ihre Entscheidung, und Sie können sich vor jedem Schritt beraten lassen.',
+  'home.quickAccess.title': 'Schnellzugriff',
+  'home.qa.testing.title': 'Kostenloser HIV-Test',
+  'home.qa.testing.sub': 'Finden Sie eine Teststelle in Ihrer Nähe',
+  'home.qa.prevention.title': 'PrEP & PEP',
+  'home.qa.prevention.sub': 'Schützen Sie sich mit Sicherheit',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Nicht nachweisbar = nicht übertragbar',
 };

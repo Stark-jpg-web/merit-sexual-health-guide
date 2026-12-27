@@ -463,4 +463,11 @@ export const zh: StringDict = {
   "urgent.assault.6": "可以要求心理支持或转介，你不必在当下做出任何法律决定。",
   "urgent.assaultCalloutTitle": "你获得照护的权利",
   "urgent.assaultCalloutBody": "你有权在不报警的情况下获得医疗照护和心理支持。是否报警由你决定，任何一步之前都可以先咨询。",
+  "home.quickAccess.title": "快速入口",
+  "home.qa.testing.title": "免费 HIV 检测",
+  "home.qa.testing.sub": "查找附近的检测点",
+  "home.qa.prevention.title": "PrEP 与 PEP",
+  "home.qa.prevention.sub": "安心地保护自己",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "检测不到 = 不传染",
 };

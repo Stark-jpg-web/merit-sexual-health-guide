@@ -544,4 +544,11 @@ export const tr: StringDict = {
   'urgent.assault.6': 'Psikolojik destek veya yönlendirme isteyin; o anda herhangi bir hukuki karar vermek zorunda değilsiniz.',
   'urgent.assaultCalloutTitle': 'Bakım hakkınız',
   'urgent.assaultCalloutBody': 'Polise bildirimde bulunmadan tıbbi bakım ve psikolojik destek alma hakkınız vardır. Bildirim sizin kararınızdır ve her adımdan önce danışabilirsiniz.',
+  'home.quickAccess.title': 'Hızlı erişim',
+  'home.qa.testing.title': 'Ücretsiz HIV testi',
+  'home.qa.testing.sub': 'Yakınınızdaki bir merkezi bulun',
+  'home.qa.prevention.title': 'PrEP ve PEP',
+  'home.qa.prevention.sub': 'Kendinizi güvenle koruyun',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Saptanamaz = bulaştırmaz',
 };

@@ -463,4 +463,11 @@ export const hi: StringDict = {
   "urgent.assault.6": "मनोवैज्ञानिक सहायता या रेफ़रल मांगें, और उस पल में कोई कानूनी निर्णय लेना ज़रूरी नहीं है।",
   "urgent.assaultCalloutTitle": "देखभाल का आपका अधिकार",
   "urgent.assaultCalloutBody": "पुलिस को रिपोर्ट किए बिना चिकित्सा देखभाल और मनोवैज्ञानिक सहायता का आपको अधिकार है। रिपोर्ट करना आपका निर्णय है, और किसी भी कदम से पहले सलाह ले सकते हैं।",
+  "home.quickAccess.title": "त्वरित पहुँच",
+  "home.qa.testing.title": "मुफ़्त एचआईवी जाँच",
+  "home.qa.testing.sub": "अपने पास का केंद्र खोजें",
+  "home.qa.prevention.title": "PrEP और PEP",
+  "home.qa.prevention.sub": "भरोसे के साथ खुद को बचाएँ",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "अपता नहीं = संक्रामक नहीं",
 };

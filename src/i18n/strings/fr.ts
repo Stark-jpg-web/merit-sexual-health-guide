@@ -546,4 +546,11 @@ export const fr: StringDict = {
   'urgent.assault.6': 'Demandez un soutien psychologique ou une orientation, et vous n\'avez pas à prendre de décision juridique sur le moment.',
   'urgent.assaultCalloutTitle': 'Votre droit aux soins',
   'urgent.assaultCalloutBody': 'Vous avez droit à des soins médicaux et à un soutien psychologique sans porter plainte. Porter plainte est votre décision, et vous pouvez demander conseil avant chaque étape.',
+  'home.quickAccess.title': 'Accès rapide',
+  'home.qa.testing.title': 'Dépistage du VIH gratuit',
+  'home.qa.testing.sub': 'Trouvez un centre près de chez vous',
+  'home.qa.prevention.title': 'PrEP et PEP',
+  'home.qa.prevention.sub': 'Protégez-vous en confiance',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Indétectable = intransmissible',
 };

@@ -463,4 +463,11 @@ export const ur: StringDict = {
   "urgent.assault.6": "نفسیاتی مدد یا ریفرل طلب کریں، اور اس لمحے کوئی قانونی فیصلہ کرنا لازم نہیں ہے۔",
   "urgent.assaultCalloutTitle": "دیکھ بھال کا آپ کا حق",
   "urgent.assaultCalloutBody": "پولیس کو رپورٹ کیے بغیر طبی دیکھ بھال اور نفسیاتی مدد کا آپ کو حق ہے۔ رپورٹ کرنا آپ کا فیصلہ ہے، اور کسی بھی قدم سے پہلے مشورہ لے سکتے ہیں۔",
+  "home.quickAccess.title": "فوری رسائی",
+  "home.qa.testing.title": "مفت ایچ آئی وی ٹیسٹ",
+  "home.qa.testing.sub": "اپنے قریب مرکز تلاش کریں",
+  "home.qa.prevention.title": "PrEP اور PEP",
+  "home.qa.prevention.sub": "اعتماد کے ساتھ اپنی حفاظت کریں",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "ناقابلِ تشخیص = ناقابلِ منتقلی",
 };

@@ -546,4 +546,11 @@ export const es: StringDict = {
   'urgent.assault.6': 'Pide apoyo psicológico o una derivación, y no tienes que tomar ninguna decisión legal en ese momento.',
   'urgent.assaultCalloutTitle': 'Tu derecho a la atención',
   'urgent.assaultCalloutBody': 'Tienes derecho a atención médica y apoyo psicológico sin denunciar a la policía. Denunciar es tu decisión, y puedes pedir asesoramiento antes de cualquier paso.',
+  'home.quickAccess.title': 'Acceso rápido',
+  'home.qa.testing.title': 'Prueba del VIH gratuita',
+  'home.qa.testing.sub': 'Encuentra un centro cerca de ti',
+  'home.qa.prevention.title': 'PrEP y PEP',
+  'home.qa.prevention.sub': 'Protégete con confianza',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Indetectable = intransmisible',
 };

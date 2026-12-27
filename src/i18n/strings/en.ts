@@ -546,4 +546,11 @@ export const en: StringDict = {
   'urgent.assault.6': 'Ask for psychological support or a referral, and you do not have to make any legal decision in that moment.',
   'urgent.assaultCalloutTitle': 'Your right to care',
   'urgent.assaultCalloutBody': 'You have the right to medical care and psychological support without reporting to the police. Reporting is your decision, and you can ask for advice before any step.',
+  'home.quickAccess.title': 'Quick access',
+  'home.qa.testing.title': 'Free HIV testing',
+  'home.qa.testing.sub': 'Find a clinic near you',
+  'home.qa.prevention.title': 'PrEP & PEP',
+  'home.qa.prevention.sub': 'Protect yourself with confidence',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Undetectable = Untransmittable',
 };

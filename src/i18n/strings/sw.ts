@@ -462,4 +462,11 @@ export const sw: StringDict = {
   "urgent.assault.6": "Omba msaada wa kisaikolojia au rufaa, na huhitaji kufanya uamuzi wowote wa kisheria wakati huo.",
   "urgent.assaultCalloutTitle": "Haki yako ya huduma",
   "urgent.assaultCalloutBody": "Una haki ya huduma ya matibabu na msaada wa kisaikolojia bila kuripoti polisi. Kuripoti ni uamuzi wako, na unaweza kuomba ushauri kabla ya hatua yoyote.",
+  "home.quickAccess.title": "Ufikiaji wa haraka",
+  "home.qa.testing.title": "Kipimo cha HIV bila malipo",
+  "home.qa.testing.sub": "Pata kituo kilicho karibu nawe",
+  "home.qa.prevention.title": "PrEP na PEP",
+  "home.qa.prevention.sub": "Jilinde kwa uhakika",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "Haionekani = haambukizi",
 };
