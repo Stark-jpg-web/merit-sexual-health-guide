@@ -35,7 +35,7 @@ export function GuideTocSidebar({
   return (
     <aside
       aria-label={t('toc.label', 'فهرس الدليل')}
-      className="hidden lg:flex flex-col sticky top-[84px] self-start max-h-[calc(100vh-104px)] rounded-2xl border border-border bg-surface shadow-soft overflow-hidden"
+      className="hidden lg:flex flex-col sticky top-[84px] self-start max-h-[calc(100vh-104px)] rounded-md border border-border bg-surface overflow-hidden"
     >
       <div className="p-4 border-b border-border space-y-3">
         <div className="flex items-center justify-between gap-2">

@@ -55,7 +55,7 @@ export function Callout({
 
   return (
     <div
-      className={`rounded-2xl border-s-4 p-4 sm:p-5 text-[14.5px] leading-relaxed ${s.bg} ${s.border} ${s.text} ${className}`}
+      className={`rounded-md border-s-[3px] p-4 text-[14.5px] leading-[1.7] ${s.bg} ${s.border} ${s.text} ${className}`}
       role={tone === 'urgent' ? 'alert' : undefined}
     >
       <div className="flex items-start gap-2.5">

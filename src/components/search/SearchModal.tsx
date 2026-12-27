@@ -132,7 +132,7 @@ export function SearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 bg-black/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 bg-black/50"
       role="dialog"
       aria-modal="true"
       aria-label={t('nav.search', 'البحث في الدليل')}

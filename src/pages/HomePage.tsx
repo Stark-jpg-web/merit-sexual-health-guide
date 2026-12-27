@@ -111,23 +111,23 @@ export default function HomePage({
     <div className="space-y-8 sm:space-y-10 pb-12">
       {/* Calm editorial hero: flat surface, one search, three ways in */}
       <section className="max-w-[1120px] mx-auto px-4 pt-6 sm:pt-8">
-        <div className="hero-surface rounded-none sm:rounded-xl px-5 sm:px-8 py-7 lg:py-10">
-          <p className="m-0 mb-3 text-sm font-medium text-[var(--hero-muted)]">
+        <div className="px-1 sm:px-2 py-3 lg:py-5">
+          <p className="m-0 mb-2 text-[12.5px] font-medium text-text-subtle">
             {t('home.trustLine', 'محتوى طبي مراجَع · سري 100%')}
           </p>
 
-          <h1 className="font-brand font-extrabold text-[28px] sm:text-[36px] leading-[1.30] sm:leading-[1.20] m-0 mb-2 text-[var(--hero-text)]">
+          <h1 className="font-brand font-extrabold text-[32px] sm:text-[44px] leading-[1.35] m-0 mb-2 text-text">
             {t('site.guideTitle', SITE_CONFIG.guideTitle)}
           </h1>
 
-          <p className="text-[17px] sm:text-[18px] leading-[1.65] m-0 mb-5 max-w-[60ch] text-[var(--hero-muted)]">
+          <p className="text-[16px] sm:text-[17px] leading-[1.7] m-0 mb-5 max-w-[60ch] text-text-muted">
             «{t('site.slogan', SITE_CONFIG.slogan)}»
           </p>
 
           <form
             onSubmit={handleHeroSearch}
             role="search"
-            className="flex items-stretch max-w-xl rounded-lg overflow-hidden border border-[var(--text-subtle)] bg-[var(--surface)]"
+            className="flex items-stretch max-w-xl rounded-md overflow-hidden border-2 border-border-strong bg-surface"
           >
             <div className="flex items-center flex-1 min-w-0 px-3">
               <Search
@@ -146,20 +146,20 @@ export default function HomePage({
             </div>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 min-h-11 px-4 shrink-0 bg-[var(--primary-hover)] hover:bg-[var(--primary)] text-[var(--on-primary)] text-sm font-bold transition"
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-4 shrink-0 bg-primary hover:bg-primary-hover text-on-primary text-[13.5px] font-bold transition"
             >
               <Search className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
               {t('home.searchNow', 'بحث الآن')}
             </button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {QUICK_CHIPS.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
                 onClick={() => onOpenSearch(t(chip.key, chip.ar))}
-                className="inline-flex items-center min-h-9 rounded-lg bg-[var(--chip-bg)] px-3 text-[13px] font-medium text-[var(--chip-text)] transition hover:opacity-90"
+                className="inline-flex items-center min-h-7 text-[13px] font-medium text-primary underline decoration-border-strong underline-offset-4 transition hover:decoration-primary"
               >
                 {t(chip.key, chip.ar)}
               </button>
@@ -170,45 +170,45 @@ export default function HomePage({
 
       {/* Three decisions: what brought the visitor here */}
       <section className="max-w-[1120px] mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
           <Link
             to="/urgent"
-            className="merit-card bg-urgent-soft border-urgent-border p-5 flex flex-col gap-2.5 transition"
+            className="border-s-4 border-urgent-border bg-urgent-soft px-4 sm:px-5 py-4 flex flex-col gap-1.5 transition"
           >
             <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-urgent-text">
               <Clock3 className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
               {t('home.intent.urgent.kicker', 'عاجل')}
             </span>
-            <strong className="text-[16.5px] leading-snug text-urgent-text">
+            <strong className="text-[19px] leading-snug text-urgent-text">
               {t('home.intent.urgent.title', 'تعرض محتمل خلال 72 ساعة؟')}
             </strong>
-            <span className="text-[13.5px] leading-relaxed text-urgent-text/90">
+            <span className="text-[15px] leading-relaxed text-urgent-text/90">
               {t('home.intent.urgent.sub', 'تقييم PEP بأسرع ما يمكن — كل ساعة تفرق.')}
             </span>
           </Link>
 
-          <div className="merit-card p-5 flex flex-col gap-2.5">
+          <div className="px-4 sm:px-5 py-4 flex flex-col gap-1.5">
             <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-primary">
               <Microscope className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
               {t('home.intent.testing.kicker', 'الفحوصات')}
             </span>
-            <strong className="text-[16.5px] leading-snug text-text">
+            <strong className="text-[19px] leading-snug text-text">
               {t('home.intent.testing.title', 'أريد فهم الفحوصات وفترة النافذة')}
             </strong>
-            <span className="text-[13.5px] leading-relaxed text-text-muted">
+            <span className="text-[15px] leading-relaxed text-text-muted">
               {t('home.intent.testing.sub', 'NAT · مخبري Ag/Ab · سريع · منزلي.')}
             </span>
             <div className="flex flex-wrap gap-2 pt-1">
               <Link
                 to="/testing"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-muted text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-surface text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
               >
                 <Microscope className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
                 {t('nav.testing', 'الفحوصات')}
               </Link>
               <Link
                 to="/prevention"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-muted text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-surface text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
               >
                 <ShieldPlus className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
                 {t('nav.prevention', 'الوقاية')}
@@ -218,16 +218,16 @@ export default function HomePage({
 
           <Link
             to="/guide"
-            className="merit-card p-5 flex flex-col gap-2.5 transition hover:-translate-y-0.5"
+            className="px-4 sm:px-5 py-4 flex flex-col gap-1.5 transition"
           >
             <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-primary">
               <BookOpen className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
               {t('home.intent.guide.kicker', 'ابدأ من هنا')}
             </span>
-            <strong className="text-[16.5px] leading-snug text-text">
+            <strong className="text-[19px] leading-snug text-text">
               {t('home.intent.guide.title', 'أبحث عن معلومة عن عدوى أو عرض')}
             </strong>
-            <span className="text-[13.5px] leading-relaxed text-text-muted">
+            <span className="text-[15px] leading-relaxed text-text-muted">
               {t('home.intent.guide.sub', 'تصفّح دليل العدوى بلغة مبسطة وبلا وصم.')}
             </span>
           </Link>
@@ -265,7 +265,7 @@ export default function HomePage({
                   <Link
                     key={key}
                     to={to}
-                    className={`rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center justify-center gap-2.5 text-center transition hover:scale-[1.02] ${
+                    className={`rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center justify-center gap-2.5 text-center transition ${
                       urgent
                         ? 'bg-urgent-soft text-urgent-text hover:bg-urgent-soft/80 border border-urgent-border/30'
                         : 'bg-surface-muted text-text hover:bg-accent-soft border border-transparent hover:border-border-strong'
@@ -292,7 +292,7 @@ export default function HomePage({
                 <Link
                   key={card.title}
                   to={card.to}
-                  className={`merit-card p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5 ${
+                  className={`merit-card p-5 flex flex-col justify-between gap-4 transition ${
                     card.urgent ? 'bg-urgent-soft border-urgent-border' : ''
                   }`}
                 >
@@ -346,27 +346,23 @@ export default function HomePage({
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
           {CATEGORY_ORDER.map((catKey) => {
             const meta = CATEGORY_META[catKey];
             return (
               <Link
                 key={catKey}
                 to={`/guide?category=${catKey}`}
-                className="merit-card p-5 transition hover:-translate-y-0.5 flex flex-col gap-2"
+                className="flex items-baseline gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted border-s-4"
+                style={{ borderInlineStartColor: meta.colorVar }}
               >
-                <span
-                  className="inline-block w-10 h-1.5 rounded-full"
-                  style={{ backgroundColor: meta.colorVar }}
-                  aria-hidden="true"
-                />
                 <strong
-                  className="block text-[15.5px] font-bold"
+                  className="block shrink-0 text-[15px] font-bold"
                   style={{ color: meta.colorVar }}
                 >
                   {meta.label}
                 </strong>
-                <span className="block text-[13.5px] text-text-muted leading-relaxed">
+                <span className="block min-w-0 text-[13.5px] text-text-muted leading-relaxed">
                   {meta.description}
                 </span>
               </Link>

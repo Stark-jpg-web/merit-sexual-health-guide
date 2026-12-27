@@ -26,7 +26,7 @@ export function MobileSectionStrip({
     return (
       <nav
         aria-label={t('strip.label', 'التنقل السريع')}
-        className="print:hidden lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg/95 backdrop-blur-md"
+        className="print:hidden lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg"
       >
         <div className="grid grid-cols-3 h-[44px]">
           <button
@@ -57,7 +57,7 @@ export function MobileSectionStrip({
   return (
     <nav
       aria-label={t('strip.label', 'التنقل السريع')}
-      className="print:hidden lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg/95 backdrop-blur-md"
+      className="print:hidden lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg"
     >
       <div className="grid grid-cols-4 h-[44px]">
         {MOBILE_FLOAT_NAV_ITEMS.map((item) => (
