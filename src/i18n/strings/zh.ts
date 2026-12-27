@@ -473,4 +473,11 @@ export const zh: StringDict = {
   "urgent.quick.cta": "立即联系",
   "urgent.quick.waMessage": "你好，我需要就一个紧急情况做快速医疗咨询。",
   "urgent.quick.sign.5": "睾丸肿胀疼痛。",
+  "home.quickAccess.title": "快速入口",
+  "home.qa.testing.title": "免费 HIV 检测",
+  "home.qa.testing.sub": "查找附近的检测点",
+  "home.qa.prevention.title": "PrEP 与 PEP",
+  "home.qa.prevention.sub": "安心地保护自己",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "检测不到 = 不传染",
 };

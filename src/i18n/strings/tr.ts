@@ -554,4 +554,11 @@ export const tr: StringDict = {
   'urgent.quick.cta': 'Hemen yazın',
   'urgent.quick.waMessage': 'Merhaba, acil bir durum için hızlı bir tıbbi görüşe ihtiyacım var.',
   'urgent.quick.sign.5': 'Testiste şişlik ve ağrı.',
+  'home.quickAccess.title': 'Hızlı erişim',
+  'home.qa.testing.title': 'Ücretsiz HIV testi',
+  'home.qa.testing.sub': 'Yakınınızdaki bir merkezi bulun',
+  'home.qa.prevention.title': 'PrEP ve PEP',
+  'home.qa.prevention.sub': 'Kendinizi güvenle koruyun',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Saptanamaz = bulaştırmaz',
 };

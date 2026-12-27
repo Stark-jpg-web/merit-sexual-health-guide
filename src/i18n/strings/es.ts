@@ -556,4 +556,11 @@ export const es: StringDict = {
   'urgent.quick.cta': 'Escríbenos ahora',
   'urgent.quick.waMessage': 'Hola, necesito una consulta médica rápida sobre una situación urgente.',
   'urgent.quick.sign.5': 'Hinchazón y dolor en el testículo.',
+  'home.quickAccess.title': 'Acceso rápido',
+  'home.qa.testing.title': 'Prueba del VIH gratuita',
+  'home.qa.testing.sub': 'Encuentra un centro cerca de ti',
+  'home.qa.prevention.title': 'PrEP y PEP',
+  'home.qa.prevention.sub': 'Protégete con confianza',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Indetectable = intransmisible',
 };

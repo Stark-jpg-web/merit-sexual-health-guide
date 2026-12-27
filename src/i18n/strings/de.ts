@@ -556,4 +556,11 @@ export const de: StringDict = {
   'urgent.quick.cta': 'Schreiben Sie uns jetzt',
   'urgent.quick.waMessage': 'Hallo, ich brauche eine schnelle medizinische Einschätzung zu einer dringenden Situation.',
   'urgent.quick.sign.5': 'Schwellung und Schmerz im Hoden.',
+  'home.quickAccess.title': 'Schnellzugriff',
+  'home.qa.testing.title': 'Kostenloser HIV-Test',
+  'home.qa.testing.sub': 'Finden Sie eine Teststelle in Ihrer Nähe',
+  'home.qa.prevention.title': 'PrEP & PEP',
+  'home.qa.prevention.sub': 'Schützen Sie sich mit Sicherheit',
+  'home.qa.uu.title': 'U=U',
+  'home.qa.uu.sub': 'Nicht nachweisbar = nicht übertragbar',
 };

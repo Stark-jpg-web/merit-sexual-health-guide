@@ -473,4 +473,11 @@ export const ur: StringDict = {
   "urgent.quick.cta": "ہمیں ابھی لکھیں",
   "urgent.quick.waMessage": "السلام علیکم، مجھے ایک ہنگامی صورتحال کے بارے میں فوری طبی مشورہ چاہیے۔",
   "urgent.quick.sign.5": "خصیے میں سوجن اور درد۔",
+  "home.quickAccess.title": "فوری رسائی",
+  "home.qa.testing.title": "مفت ایچ آئی وی ٹیسٹ",
+  "home.qa.testing.sub": "اپنے قریب مرکز تلاش کریں",
+  "home.qa.prevention.title": "PrEP اور PEP",
+  "home.qa.prevention.sub": "اعتماد کے ساتھ اپنی حفاظت کریں",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "ناقابلِ تشخیص = ناقابلِ منتقلی",
 };

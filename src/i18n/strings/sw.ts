@@ -472,4 +472,11 @@ export const sw: StringDict = {
   "urgent.quick.cta": "Tutumie ujumbe sasa",
   "urgent.quick.waMessage": "Habari, nahitaji ushauri wa haraka wa matibabu kuhusu hali ya dharura.",
   "urgent.quick.sign.5": "Kuvimba na maumivu ya korodani.",
+  "home.quickAccess.title": "Ufikiaji wa haraka",
+  "home.qa.testing.title": "Kipimo cha HIV bila malipo",
+  "home.qa.testing.sub": "Pata kituo kilicho karibu nawe",
+  "home.qa.prevention.title": "PrEP na PEP",
+  "home.qa.prevention.sub": "Jilinde kwa uhakika",
+  "home.qa.uu.title": "U=U",
+  "home.qa.uu.sub": "Haionekani = haambukizi",
 };

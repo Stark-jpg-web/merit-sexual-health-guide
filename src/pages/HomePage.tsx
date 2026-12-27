@@ -234,6 +234,69 @@ export default function HomePage({
         </div>
       </section>
 
+      {/* Quick access: three numbered rows to the pages people need first */}
+      <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="quick-access-heading">
+        <h2 id="quick-access-heading" className="text-[15px] font-bold text-text-muted m-0 mb-2.5">
+          {t('home.quickAccess.title', 'وصول سريع')}
+        </h2>
+        <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
+          {[
+            {
+              key: 'testing',
+              to: '/testing',
+              num: '01',
+              chipBg: '#F6DDE1',
+              chipText: '#A8434F',
+              title: t('home.qa.testing.title', 'فحص HIV مجاني'),
+              sub: t('home.qa.testing.sub', 'اعرف أقرب مكان للفحص'),
+            },
+            {
+              key: 'prevention',
+              to: '/prevention',
+              num: '02',
+              chipBg: '#DDE7F6',
+              chipText: '#3C5A8A',
+              title: t('home.qa.prevention.title', 'PrEP وPEP'),
+              sub: t('home.qa.prevention.sub', 'احمِ نفسك بثقة'),
+            },
+            {
+              key: 'uu',
+              to: '/guide/hiv',
+              state: { scrollTo: 'sub-4' },
+              num: '03',
+              chipBg: '#E6F0D4',
+              chipText: '#5A7A38',
+              title: t('home.qa.uu.title', 'U=U'),
+              sub: t('home.qa.uu.sub', 'غير قابل للكشف = لا ينتقل جنسياً'),
+            },
+          ].map((row) => (
+            <Link
+              key={row.key}
+              to={row.to}
+              state={row.state}
+              className="flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted"
+            >
+              <span
+                className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 text-[12.5px] font-bold font-latin"
+                style={{ backgroundColor: row.chipBg, color: row.chipText }}
+                aria-hidden="true"
+              >
+                {row.num}
+              </span>
+              <span className="min-w-0 flex-1">
+                <strong className="block text-[15.5px] font-bold text-text leading-snug">
+                  {row.title}
+                </strong>
+                <span className="block text-[13.5px] text-text-muted leading-relaxed">
+                  {row.sub}
+                </span>
+              </span>
+              <ForwardArrow className="w-4 h-4 shrink-0 text-text-subtle" strokeWidth={2} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Everything else, folded away so the first screen stays calm */}
       <section className="max-w-[1120px] mx-auto px-4">
         <details className="merit-card overflow-hidden group">

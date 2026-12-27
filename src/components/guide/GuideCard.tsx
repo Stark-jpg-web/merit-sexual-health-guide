@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Copy, Link2, Share2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
@@ -48,12 +48,27 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     title: string;
   } | null>(null);
 
+  const location = useLocation();
+
   useEffect(() => {
     const url = fallbackImage?.url;
     return () => {
       if (url) URL.revokeObjectURL(url);
     };
   }, [fallbackImage]);
+
+  useEffect(() => {
+    const target = (location.state as { scrollTo?: string } | null)?.scrollTo;
+    if (!target) return;
+    const el = document.getElementById(target);
+    if (el) {
+      const timer = window.setTimeout(
+        () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        80,
+      );
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.state]);
 
   const handleShareAnswer = async (opts: {
     key: string;
@@ -283,7 +298,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
 
       {/* Subsections */}
       {section.subsections?.map((sub, i) => (
-        <div key={i} className="space-y-2.5 max-w-[70ch] pt-1">
+        <div key={i} id={`sub-${i}`} className="space-y-2.5 max-w-[70ch] pt-1 scroll-anchor">
           <div className="flex items-start justify-between gap-2">
             <h3 className="text-[17px] font-bold text-primary m-0 min-w-0">
               {sub.title}
