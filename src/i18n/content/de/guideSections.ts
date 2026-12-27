@@ -181,7 +181,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Folgen Sie dem Nachtest-Zeitplan Ihrer Ärztin oder Ihres Arztes, abhängig vom Datum der Exposition und der Testart.',
+          text: 'Das Zeitfenster hängt von Testart und Probe ab, und ein negatives Ergebnis vor Ablauf des Fensters ist nicht endgültig; testen Sie erneut, sobald der passende Zeitraum für diesen Test vorbei ist, und folgen Sie dem Nachtest-Zeitplan Ihrer Ärztin oder Ihres Arztes, abhängig vom Datum der Exposition und der Testart.',
         },
       },
       {
@@ -265,7 +265,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Es gibt keine spezifische antivirale Behandlung der Hepatitis A; die Behandlung ist symptomatisch: Ruhe, ausreichende Flüssigkeitszufuhr und ausgewogene Ernährung.',
         ],
         bullets: [
-          'Vermeiden Sie unnötige Medikamente, die die Leber belasten können, darunter Paracetamol (Acetaminophen).',
+          'Vermeiden Sie unnötige Medikamente, die die Leber belasten können, darunter Paracetamol (Acetaminophen); eine entzündete Leber verarbeitet es anders, daher nur nach ärztlichem Rat einnehmen.',
           'Die Genesung kann Wochen oder Monate dauern; die meisten Menschen genesen vollständig und erwerben lebenslange Immunität.',
           'Ein Krankenhausaufenthalt ist nur bei schwerer Erkrankung oder akutem Leberversagen nötig.',
         ],
@@ -434,7 +434,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Es gibt noch keine antivirale Behandlung mit nachgewiesener Wirksamkeit gegen Mpox; die wesentliche Behandlung ist symptomatisch: Schmerzen und Fieber lindern, ausreichende Ernährung und Flüssigkeitszufuhr sichern, die Haut pflegen, einer sekundären bakteriellen Infektion vorbeugen und eine begleitende Infektion behandeln.',
         ],
         bullets: [
-          'Schmerz- und fiebersenkende Mittel wie Paracetamol oder Ibuprofen können bei Bedarf verwendet werden.',
+          'Schmerz- und fiebersenkende Mittel wie Paracetamol oder Ibuprofen können bei Bedarf verwendet werden, außer bei Hepatitis oder einer Lebererkrankung; dann gelten die Anweisungen der Ärztin oder des Arztes.',
           'Einige Virostatika haben in bestimmten Ländern Notfallzulassungen erhalten und werden in Studien geprüft; sie werden bei schweren oder Hochrisikofällen unter medizinischer Aufsicht eingesetzt.',
           'Schwere Fälle, etwa eine Beteiligung von Auge, Gehirn oder Herz, ein ausgedehnter oder zunehmender Ausschlag, eine stark geschwächte Immunabwehr oder fortgeschrittenes HIV, erfordern eine stationäre Behandlung.',
           'Eine Impfung senkt das Infektionsrisiko vor der Exposition und kann Kontaktpersonen in den ersten Tagen nach der Exposition verabreicht werden (bis zu 14 Tage, wenn keine Symptome bestehen).',

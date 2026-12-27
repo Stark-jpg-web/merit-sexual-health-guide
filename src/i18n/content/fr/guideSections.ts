@@ -181,7 +181,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Suivez le calendrier de recontrôle fixé par votre soignant, selon la date de l\u2019exposition et le type de test.',
+          text: 'La fenêtre dépend du type de test et du prélèvement, et un résultat négatif avant la fin de la fenêtre n\u2019est pas définitif ; refaites le test une fois la période adaptée à ce test passée, et suivez le calendrier de recontrôle fixé par votre soignant, selon la date de l\u2019exposition et le type de test.',
         },
       },
       {
@@ -265,7 +265,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'Il n\u2019existe pas de traitement antiviral spécifique de l\u2019hépatite A ; le traitement est symptomatique : repos, apports hydriques suffisants et alimentation équilibrée.',
         ],
         bullets: [
-          'Éviter les médicaments inutiles pouvant affecter le foie, dont le paracétamol (acétaminophène).',
+          'Éviter les médicaments inutiles pouvant affecter le foie, dont le paracétamol (acétaminophène) ; un foie enflammé le transforme différemment, il ne doit donc être pris que sur avis médical.',
           'La guérison peut prendre des semaines ou des mois ; la plupart des personnes guérissent complètement et acquièrent une immunité à vie.',
           'Une hospitalisation n\u2019est nécessaire qu\u2019en cas de maladie sévère ou d\u2019insuffisance hépatique aiguë.',
         ],
@@ -435,7 +435,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'Il n\u2019existe pas encore de traitement antiviral d\u2019efficacité prouvée contre le mpox ; le traitement essentiel est symptomatique : contrôler la douleur et la fièvre, assurer une alimentation et des apports hydriques suffisants, soigner la peau, prévenir une infection bactérienne secondaire et traiter toute infection associée.',
         ],
         bullets: [
-          'Des antalgiques et antipyrétiques comme le paracétamol ou l\u2019ibuprofène peuvent être utilisés si nécessaire.',
+          'Des antalgiques et antipyrétiques comme le paracétamol ou l\u2019ibuprofène peuvent être utilisés si nécessaire, sauf en cas d\u2019hépatite ou de maladie du foie, où il faut suivre l\u2019avis du médecin.',
           'Certains antiviraux ont obtenu des autorisations d\u2019usage d\u2019urgence dans certains pays et sont évalués dans des études ; ils sont utilisés dans les cas sévères ou à haut risque sous supervision médicale.',
           'Les cas sévères, comme une atteinte de l\u2019œil, du cerveau ou du cœur, ou une éruption étendue ou croissante, ou une immunité fortement affaiblie ou un VIH avancé, nécessitent des soins hospitaliers.',
           'La vaccination réduit le risque d\u2019infection avant l\u2019exposition, et peut être administrée aux personnes contacts après exposition dans les premiers jours (jusqu\u2019à 14 jours en l\u2019absence de symptômes).',
