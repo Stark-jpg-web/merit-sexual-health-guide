@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { ListTree, SlidersHorizontal } from 'lucide-react';
-import { useContent } from '../i18n/useContent';
+import { useContent, useFallbackSlugs } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
 import { GuideCategory } from '../data/types';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -25,7 +25,8 @@ export default function GuidePage({
 }: {
   onActiveAnchorChange?: (id: string) => void;
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const fallbackSlugs = useFallbackSlugs();
   const {
     categoryMeta: CATEGORY_META,
     guideSections: GUIDE_SECTIONS,
@@ -119,6 +120,15 @@ export default function GuidePage({
           { label: t('crumb.guide', 'دليل العدوى') },
         ]}
       />
+
+      {lang !== 'ar' && fallbackSlugs.size > 0 && (
+        <p className="m-0 mb-4 text-[12.5px] leading-relaxed text-text-subtle">
+          {t(
+            'guide.fallbackNotice',
+            'بعض أقسام هذا الدليل لم تُترجم بعد وتُعرض بالعربية.',
+          )}
+        </p>
+      )}
 
       <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>

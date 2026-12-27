@@ -35,6 +35,8 @@ export const en: StringDict = {
   'services.cta': 'Request on WhatsApp',
   'services.metaDescription': 'All Merit services in one place: free services and a discount on lab tests.',
   'home.servicesLink': 'See all services',
+  'home.heroLead': 'Start with one question: was it in the last 72 hours, are you looking for testing or prevention, or do you want the full guide?',
+  'home.showAll': 'Show all sections and shortcuts',
 
   // ---- navigation ----------------------------------------------------------
   'nav.home': 'Home',
@@ -60,6 +62,7 @@ export const en: StringDict = {
   'nav.searchPlaceholder': 'Search the guide...',
   'nav.allFree': 'All Merit services are free: PEP, PrEP, condoms, lubricant, HIV test, syphilis test, consultation, dermatologist, internal medicine doctor and therapist.',
   'nav.services': 'Services',
+  'nav.backToTop': 'Back to top',
   'strip.label': 'Quick navigation',
   'root.skip': 'Skip to main content',
   'root.loading': 'Loading page',
@@ -77,7 +80,6 @@ export const en: StringDict = {
   'font.default': 'Default size',
   'font.larger': 'Larger text',
   'font.extraLarge': 'Extra large text',
-  'guide.fallbackBadge': 'Shown in Arabic — translation not finished',
   'search.popular': 'Most searched',
   'search.popularNote': 'A hand-picked list of the most requested terms',
 
@@ -183,6 +185,7 @@ export const en: StringDict = {
   'guide.title': 'Guide to sexually transmitted infections',
   'guide.subtitle':
     'Simplified, reliable information on viral, bacterial and parasitic infections and look-alike conditions.',
+  'guide.fallbackNotice': 'Some sections of this guide are not translated yet and are shown in Arabic.',
   'guide.showToc': 'Show the index',
   'guide.filterBySymptom': 'Filter by symptom',
   'guide.filterNote': 'These filters are only for quick access to information,',

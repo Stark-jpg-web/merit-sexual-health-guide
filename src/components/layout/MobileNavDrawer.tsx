@@ -10,6 +10,7 @@ import {
   Microscope,
   ShieldPlus,
   TriangleAlert,
+  ArrowUp,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -114,6 +115,18 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
             </span>
             <FontSizeControl variant="segmented" />
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+              onClose();
+            }}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-text text-[13px] font-bold hover:border-primary transition"
+          >
+            <ArrowUp className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+            <span>{t('nav.backToTop', 'العودة إلى أعلى الصفحة')}</span>
+          </button>
           <div>
             <span className="block text-xs font-bold text-text-muted mb-2">
               {t('switcher.label', 'اللغة')}

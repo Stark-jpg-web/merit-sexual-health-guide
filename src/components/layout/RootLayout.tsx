@@ -8,7 +8,7 @@ import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
 import { SearchModal } from '../search/SearchModal';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
-import { List, WifiOff } from 'lucide-react';
+import { WifiOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useOfflineStatus } from '../../hooks/useOfflineStatus';
 
@@ -94,7 +94,10 @@ export function RootLayout({
         onOpenMenu={() => setMenuOpen(true)}
       />
 
-      <MobileSectionStrip />
+      <MobileSectionStrip
+        showToc={pathname.startsWith('/guide')}
+        onOpenToc={() => setTocSheetOpen(true)}
+      />
 
       {loadError && (
         <div
@@ -141,18 +144,6 @@ export function RootLayout({
       </main>
 
       <Footer />
-
-      {pathname.startsWith('/guide') && (
-        <button
-          type="button"
-          onClick={() => setTocSheetOpen(true)}
-          aria-label={t('root.toc', 'فتح فهرس الدليل')}
-          className="print:hidden lg:hidden fixed bottom-24 start-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-ink text-[13px] font-bold shadow-soft"
-        >
-          <List className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-          <span>{t('root.tocShort', 'الفهرس')}</span>
-        </button>
-      )}
 
       <FloatingActions />
 

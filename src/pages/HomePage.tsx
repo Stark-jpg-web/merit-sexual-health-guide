@@ -4,6 +4,7 @@ import {
   BookCheck,
   BookOpen,
   Bug,
+  ChevronDown,
   Clock3,
   HeartPulse,
   MessageCircle,
@@ -11,7 +12,6 @@ import {
   Search,
   ShieldPlus,
   Syringe,
-  Thermometer,
   TriangleAlert,
 } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
@@ -133,36 +133,12 @@ export default function HomePage({
             «{t('site.slogan', SITE_CONFIG.slogan)}»
           </p>
 
-          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-4 max-w-2xl text-[#E4F4F3]">
+          <p className="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-5 max-w-2xl text-[#E4F4F3]">
             {t(
-              'home.heroBody',
-              'معلومات مبسطة عن العدوى وطرق انتقالها وأعراضها والفحوصات والوقاية. المعرفة الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.',
+              'home.heroLead',
+              'ابدأ بسؤال واحد: هل تعرّضت خلال 72 ساعة، أم تبحث عن فحص أو وقاية، أم تريد الدليل كاملاً؟',
             )}
           </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mb-7">
-            <Link
-              to="/urgent"
-              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#B54A45] border border-white/10 text-white text-[15px] font-bold shadow-soft text-center hover:bg-[#9F3935] transition"
-            >
-              <Clock3 className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span>{t('home.cta.recentExposure', 'اتعرضت من قريب')}</span>
-            </Link>
-            <Link
-              to="/guide"
-              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#A16A25] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#8A591D] transition shadow-soft"
-            >
-              <Thermometer className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span>{t('home.cta.symptoms', 'عندي أعراض')}</span>
-            </Link>
-            <Link
-              to="/testing"
-              className="group inline-flex items-center justify-center gap-2.5 min-h-[58px] px-5 rounded-2xl bg-[#1E6F8A] border border-white/10 text-white text-[15px] font-bold text-center hover:bg-[#175C73] transition shadow-soft"
-            >
-              <Microscope className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span>{t('home.cta.wantTest', 'عايز أفحص')}</span>
-            </Link>
-          </div>
 
           <form
             onSubmit={handleHeroSearch}
@@ -227,78 +203,167 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* 3-Column Lucide Icon Grid (brief §5 exact spec) */}
+      {/* Three decisions: what brought the visitor here */}
       <section className="max-w-[1200px] mx-auto px-4">
-        <div className="merit-card p-5 sm:p-7">
-          <h2 className="text-lg sm:text-xl font-bold m-0 mb-5 text-center text-text">
-            {t('home.whereToStart', 'من أين تبدأ؟')}
-          </h2>
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-            {ICON_GRID_ITEMS.map(({ to, label, icon: Icon, urgent, key }) => (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <Link
+            to="/urgent"
+            className="merit-card bg-urgent-soft border-urgent-border p-5 flex flex-col gap-2.5 transition hover:-translate-y-0.5"
+          >
+            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-urgent-text">
+              <Clock3 className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+              {t('home.intent.urgent.kicker', 'عاجل')}
+            </span>
+            <strong className="text-[16.5px] leading-snug text-urgent-text">
+              {t('home.intent.urgent.title', 'تعرض محتمل خلال 72 ساعة؟')}
+            </strong>
+            <span className="text-[13.5px] leading-relaxed text-urgent-text/90">
+              {t('home.intent.urgent.sub', 'تقييم PEP بأسرع ما يمكن — كل ساعة تفرق.')}
+            </span>
+          </Link>
+
+          <div className="merit-card p-5 flex flex-col gap-2.5">
+            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-primary">
+              <Microscope className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+              {t('home.intent.testing.kicker', 'الفحوصات')}
+            </span>
+            <strong className="text-[16.5px] leading-snug text-text">
+              {t('home.intent.testing.title', 'أريد فهم الفحوصات وفترة النافذة')}
+            </strong>
+            <span className="text-[13.5px] leading-relaxed text-text-muted">
+              {t('home.intent.testing.sub', 'NAT · مخبري Ag/Ab · سريع · منزلي.')}
+            </span>
+            <div className="flex flex-wrap gap-2 pt-1">
               <Link
-                key={key}
-                to={to}
-                className={`rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center justify-center gap-2.5 text-center transition hover:scale-[1.02] ${
-                  urgent
-                    ? 'bg-urgent-soft text-urgent-text hover:bg-urgent-soft/80 border border-urgent-border/30'
-                    : 'bg-surface-muted text-text hover:bg-accent-soft border border-transparent hover:border-border-strong'
-                }`}
+                to="/testing"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-muted text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
               >
-                <Icon
-                  className="w-6 h-6"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span className="text-[13px] sm:text-[15px] font-bold leading-snug">
-                  {t(key, label)}
-                </span>
+                <Microscope className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
+                {t('nav.testing', 'الفحوصات')}
               </Link>
-            ))}
+              <Link
+                to="/prevention"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-muted text-[12.5px] font-bold text-primary hover:bg-accent-soft transition"
+              >
+                <ShieldPlus className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
+                {t('nav.prevention', 'الوقاية')}
+              </Link>
+            </div>
           </div>
+
+          <Link
+            to="/guide"
+            className="merit-card p-5 flex flex-col gap-2.5 transition hover:-translate-y-0.5"
+          >
+            <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-primary">
+              <BookOpen className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+              {t('home.intent.guide.kicker', 'ابدأ من هنا')}
+            </span>
+            <strong className="text-[16.5px] leading-snug text-text">
+              {t('home.intent.guide.title', 'أبحث عن معلومة عن عدوى أو عرض')}
+            </strong>
+            <span className="text-[13.5px] leading-relaxed text-text-muted">
+              {t('home.intent.guide.sub', 'تصفّح دليل العدوى بلغة مبسطة وبلا وصم.')}
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* Intent Quick-Cards */}
+      {/* Everything else, folded away so the first screen stays calm */}
       <section className="max-w-[1200px] mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {INTENT_CARDS.map((card) => (
-            <Link
-              key={card.title}
-              to={card.to}
-              className={`merit-card p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5 ${
-                card.urgent ? 'bg-urgent-soft border-urgent-border' : ''
-              }`}
-            >
-              <div>
-                <div
-                  className={`text-[12.5px] font-bold mb-1.5 ${
-                    card.urgent ? 'text-urgent-text' : 'text-primary'
-                  }`}
-                >
-                  {t(`home.intent.${card.key}.kicker`, card.kicker)}
-                </div>
-                <strong
-                  className={`block text-[16px] leading-snug mb-1.5 ${
-                    card.urgent ? 'text-urgent-text' : 'text-text'
-                  }`}
-                >
-                  {t(`home.intent.${card.key}.title`, card.title)}
-                </strong>
-                <span className="block text-[13.5px] text-text-muted leading-relaxed">
-                  {t(`home.intent.${card.key}.sub`, card.sub)}
-                </span>
+        <details className="merit-card overflow-hidden group">
+          <summary className="cursor-pointer list-none px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
+            <span className="text-[15px] font-bold text-text">
+              {t('home.showAll', 'عرض كل الأقسام والاختصارات')}
+            </span>
+            <ChevronDown
+              className="w-5 h-5 text-text-muted shrink-0 transition-transform group-open:rotate-180"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="px-3 sm:px-5 pb-6 pt-2 space-y-6 border-t border-border">
+            <p className="px-2 sm:px-2 mt-4 mb-0 text-[14.5px] leading-relaxed text-text-muted">
+              {t(
+                'home.heroBody',
+                'معلومات مبسطة عن العدوى وطرق انتقالها وأعراضها والفحوصات والوقاية. المعرفة الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.',
+              )}
+            </p>
+          {/* Quick shortcuts to every area of the guide */}
+          <div className="px-2 sm:px-2">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold m-0 mb-4 text-center text-text">
+                {t('home.whereToStart', 'من أين تبدأ؟')}
+              </h2>
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                {ICON_GRID_ITEMS.map(({ to, label, icon: Icon, urgent, key }) => (
+                  <Link
+                    key={key}
+                    to={to}
+                    className={`rounded-2xl py-4 sm:py-5 px-2 flex flex-col items-center justify-center gap-2.5 text-center transition hover:scale-[1.02] ${
+                      urgent
+                        ? 'bg-urgent-soft text-urgent-text hover:bg-urgent-soft/80 border border-urgent-border/30'
+                        : 'bg-surface-muted text-text hover:bg-accent-soft border border-transparent hover:border-border-strong'
+                    }`}
+                  >
+                    <Icon
+                      className="w-6 h-6"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[13px] sm:text-[15px] font-bold leading-snug">
+                      {t(key, label)}
+                    </span>
+                  </Link>
+                ))}
               </div>
-              <span
-                className={`text-sm font-bold inline-flex items-center gap-1.5 ${
-                  card.urgent ? 'text-urgent-text' : 'text-primary'
-                }`}
-              >
-                {t('home.learnMore', 'اعرف أكثر')}
-                <ForwardArrow className="w-4 h-4" strokeWidth={2} />
-              </span>
-            </Link>
-          ))}
-        </div>
+            </div>
+          </div>
+
+          {/* Intent Quick-Cards */}
+          <div className="px-2 sm:px-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {INTENT_CARDS.map((card) => (
+                <Link
+                  key={card.title}
+                  to={card.to}
+                  className={`merit-card p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5 ${
+                    card.urgent ? 'bg-urgent-soft border-urgent-border' : ''
+                  }`}
+                >
+                  <div>
+                    <div
+                      className={`text-[12.5px] font-bold mb-1.5 ${
+                        card.urgent ? 'text-urgent-text' : 'text-primary'
+                      }`}
+                    >
+                      {t(`home.intent.${card.key}.kicker`, card.kicker)}
+                    </div>
+                    <strong
+                      className={`block text-[16px] leading-snug mb-1.5 ${
+                        card.urgent ? 'text-urgent-text' : 'text-text'
+                      }`}
+                    >
+                      {t(`home.intent.${card.key}.title`, card.title)}
+                    </strong>
+                    <span className="block text-[13.5px] text-text-muted leading-relaxed">
+                      {t(`home.intent.${card.key}.sub`, card.sub)}
+                    </span>
+                  </div>
+                  <span
+                    className={`text-sm font-bold inline-flex items-center gap-1.5 ${
+                      card.urgent ? 'text-urgent-text' : 'text-primary'
+                    }`}
+                  >
+                    {t('home.learnMore', 'اعرف أكثر')}
+                    <ForwardArrow className="w-4 h-4" strokeWidth={2} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+          </div>
+        </details>
       </section>
 
       {/* Browse by Category */}
