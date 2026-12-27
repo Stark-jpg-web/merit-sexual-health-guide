@@ -121,13 +121,6 @@ export default function UrgentHelpPage() {
           </div>
         </div>
 
-        <p className="m-0 text-[14.5px] leading-[1.7] text-urgent-text">
-          {t(
-            'urgent.quick.intro',
-            'العلامات دي مش بتستنى. لو عندك أي واحدة منها، الطوارئ الأول — مش واتساب.',
-          )}
-        </p>
-
         <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] font-bold leading-relaxed text-urgent-text">
           {QUICK_SIGNS.map((item, index) => (
             <li key={item}>{t(`urgent.quick.sign.${index}`, item)}</li>
@@ -135,34 +128,16 @@ export default function UrgentHelpPage() {
         </ul>
 
         <a
-          href="tel:123"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-urgent-bg text-white text-[14.5px] font-bold transition hover:opacity-95"
+          href={buildWhatsappUrl(
+            t('urgent.quick.waMessage', 'مرحباً، محتاج استشارة طبية سريعة بخصوص حالة عاجلة.'),
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-[15px] font-bold transition hover:opacity-95"
         >
-          <TriangleAlert className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>{t('urgent.quick.emergencyCta', 'روح الطوارئ أو اتصل ١٢٣ دلوقتي')}</span>
+          <WhatsAppIcon className="w-5 h-5" />
+          <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
         </a>
-
-        <div className="border-t border-urgent-border/40 pt-4 space-y-2.5">
-          <p className="m-0 text-[14px] font-bold text-text">
-            {t('urgent.quick.questions', 'للأسئلة: التوقيت، PEP، الخصوصية، التحليل')}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a
-              href={buildWhatsappUrl(
-                t('urgent.quick.waMessage', 'مرحباً، محتاج استشارة طبية سريعة بخصوص حالة عاجلة.'),
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-[15px] font-bold transition hover:opacity-95"
-            >
-              <WhatsAppIcon className="w-5 h-5" />
-              <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
-            </a>
-            <span className="text-[12.5px] text-text-subtle">
-              {t('urgent.quick.note', 'الرسالة توصل على واتساب مبادرة ميريت مباشرة.')}
-            </span>
-          </div>
-        </div>
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
