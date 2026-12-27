@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "build:app": "tsc -b && vite build && cp dist/app.html dist/index.html"
+    "build:app": "node scripts/check-i18n.mjs && tsc -b && vite build && cp dist/app.html dist/index.html"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
