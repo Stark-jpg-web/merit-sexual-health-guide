@@ -207,7 +207,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     callout: {
       tone: 'urgent',
       title: 'Possible exposure in the last 72 hours?',
-      text: 'Do not wait for symptoms or a test result; message us now on WhatsApp 01155890128 to assess whether PEP is needed. Merit provides PEP free of charge. Every hour counts.',
+      text: 'Go now to the nearest medical facility that can assess whether you need PEP, without waiting for symptoms or a test result, and message us on WhatsApp 01155890128 at the same time, because Merit provides PEP free of charge and every hour counts.',
     },
     testNameCopy: [
       { label: 'Nucleic acid test', value: 'HIV NAT' },
