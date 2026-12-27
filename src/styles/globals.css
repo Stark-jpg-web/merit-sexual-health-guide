@@ -28,6 +28,13 @@
   --accent-soft: #e0f2f1;
   --hero-start: #0f5c63;
   --hero-end: #1a8a8b;
+  --hero-bg: #0f5c63;
+  --hero-text: #ffffff;
+  --hero-muted: #d4e9ea;
+  --chip-bg: #0e3a42;
+  --chip-text: #e0f2f1;
+  --on-primary: #ffffff;
+  --focus-ring: #0e6063;
   --shadow: 0 6px 22px rgba(20, 90, 94, 0.07);
   --note-bg: #fff6e4;
   --note-border: #d4962a;
@@ -69,6 +76,13 @@
   --accent-soft: #183940;
   --hero-start: #113e49;
   --hero-end: #185e64;
+  --hero-bg: #113e49;
+  --hero-text: #e8f3f4;
+  --hero-muted: #a2bcc3;
+  --chip-bg: #09191e;
+  --chip-text: #e8f3f4;
+  --on-primary: #0d1a1e;
+  --focus-ring: #57c3c8;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   --note-bg: #2d2412;
   --note-border: #d9a13b;
@@ -190,15 +204,17 @@ html[lang='zh'] :is(h1, h2, h3, h4) {
   line-height: 1.35;
 }
 
-.hero-gradient {
-  background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+.hero-gradient,
+.hero-surface {
+  background: var(--hero-bg);
+  color: var(--hero-text);
 }
 
 .merit-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  box-shadow: var(--shadow);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -295,4 +311,33 @@ html[data-font-scale='xl'] body {
     box-shadow: none !important;
     break-inside: avoid;
   }
+}
+
+/* Focus visibility: one ring, works in light/dark and RTL/LTR */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hero-surface :is(a, button, input, input::placeholder):focus-visible {
+  --focus-ring: #ffffff;
+}
+
+[data-theme='dark'] .hero-surface :is(a, button, input):focus-visible {
+  --focus-ring: #57c3c8;
+}
+
+a:not([class*='rounded']):focus-visible {
+  border-radius: 4px;
+}
+
+/* Arabic needs a little more leading than Latin at the same size */
+html[dir='rtl'] body {
+  line-height: 1.7;
+}
+html[dir='ltr'] body {
+  line-height: 1.6;
+}
+html[dir='rtl'] :is(h1, h2, h3, h4) {
+  letter-spacing: 0;
 }

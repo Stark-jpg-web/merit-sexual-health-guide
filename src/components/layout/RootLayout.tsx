@@ -32,6 +32,7 @@ export function RootLayout({
   const [menuOpen, setMenuOpen] = useState(false);
   const [tocSheetOpen, setTocSheetOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const isHome = pathname === '/';
 
   const openSearch = useCallback((initial = '') => {
     setSearchInitial(initial);
@@ -94,17 +95,19 @@ export function RootLayout({
         onOpenMenu={() => setMenuOpen(true)}
       />
 
-      <MobileSectionStrip
-        showToc={pathname.startsWith('/guide')}
-        onOpenToc={() => setTocSheetOpen(true)}
-      />
+      {!isHome && (
+        <MobileSectionStrip
+          showToc={pathname.startsWith('/guide')}
+          onOpenToc={() => setTocSheetOpen(true)}
+        />
+      )}
 
       {loadError && (
         <div
           role="alert"
           className="border-b border-border bg-urgent-soft text-urgent-text"
         >
-          <div className="max-w-[1200px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3 text-sm">
+          <div className="max-w-[1120px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3 text-sm">
             <span>
               {t(
                 'error.langLoadFailed',
@@ -128,7 +131,7 @@ export function RootLayout({
           aria-live="polite"
           className="border-b border-border bg-accent-soft text-primary"
         >
-          <div className="max-w-[1200px] mx-auto px-4 py-2 flex items-center gap-2 text-xs sm:text-sm font-medium">
+          <div className="max-w-[1120px] mx-auto px-4 py-2 flex items-center gap-2 text-xs sm:text-sm font-medium">
             <WifiOff className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>
               {offlineReady

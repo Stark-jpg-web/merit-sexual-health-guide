@@ -13,7 +13,7 @@ export function FloatingActions() {
         rel="noopener noreferrer"
         aria-label={t('common.waLabel', 'للتواصل السري عبر واتساب')}
         title={t('common.waTitle', 'تواصل عبر واتساب')}
-        className="pointer-events-auto w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full bg-wa-green text-[#052E16] shadow-[0_6px_18px_rgba(37,211,102,0.38)] flex items-center justify-center transition hover:scale-105"
+        className="pointer-events-auto w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full bg-[var(--safe-text)] text-white shadow-[0_4px_12px_rgba(14,58,66,0.14)] flex items-center justify-center transition hover:scale-105"
       >
         <WhatsAppIcon className="w-7 h-7" />
       </a>

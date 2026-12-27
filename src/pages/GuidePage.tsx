@@ -113,7 +113,7 @@ export default function GuidePage({
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 py-6 sm:py-8">
+    <div className="max-w-[1120px] mx-auto px-4 py-6 sm:py-8">
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
