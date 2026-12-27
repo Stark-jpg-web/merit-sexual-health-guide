@@ -181,7 +181,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Follow the retesting timing your service provider sets, based on the date of exposure and the type of test.',
+          text: 'The window differs by test type and sample, and a negative result before the window ends is not final; retest once the right period for that test has passed, and follow the retesting timing your service provider sets, based on the date of exposure and the type of test.',
         },
       },
       {
@@ -265,7 +265,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'There is no specific antiviral treatment for hepatitis A; treatment is supportive: rest, enough fluids and balanced nutrition.',
         ],
         bullets: [
-          'Avoid unnecessary medicines that can affect the liver, including paracetamol (acetaminophen).',
+          'Avoid unnecessary medicines that can affect the liver, including paracetamol (acetaminophen); an inflamed liver handles it differently, so it should only be used under medical advice.',
           'Recovery may take weeks or months; most people recover fully and gain lifelong immunity.',
           'Hospital care is needed only in severe illness or acute liver failure.',
         ],
@@ -435,7 +435,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'There is as yet no antiviral treatment proven effective for mpox; the main treatment is supportive: controlling pain and fever, adequate nutrition and fluids, skin care, preventing secondary bacterial infection and treating any accompanying infection.',
         ],
         bullets: [
-          'Painkillers and fever reducers such as paracetamol or ibuprofen can be used as needed.',
+          'Painkillers and fever reducers such as paracetamol or ibuprofen can be used as needed, unless there is hepatitis or liver disease, in which case follow the doctor’s advice.',
           'Some antivirals have received emergency use authorisations in some countries and are being assessed in studies; they are used in severe or high-risk cases under medical supervision.',
           'Severe cases, such as eye, brain or heart involvement, or widespread or growing rash, or severely weakened immunity or advanced HIV, need hospital care.',
           'Vaccination lowers the risk of infection before exposure, and can be given to contacts after exposure in the first days (up to 14 days if no symptoms have appeared).',

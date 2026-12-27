@@ -181,7 +181,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Sigue el calendario de repetición que indique tu profesional sanitario, según la fecha de la exposición y el tipo de prueba.',
+          text: 'La ventana varía según el tipo de prueba y la muestra, y un resultado negativo antes de que termine la ventana no es definitivo; repite la prueba cuando haya pasado el periodo adecuado para ese test, y sigue el calendario de repetición que indique tu profesional sanitario, según la fecha de la exposición y el tipo de prueba.',
         },
       },
       {
@@ -265,7 +265,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'No existe un tratamiento antiviral específico para la hepatitis A; el tratamiento es sintomático: reposo, aporte suficiente de líquidos y alimentación equilibrada.',
         ],
         bullets: [
-          'Evitar medicamentos innecesarios que puedan afectar al hígado, incluido el paracetamol (acetaminofén).',
+          'Evitar medicamentos innecesarios que puedan afectar al hígado, incluido el paracetamol (acetaminofén); un hígado inflamado lo procesa de otra manera, así que solo debe usarse con indicación médica.',
           'La curación puede tardar semanas o meses; la mayoría de las personas se curan por completo y adquieren inmunidad de por vida.',
           'La hospitalización solo es necesaria en caso de enfermedad grave o de insuficiencia hepática aguda.',
         ],
@@ -435,7 +435,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'Todavía no existe un tratamiento antiviral de eficacia probada contra el mpox; el tratamiento esencial es sintomático: controlar el dolor y la fiebre, asegurar una alimentación y un aporte de líquidos suficientes, cuidar la piel, prevenir una infección bacteriana secundaria y tratar cualquier infección asociada.',
         ],
         bullets: [
-          'Se pueden usar analgésicos y antipiréticos como el paracetamol o el ibuprofeno si es necesario.',
+          'Se pueden usar analgésicos y antipiréticos como el paracetamol o el ibuprofeno si es necesario, salvo que haya hepatitis o una enfermedad hepática, en cuyo caso hay que seguir las indicaciones del médico.',
           'Algunos antivirales han obtenido autorizaciones de uso de emergencia en algunos países y se evalúan en estudios; se usan en los casos graves o de alto riesgo bajo supervisión médica.',
           'Los casos graves, como una afectación del ojo, del cerebro o del corazón, o una erupción extensa o creciente, o una inmunidad muy debilitada o un VIH avanzado, requieren atención hospitalaria.',
           'La vacunación reduce el riesgo de infección antes de la exposición, y puede administrarse a los contactos tras la exposición en los primeros días (hasta 14 días si no hay síntomas).',

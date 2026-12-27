@@ -181,7 +181,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Maruz kalma tarihine ve test türüne göre sağlık uzmanınızın belirlediği tekrar test takvimini izleyin.',
+          text: 'Pencere test türüne ve örneğe göre değişir; pencere tamamlanmadan alınan negatif sonuç kesin değildir, o testin uygun süresi dolduktan sonra tekrar test yapın ve maruz kalma tarihine ve test türüne göre sağlık uzmanınızın belirlediği tekrar test takvimini izleyin.',
         },
       },
       {
@@ -265,7 +265,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Hepatit A’nın özgül antiviral tedavisi yoktur; tedavi belirtilere yöneliktir: dinlenme, yeterli sıvı alımı ve dengeli beslenme.',
         ],
         bullets: [
-          'Karaciğeri etkileyebilecek gereksiz ilaçlardan, parasetamol (asetaminofen) dahil, kaçının.',
+          'Karaciğeri etkileyebilecek gereksiz ilaçlardan, parasetamol (asetaminofen) dahil, kaçının; iltihaplı karaciğer bunu farklı işler, bu yüzden yalnızca hekim önerisiyle kullanılmalıdır.',
           'İyileşme haftalar veya aylar sürebilir; çoğu kişi tamamen iyileşir ve ömür boyu bağışıklık kazanır.',
           'Hastaneye yatış yalnızca ağır hastalık veya akut karaciğer yetmezliğinde gerekir.',
         ],
@@ -434,7 +434,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Mpox’a karşı etkinliği kanıtlanmış bir antiviral tedavi henüz yoktur; esas tedavi belirtilere yöneliktir: ağrıyı ve ateşi kontrol etmek, yeterli beslenme ve sıvı alımını sağlamak, deriyi bakım altında tutmak, ikincil bakteriyel enfeksiyonu önlemek ve eşlik eden enfeksiyonu tedavi etmek.',
         ],
         bullets: [
-          'Gerektiğinde parasetamol veya ibuprofen gibi ağrı ve ateş düşürücüler kullanılabilir.',
+          'Gerektiğinde parasetamol veya ibuprofen gibi ağrı ve ateş düşürücüler kullanılabilir; ancak hepatit veya karaciğer hastalığı varsa hekimin önerisine uyulmalıdır.',
           'Bazı antiviraller kimi ülkelerde acil kullanım izni aldı ve çalışmalarda değerlendiriliyor; ağır veya yüksek riskli vakalarda tıbbi gözetim altında kullanılır.',
           'Göz, beyin veya kalp tutulumu ya da yaygın veya büyüyen döküntü, ya da çok zayıflamış bağışıklık veya ileri HIV gibi ağır vakalar hastanede tedavi gerektirir.',
           'Aşılanma maruz kalmadan önce enfeksiyon riskini azaltır ve maruz kalmadan sonraki ilk günlerde temaslı kişilere uygulanabilir (belirti yoksa 14 güne kadar).',
