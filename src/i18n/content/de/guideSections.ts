@@ -253,6 +253,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         bullets: [
           'Anti-HAV-IgM: Ihr Vorhandensein im Blut weist auf eine frische oder bestehende Infektion hin.',
           'Anti-HAV gesamt: Ihr Vorhandensein ohne Anti-HAV-IgM weist auf Immunität durch eine frühere Infektion oder eine Impfung hin und nicht auf eine bestehende Infektion.',
+          'Die Impfung wird für Menschen mit höherem Risiko empfohlen: Männer, die Sex mit Männern haben, Menschen, die Drogen injizieren, Menschen mit chronischer Lebererkrankung oder HIV, Reisende in Gebiete mit Verbreitung des Virus und Haushaltskontakte einer infizierten Person. Zwei Dosen über 6 Monate.',
         ],
         note: {
           tone: 'note',
@@ -321,6 +322,12 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Die Diagnose stützt sich auf eine geeignete Blutuntersuchung, und die Ärztin oder der Arzt kann Marker wie HBsAg, Anti-HBc und Anti-HBs bestimmen, um den Stand der Infektion und der Immunität zu klären.',
           'Das Fehlen von Symptomen verhindert die Übertragung des Virus nicht; deshalb sind Tests und Impfung wichtig.',
         ],
+        bullets: [
+          'Die Impfung ist für Erwachsene verfügbar: 3 Dosen über 6 Monate (0, 1 und 6) bei den meisten Impfstoffen, manche brauchen nur zwei Dosen; folgen Sie dem Schema Ihrer Ärztin oder Ihres Arztes.',
+          'Eine Schwangere braucht einen HBsAg-Test, und ein Baby einer Virusträgerin erhält die Impfung zusammen mit Immunglobulin in den ersten Stunden nach der Geburt.',
+          'Ein ungeimpfter Partner, der sexuell einer infizierten Person ausgesetzt war, braucht eine rasche Impfung und manchmal Immunglobulin, je nach ärztlicher Einschätzung.',
+          'Die Inkubation dauert im Mittel 90 Tage (60 bis 150), daher kann ein sehr früher Test die Infektion nicht zeigen; wann erneut getestet wird, legt die Ärztin oder der Arzt fest.',
+        ],
       },
       {
         title: 'Behandlung',
@@ -382,6 +389,10 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         paragraphs: [
           'Tests beginnen in der Regel mit Antikörpern gegen HCV; sind sie positiv, zeigt ein HCV-RNA-Test, ob eine aktive Infektion vorliegt.',
           'Moderne orale Behandlungen heilen in vielen Settings mehr als 95 % der Fälle. Eine zugelassene Impfung gegen Hepatitis C gibt es noch nicht; die Vorbeugung besteht darin, kein Injektionsmaterial und keine mit Blut verunreinigten Gegenstände zu teilen.',
+        ],
+        bullets: [
+          'Fensterperiode: HCV-RNA ist etwa 1 bis 2 Wochen nach der Exposition nachweisbar, Antikörper gegen HCV können 8 bis 11 Wochen brauchen; ein frühes negatives Ergebnis schließt eine Infektion nicht aus.',
+          'In Ägypten hat die Kampagne "100 Millionen Seha" kostenlose Tests und Behandlung von Hepatitis C ausgeweitet, und die Weltgesundheitsorganisation hat Ägypten als erstes Land in der "Gold-Stufe" auf dem Weg zur Eliminierung des Virus anerkannt (2023).',
         ],
       },
     ],
@@ -482,6 +493,10 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Die Diagnose stützt sich in der Regel auf Blutuntersuchungen wie RPR oder VDRL zusammen mit einem geeigneten Bestätigungstest; die Ärztin oder der Arzt bestimmt Stadium und Behandlung. Penicillin ist die Hauptbehandlung, und das Schema hängt von Stadium, Schwangerschaft und Gesundheitszustand ab. Die Infektion ist heilbar, aber Schäden, die vor der Behandlung entstanden sind, können sich nicht immer vollständig zurückbilden.',
           'Behandlung und Nachsorge erfolgen am besten bei einer Fachärztin oder einem Facharzt, weil eine Penicillin-Allergie möglich ist; in diesem Fall wird eine geeignete Alternative verordnet.',
         ],
+        bullets: [
+          'In der Schwangerschaft ist Penicillin die einzige Therapie mit belegter Wirksamkeit; bei einer Penicillinallergie wird im Krankenhaus eine Desensibilisierung durchgeführt und dann Penicillin gegeben. Es wird in der Schwangerschaft nicht durch ein anderes Medikament ersetzt.',
+          'Bei primärer Syphilis kann der Bluttest in den ersten Tagen des Geschwürs negativ sein; ist das Geschwür verdächtig und der Test negativ, wiederholt die Ärztin oder der Arzt den Test oder stützt sich auf die klinische Untersuchung.',
+        ],
       },
     ],
     callout: {
@@ -526,6 +541,10 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         title: 'Behandlung und Vorbeugung',
         paragraphs: [
           'Kein Medikament beseitigt das Virus direkt. Warzen können mit Kryotherapie, Kauterisation oder von einer Ärztin oder einem Arzt verordneten lokalen Medikamenten behandelt werden und können nach der Behandlung wieder auftreten. Die Impfung, etwa Gardasil, schützt vor wichtigen HPV-Typen, behandelt aber keine bestehende Infektion. Es gibt keinen einzelnen zugelassenen Test, der alle HPV-Typen bei allen Menschen erkennt; die Untersuchung des Gebärmutterhalses richtet sich nach Alter und lokalen Empfehlungen.',
+        ],
+        bullets: [
+          'Eine regelmäßige Vorsorge am Gebärmutterhals wird von 21 bis 65 Jahren empfohlen: Abstrich alle 3 Jahre oder HPV-Test alle 5 Jahre, je nach lokaler Empfehlung.',
+          'Die Impfung wird für Mädchen und Jungen mit 11-12 Jahren empfohlen, kann ab 9 beginnen und ist bis 26 verfügbar für alle, die sie früher nicht hatten; ab 26 entscheidet man gemeinsam mit der Ärztin oder dem Arzt.',
         ],
       },
     ],
@@ -610,6 +629,11 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Meist wird ein Nukleinsäure-Amplifikationstest (NAAT) verwendet. Die Probe sollte an der Stelle der Exposition genommen werden (Genitalbereich, Enddarm oder Rachen), weil ein einfacher Urintest bei oraler oder analer Exposition nicht immer ausreicht.',
           'Chlamydien werden mit Antibiotika behandelt, die die Ärztin oder der Arzt auswählt. Partnerinnen und Partner sollten untersucht und bei Bedarf behandelt werden, und Geschlechtsverkehr sollte bis zum Ende der Behandlung nach ärztlicher Anweisung vermieden werden.',
         ],
+        bullets: [
+          'Etwa 3 Monate nach der Behandlung erneut testen, auch wenn der Partner behandelt wurde.',
+          'Partner der letzten 60 Tage brauchen Test und vorbeugende Behandlung und sollten bis zum Abschluss der Behandlung keinen Sex haben.',
+          'Bei der Diagnose werden auch HIV, Gonorrhoe und Syphilis getestet.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Chlamydien-Test', value: 'Chlamydia NAAT' }],
@@ -649,6 +673,11 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         title: 'Diagnose und Behandlung',
         paragraphs: [
           'Die Diagnose stützt sich in der Regel auf einen NAAT an der Stelle der Exposition (Genitalbereich, Rachen oder Enddarm); ein einfacher Urintest reicht nicht immer. Die Ärztin oder der Arzt bestimmt die Behandlung nach den neuesten Empfehlungen und der Resistenzlage, und auch ein Chlamydien-Test kann nötig sein.',
+        ],
+        bullets: [
+          'Etwa 3 Monate nach der Behandlung erneut testen, auch wenn der Partner behandelt wurde.',
+          'Partner der letzten 60 Tage brauchen Test und vorbeugende Behandlung und sollten bis zum Abschluss der Behandlung keinen Sex haben.',
+          'Bei der Diagnose werden auch HIV, Chlamydien und Syphilis getestet.',
         ],
       },
     ],
@@ -761,6 +790,11 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         title: 'Tests',
         paragraphs: [
           'Die Diagnose stützt sich auf eine Laboruntersuchung einer Probe oder eines Abstrichs (etwa NAAT), und es kann auch gleichzeitig auf andere sexuell übertragbare Infektionen getestet werden.',
+        ],
+        bullets: [
+          'Bei Frauen wird der Test etwa 3 Monate nach der Behandlung wiederholt.',
+          'Bei Frauen ist die Mehrfachdosis (Metronidazol 500 mg zweimal täglich über 7 Tage) besser als eine Einzeldosis.',
+          'Trichomoniasis erhöht das HIV-Risiko etwa um das 1,5-Fache.',
         ],
       },
       {

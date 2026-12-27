@@ -136,6 +136,43 @@ export default function UrgentHelpPage() {
         </section>
 
         <section
+          aria-labelledby="assault-heading"
+          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-4 shadow-soft"
+        >
+          <div className="flex items-center gap-2.5 text-primary">
+            <AlertCircle className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <h2 id="assault-heading" className="text-xl font-bold m-0 text-text">
+              {t('urgent.assaultTitle', 'بعد اعتداء جنسي: الخطوات العاجلة')}
+            </h2>
+          </div>
+          <p className="m-0 text-[14px] text-text-muted leading-relaxed">
+            {t(
+              'urgent.assaultIntro',
+              'الاعتداء الجنسي ليس ذنبك، والرعاية العاجلة متاحة بسرية. كل ساعة تفرق، فحاول الوصول لرعاية طبية في أسرع وقت.',
+            )}
+          </p>
+          <ul className="list-disc ps-6 m-0 space-y-2 text-[14.5px] leading-relaxed text-text">
+            {[
+              'اذهب لأقرب مستشفى أو مركز رعاية عاجلة فوراً، وكلما كان ذلك أسرع كان أفضل.',
+              'الوقاية من HIV (PEP) تُبدأ خلال 72 ساعة من التعرض، والأفضل خلال أول 24 ساعة، وتُكمل لمدة 28 يوماً.',
+              'الوقاية من التهاب الكبد B: تطعيم، وأحياناً غلوبيولين مناعي، حسب حالة التطعيم السابقة.',
+              'منع الحمل الطارئ متاح حتى 5 أيام بعد التعرض، وكلما أبكر كان أكثر فعالية.',
+              'تقييم وعلاج وقائي للزهري والكلاميديا والسيلان، ثم إعادة الفحص بعد فترة النافذة.',
+              'لو أمكن، حاول عدم تغيير الملابس أو الاستحمام قبل الفحص الطبي، لأن ذلك يساعد في جمع الأدلة.',
+              'اطلب دعماً نفسياً أو إحالة لمختص، ولا تحتاج لاتخاذ قرار قانوني في نفس اللحظة.',
+            ].map((item, index) => (
+              <li key={item}>{t(`urgent.assault.${index}`, item)}</li>
+            ))}
+          </ul>
+          <Callout tone="note" title={t('urgent.assaultCalloutTitle', 'حقك في الرعاية')}>
+            {t(
+              'urgent.assaultCalloutBody',
+              'لك الحق في الرعاية الطبية والدعم النفسي دون إبلاغ الشرطة. الإبلاغ قرارك أنت، ويمكنك طلب المشورة قبل أي خطوة.',
+            )}
+          </Callout>
+        </section>
+
+        <section
           aria-labelledby="urgent-form-heading"
           className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-5 shadow-soft"
         >

@@ -126,6 +126,76 @@ export default function PreventionPage() {
         ))}
       </div>
 
+      <section id="doxy-pep" className="merit-card scroll-anchor p-5 sm:p-6 space-y-3">
+        <div className="flex items-center gap-2.5 text-primary">
+          <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          </span>
+          <h2 className="text-[16.5px] font-bold text-text m-0">
+            {t('prevention.doxyTitle', 'Doxy-PEP: وقاية بعد التعرض لعدوى بكتيرية')}
+          </h2>
+        </div>
+        <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
+          {t(
+            'prevention.doxyBody',
+            'جرعة واحدة من الدوكسيسيكلين 200 مجم خلال 72 ساعة بعد جنس بدون واقي تقلل بشكل واضح من الزهري والكلاميديا. تُناقش مع الطبيب لمن لديه خطر متكرر (مثل الرجال الذين يمارسون الجنس مع رجال، أو من أُصيب بعدوى بكتيرية خلال آخر 12 شهراً)، وهي لا تحمي من HIV ولا من السيلان، ولا تُغني عن الواقي.',
+          )}
+        </p>
+        <Callout tone="note" title={t('prevention.doxyCalloutTitle', 'قبل ما تستخدمها')}>
+          {t(
+            'prevention.doxyCalloutBody',
+            'لا تُؤخذ بشكل متكرر بدون متابعة، ولا تُستخدم بديلاً عن الفحص الدوري. اسأل مقدم الرعاية هل هي مناسبة لحالتك.',
+          )}
+        </Callout>
+      </section>
+
+      <section id="adult-vaccines" className="merit-card scroll-anchor p-5 sm:p-6 space-y-3">
+        <div className="flex items-center gap-2.5 text-primary">
+          <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
+            <Syringe className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          </span>
+          <h2 className="text-[16.5px] font-bold text-text m-0">
+            {t('prevention.vaxTitle', 'جدول سريع لتطعيمات البالغين')}
+          </h2>
+        </div>
+        <ul className="m-0 p-0 list-none grid gap-2">
+          {[
+            {
+              key: 'hbv',
+              label: t('prevention.vaxHbvLabel', 'التهاب الكبد B'),
+              value: t(
+                'prevention.vaxHbvValue',
+                '3 جرعات على مدى 6 شهور (0 و1 و6) لمعظم البالغين، ومن لم يكمل السلسلة يكملها',
+              ),
+            },
+            {
+              key: 'hav',
+              label: t('prevention.vaxHavLabel', 'التهاب الكبد A'),
+              value: t(
+                'prevention.vaxHavValue',
+                'جرعتان خلال 6 شهور لمن هم أكثر عرضة، ومنهم الرجال الذين يمارسون الجنس مع رجال',
+              ),
+            },
+            {
+              key: 'hpv',
+              label: t('prevention.vaxHpvLabel', 'فيروس الورم الحلمي HPV'),
+              value: t(
+                'prevention.vaxHpvValue',
+                'من سن 9 وحتى 26 سنة، والأفضل قبل بداية النشاط الجنسي؛ وفوق 26 يُتخذ القرار مع الطبيب',
+              ),
+            },
+          ].map((row) => (
+            <li
+              key={row.key}
+              className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
+            >
+              <span className="text-[14.5px] font-bold text-text">{row.label}</span>
+              <span className="text-[13.5px] text-text-muted">{row.value}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="merit-card bg-band p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <strong className="block text-[17px] text-text mb-1">

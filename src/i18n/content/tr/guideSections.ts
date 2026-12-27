@@ -253,6 +253,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         bullets: [
           'Anti-HAV IgM: kandaki varlığı yeni veya süregelen bir enfeksiyona işaret eder.',
           'Toplam anti-HAV: IgM olmadan varlığı, geçirilmiş enfeksiyon veya aşıya bağlı bağışıklığa işaret eder, süregelen enfeksiyona değil.',
+          'Aşı daha yüksek risk altındakilere önerilir: erkeklerle seks yapan erkekler, uyuşturucu kullananlar, kronik karaciğer hastalığı veya HIV olanlar, virüsün yaygın olduğu bölgelere seyahat edenler ve enfekte kişinin ev arkadaşları. 6 ay boyunca iki doz.',
         ],
         note: {
           tone: 'note',
@@ -321,6 +322,12 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Tanı uygun bir kan testine dayanır; hekim enfeksiyonun ve bağışıklığın durumunu belirlemek için HBsAg, anti-HBc ve anti-HBs gibi belirteçleri isteyebilir.',
           'Belirti olmaması virüsün bulaşmasını engellemez; bu yüzden testler ve aşılanma önemlidir.',
         ],
+        bullets: [
+          'Aşı yetişkinler için mevcuttur: çoğu aşıda 6 ay boyunca 3 doz (0, 1 ve 6), bazı aşılarda yalnızca iki doz gerekir; hekiminizin şemasını izleyin.',
+          'Gebe bir kadın HBsAg testi yaptırmalıdır; virüs taşıyıcısı annenin bebeğine doğumdan sonraki ilk saatlerde aşı ile birlikte immünglobulin verilir.',
+          'Enfekte bir kişiyle cinsel teması olan aşısız partner, hekim değerlendirmesine göre hızlı aşılamaya ve bazen immünglobuline ihtiyaç duyar.',
+          'Kuluçka ortalama 90 gündür (60 ila 150), bu yüzden çok erken bir test enfeksiyonu göstermeyebilir; tekrar test zamanını hekim belirler.',
+        ],
       },
       {
         title: 'Tedavi',
@@ -382,6 +389,10 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         paragraphs: [
           'Testler genellikle anti-HCV antikorlarıyla başlar; pozitifse, aktif enfeksiyon olup olmadığını göstermek için HCV RNA testi yapılır.',
           'Modern ağızdan tedaviler birçok ortamda vakaların %95’inden fazlasını iyileştirir. Hepatit C’ye karşı onaylanmış bir aşı henüz yoktur; korunma, enjeksiyon malzemesini ve kanla bulaşmış aletleri paylaşmamaktır.',
+        ],
+        bullets: [
+          'Pencere dönemi: HCV RNA maruziyetten yaklaşık 1–2 hafta sonra görünür, anti-HCV antikorları ise 8–11 hafta sürebilir; erken negatif sonuç enfeksiyonu dışlamaz.',
+          'Mısır\'da "100 Milyon Seha" kampanyası hepatit C için ücretsiz test ve tedaviyi genişletti ve Dünya Sağlık Örgütü Mısır\'ı virüsün eliminasyonu yolunda "altın seviyeye" ulaşan ilk ülke olarak onayladı (2023).',
         ],
       },
     ],
@@ -482,6 +493,10 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Tanı genellikle RPR veya VDRL gibi kan testlerine ve uygun bir doğrulama testine dayanır; evreyi ve tedaviyi hekim belirler. Pensilin esas tedavidir ve şema evreye, gebeliğe ve sağlık durumuna göre değişir. Enfeksiyon iyileştirilebilir, ancak tedaviden önce oluşan hasar her zaman tam gerilemeyebilir.',
           'Tedavi ve takip, pensilin alerjisi olasılığı nedeniyle tercihen bir uzman hekimle yapılır; bu durumda hekim uygun bir alternatif yazar.',
         ],
+        bullets: [
+          'Gebelikte penisilin, etkinliği kanıtlanmış tek tedavidir; penisilin alerjisi varsa hastanede duyarsızlaştırma yapılır ve ardından penisilin verilir. Gebelikte başka bir ilaçla değiştirilmez.',
+          'Primer sifilizde kan testi yaranın ilk günlerinde negatif olabilir; yara şüpheli ve test negatifse hekim testi tekrarlar veya klinik muayeneye dayanır.',
+        ],
       },
     ],
     callout: {
@@ -526,6 +541,10 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         title: 'Tedavi ve korunma',
         paragraphs: [
           'Hiçbir ilaç virüsü doğrudan ortadan kaldırmaz. Siğiller kriyoterapi, koterizasyon veya hekimin yazdığı yerel ilaçlarla tedavi edilebilir ve tedaviden sonra yeniden çıkabilir. Gardasil gibi aşı önemli HPV tiplerine karşı korur ama var olan enfeksiyonu tedavi etmez. Herkeste tüm HPV tiplerini saptayan tek bir onaylı test yoktur; rahim ağzı taraması yaşa ve yerel önerilere göre yapılır.',
+        ],
+        bullets: [
+          'Düzenli rahim ağzı taraması 21-65 yaş arası önerilir: 3 yılda bir smear veya 5 yılda bir HPV testi, yerel öneriye göre.',
+          'Aşı kız ve erkek çocuklara 11-12 yaşta önerilir, 9 yaşında başlayabilir ve daha önce yaptırmayanlar için 26 yaşına kadar mevcuttur; 26 yaşından sonra hekimle birlikte karar verilir.',
         ],
       },
     ],
@@ -610,6 +629,11 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Genellikle nükleik asit amplifikasyon testi (NAAT) kullanılır. Örnek, maruz kalınan bölgeden (genital bölge, makat veya boğaz) alınmalıdır; çünkü oral veya anal maruz kalmada tek başına idrar testi her zaman yeterli olmaz.',
           'Klamidya hekimin seçtiği antibiyotiklerle tedavi edilir. Partnerler değerlendirilmeli ve gerekirse tedavi edilmeli; hekimin önerisine göre tedavi bitene kadar cinsel ilişkiden kaçınılmalıdır.',
         ],
+        bullets: [
+          'Partner tedavi edilmiş olsa bile tedaviden yaklaşık 3 ay sonra testi tekrarlayın.',
+          'Son 60 gün içindeki partnerler test ve koruyucu tedaviye ihtiyaç duyar ve tedavileri tamamlanana kadar cinsel ilişkiden kaçınmalıdır.',
+          'Tanı sırasında HIV, gonore ve sifiliz de test edilir.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Klamidya testi', value: 'Chlamydia NAAT' }],
@@ -649,6 +673,11 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         title: 'Tanı ve tedavi',
         paragraphs: [
           'Tanı genellikle maruz kalınan bölgede (genital bölge, boğaz veya makat) yapılan NAAT ile konur; tek başına idrar testi her zaman yeterli olmaz. Tedaviyi hekim en yeni önerilere ve dirence göre belirler; ayrıca klamidya testi de gerekebilir.',
+        ],
+        bullets: [
+          'Partner tedavi edilmiş olsa bile tedaviden yaklaşık 3 ay sonra testi tekrarlayın.',
+          'Son 60 gün içindeki partnerler test ve koruyucu tedaviye ihtiyaç duyar ve tedavileri tamamlanana kadar cinsel ilişkiden kaçınmalıdır.',
+          'Tanı sırasında HIV, klamidya ve sifiliz de test edilir.',
         ],
       },
     ],
@@ -761,6 +790,11 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         title: 'Testler',
         paragraphs: [
           'Tanı, bir örneğin veya sürüntünün (NAAT gibi) laboratuvarda incelenmesine dayanır; aynı zamanda diğer cinsel yolla bulaşan enfeksiyonlar için de test yapılabilir.',
+        ],
+        bullets: [
+          'Kadınlarda test, tedaviden yaklaşık 3 ay sonra tekrarlanır.',
+          'Kadınlarda çok dozlu rejim (metronidazol 500 mg günde iki kez, 7 gün) tek dozdan daha iyidir.',
+          'Trikomoniyaz HIV riskini yaklaşık 1,5 kat artırır.',
         ],
       },
       {
