@@ -48,26 +48,27 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     title: string;
   } | null>(null);
 
+  const location = useLocation();
+
   useEffect(() => {
     const url = fallbackImage?.url;
-    const location = useLocation();
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [fallbackImage]);
 
   useEffect(() => {
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo;
     if (!target) return;
     const el = document.getElementById(target);
     if (el) {
-      window.setTimeout(
+      const timer = window.setTimeout(
         () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }),
         80,
       );
+      return () => window.clearTimeout(timer);
     }
   }, [location.state]);
-
-  return () => {
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [fallbackImage]);
 
   const handleShareAnswer = async (opts: {
     key: string;
