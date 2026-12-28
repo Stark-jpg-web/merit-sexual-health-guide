@@ -45,6 +45,13 @@ export const TOC_GROUPS_DE: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Übertragungswege und Vorbeugung',
+    items: [
+      { id: 'oral', label: 'Oralsex', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oralverkehr mund übertragung rachen infektion' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Tests, Vorbeugung und Hilfe',
     items: [

@@ -25,6 +25,8 @@ export interface GuideSubsection {
   paragraphs?: string[];
   bullets?: string[];
   note?: { tone: CalloutTone; title?: string; text: string };
+  table?: { headers: string[]; rows: string[][] };
+  links?: { label: string; url: string }[];
 }
 
 export interface GuideSection {

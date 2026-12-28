@@ -45,6 +45,13 @@ export const TOC_GROUPS_ES: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Vías de transmisión y prevención',
+    items: [
+      { id: 'oral', label: 'Sexo oral', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'sexo oral boca transmisión garganta infección' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Pruebas, prevención y ayuda',
     items: [

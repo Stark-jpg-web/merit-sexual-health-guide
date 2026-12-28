@@ -45,6 +45,13 @@ export const TOC_GROUPS_TR: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Bulaşma yolları ve korunma',
+    items: [
+      { id: 'oral', label: 'Oral seks', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oral seks ağız bulaşma boğaz enfeksiyon' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Testler, korunma ve yardım',
     items: [

@@ -197,6 +197,20 @@ export const TOC_GROUPS: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'طرق انتقال العدوى والوقاية',
+    items: [
+      {
+        id: 'oral',
+        label: 'الجنس الفموي',
+        tag: 'Oral',
+        route: '/guide/oral',
+        anchorId: 'oral',
+        keywords: 'الجنس الفموي oral sex فم عدوى انتقال حلق',
+      },
+    ],
+  },
+  {
     id: 'help',
     title: 'الفحص والوقاية والمساعدة',
     items: [
