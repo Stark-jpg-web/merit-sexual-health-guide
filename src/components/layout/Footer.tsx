@@ -97,6 +97,17 @@ export function Footer() {
                   {SITE_CONFIG.xHandle}
                 </a>
               </p>
+              <p className="m-0">
+                <a
+                  href="https://www.facebook.com/profile.php?id=61581875152583"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white font-bold hover:underline"
+                  dir="ltr"
+                >
+                  Facebook
+                </a>
+              </p>
             </div>
             <p className="m-0 text-[12.5px] font-bold text-white">
               {t('footer.allFree', 'كل الخدمات مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والمعالج النفسي.')}
