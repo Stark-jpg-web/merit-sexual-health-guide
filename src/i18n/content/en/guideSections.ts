@@ -138,12 +138,36 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       'Transfusion of contaminated blood, which is very rare in systems that screen blood.',
     ],
     transmitNo: [
+      'Sex with a person living with HIV who is on effective treatment and has had an undetectable viral load for at least six months, while taking treatment as prescribed.',
       'Shaking hands or hugging.',
       'Sharing food, drink or toilets.',
       'Insect bites.',
       'Ordinary saliva.',
     ],
     subsections: [
+      {
+        title: 'U=U: undetectable = untransmittable',
+        paragraphs: [
+          'U=U stands for Undetectable = Untransmittable. The idea is that a person living with HIV who is on effective treatment and has an undetectable viral load does not pass the virus on sexually.',
+          'Effective treatment lowers the amount of virus in the blood, the viral load. When it falls very low, below 200 copies/ml, the viral load is called undetectable, also known medically as virally suppressed. At that stage, HIV cannot be passed on sexually.',
+        ],
+        bullets: [
+          'The condition: the viral load has been undetectable for at least six months, and the person continues to take treatment as prescribed.',
+          'The studies behind this included thousands of heterosexual and gay couples where one partner had HIV and the other did not, and there was not a single transmission from a partner with an undetectable viral load.',
+          'When the viral load is undetectable, condoms are not required to prevent HIV transmission, but being undetectable does not protect against other sexually transmitted infections.',
+          'U=U applies to transmission through sex only, so it does not cover other routes such as pregnancy, breastfeeding or sharing needles.',
+        ],
+        links: [
+          {
+            label: 'Source: aidsmap — Undetectable = Untransmittable (U=U)',
+            url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
+          },
+          {
+            label: 'Source: aidsmap — What does U=U mean?',
+            url: 'https://aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
+          },
+        ],
+      },
       {
         title: 'A short history',
         paragraphs: [
@@ -189,6 +213,13 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Treatment',
         paragraphs: [
           'This guide does not set out HIV drug treatment details; it notes that consistent treatment can lower the viral load to an undetectable level (U=U).',
+          'After diagnosis: if a person stays on treatment, reaches an undetectable viral load and keeps it there for at least six months, the virus is not passed on sexually. See the U=U section at the top of this page.',
+        ],
+        links: [
+          {
+            label: 'Source: aidsmap — Undetectable = Untransmittable (U=U)',
+            url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
+          },
         ],
         note: {
           tone: 'note',
@@ -216,9 +247,9 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     ],
     sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
-    readingMinutes: 4,
+    readingMinutes: 5,
     searchKeywords:
-      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U window 10 33 14 28 56 NAT PCR rapid home test',
+      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable aidsmap window 10 33 14 28 56 NAT PCR rapid home test',
   },
   {
     id: 'hav',
