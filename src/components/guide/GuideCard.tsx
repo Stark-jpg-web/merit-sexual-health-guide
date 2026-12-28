@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Copy, Link2, Share2 } from 'lucide-react';
+import { Copy, ExternalLink, Link2, Share2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
 import { SITE_CONFIG } from '../../config/siteConfig';
@@ -340,15 +340,88 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               <span>{t('card.shareImage', 'مشاركة كصورة')}</span>
             </button>
           </div>
-          {sub.paragraphs?.map((p, idx) => (
-            <p key={idx} className="m-0 text-[15px] leading-[1.9] text-text">
-              {p}
-            </p>
-          ))}
+          {sub.paragraphs?.map((p, idx) =>
+            /^\d+\.\s/.test(p) ? (
+              <strong key={idx} className="block text-[15.5px] font-bold text-text mt-1">
+                {p}
+              </strong>
+            ) : (
+              <p key={idx} className="m-0 text-[15px] leading-[1.9] text-text">
+                {p}
+              </p>
+            ),
+          )}
           {sub.bullets && (
             <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] leading-[1.85] text-text">
               {sub.bullets.map((b, idx) => (
                 <li key={idx}>{b}</li>
+              ))}
+            </ul>
+          )}
+          {sub.table && (
+            <div className="pt-1">
+              {/* Mobile: one labelled block per row so nothing scrolls sideways */}
+              <ul className="sm:hidden list-none p-0 m-0 space-y-2">
+                {sub.table.rows.map((row, r) => (
+                  <li key={r} className="rounded-md border border-border bg-surface p-3">
+                    <strong className="block text-[14px] font-bold text-text mb-1">
+                      {row[0]}
+                    </strong>
+                    <span className="block text-[13.5px] leading-relaxed text-text-muted">
+                      {row[1]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden sm:block overflow-x-auto rounded-md border border-border">
+                <table className="w-full border-collapse text-[14px]">
+                  <thead>
+                    <tr className="bg-surface-muted">
+                      {sub.table.headers.map((h, i) => (
+                        <th
+                          key={i}
+                          scope="col"
+                          className="text-start font-bold text-text px-3 py-2 border-b border-border"
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sub.table.rows.map((row, r) => (
+                      <tr key={r} className="border-b border-border last:border-0">
+                        {row.map((cell, c) => (
+                          <td
+                            key={c}
+                            className={`px-3 py-2 align-top leading-relaxed ${
+                              c === 0 ? 'font-bold text-text whitespace-nowrap' : 'text-text-muted'
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+          {sub.links && (
+            <ul className="list-none p-0 m-0 space-y-1.5 text-[13.5px]">
+              {sub.links.map((l) => (
+                <li key={l.url} className="flex items-start gap-1.5">
+                  <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline underline-offset-4 break-words"
+                  >
+                    {l.label}
+                  </a>
+                </li>
               ))}
             </ul>
           )}

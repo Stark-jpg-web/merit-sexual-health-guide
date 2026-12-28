@@ -1,4 +1,7 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
+// Arabic-only for now: this page has no reviewed translation yet, so it is
+// mirrored from the Arabic source (same result as the built-in Arabic fallback).
+import { oralSection } from '../../../data/sections/oral';
 
 export const CATEGORY_META_DE: Record<
   GuideCategory,
@@ -889,4 +892,5 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     searchKeywords:
       'ähnliche erkrankungen bakterielle vaginose BV candidose pilz harnwegsinfekt HWI brennen beim wasserlassen juckreiz ausfluss',
   },
+  { ...oralSection, slug: 'oral' },
 ];

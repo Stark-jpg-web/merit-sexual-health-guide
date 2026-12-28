@@ -45,6 +45,13 @@ export const TOC_GROUPS_FR: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Modes de transmission et prévention',
+    items: [
+      { id: 'oral', label: 'Sexe oral', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'sexe oral bouche transmission gorge infection' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Dépistage, prévention et aide',
     items: [

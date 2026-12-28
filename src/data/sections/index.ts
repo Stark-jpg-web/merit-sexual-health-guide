@@ -2,6 +2,7 @@ import type { GuideSection } from '../types';
 import { introSection } from './intro';
 import { sexualHealthSection } from './sexual-health';
 import { stiStdSection } from './sti-std';
+import { oralSection } from './oral';
 import { hivSection } from './hiv';
 import { havSection } from './hav';
 import { hbvSection } from './hbv';
@@ -25,6 +26,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   introSection,
   sexualHealthSection,
   stiStdSection,
+  oralSection,
   hivSection,
   havSection,
   hbvSection,

@@ -10,6 +10,12 @@ export const SOURCES: SourceItem[] = [
     url: 'https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-%28stis%29',
   },
   {
+    id: 'cdc-oral-sex',
+    org: 'CDC',
+    title: 'CDC: About STI Risk and Oral Sex',
+    url: 'https://www.cdc.gov/sti/about/about-sti-risk-and-oral-sex.html',
+  },
+  {
     id: 'who-syphilis',
     org: 'WHO',
     title: 'منظمة الصحة العالمية: الزهري (Syphilis)',
