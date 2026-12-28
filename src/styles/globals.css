@@ -108,7 +108,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
