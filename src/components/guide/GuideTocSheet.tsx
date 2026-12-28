@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -11,23 +11,15 @@ interface GuideTocSheetProps {
   open: boolean;
   onClose: () => void;
   activeId?: string;
-  onSelectAnchor?: (id: string) => void;
 }
 
-export function GuideTocSheet({
-  open,
-  onClose,
-  activeId,
-  onSelectAnchor,
-}: GuideTocSheetProps) {
+export function GuideTocSheet({ open, onClose, activeId }: GuideTocSheetProps) {
   const { t } = useI18n();
   const { tocGroups: TOC_GROUPS } = useContent();
   const [filter, setFilter] = useState('');
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const panelRef = useRef<HTMLDivElement>(null);
   const filterInputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
 
   useBodyScrollLock(open);
   useFocusTrap({
@@ -36,13 +28,6 @@ export function GuideTocSheet({
     onEscape: onClose,
     initialFocusRef: filterInputRef,
   });
-
-  /* Bring the section you are reading into view when the sheet opens. */
-  useEffect(() => {
-    if (!open) return;
-    const el = listRef.current?.querySelector<HTMLElement>('[data-active="true"]');
-    if (el) el.scrollIntoView({ block: 'center' });
-  }, [open, activeId, pathname]);
 
   if (!open) return null;
 
@@ -99,7 +84,7 @@ export function GuideTocSheet({
           </div>
         </div>
 
-        <div ref={listRef} className="flex-1 overflow-y-auto thin-scroll p-4 space-y-5">
+        <div className="flex-1 overflow-y-auto thin-scroll p-4 space-y-5">
           {TOC_GROUPS.map((group) => {
             const items = group.items.filter(
               (it) =>
@@ -118,22 +103,12 @@ export function GuideTocSheet({
                     const isActive =
                       activeId === item.id || pathname === item.route;
 
-                    const handleClick = () => {
-                      onClose();
-                      if (pathname === '/guide' && item.anchorId && onSelectAnchor) {
-                        onSelectAnchor(item.anchorId);
-                      } else {
-                        navigate(item.route);
-                      }
-                    };
-
                     return (
-                      <button
+                      <Link
                         key={item.id}
-                        type="button"
-                        onClick={handleClick}
-                        data-active={isActive ? 'true' : undefined}
-                        aria-current={isActive ? 'true' : undefined}
+                        to={item.route}
+                        onClick={onClose}
+                        aria-current={isActive ? 'page' : undefined}
                         className={`w-full text-start py-3 px-2.5 rounded-lg flex items-center justify-between gap-2 text-[14.5px] transition ${
                           isActive
                             ? 'bg-accent-soft text-primary font-bold'
@@ -149,7 +124,7 @@ export function GuideTocSheet({
                             {item.tag}
                           </span>
                         )}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>

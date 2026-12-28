@@ -14,17 +14,10 @@ import { useOfflineStatus } from '../../hooks/useOfflineStatus';
 
 interface RootLayoutProps {
   children: ReactNode;
-  activeGuideAnchor?: string;
-  onSelectGuideAnchor?: (id: string) => void;
   onOpenSearchRef?: (fn: (q?: string) => void) => void;
 }
 
-export function RootLayout({
-  children,
-  activeGuideAnchor,
-  onSelectGuideAnchor,
-  onOpenSearchRef,
-}: RootLayoutProps) {
+export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
   const { t, lang, dir, contentReady, loadError, clearLoadError } = useI18n();
   const { isOnline, offlineReady } = useOfflineStatus();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -158,12 +151,7 @@ export function RootLayout({
 
       <MobileNavDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
 
-      <GuideTocSheet
-        open={tocSheetOpen}
-        onClose={() => setTocSheetOpen(false)}
-        activeId={activeGuideAnchor}
-        onSelectAnchor={onSelectGuideAnchor}
-      />
+      <GuideTocSheet open={tocSheetOpen} onClose={() => setTocSheetOpen(false)} />
     </div>
   );
 }
