@@ -1,7 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
-// Arabic-only for now: this page has no reviewed translation yet, so it is
-// mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionEn } from './oral';
 
 export const CATEGORY_META_EN: Record<
   GuideCategory,
@@ -893,5 +891,5 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     searchKeywords:
       'look-alike conditions bacterial vaginosis BV candidiasis yeast thrush urinary tract infection UTI burning urine itching discharge',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionEn, slug: 'oral' },
 ];
