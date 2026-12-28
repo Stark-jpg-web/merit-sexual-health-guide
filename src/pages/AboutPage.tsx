@@ -1,53 +1,68 @@
 import { Link } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
-import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
-import { Callout } from '../components/guide/Callout';
+
+const INTRO = [
+  'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية تهدف إلى تعزيز الصحة العامة وتحسين الوصول إلى المعلومات والخدمات الصحية، مع التركيز على الصحة الجنسية والإنجابية والوقاية من العدوى المنقولة جنسيًا، بما في ذلك فيروس نقص المناعة البشرية (HIV).',
+  'نعمل على توفير محتوى صحي موثوق ومبسط، ونشر الوعي الصحي، وتسهيل الوصول إلى خدمات الفحص والإحالة الطبية والدعم الصحي، مع مراعاة خصوصية الأفراد وكرامتهم وحقهم في الحصول على الرعاية دون وصم أو تمييز.',
+  'نؤمن بأن المعرفة الصحية حق للجميع، وأن المجتمعات الأكثر وعيًا وقدرة على الوصول إلى الخدمات الصحية هي مجتمعات أكثر صحة وأمانًا.',
+];
+
+const VISION =
+  'أن نساهم في بناء مجتمع يتمتع بوعي صحي أفضل، وتتاح لجميع أفراده فرص عادلة للوصول إلى المعلومات والخدمات الصحية الموثوقة، في بيئة تحترم الخصوصية والكرامة الإنسانية، وتخلو من الوصم والتمييز.';
+
+const MISSION_INTRO = 'نعمل على تعزيز الصحة العامة من خلال:';
+
+const MISSION = [
+  'التوعية الصحية: تقديم معلومات طبية دقيقة ومبسطة تستند إلى الأدلة العلمية.',
+  'الوقاية والكشف المبكر: تعزيز الوعي بأهمية الفحوصات الدورية والكشف المبكر عن العدوى المنقولة جنسيًا.',
+  'تسهيل الوصول للخدمات: ربط الأفراد بمراكز الفحص والخدمات الطبية المناسبة، وتقديم الإرشاد بشأن خيارات الوقاية والرعاية.',
+  'حماية الخصوصية: التعامل مع المستفيدين باحترام وسرية، وتقليل جمع البيانات الشخصية إلى الحد الضروري.',
+  'مناهضة الوصم والتمييز: تعزيز ثقافة صحية قائمة على حقوق الإنسان والمساواة وعدم إصدار الأحكام.',
+  'تمكين المجتمع: دعم الأفراد بالمعرفة والأدوات اللازمة لاتخاذ قرارات صحية واعية.',
+];
 
 const VALUES = [
-  {
-    title: 'المعلومة العلمية المبسطة',
-    text: 'تقديم معرفة أولية واضحة وموثوقة باللغة العربية دون تعقيد أو تخويف.',
-  },
-  {
-    title: 'السرية والخصوصية التامة',
-    text: 'احترام خصوصية المستفيدين وعدم مشاركة بياناتهم أو تفاصيل تواصلهم دون موافقتهم.',
-  },
-  {
-    title: 'المجانية الكاملة',
-    text: 'جميع خدمات مبادرة ميريت مجانية بالكامل — تحليل، حزمة وقائية، واستشارة.',
-  },
-  {
-    title: 'مناهضة الوصم والتخويف',
-    text: 'استخدام لغة محترمة وإنسانية، ومصطلح «العدوى المنقولة جنسياً» بدلاً من اللغة الوصمية.',
-  },
-  {
-    title: 'الأمان والشفافية',
-    text: 'الإفصاح الواضح عن حالة المراجعة الطبية، وعدم تقديم الدليل كبديل عن الطبيب.',
-  },
+  'الخصوصية والسرية: حماية معلومات المستفيدين واحترام خصوصيتهم.',
+  'المساواة وعدم التمييز: تقديم الدعم دون تمييز بسبب الخلفية الاجتماعية أو الاقتصادية أو أي اختلاف شخصي.',
+  'المصداقية العلمية: الاعتماد على المعلومات الطبية الموثوقة والمراجع العلمية المعتمدة.',
+  'الكرامة الإنسانية: احترام كل شخص وتقديم الدعم دون وصم أو أحكام مسبقة.',
+  'المشاركة المجتمعية: إشراك المجتمع في نشر الوعي وتحسين الوصول إلى الرعاية الصحية.',
 ];
+
+const MOTTO = 'المعرفة حق، والصحة حق، والكرامة حق للجميع.';
+
+function LabeledItem({ text }: { text: string }) {
+  const idx = text.indexOf(':');
+  if (idx === -1) return <span>{text}</span>;
+  return (
+    <>
+      <strong className="font-bold text-text">{text.slice(0, idx + 1)}</strong>{' '}
+      <span className="text-text-muted">{text.slice(idx + 1).trimStart()}</span>
+    </>
+  );
+}
 
 export default function AboutPage() {
   const { t } = useI18n();
   usePageMeta({
     title: t('about.title', 'من نحن'),
-    description:
-      t(
-        'about.metaDescription',
-        'تعرف على مبادرة ميريت ورسالتها في تقديم دليل الصحة الجنسية مجاناً وبسرية تامة.',
-      ),
+    description: t(
+      'about.metaDescription',
+      'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية لتعزيز الصحة العامة والوصول إلى المعلومات والخدمات الصحية.',
+    ),
   });
 
   return (
     <div className="max-w-[860px] mx-auto px-4 py-6 sm:py-8 space-y-7">
       <Breadcrumb
         items={[
-      { label: t('crumb.home', 'الرئيسية'), to: '/' },
-      { label: t('about.title', 'من نحن') },
-    ]}
+          { label: t('crumb.home', 'الرئيسية'), to: '/' },
+          { label: t('about.title', 'من نحن') },
+        ]}
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
@@ -56,68 +71,64 @@ export default function AboutPage() {
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('site.initiativeName', SITE_CONFIG.initiativeName)}
+          من نحن | About Us
         </h1>
-        <p className="text-lg font-bold text-primary m-0">
-          «{t('site.slogan', SITE_CONFIG.slogan)}»
-        </p>
       </div>
 
-      <section className="merit-card p-6 sm:p-7 space-y-3 text-[15.5px] leading-[1.95] text-text">
-        <h2 className="text-xl font-bold m-0 text-primary">{t('about.mission', 'رسالتنا')}</h2>
-        <p className="m-0">
-          {t('about.missionBody.0', 'قررنا نحن مبادرة ميريت، بعد تلقي أسئلة متكررة حول ماهية العدوى المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها.')}
-        </p>
-        <p className="m-0">
-          {t('about.missionBody.1', 'يهدف هذا الدليل إلى تقديم معرفة أولية موثوقة تساعد القارئ على فهم العدوى، والتعرف إلى الأعراض المحتملة، ومعرفة متى يحتاج إلى الفحص أو الاستشارة الطبية، بعيداً عن التخويف والوصم.')}
-        </p>
-      </section>
-
-      <section className="merit-card p-6 space-y-1 divide-y divide-border">
-        <h2 className="text-lg font-bold text-text m-0 pb-3">{t('about.values', 'قيمنا الأساسية')}</h2>
-        {VALUES.map((v, i) => (
-          <div
-            key={v.title}
-            className="py-3.5 grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-1 text-[14.5px]"
-          >
-            <strong className="text-primary">{t(`about.value.${i}.title`, v.title)}</strong>
-            <span className="text-text-muted leading-relaxed">
-              {t(`about.value.${i}.text`, v.text)}
-            </span>
-          </div>
+      <section className="space-y-4 text-[15.5px] leading-[1.95] text-text">
+        {INTRO.map((paragraph) => (
+          <p key={paragraph} className="m-0">
+            {paragraph}
+          </p>
         ))}
       </section>
 
-      <Callout tone="note" title={t('about.reviewTitle', 'حالة المراجعة الطبية')}>
-        <p className="m-0">
-          <strong>{t('about.statusLabel', 'الحالة:')}</strong>{' '}
-          {t('site.statusBadge', SITE_CONFIG.statusBadge)}
-          <br />
-          <strong>{t('about.preparedLabel', 'تاريخ آخر إعداد:')}</strong>{' '}
-          {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
-          {SITE_CONFIG.lastMedicalReview && (
-            <>
-              <br />
-              <strong>{t('about.reviewLabel', 'تاريخ آخر مراجعة طبية:')}</strong>{' '}
-              <time dateTime={SITE_CONFIG.lastMedicalReview} dir="ltr">
-                {SITE_CONFIG.lastMedicalReview}
-              </time>
-            </>
-          )}
-        </p>
-      </Callout>
+      <section className="space-y-3 border-t border-border pt-6">
+        <h2 className="text-xl font-bold text-text m-0">رؤيتنا | Our Vision</h2>
+        <p className="m-0 text-[15.5px] leading-[1.95] text-text">{VISION}</p>
+      </section>
+
+      <section className="space-y-3 border-t border-border pt-6">
+        <h2 className="text-xl font-bold text-text m-0">رسالتنا | Our Mission</h2>
+        <p className="m-0 text-[15.5px] leading-[1.95] text-text">{MISSION_INTRO}</p>
+        <ul className="list-disc ps-6 m-0 space-y-2 text-[15px] leading-[1.9]">
+          {MISSION.map((item) => (
+            <li key={item}>
+              <LabeledItem text={item} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3 border-t border-border pt-6">
+        <h2 className="text-xl font-bold text-text m-0">قيمنا | Our Values</h2>
+        <ul className="list-disc ps-6 m-0 space-y-2 text-[15px] leading-[1.9]">
+          {VALUES.map((item) => (
+            <li key={item}>
+              <LabeledItem text={item} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="rounded-md border border-border bg-surface p-5 sm:p-6 space-y-2">
+        <h2 className="text-[13px] font-bold tracking-wide text-text-muted m-0 font-latin">
+          OUR MOTTO
+        </h2>
+        <p className="m-0 text-[17px] font-bold leading-[1.8] text-text">{MOTTO}</p>
+      </section>
 
       <div className="flex flex-wrap gap-3">
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
         >
           <span>{t('about.contactCta', 'تواصل معنا بسرية')}</span>
           <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
         <Link
           to="/privacy"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-text text-sm font-bold hover:border-primary transition"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border bg-surface text-text text-sm font-bold hover:border-primary transition"
         >
           <span>{t('about.privacyCta', 'سياسة الخصوصية')}</span>
         </Link>
