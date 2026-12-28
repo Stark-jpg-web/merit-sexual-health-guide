@@ -564,4 +564,7 @@ export const tr: StringDict = {
   'home.uu.title': 'U=U nedir?',
   'home.uu.body': 'U=U, Undetectable = Untransmittable (saptanamaz = bulaştırmaz) demektir. HIV ile yaşayan ve tedavisini sürdürüp saptanamayan viral yükü koruyan bir kişi, HIV\'i cinsel partnerlerine bulaştırmaz. Viral yük kan testiyle ölçülür ve saptanamayan düzeye ne zaman ulaşıldığına hekim karar verir.',
   'home.uu.source': 'Kaynak: CDC — Undetectable = Untransmittable',
+  'home.aboutTitle': 'MERIT hakkında',
+  'home.aboutBody': 'MERIT, Asyut\'ta HIV damgalanasını azaltmak ve test ile korunmaya erişimi kolaylaştırmak için çalışan bir topluluk girişimidir; gizlilikle ve sitede kişisel veri saklamadan.',
+  'home.aboutLink': 'MERIT hakkında daha fazla',
 };

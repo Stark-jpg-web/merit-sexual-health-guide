@@ -566,4 +566,7 @@ export const en: StringDict = {
   'home.uu.title': 'What is U=U?',
   'home.uu.body': 'U=U stands for Undetectable = Untransmittable. A person living with HIV who stays on treatment and keeps an undetectable viral load does not transmit HIV to their sexual partners. The viral load is measured by a blood test, and the doctor decides when it has reached the undetectable level.',
   'home.uu.source': 'Source: CDC — Undetectable = Untransmittable',
+  'home.aboutTitle': 'About MERIT',
+  'home.aboutBody': 'MERIT is a community initiative in Assiut working to reduce HIV stigma and make testing and prevention easier to reach, in confidence and without storing personal data on the site.',
+  'home.aboutLink': 'More about MERIT',
 };

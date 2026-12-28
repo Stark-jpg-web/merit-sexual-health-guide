@@ -566,4 +566,7 @@ export const es: StringDict = {
   'home.uu.title': '¿Qué es U=U?',
   'home.uu.body': 'U=U significa Indetectable = Intransmisible. Una persona que vive con el VIH, mantiene el tratamiento y conserva una carga viral indetectable no transmite el VIH a sus parejas sexuales. La carga viral se mide con un análisis de sangre y el médico decide cuándo se ha alcanzado el nivel indetectable.',
   'home.uu.source': 'Fuente: CDC — Undetectable = Untransmittable',
+  'home.aboutTitle': 'Sobre MERIT',
+  'home.aboutBody': 'MERIT es una iniciativa comunitaria en Asyut que trabaja para reducir el estigma del VIH y facilitar el acceso a las pruebas y la prevención, con confidencialidad y sin guardar datos personales en el sitio.',
+  'home.aboutLink': 'Más sobre MERIT',
 };
