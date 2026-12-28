@@ -261,44 +261,69 @@ export default function HomePage({
             },
             {
               key: 'uu',
-              to: '/guide/hiv',
-              state: { scrollTo: 'sub-4' },
+              anchor: 'uu-card',
               num: '03',
               chipBg: '#E6F0D4',
               chipText: '#5A7A38',
               title: t('home.qa.uu.title', 'U=U'),
               sub: t('home.qa.uu.sub', 'غير قابل للكشف = لا ينتقل جنسياً'),
             },
-          ].map((row) => (
-            <Link
-              key={row.key}
-              to={row.to}
-              state={row.state}
-              className="flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted"
-            >
-              <span
-                className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 text-[12.5px] font-bold font-latin"
-                style={{ backgroundColor: row.chipBg, color: row.chipText }}
-                aria-hidden="true"
-              >
-                {row.num}
-              </span>
-              <span className="min-w-0 flex-1">
-                <strong className="block text-[15.5px] font-bold text-text leading-snug">
-                  {row.title}
-                </strong>
-                <span className="block text-[13.5px] text-text-muted leading-relaxed">
-                  {row.sub}
+          ].map((row) => {
+            const content = (
+              <>
+                <span
+                  className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 text-[12.5px] font-bold font-latin"
+                  style={{ backgroundColor: row.chipBg, color: row.chipText }}
+                  aria-hidden="true"
+                >
+                  {row.num}
                 </span>
-              </span>
-              <ForwardArrow className="w-4 h-4 shrink-0 text-text-subtle" strokeWidth={2} />
-            </Link>
-          ))}
+                <span className="min-w-0 flex-1">
+                  <strong className="block text-[15.5px] font-bold text-text leading-snug">
+                    {row.title}
+                  </strong>
+                  <span className="block text-[13.5px] text-text-muted leading-relaxed">
+                    {row.sub}
+                  </span>
+                </span>
+                <ForwardArrow className="w-4 h-4 shrink-0 text-text-subtle" strokeWidth={2} />
+              </>
+            );
+            const rowClass =
+              'flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted';
+
+            if (row.anchor) {
+              return (
+                <button
+                  key={row.key}
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById(row.anchor as string)
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className={`${rowClass} w-full text-start`}
+                >
+                  {content}
+                </button>
+              );
+            }
+
+            return (
+              <Link key={row.key} to={row.to as string} className={rowClass}>
+                {content}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
       {/* What U=U means, next to quick access */}
-      <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="uu-card-heading">
+      <section
+        id="uu-card"
+        className="max-w-[1120px] mx-auto px-4 scroll-anchor"
+        aria-labelledby="uu-card-heading"
+      >
         <div className="rounded-md border border-border bg-surface p-4 sm:p-5 space-y-2.5">
           <h2 id="uu-card-heading" className="text-[16px] font-bold text-text m-0">
             {t('home.uu.title', 'إيه هو U=U؟')}
