@@ -100,6 +100,7 @@ function buildGuideFullText(section: {
     paragraphs?: string[];
     bullets?: string[];
     note?: { text: string };
+    table?: { headers: string[]; rows: string[][] };
   }[];
   callout?: { text: string };
 }): string {
@@ -114,6 +115,7 @@ function buildGuideFullText(section: {
     if (sub.paragraphs) parts.push(...sub.paragraphs);
     if (sub.bullets) parts.push(...sub.bullets);
     if (sub.note) parts.push(sub.note.text);
+    if (sub.table) parts.push(...sub.table.headers, ...sub.table.rows.flat());
   });
   if (section.callout) parts.push(section.callout.text);
   return parts.join(' ');
