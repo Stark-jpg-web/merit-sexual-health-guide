@@ -480,4 +480,7 @@ export const ur: StringDict = {
   "home.qa.prevention.sub": "اعتماد کے ساتھ اپنی حفاظت کریں",
   "home.qa.uu.title": "U=U",
   "home.qa.uu.sub": "ناقابلِ تشخیص = ناقابلِ منتقلی",
+  "home.uu.title": "U=U کیا ہے؟",
+  "home.uu.body": "U=U کا مطلب ہے Undetectable = Untransmittable (ناقابلِ تشخیص = ناقابلِ منتقلی)۔ ایچ آئی وی کے ساتھ جینے والا شخص جو علاج جاری رکھے اور وائرل لوڈ ناقابلِ تشخیص رکھے، وہ اپنے جنسی ساتھیوں کو ایچ آئی وی منتقل نہیں کرتا۔ وائرل لوڈ خون کے ٹیسٹ سے ناپا جاتا ہے اور ڈاکٹر طے کرتا ہے کہ ناقابلِ تشخیص سطح کب پہنچی۔",
+  "home.uu.source": "ماخذ: CDC — Undetectable = Untransmittable",
 };

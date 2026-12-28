@@ -563,4 +563,7 @@ export const en: StringDict = {
   'home.qa.prevention.sub': 'Protect yourself with confidence',
   'home.qa.uu.title': 'U=U',
   'home.qa.uu.sub': 'Undetectable = Untransmittable',
+  'home.uu.title': 'What is U=U?',
+  'home.uu.body': 'U=U stands for Undetectable = Untransmittable. A person living with HIV who stays on treatment and keeps an undetectable viral load does not transmit HIV to their sexual partners. The viral load is measured by a blood test, and the doctor decides when it has reached the undetectable level.',
+  'home.uu.source': 'Source: CDC — Undetectable = Untransmittable',
 };

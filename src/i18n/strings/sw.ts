@@ -479,4 +479,7 @@ export const sw: StringDict = {
   "home.qa.prevention.sub": "Jilinde kwa uhakika",
   "home.qa.uu.title": "U=U",
   "home.qa.uu.sub": "Haionekani = haambukizi",
+  "home.uu.title": "U=U ni nini?",
+  "home.uu.body": "U=U ni kifupi cha Undetectable = Untransmittable (haionekani = haambukizi). Mtu anayeishi na HIV anayeendelea na matibabu na kubakiza kiwango cha virusi kisichoonekana haambukizi HIV kwa wenza wake wa ngono. Kiwango cha virusi hupimwa kwa kipimo cha damu, na daktari huamua kikiwa kimefika kiwango kisichoonekana.",
+  "home.uu.source": "Chanzo: CDC — Undetectable = Untransmittable",
 };

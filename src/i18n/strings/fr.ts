@@ -563,4 +563,7 @@ export const fr: StringDict = {
   'home.qa.prevention.sub': 'Protégez-vous en confiance',
   'home.qa.uu.title': 'U=U',
   'home.qa.uu.sub': 'Indétectable = intransmissible',
+  'home.uu.title': 'Qu\'est-ce que U=U ?',
+  'home.uu.body': 'U=U signifie Indétectable = Intransmissible. Une personne vivant avec le VIH qui suit son traitement et garde une charge virale indétectable ne transmet pas le VIH à ses partenaires sexuels. La charge virale se mesure par une prise de sang, et le médecin détermine quand le seuil indétectable est atteint.',
+  'home.uu.source': 'Source : CDC — Undetectable = Untransmittable',
 };
