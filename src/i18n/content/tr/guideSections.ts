@@ -1,7 +1,8 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
 // Arabic-only for now: this page has no reviewed translation yet, so it is
 // mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionTr } from './oral';
+import { uuSection } from '../../../data/sections/uu';
 
 export const CATEGORY_META_TR: Record<
   GuideCategory,
@@ -892,5 +893,6 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     searchKeywords:
       'benzer durumlar bakteriyel vajinoz BV kandidiyaz mantar idrar yolu enfeksiyonu İYE idrar yaparken yanma kaşıntı akıntı',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionTr, slug: 'oral' },
+  { ...uuSection, slug: 'uu' },
 ];

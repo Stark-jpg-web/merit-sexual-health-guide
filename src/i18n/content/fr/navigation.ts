@@ -49,6 +49,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
     title: 'Modes de transmission et prévention',
     items: [
       { id: 'oral', label: 'Sexe oral', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'sexe oral bouche transmission gorge infection' },
+      { id: 'uu', label: 'Principe U=U', tag: 'HIV', route: '/guide/uu', anchorId: 'uu', keywords: 'U=U indétectable intransmissible VIH charge virale traitement prévention' },
     ],
   },
   {

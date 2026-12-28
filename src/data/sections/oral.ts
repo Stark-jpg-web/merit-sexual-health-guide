@@ -118,15 +118,6 @@ export const oralSection: GuideSection = {
         ],
       },
     },
-    {
-      title: 'المصادر الطبية المعتمدة',
-      links: [
-        { label: 'CDC – About STI Risk and Oral Sex', url: 'https://www.cdc.gov/sti/about/about-sti-risk-and-oral-sex.html' },
-        { label: 'CDC – HIV Risk Reduction Tool', url: 'https://hivrisk.cdc.gov/can-i-get-or-transmit-hiv-from/?mid=oral-sex-3' },
-        { label: 'WHO – Sexually Transmitted Infections', url: 'https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)' },
-        { label: 'International Society for Sexual Medicine – Oral Sex and STI Risks', url: 'https://www.issm.info/sexual-health-qa/what-are-the-risks-of-contracting-sexually-transmitted-infections-through-oral-sex' },
-      ],
-    },
   ],
   sourceIds: ['cdc-oral-sex', 'who-sti'],
   symptomTags: ['sore-throat', 'rash', 'asymptomatic'],

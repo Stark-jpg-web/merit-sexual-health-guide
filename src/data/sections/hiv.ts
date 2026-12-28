@@ -38,16 +38,6 @@ export const hivSection: GuideSection = {
         'عندما يكون الحمل الفيروسي غير قابل للكشف لا يلزم الواقي الذكري لمنع انتقال HIV، لكن عدم الكشف لا يحمي من بقية العدوى المنقولة جنسياً.',
         'U=U يخص الانتقال الجنسي فقط؛ لذلك لا ينطبق على طرق أخرى مثل الحمل والرضاعة أو مشاركة الإبر.',
       ],
-      links: [
-        {
-          label: 'المصدر: aidsmap — Undetectable = Untransmittable (U=U)',
-          url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-        },
-        {
-          label: 'المصدر: aidsmap — What does U=U mean?',
-          url: 'https://aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
-        },
-      ],
     },
     {
       title: 'التاريخ باختصار',
@@ -95,12 +85,6 @@ export const hivSection: GuideSection = {
       paragraphs: [
         'لا يذكر هذا الدليل تفاصيل العلاج الدوائي لـHIV؛ ويذكر أن العلاج المنتظم قد يخفض الحمل الفيروسي إلى مستوى غير قابل للكشف (U=U).',
         'بعد التشخيص: إذا انتظم الشخص على العلاج ووصل الحمل الفيروسي إلى مستوى غير قابل للكشف واستمر كذلك ستة أشهر على الأقل، فلا ينتقل الفيروس جنسياً. التفاصيل في قسم U=U في أعلى الصفحة.',
-      ],
-      links: [
-        {
-          label: 'المصدر: aidsmap — Undetectable = Untransmittable (U=U)',
-          url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-        },
       ],
       note: {
         tone: 'note',

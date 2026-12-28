@@ -1,7 +1,8 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
 // Arabic-only for now: this page has no reviewed translation yet, so it is
 // mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionFr } from './oral';
+import { uuSection } from '../../../data/sections/uu';
 
 export const CATEGORY_META_FR: Record<
   GuideCategory,
@@ -893,5 +894,6 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     searchKeywords:
       'affections similaires vaginose bactérienne VB candidose mycose infection urinaire IU brûlures urinaires démangeaisons écoulements',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionFr, slug: 'oral' },
+  { ...uuSection, slug: 'uu' },
 ];

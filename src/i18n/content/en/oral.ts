@@ -2,9 +2,8 @@ import type { GuideSection } from '../../../data/types';
 import { oralSection } from '../../../data/sections/oral';
 
 type Sub = NonNullable<GuideSection['subsections']>[number];
-const ar = oralSection.subsections!;
 const table = (headers: string[], rows: string) => ({ headers, rows: rows.split(';').map((r) => r.split('|')) });
-const subs: Partial<Sub>[] = [
+const subs: Sub[] = [
   { title: 'Infections that can be passed on', bullets: [
     'Gonorrhoea: can infect the throat through oral sex with an infected person. It may cause a sore throat, but most throat infections may have no symptoms.',
     'Syphilis: spreads by contact with a syphilis sore on the mouth or genitals. A painless sore may appear on the mouth, lips or genitals.',
@@ -33,7 +32,6 @@ const subs: Partial<Sub>[] = [
     note: { tone: 'info', title: 'Important', text: 'Tell the doctor what kind of exposure it was: a urine test or genital swab alone does not rule out a throat infection.' } },
   { title: 'Common myths',
     table: table(['Belief', 'Fact'], 'Oral sex does not pass on infections|False: it can pass on several;No symptoms means no infection|False;Rinsing the mouth afterwards prevents infection|No evidence shows it does;HIV passes easily through oral sex|False: the chance is very low;Condoms protect 100% against everything|False: some infections spread through uncovered skin;You cannot get gonorrhoea in the throat|False') },
-  { title: 'Medical sources' },
 ];
 
 export const oralSectionEn: GuideSection = {
@@ -47,6 +45,6 @@ export const oralSectionEn: GuideSection = {
     'A range of STIs can pass this way, from mouth to genitals or the reverse, even when neither person has clear symptoms.',
     'Oral sex is not risk-free, and having no symptoms does not mean there is no infection.',
   ],
-  subsections: ar.map((s, i) => ({ ...subs[i], links: s.links }) as Sub),
+  subsections: subs,
   searchKeywords: 'oral sex fellatio cunnilingus anilingus sore throat dental dam STI HPV HIV',
 };

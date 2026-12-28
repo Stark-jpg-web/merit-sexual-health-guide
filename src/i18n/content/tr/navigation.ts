@@ -49,6 +49,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
     title: 'Bulaşma yolları ve korunma',
     items: [
       { id: 'oral', label: 'Oral seks', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oral seks ağız bulaşma boğaz enfeksiyon' },
+      { id: 'uu', label: 'U=U ilkesi', tag: 'HIV', route: '/guide/uu', anchorId: 'uu', keywords: 'U=U saptanamaz bulaştırılamaz HIV viral yük tedavi korunma' },
     ],
   },
   {

@@ -52,6 +52,26 @@ export const SOURCES: SourceItem[] = [
     url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-a',
   },
 
+  // aidsmap (3)
+  {
+    id: 'aidsmap-uvl',
+    org: 'aidsmap',
+    title: 'aidsmap: الحمل الفيروسي غير القابل للكشف وانتقال HIV',
+    url: 'https://www.aidsmap.com/about-hiv/transmission-prevention/undetectable-viral-load-and-hiv-transmission',
+  },
+  {
+    id: 'aidsmap-uu-basics',
+    org: 'aidsmap',
+    title: 'aidsmap: غير قابل للكشف = غير قابل للانتقال (U=U)',
+    url: 'https://www.aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
+  },
+  {
+    id: 'aidsmap-uu-faq',
+    org: 'aidsmap',
+    title: 'aidsmap: ماذا يعني U=U؟ (الأسئلة الشائعة)',
+    url: 'https://www.aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
+  },
+
   // CDC (13)
   {
     id: 'cdc-hiv-testing',

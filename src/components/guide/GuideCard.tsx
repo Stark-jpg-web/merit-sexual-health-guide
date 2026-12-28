@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Copy, ExternalLink, Link2, Share2 } from 'lucide-react';
+import { Copy, Link2, Share2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
 import { SITE_CONFIG } from '../../config/siteConfig';
@@ -407,23 +407,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 </table>
               </div>
             </div>
-          )}
-          {sub.links && (
-            <ul className="list-none p-0 m-0 space-y-1.5 text-[13.5px]">
-              {sub.links.map((l) => (
-                <li key={l.url} className="flex items-start gap-1.5">
-                  <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
-                  <a
-                    href={l.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline underline-offset-4 break-words"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           )}
           {sub.note && (
             <Callout tone={sub.note.tone} title={sub.note.title} className="mt-2">

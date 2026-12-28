@@ -49,6 +49,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
     title: 'Vías de transmisión y prevención',
     items: [
       { id: 'oral', label: 'Sexo oral', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'sexo oral boca transmisión garganta infección' },
+      { id: 'uu', label: 'Principio U=U', tag: 'HIV', route: '/guide/uu', anchorId: 'uu', keywords: 'U=U indetectable intransmisible VIH carga viral tratamiento prevención' },
     ],
   },
   {

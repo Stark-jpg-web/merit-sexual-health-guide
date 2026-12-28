@@ -62,6 +62,24 @@ export const SOURCES_EN: SourceItem[] = [
     url: 'https://www.cdc.gov/mmwr/volumes/74/rr/rr7401a1.htm',
   },
   {
+    id: 'aidsmap-uvl',
+    org: 'aidsmap',
+    title: 'aidsmap: undetectable viral load and HIV transmission',
+    url: 'https://www.aidsmap.com/about-hiv/transmission-prevention/undetectable-viral-load-and-hiv-transmission',
+  },
+  {
+    id: 'aidsmap-uu-basics',
+    org: 'aidsmap',
+    title: 'aidsmap: undetectable = untransmittable (U=U)',
+    url: 'https://www.aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
+  },
+  {
+    id: 'aidsmap-uu-faq',
+    org: 'aidsmap',
+    title: 'aidsmap: what does U=U mean? (FAQ)',
+    url: 'https://www.aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
+  },
+  {
     id: 'cdc-chlamydia',
     org: 'CDC',
     title: 'CDC: chlamydia',

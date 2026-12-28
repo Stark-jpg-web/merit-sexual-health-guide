@@ -13,12 +13,13 @@ export default function SourcesPage() {
     title: t('sources.title', 'المراجع الطبية'),
     description: t(
       'sources.metaDescription',
-      'قائمة المراجع الطبية المعتمدة من منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC).',
+      'قائمة المراجع الطبية المعتمدة من منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC) وaidsmap.',
     ),
   });
 
   const whoSources = SOURCES.filter((s) => s.org === 'WHO');
   const cdcSources = SOURCES.filter((s) => s.org === 'CDC');
+  const aidsmapSources = SOURCES.filter((s) => s.org === 'aidsmap');
 
   const renderGroup = (title: string, items: typeof SOURCES) => (
     <section className="merit-card p-5 sm:p-6 space-y-3">
@@ -99,7 +100,7 @@ export default function SourcesPage() {
       <Callout tone="note">
         {t(
           'sources.callout',
-          'هذه النسخة تستند إلى صفحات وإرشادات منظمة الصحة العالمية ومراكز السيطرة على الأمراض.',
+          'هذه النسخة تستند إلى صفحات وإرشادات منظمة الصحة العالمية ومراكز السيطرة على الأمراض وaidsmap.',
         )}
       </Callout>
 
@@ -108,6 +109,7 @@ export default function SourcesPage() {
         t('sources.cdcGroup', 'مراكز السيطرة على الأمراض والوقاية منها (CDC)'),
         cdcSources,
       )}
+      {renderGroup(t('sources.aidsmapGroup', 'aidsmap'), aidsmapSources)}
     </div>
   );
 }

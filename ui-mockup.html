@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>معاينة واجهة ميريت — دليل ودود وهادئ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #eaf2f1;
+      --card: #ffffff;
+      --border: #cfe0df;
+      --foreground: #17333c;
+      --muted-foreground: #4f6d75;
+      --primary: #147a7e;
+      --primary-foreground: #ffffff;
+    }
+                                                      
+    .merit-preview[data-merit-theme="light"] {
+      --m-bg: #f4f8f7;
+      --m-band: #e9f3f2;
+      --m-surface: #ffffff;
+      --m-surface-muted: #edf5f4;
+      --m-text: #15333c;
+      --m-muted: #4c6b73;
+      --m-subtle: #6b868d;
+      --m-border: #d8e6e6;
+      --m-border-strong: #b6d2d2;
+      --m-navy: #147a7e;
+      --m-navy-hover: #0e6063;
+      --m-accent: #147a7e;
+      --m-accent-soft: #e0f2f1;
+      --m-btn-ink: #ffffff;
+      --m-hero-start: #0f5c63;
+      --m-hero-end: #1a8a8b;
+      --m-shadow: 0 6px 22px rgba(20, 90, 94, 0.07);
+      --m-note-bg: #fff6e4;
+      --m-note-bar: #d4962a;
+      --m-note-text: #5c4118;
+      --m-urgent-bg: #a63636;
+      --m-urgent-soft: #fff0f0;
+      --m-urgent-bar: #c84343;
+      --m-urgent-text: #8e2323;
+      --m-safe-bg: #e6f6ec;
+      --m-safe-bar: #2f8a57;
+      --m-safe-text: #165b33;
+      --m-footer-bg: #0e3a42;
+      --m-footer-text: #d4e9ea;
+    }
+
+    .merit-preview[data-merit-theme="dark"] {
+      --m-bg: #0d1a1e;
+      --m-band: #11232a;
+      --m-surface: #142a32;
+      --m-surface-muted: #19333c;
+      --m-text: #e8f3f4;
+      --m-muted: #a2bcc3;
+      --m-subtle: #839fa7;
+      --m-border: #24414b;
+      --m-border-strong: #355863;
+      --m-navy: #57c3c8;
+      --m-navy-hover: #77d4d8;
+      --m-accent: #57c3c8;
+      --m-accent-soft: #183940;
+      --m-btn-ink: #062226;
+      --m-hero-start: #113e49;
+      --m-hero-end: #185e64;
+      --m-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      --m-note-bg: #2d2412;
+      --m-note-bar: #d9a13b;
+      --m-note-text: #f5dfa8;
+      --m-urgent-bg: #8f2b2b;
+      --m-urgent-soft: #33181a;
+      --m-urgent-bar: #dc5b5b;
+      --m-urgent-text: #f8b4b4;
+      --m-safe-bg: #122f21;
+      --m-safe-bar: #8ce0ac;
+      --m-safe-text: #a8e9c3;
+      --m-footer-bg: #09191e;
+      --m-footer-text: #b6d2d6;
+    }
+
+    .merit-preview {
+      font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      background: var(--m-bg);
+      color: var(--m-text);
+      line-height: 1.9;
+    }
+    .merit-preview .brand-wordmark { font-family: "Reem Kufi", "Tajawal", sans-serif; font-weight: 700; letter-spacing: 0; }
+    .merit-preview bdi, .merit-preview .en-term { font-family: "IBM Plex Sans", "Tajawal", sans-serif; }
+    .merit-preview h1, .merit-preview h2, .merit-preview h3 { line-height: 1.5; }
+    .merit-preview button, .merit-preview input { font-family: inherit; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .thin-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: var(--m-border-strong); border-radius: 99px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+    .device-mobile-shell {
+      width: 390px;
+      max-width: 100%;
+      margin-inline: auto;
+      border: 8px solid #1e3034;
+      border-radius: 32px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      background: var(--m-bg);
+    }
+
+    /* Friendly soft surfaces */
+    .m-divider { border-color: var(--m-border); }
+    .m-card { background: var(--m-surface); border: 1px solid var(--m-border); border-radius: 18px; box-shadow: var(--m-shadow); }
+    .m-link { color: var(--m-navy); font-weight: 700; }
+    .m-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .m-chip { border-radius: 999px; border: 1px solid var(--m-border); background: var(--m-surface); transition: all .15s ease; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Viewer Controls Bar -->
+  <div class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--card)] px-3 sm:px-5 py-2">
+    <div class="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--primary)]">
+          النسخة الودودة v3
+        </span>
+        <span class="text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">واجهة «ميريت» — هادئة، ودودة، وبلا وصم</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-0.5" role="group" aria-label="حجم الشاشة">
+          <button id="btnDesktop" type="button" class="px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>سطح المكتب</span>
+          </button>
+          <button id="btnMobile" type="button" class="px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="1.5"/><path d="M12 18h.01"/></svg>
+            <span>الجوال</span>
+          </button>
+        </div>
+
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-0.5" role="group" aria-label="المظهر">
+          <button id="btnLight" type="button" class="px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>فاتح</span>
+          </button>
+          <button id="btnDark" type="button" class="px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>داكن</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage -->
+  <div class="p-2 sm:p-5">
+    <div id="deviceShell" class="mx-auto max-w-[1280px] rounded-2xl border border-[var(--border)] overflow-hidden shadow-lg transition-all duration-200">
+      <!-- Mobile Status Bar -->
+      <div id="mobileNotch" class="hidden bg-[#1e3034] text-[#e5e9ed] text-[11px] px-5 py-1.5 flex items-center justify-between">
+        <span dir="ltr" class="font-medium">9:41</span>
+        <div class="w-14 h-3 rounded-full bg-black/60"></div>
+        <span>5G</span>
+      </div>
+
+      <!-- Merit Live Preview -->
+      <div id="meritApp" class="merit-preview relative" data-merit-theme="light">
+        <div id="appScroller" class="thin-scroll overflow-y-auto" style="max-height: calc(100vh - 96px);">
+
+          <!-- Urgent PEP Top Notice — calm but clear -->
+          <div id="pepBar" style="background: var(--m-urgent-bg); color: #fff;" class="px-4 py-2.5">
+            <div class="max-w-[1160px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
+              <p class="m-0 flex-1 min-w-[200px] leading-relaxed">
+                <strong class="font-bold">تعرض محتمل لـ <bdi dir="ltr">HIV</bdi> خلال آخر 72 ساعة؟</strong>
+                كل ساعة تفرق: تقييم <bdi dir="ltr">PEP</bdi> يبدأ بأسرع ما يمكن.
+              </p>
+              <div class="flex items-center gap-3 shrink-0">
+                <button type="button" data-nav="urgent" class="text-white underline underline-offset-4 font-bold hover:opacity-90">
+                  ماذا أفعل الآن؟
+                </button>
+                <button id="dismissPep" type="button" aria-label="إخفاء التنبيه" class="opacity-80 hover:opacity-100 p-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Main Navbar — soft, friendly, opaque in both modes -->
+          <header id="meritNavbar" class="sticky top-0 z-30 border-b m-divider backdrop-blur-md" style="background: var(--m-bg);">
+            <div class="max-w-[1160px] mx-auto px-4 h-[68px] flex items-center justify-between gap-3">
+              <!-- Start: Brand Mark + Name -->
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button id="mobileMenuBtn" type="button" aria-label="القائمة" class="hidden p-2 rounded-xl hover:opacity-80" style="color: var(--m-text);">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <button type="button" data-nav="home" class="flex items-center gap-2.5 text-start">
+                  <!-- Soft rounded shield/leaf brand mark -->
+                  <span class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background: var(--m-navy); color: var(--m-btn-ink); box-shadow: var(--m-shadow);">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 4s6 2.5 6 7.5c0 4.5-3 7.5-6 8.5-3-1-6-4-6-8.5C6 6.5 12 4 12 4Z"/>
+                      <path d="M12 9v6M9.5 12h5"/>
+                    </svg>
+                  </span>
+                  <span class="leading-tight">
+                    <span class="block brand-wordmark text-[22px]" style="color: var(--m-text);">ميريت</span>
+                    <span id="brandSub" class="block text-[12px] font-medium" style="color: var(--m-muted);">دليل الصحة الجنسية</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Desktop Scrollable Nav Tabs (NO 18-item فهرس in navbar) -->
+              <nav id="desktopNav" aria-label="التنقل الرئيسي" class="flex items-center gap-1 overflow-x-auto no-scrollbar h-full min-w-0">
+                <button type="button" data-nav="home" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">الرئيسية</button>
+                <button type="button" data-nav="guide" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">دليل العدوى</button>
+                <button type="button" data-nav="testing" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">الفحص والنافذة</button>
+                <button type="button" data-nav="prevention" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">الوقاية</button>
+                <button type="button" data-nav="urgent" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">متى أطلب المساعدة؟</button>
+                <button type="button" data-nav="about" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">من نحن</button>
+                <button type="button" data-nav="contact" class="nav-tab h-full px-3 text-[15px] font-bold whitespace-nowrap border-b-[3px] transition">تواصل معنا</button>
+              </nav>
+
+              <!-- End Actions -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="mobAboutBtn" type="button" data-nav="about" title="من نحن" aria-label="من نحن" class="hidden p-2 rounded-xl hover:opacity-80" style="color: var(--m-text);">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                </button>
+                <button id="mobContactBtn" type="button" data-nav="contact" title="تواصل معنا" aria-label="تواصل معنا" class="hidden p-2 rounded-xl hover:opacity-80" style="color: var(--m-navy);">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </button>
+
+                <button id="openSearchBtn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-xl text-[13.5px] font-medium transition" style="color: var(--m-muted); border: 1px solid var(--m-border); background: var(--m-surface);" aria-label="بحث">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.5-3.5"/></svg>
+                  <span id="searchBtnLabel">ابحث في الدليل...</span>
+                </button>
+
+                <button id="inAppThemeBtn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر" class="p-2 rounded-xl transition hover:opacity-80" style="color: var(--m-muted);">
+                  <span id="inAppThemeIcon"></span>
+                </button>
+
+                <button id="quickExitHint" type="button" title="خروج سريع للخصوصية" aria-label="خروج سريع" class="p-2 rounded-xl transition hover:opacity-80 hidden sm:inline-flex" style="color: var(--m-subtle);">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mobile Horizontal Scrollable Strip -->
+            <div id="mobileStrip" class="hidden border-t m-divider flex items-center overflow-x-auto no-scrollbar" style="background: var(--m-band);">
+              <button id="openTocSheetBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[13px] font-bold border-l m-divider" style="color: var(--m-navy); background: var(--m-surface);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                الفهرس
+              </button>
+              <div id="mobileSectionChips" class="flex items-center px-1"></div>
+            </div>
+          </header>
+
+          <!-- Main Content -->
+          <main id="pageContainer"></main>
+
+          <!-- Friendly Footer -->
+          <footer class="px-4 sm:px-6 pt-12 pb-24" style="background: var(--m-footer-bg); color: var(--m-footer-text);">
+            <div class="max-w-[1160px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-[14px] pb-8 border-b border-white/15">
+              <div class="space-y-2.5">
+                <strong class="brand-wordmark text-white text-xl block">ميريت</strong>
+                <p class="m-0 leading-relaxed opacity-90">«معلومة موثوقة… بسرية تامة وبلا وصم». جميع خدمات مبادرة ميريت مجانية بالكامل وتُقدَّم مع الالتزام التام بالخصوصية.</p>
+              </div>
+              <div class="space-y-2">
+                <strong class="text-white text-sm font-bold block">أقسام الدليل</strong>
+                <div class="grid grid-cols-2 gap-y-2 gap-x-4 opacity-90">
+                  <button type="button" data-nav="guide" class="text-start hover:text-white">دليل العدوى</button>
+                  <button type="button" data-nav="testing" class="text-start hover:text-white">الفحص والنافذة</button>
+                  <button type="button" data-nav="prevention" class="text-start hover:text-white">الوقاية</button>
+                  <button type="button" data-nav="urgent" class="text-start hover:text-white">متى أطلب المساعدة؟</button>
+                  <button type="button" data-nav="sources" class="text-start hover:text-white">المراجع الطبية</button>
+                  <button type="button" data-nav="about" class="text-start hover:text-white">من نحن</button>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <strong class="text-white text-sm font-bold block">تواصل معنا بسرية</strong>
+                <p class="m-0">هاتف وواتساب: <bdi dir="ltr" class="text-white font-bold">01155890128</bdi></p>
+                <p class="m-0">منصة X: <bdi dir="ltr" class="text-white font-bold">@XErinW1</bdi></p>
+                <p class="m-0 text-[12.5px] opacity-75 pt-1">المحتوى قيد المراجعة الطبية. آخر إعداد: ديسمبر 2026.</p>
+              </div>
+            </div>
+            <div class="max-w-[1160px] mx-auto pt-5 text-[13px] opacity-80 leading-relaxed">
+              هذا الموقع مادة تثقيفية أولية ولا يُستخدم للتشخيص الذاتي أو لوصف العلاج. في حالة الطوارئ أو التعرض الحديث، اطلب الرعاية الطبية مباشرة.
+            </div>
+          </footer>
+        </div>
+
+        <!-- Floating Actions (bottom-left in RTL, clear of sidebar) -->
+        <div class="absolute bottom-5 left-5 z-20 flex flex-col items-center gap-3">
+          <button id="toTopBtn" type="button" title="العودة للأعلى" aria-label="العودة للأعلى" class="w-10 h-10 rounded-full flex items-center justify-center border transition hover:scale-105" style="background: var(--m-surface); color: var(--m-navy); border-color: var(--m-border); box-shadow: var(--m-shadow);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+          <button type="button" data-nav="contact" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب" class="w-[52px] h-[52px] rounded-full bg-[#25D366] text-[#052E16] flex items-center justify-center transition hover:scale-105" style="box-shadow: 0 6px 18px rgba(0,0,0,0.18);">
+            <svg class="w-5 h-5" viewBox="0 0 32 32" fill="currentColor"><path d="M16.004 2.667C8.64 2.667 2.67 8.637 2.67 16c0 2.347.614 4.64 1.78 6.662L2.667 29.333l6.835-1.792A13.275 13.275 0 0 0 16.004 29.333C23.368 29.333 29.337 23.363 29.337 16S23.368 2.667 16.004 2.667zm0 24.21c-2.02 0-3.998-.543-5.724-1.57l-.41-.244-4.056 1.064 1.083-3.953-.267-.424a10.863 10.863 0 0 1-1.663-5.75c0-6.012 4.892-10.903 10.907-10.903 2.912 0 5.65 1.135 7.708 3.194a10.835 10.835 0 0 1 3.193 7.71c0 6.012-4.892 10.876-10.771 10.876zm5.982-8.15c-.328-.164-1.94-.958-2.24-1.067-.3-.11-.52-.164-.738.164-.219.328-.848 1.067-1.04 1.286-.191.219-.383.246-.711.082-.328-.164-1.385-.51-2.638-1.628-.975-.87-1.633-1.943-1.825-2.271-.191-.328-.02-.506.144-.67.147-.147.328-.383.492-.574.164-.191.219-.328.328-.547.11-.219.055-.41-.027-.574-.082-.164-.738-1.778-1.012-2.434-.266-.64-.537-.553-.738-.563l-.629-.011c-.219 0-.574.082-.875.41-.3.328-1.148 1.122-1.148 2.735s1.176 3.173 1.34 3.392c.164.219 2.314 3.533 5.606 4.955.783.338 1.394.54 1.87.691.786.25 1.501.214 2.067.13.63-.094 1.94-.793 2.213-1.56.273-.766.273-1.422.191-1.56-.082-.137-.3-.219-.629-.383z"/></svg>
+          </button>
+        </div>
+
+        <!-- Search Modal -->
+        <div id="searchModal" class="hidden absolute inset-0 z-40 flex items-start justify-center pt-16 px-3 bg-black/40">
+          <div class="w-full max-w-xl rounded-2xl border overflow-hidden shadow-2xl" style="background: var(--m-surface); border-color: var(--m-border);">
+            <div class="flex items-center gap-2.5 px-4 py-3 border-b m-divider">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--m-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="modalSearchInput" type="search" placeholder="ابحث باسم العدوى أو العرض أو المصطلح الإنجليزي..." class="flex-1 min-w-0 bg-transparent outline-none text-sm" style="color: var(--m-text);" />
+              <button id="closeSearchBtn" type="button" class="text-[13px] font-bold px-3 py-1.5 rounded-xl border m-divider" style="color: var(--m-muted); background: var(--m-surface-muted);">إغلاق</button>
+            </div>
+            <div class="px-4 py-2.5 flex flex-wrap items-center gap-2 border-b m-divider text-[13px]" style="background: var(--m-band);">
+              <span style="color: var(--m-muted);">مقترحات:</span>
+              <button type="button" class="quick-q hover:underline" style="color: var(--m-navy);">حرقان البول</button>
+              <span style="color: var(--m-border-strong);">·</span>
+              <button type="button" class="quick-q hover:underline" style="color: var(--m-navy);">HIV</button>
+              <span style="color: var(--m-border-strong);">·</span>
+              <button type="button" class="quick-q hover:underline" style="color: var(--m-navy);">ايدز</button>
+              <span style="color: var(--m-border-strong);">·</span>
+              <button type="button" class="quick-q hover:underline" style="color: var(--m-navy);">الزهري</button>
+              <span style="color: var(--m-border-strong);">·</span>
+              <button type="button" class="quick-q hover:underline" style="color: var(--m-navy);">سنط</button>
+              <span style="color: var(--m-border-strong);">·</span>
+              <button type="button" class="quick-q hover:underline" style="color: var(--m-navy);">PEP</button>
+            </div>
+            <div id="modalSearchResults" class="max-h-72 overflow-y-auto thin-scroll divide-y" style="border-color: var(--m-border);"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileDrawer" class="hidden absolute inset-0 z-40 flex bg-black/40">
+          <div class="w-72 max-w-[85%] h-full flex flex-col border-l m-divider rounded-e-2xl" style="background: var(--m-surface); color: var(--m-text);">
+            <div class="flex items-center justify-between px-4 h-14 border-b m-divider">
+              <strong class="text-sm font-bold">ميريت — القائمة</strong>
+              <button id="closeDrawerBtn" type="button" class="p-1" style="color: var(--m-muted);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="flex flex-col divide-y m-divider text-sm flex-1 overflow-y-auto" id="drawerLinks"></div>
+            <div class="p-4 border-t m-divider space-y-2 text-xs" style="background: var(--m-band);">
+              <div class="flex items-center justify-between">
+                <span style="color: var(--m-muted);">المظهر</span>
+                <button id="drawerThemeToggle" type="button" class="px-3 py-1.5 rounded-xl border m-divider font-bold" style="background: var(--m-surface); color: var(--m-navy);">فاتح / داكن</button>
+              </div>
+              <p class="m-0 text-[12px]" style="color: var(--m-subtle);">جميع خدمات المبادرة مجانية وبسرية تامة.</p>
+            </div>
+          </div>
+          <div id="drawerBackdrop" class="flex-1"></div>
+        </div>
+
+        <!-- Mobile Bottom Sheet TOC -->
+        <div id="tocSheet" class="hidden absolute inset-0 z-40 flex flex-col justify-end bg-black/40">
+          <div id="tocSheetBackdrop" class="flex-1"></div>
+          <div class="border-t m-divider rounded-t-3xl max-h-[75%] flex flex-col shadow-2xl" style="background: var(--m-surface);">
+            <div class="px-4 py-3 border-b m-divider flex items-center justify-between">
+              <strong class="text-sm font-bold">فهرس الدليل</strong>
+              <button id="closeTocSheet" type="button" class="text-xs" style="color: var(--m-muted);">إغلاق</button>
+            </div>
+            <div class="p-3 border-b m-divider" style="background: var(--m-band);">
+              <input id="sheetTocFilter" type="search" placeholder="صفّي الفهرس..." class="w-full px-3.5 py-2.5 rounded-xl border m-divider text-[14px] outline-none" style="background: var(--m-surface); color: var(--m-text);" />
+            </div>
+            <div id="sheetTocBody" class="overflow-y-auto thin-scroll p-3 space-y-4 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl text-[13px] font-bold shadow-lg" style="background: var(--m-footer-bg); color: #fff;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Data (verbatim core facts from index.html) ----------
+    const TOC_GROUPS = [
+      {
+        title: 'مفاهيم أساسية',
+        items: [
+          { id: 'intro', label: 'مقدمة', keywords: 'مقدمة علي همام مؤسس مبادرة ميريت' },
+          { id: 'sexual-health', label: 'ما الصحة الجنسية؟', keywords: 'منظمة الصحة العالمية جسدية عاطفية نفسية' },
+          { id: 'sti-std', label: 'عدوى أم مرض؟', keywords: 'STI STD الفرق المصطلحات' }
+        ]
+      },
+      {
+        title: 'عدوى فيروسية',
+        items: [
+          { id: 'hiv', label: 'فيروس نقص المناعة البشرية', tag: 'HIV', keywords: 'HIV ايدز AIDS CD4 PrEP PEP نافذة حمى طفح' },
+          { id: 'hbv', label: 'التهاب الكبد B', tag: 'HBV', keywords: 'HBV فيروس بي يرقان صفراء لقاح HBsAg' },
+          { id: 'hcv', label: 'التهاب الكبد C', tag: 'HCV', keywords: 'HCV فيروس سي دم Anti-HCV RNA' },
+          { id: 'hpv', label: 'الورم الحليمي البشري', tag: 'HPV', keywords: 'HPV سنط ثآليل قرنبيط جارداسيل عنق الرحم' },
+          { id: 'herpes', label: 'الهربس البسيط', tag: 'HSV', keywords: 'HSV هربس فقاعات بثور قروح فموية تناسلية' }
+        ]
+      },
+      {
+        title: 'عدوى بكتيرية',
+        items: [
+          { id: 'syphilis', label: 'الزهري', tag: 'Syphilis', keywords: 'الزهري سفلس قرحة غير مؤلمة كف القدم RPR VDRL' },
+          { id: 'chlamydia', label: 'الكلاميديا', tag: 'Chlamydia', keywords: 'كلاميديا افرازات حرقان البول حوض خصية NAAT' },
+          { id: 'gonorrhea', label: 'السيلان', tag: 'Gonorrhea', keywords: 'سيلان افرازات صفراء خضراء حرقان البول مقاومة' },
+          { id: 'mgen', label: 'الميكوبلازما التناسلية', tag: 'Mgen', keywords: 'ميكوبلازما إفرازات حرقان البول نزيف' }
+        ]
+      },
+      {
+        title: 'طفيلية وجلدية أخرى',
+        items: [
+          { id: 'trich', label: 'التريكوموناس', tag: 'Trich', keywords: 'تريكوموناس طفيلي رغوية رائحة حكة حرقان' },
+          { id: 'other', label: 'عدوى أخرى', keywords: 'قمل العانة الجرب المليساء القرحة اللينة LGV' }
+        ]
+      },
+      {
+        title: 'الفحص والوقاية والمساعدة',
+        items: [
+          { id: 'testing', label: 'الفحص وفترة النافذة', page: 'testing', keywords: 'تحليل فحص فترة النافذة NAT NAAT' },
+          { id: 'prevention', label: 'الوقاية', page: 'prevention', keywords: 'وقاية واقي لقاح PrEP PEP U=U' },
+          { id: 'urgent', label: 'متى أطلب المساعدة؟', page: 'urgent', keywords: 'طوارئ عاجل 72 ساعة ألم شديد اعتداء' },
+          { id: 'sources', label: 'المراجع الطبية (12)', page: 'sources', keywords: 'WHO CDC منظمة الصحة العالمية مراجع' }
+        ]
+      }
+    ];
+
+    const ARTICLES = {
+      intro: {
+        cat: 'basics', kicker: 'عن هذا الدليل', title: 'مقدمة',
+        summary: 'قررتُ أنا علي همام، مؤسس مبادرة ميريت، بعد تلقي أسئلة متكررة حول ماهية العدوى المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها بعيداً عن التخويف والوصم.',
+        note: 'هذا الدليل للتثقيف الصحي وليس بديلاً عن الطبيب أو التحليل. لا يمكن تشخيص عدوى من الأعراض وحدها، ولا تبدأ علاجاً أو مضاداً حيوياً من تلقاء نفسك.'
+      },
+      'sexual-health': {
+        cat: 'basics', kicker: 'تعريف منظمة الصحة العالمية', title: 'ما الصحة الجنسية؟',
+        summary: 'تعرّف منظمة الصحة العالمية الصحة الجنسية بأنها حالة من السلامة الجسدية والعاطفية والنفسية والاجتماعية فيما يتصل بالجنسانية، وليست مجرد غياب المرض أو الخلل.',
+        bullets: ['معلومة صحيحة تساعدك على اتخاذ قرارات واعية.', 'احترام وأمان دون إكراه أو عنف أو تمييز.', 'خدمة صحية يمكن الوصول إليها وتحترم الخصوصية.', 'وقاية من العدوى ومن الحمل غير المخطط له.']
+      },
+      'sti-std': {
+        cat: 'basics', kicker: 'المصطلحات الطبية', title: 'عدوى أم مرض؟',
+        summary: 'العدوى المنقولة جنسياً (STI) تعني وجود كائن مسبب للعدوى في الجسم، وقد لا تظهر أي أعراض. أما المرض المنقول جنسياً (STD) فيُستخدم غالباً عندما تسبب العدوى أعراضاً أو مضاعفات مرضية. وفي الاستخدام الطبي الحديث يُفضّل مصطلح STI لتجنب الوصم ولأنه أدق.'
+      },
+      hiv: {
+        cat: 'viral', tag: 'HIV', title: 'فيروس نقص المناعة البشرية',
+        summary: 'يستهدف خلايا مناعية أهمها CD4، ويؤدي دون علاج إلى إضعاف قدرة الجهاز المناعي. أما الإيدز (AIDS) فهو مرحلة متقدمة من الإصابة، وليس اسماً آخر للفيروس.',
+        transmitYes: ['الجنس المهبلي أو الشرجي دون وسيلة وقاية مناسبة', 'مشاركة الإبر أو أدوات الحقن الملوثة بالدم', 'الانتقال من الأم إلى الطفل أثناء الحمل أو الولادة أو الرضاعة'],
+        transmitNo: ['المصافحة أو العناق', 'مشاركة الطعام أو دورات المياه', 'الحشرات أو اللعاب العادي'],
+        note: 'إذا حدث تعرض محتمل خلال آخر 72 ساعة، لا تنتظر ظهور أعراض أو نتيجة تحليل؛ توجّه فوراً إلى خدمة طبية لتقييم الحاجة إلى PEP.'
+      },
+      hbv: {
+        cat: 'viral', tag: 'HBV', title: 'التهاب الكبد الفيروسي B',
+        summary: 'فيروس يصيب الكبد، وقد تكون العدوى حادة أو مزمنة. ينتقل عبر الدم والسائل المنوي وبعض سوائل الجسم. يُشخّص بتحاليل مثل HBsAg وanti-HBc وanti-HBs، ويتوفر له لقاح فعال للوقاية.'
+      },
+      hcv: {
+        cat: 'viral', tag: 'HCV', title: 'التهاب الكبد الفيروسي C',
+        summary: 'ينتقل أساساً عبر الدم الملوث وأدوات الحقن. لا يوجد لقاح معتمد حتى الآن، لكن تتوفر علاجات فموية حديثة تشفي أكثر من 95% من الحالات في كثير من السياقات.'
+      },
+      syphilis: {
+        cat: 'bacterial', tag: 'Syphilis', title: 'الزهري',
+        summary: 'عدوى بكتيرية (Treponema pallidum) تمر بأربع مراحل: أولية (قرحة غالباً غير مؤلمة قد تختفي وحدها دون شفاء)، ثانوية، كامنة، ومتأخرة. البنسلين هو العلاج الأساسي وفق المرحلة.'
+      },
+      hpv: {
+        cat: 'viral', tag: 'HPV', title: 'فيروس الورم الحليمي البشري',
+        summary: 'معظم الإصابات بلا أعراض وتختفي أو تصبح غير قابلة للكشف خلال مدة تصل إلى عامين غالباً. اللقاح مثل Gardasil 9 يقي من أنواع مهمة لكنه لا يعالج عدوى قائمة.'
+      },
+      herpes: {
+        cat: 'viral', tag: 'HSV-1 / HSV-2', title: 'الهربس البسيط',
+        summary: 'يبقى الفيروس كامناً في الأعصاب وقد ينشط مرة أخرى. تساعد مضادات الفيروسات (acyclovir / valacyclovir) على تقليل مدة النوبة وتكرارها واحتمال الانتقال.'
+      },
+      chlamydia: {
+        cat: 'bacterial', tag: 'Chlamydia', title: 'الكلاميديا',
+        summary: 'عدوى بكتيرية تصيب عنق الرحم أو مجرى البول أو المستقيم أو الحلق. كثير من المصابين بلا أعراض. تُشخّص غالباً بـ NAAT وتعالج بالمضادات الحيوية التي يحددها الطبيب.'
+      },
+      gonorrhea: {
+        cat: 'bacterial', tag: 'Gonorrhea', title: 'السيلان',
+        summary: 'عدوى بكتيرية قد لا تظهر أعراضها خصوصاً في عنق الرحم أو الحلق. توجد مقاومة متزايدة للمضادات الحيوية؛ لذلك لا تستخدم مضاداً من تلقاء نفسك.'
+      },
+      trich: {
+        cat: 'other', tag: 'Trichomoniasis', title: 'التريكوموناس',
+        summary: 'عدوى طفيلية معظم المصابين بها بلا أعراض. يمكن علاجها بدواء مضاد للطفيليات يصفه الطبيب مع تقييم الشريك لتجنب إعادة العدوى.'
+      },
+      mgen: {
+        cat: 'bacterial', tag: 'Mycoplasma genitalium', title: 'الميكوبلازما التناسلية',
+        summary: 'يُستخدم اختبار جزيئي عند وجود داعٍ طبي. قد تكون البكتيريا مقاومة لبعض المضادات الحيوية؛ لذلك يجب أن يحدد الطبيب العلاج.'
+      },
+      other: {
+        cat: 'other', kicker: 'عدوى جلدية وطفيليات وبكتيريا أقل شيوعاً', title: 'عدوى أخرى قد ترتبط بالتلامس الجنسي',
+        summary: 'تشمل قمل العانة، الجرب، المليساء المعدية، والقرحة اللينة وعدوى LGV. أي قرحة تناسلية أو ألم شرجي مستمر يحتاج إلى تقييم طبي وفحوصات لأن الشكل وحده لا يحدد السبب.'
+      }
+    };
+
+    const SOURCES = {
+      who: [
+        { title: 'منظمة الصحة العالمية: العدوى المنقولة جنسياً', url: 'https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-%28stis%29' },
+        { title: 'منظمة الصحة العالمية: الزهري', url: 'https://www.who.int/news-room/fact-sheets/detail/syphilis' }
+      ],
+      cdc: [
+        { title: 'CDC: فحوصات HIV وفترة النافذة', url: 'https://www.cdc.gov/hiv/testing/index.html' },
+        { title: 'CDC: الوقاية بعد التعرض PEP', url: 'https://www.cdc.gov/hiv/prevention/pep.html' },
+        { title: 'CDC: الكلاميديا', url: 'https://www.cdc.gov/chlamydia/about/index.html' },
+        { title: 'CDC: السيلان', url: 'https://www.cdc.gov/gonorrhea/about/index.html' },
+        { title: 'CDC: الهربس', url: 'https://www.cdc.gov/herpes/about/index.html' },
+        { title: 'CDC: HPV', url: 'https://www.cdc.gov/sti/about/about-genital-hpv-infection.html' },
+        { title: 'CDC: أعراض التهاب الكبد B', url: 'https://www.cdc.gov/hepatitis-b/signs-symptoms/index.html' },
+        { title: 'CDC: التهاب الكبد الفيروسي والنشاط الجنسي', url: 'https://www.cdc.gov/hepatitis/hcp/populations-settings/sexually-active.html' },
+        { title: 'CDC: التريكوموناس', url: 'https://www.cdc.gov/trichomoniasis/about/index.html' },
+        { title: 'CDC: الميكوبلازما التناسلية', url: 'https://www.cdc.gov/mgen/about/index.html' }
+      ]
+    };
+
+    // ---------- State ----------
+    let initialTheme = 'light';
+    try {
+      initialTheme = localStorage.getItem('merit-mockup-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+    const state = {
+      viewport: 'desktop',
+      theme: initialTheme,
+      page: 'home',
+      guideCat: 'all',
+      tocCollapsed: false,
+      activeAnchor: 'intro',
+      tocFilter: '',
+      waReason: 'تحليل مجاني'
+    };
+
+    function normAr(s) {
+      return (s || '').toLocaleLowerCase('ar').normalize('NFD').replace(/[\u064B-\u065F\u0670ـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    const svg = (d, c = 'w-4 h-4', sw = 2) => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const IC = {
+      sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+      moon: svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+      arrowLeft: svg('<path d="M19 12H5M11 18l-6-6 6-6"/>', 'w-4 h-4'),
+      ext: svg('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>', 'w-4 h-4'),
+      check: svg('<path d="M20 6 9 17l-5-5"/>', 'w-4 h-4'),
+      minus: svg('<path d="M5 12h14"/>', 'w-4 h-4'),
+      // Lucide 24px / stroke 2 icons — brief §5 (3-column grid)
+      bookOpen: svg('<path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>', 'w-6 h-6'),
+      shieldPlus: svg('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12h6M12 9v6"/>', 'w-6 h-6'),
+      microscope: svg('<path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2ZM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>', 'w-6 h-6'),
+      bug: svg('<path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3.003 3.003 0 0 1 6 0v1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6ZM12 20v-9M6 12H3M21 12h-3M6 8l-2.5-2.5M18 8l2.5-2.5M6 16l-2.5 2.5M18 16l2.5 2.5"/>', 'w-6 h-6'),
+      syringe: svg('<path d="m18 2 4 4M17 7l-3-3M19 9l3 3M19 3l-6 6M14 8l-6 6M7 15l-3 3M7 15l2 2M4 18l2 2M3 21l3-3"/>', 'w-6 h-6'),
+      heartPulse: svg('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7ZM3.22 12H9l1.5-2.5 2 4.5 1.5-2h6.28"/>', 'w-6 h-6'),
+      triangleAlert: svg('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01"/>', 'w-6 h-6'),
+      messageCircle: svg('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', 'w-6 h-6'),
+      bookCheck: svg('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20M9 9.5l2 2 4-4"/>', 'w-6 h-6')
+    };
+    const QUICK_GRID = [
+      ['intro', 'المقدمة', 'bookOpen'], ['prevention', 'الوقاية', 'shieldPlus'], ['testing', 'الفحوصات', 'microscope'],
+      ['guide', 'العدوى', 'bug'], ['prevention', 'التطعيم', 'syringe'], ['guide', 'الصحة الجنسية', 'heartPulse'],
+      ['urgent', 'الطوارئ', 'triangleAlert'], ['contact', 'التواصل', 'messageCircle'], ['sources', 'المراجع', 'bookCheck']
+    ];
+
+    function syncControls() {
+      const act = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const idl = 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      ['btnDesktop', 'btnMobile', 'btnLight', 'btnDark'].forEach(id => {
+        document.getElementById(id).className = 'px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5 ' + idl;
+      });
+      document.getElementById(state.viewport === 'desktop' ? 'btnDesktop' : 'btnMobile').className = 'px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5 ' + act;
+      document.getElementById(state.theme === 'light' ? 'btnLight' : 'btnDark').className = 'px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5 ' + act;
+
+      try { localStorage.setItem('merit-mockup-theme', state.theme); } catch {}
+      document.getElementById('meritApp').setAttribute('data-merit-theme', state.theme);
+      document.getElementById('inAppThemeIcon').innerHTML = state.theme === 'dark' ? IC.sun : IC.moon;
+
+      const isMob = state.viewport === 'mobile';
+      document.getElementById('deviceShell').className = isMob
+        ? 'device-mobile-shell transition-all duration-200'
+        : 'mx-auto max-w-[1280px] rounded-2xl border border-[var(--border)] overflow-hidden shadow-lg transition-all duration-200';
+      document.getElementById('mobileNotch').classList.toggle('hidden', !isMob);
+      document.getElementById('desktopNav').classList.toggle('hidden', isMob);
+      document.getElementById('mobileMenuBtn').classList.toggle('hidden', !isMob);
+      document.getElementById('mobAboutBtn').classList.toggle('hidden', !isMob);
+      document.getElementById('mobContactBtn').classList.toggle('hidden', !isMob);
+      document.getElementById('mobileStrip').classList.toggle('hidden', !isMob);
+      document.getElementById('brandSub').classList.toggle('hidden', isMob);
+      document.getElementById('searchBtnLabel').classList.toggle('hidden', isMob);
+      document.getElementById('quickExitHint').classList.toggle('hidden', isMob);
+
+      document.querySelectorAll('#desktopNav .nav-tab').forEach(btn => {
+        const isActive = btn.dataset.nav === state.page;
+        btn.style.borderBottomColor = isActive ? 'var(--m-navy)' : 'transparent';
+        btn.style.color = isActive ? 'var(--m-navy)' : 'var(--m-muted)';
+        btn.style.fontWeight = isActive ? '700' : '500';
+      });
+
+      renderMobileStrip();
+    }
+
+    function renderMobileStrip() {
+      const box = document.getElementById('mobileSectionChips');
+      if (state.page === 'guide') {
+        const chips = [['intro','المقدمة'],['hiv','HIV'],['hbv','الكبد B'],['hcv','الكبد C'],['syphilis','الزهري'],['hpv','HPV'],['herpes','الهربس'],['chlamydia','الكلاميديا'],['gonorrhea','السيلان'],['trich','التريكوموناس']];
+        box.innerHTML = chips.map(([id, lbl]) => {
+          const a = state.activeAnchor === id;
+          return `<button type="button" data-anchor="${id}" class="shrink-0 px-3 py-2.5 text-xs border-b-2 transition"
+            style="border-bottom-color:${a ? 'var(--m-navy)' : 'transparent'}; color:${a ? 'var(--m-navy)' : 'var(--m-muted)'}; font-weight:${a ? '700' : '500'};">${lbl}</button>`;
+        }).join('');
+        box.querySelectorAll('[data-anchor]').forEach(b => b.addEventListener('click', () => scrollToAnchor(b.dataset.anchor)));
+      } else {
+        const links = [['home','الرئيسية'],['guide','دليل العدوى'],['testing','الفحص'],['prevention','الوقاية'],['urgent','عاجل 72س'],['sources','المراجع']];
+        box.innerHTML = links.map(([p, lbl]) => {
+          const a = state.page === p;
+          return `<button type="button" data-nav="${p}" class="shrink-0 px-3 py-2.5 text-xs border-b-2 transition"
+            style="border-bottom-color:${a ? 'var(--m-navy)' : 'transparent'}; color:${a ? 'var(--m-navy)' : 'var(--m-muted)'}; font-weight:${a ? '700' : '500'};">${lbl}</button>`;
+        }).join('');
+        wireNav(box);
+      }
+    }
+
+    // ---------- Pages ----------
+    function renderHome() {
+      const isMob = state.viewport === 'mobile';
+      return `
+        <!-- Warm Friendly Hero -->
+        <section class="max-w-[1160px] mx-auto px-4 pt-6 sm:pt-8">
+          <div class="rounded-3xl px-6 sm:px-10 py-9 sm:py-12 text-white relative overflow-hidden" style="background: linear-gradient(135deg, var(--m-hero-start), var(--m-hero-end));">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-bold mb-5" style="background: rgba(255,255,255,0.16);">
+              مبادرة ميريت · محتوى تثقيفي مجاني وسري
+            </div>
+            <h1 class="brand-wordmark text-3xl ${isMob ? '' : 'sm:text-[42px]'} m-0 mb-2">
+              دليل الصحة الجنسية
+            </h1>
+            <p class="text-lg sm:text-xl font-bold m-0 mb-4" style="color: #d5f3ef;">
+              «معلومة موثوقة… بسرية تامة وبلا وصم»
+            </p>
+            <p class="text-[15px] sm:text-[16.5px] leading-relaxed m-0 mb-6 max-w-2xl" style="color: #e4f4f3;">
+              معلومات مبسطة عن العدوى وطرق انتقالها وأعراضها والفحوصات والوقاية. المعرفة الصحية تساعد على اتخاذ قرار واعٍ، ولا تغني عن التشخيص الطبي.
+            </p>
+            <div class="flex flex-col sm:flex-row max-w-xl rounded-2xl overflow-hidden shadow-lg" style="background: #ffffff;">
+              <input id="heroSearchInput" type="search" placeholder="ابحث باسم العدوى أو العرض أو المصطلح الإنجليزي..." class="flex-1 min-w-0 px-4 py-3.5 text-[15px] outline-none bg-transparent" style="color: #15333c;" />
+              <button id="heroSearchBtn" type="button" class="px-6 py-3.5 text-[15px] font-bold shrink-0 transition hover:opacity-90" style="background: var(--m-navy); color: var(--m-btn-ink);">بحث الآن</button>
+            </div>
+            <div class="text-[13px] mt-3 flex flex-wrap items-center gap-x-2 gap-y-1" style="color: #cdeaea;">
+              <span>جرّب:</span>
+              <button type="button" class="hero-q underline underline-offset-4 font-bold">حرقان البول</button><span>·</span>
+              <button type="button" class="hero-q underline underline-offset-4 font-bold">إفرازات</button><span>·</span>
+              <button type="button" class="hero-q underline underline-offset-4 font-bold">HIV</button><span>·</span>
+              <button type="button" class="hero-q underline underline-offset-4 font-bold">HPV</button><span>·</span>
+              <button type="button" class="hero-q underline underline-offset-4 font-bold">الزهري</button>
+            </div>
+            <div class="text-[12.5px] mt-5 opacity-85">محتوى تثقيفي — قيد المراجعة الطبية · آخر إعداد: ديسمبر 2026</div>
+          </div>
+        </section>
+
+        <!-- Lucide 24px Icon Grid (brief §5) -->
+        <section class="max-w-[1160px] mx-auto px-4 pt-7">
+          <div class="m-card p-4 sm:p-6">
+            <h2 class="text-lg sm:text-xl font-bold m-0 mb-4 text-center" style="color: var(--m-text);">من أين تبدأ؟</h2>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+              ${QUICK_GRID.map(([nav, label, icon]) => {
+                const urgent = icon === 'triangleAlert';
+                return `<button type="button" data-nav="${nav}" class="rounded-2xl py-4 px-2 flex flex-col items-center justify-center gap-2.5 transition hover:scale-[1.02]" style="background:${urgent ? 'var(--m-urgent-soft)' : 'var(--m-surface-muted)'}; color:${urgent ? 'var(--m-urgent-text)' : 'var(--m-navy)'};">
+                  ${IC[icon]}
+                  <span class="text-[13px] sm:text-[15px] font-bold" style="color:${urgent ? 'var(--m-urgent-text)' : 'var(--m-text)'};">${label}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Intent Quick-Cards -->
+        <section class="max-w-[1160px] mx-auto px-4 py-7">
+          <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-4'} gap-4">
+            ${[
+              ['urgent', 'تعرض محتمل خلال 72 ساعة؟', 'تقييم PEP بأسرع ما يمكن', true],
+              ['guide', 'أبحث عن معلومة عن عدوى أو عرض', 'تصفّح دليل العدوى مبسطاً', false],
+              ['testing', 'أريد فهم الفحوصات وفترة النافذة', 'NAT · Ag/Ab · السريع', false],
+              ['prevention', 'الوقاية واللقاحات وPrEP/PEP', 'خطوات عملية بلا وصم', false]
+            ].map(([p, title, sub, isUrg]) => `
+              <button type="button" data-nav="${p}" class="m-card p-5 text-start flex flex-col justify-between gap-4 transition hover:-translate-y-0.5" style="${isUrg ? 'border-color: var(--m-urgent-bar); background: var(--m-urgent-soft);' : ''}">
+                <div>
+                  <div class="text-[13px] font-bold mb-1.5" style="color:${isUrg ? 'var(--m-urgent-text)' : 'var(--m-navy)'};">${isUrg ? 'عاجل' : 'ابدأ من هنا'}</div>
+                  <strong class="block text-[16px] leading-snug mb-1" style="color:${isUrg ? 'var(--m-urgent-text)' : 'var(--m-text)'};">${title}</strong>
+                  <span class="block text-[13.5px]" style="color: var(--m-muted);">${sub}</span>
+                </div>
+                <span class="m-link text-sm inline-flex items-center gap-1.5">اعرف أكثر ${IC.arrowLeft}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Categories Index -->
+        <section class="max-w-[1160px] mx-auto px-4 pb-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <h2 class="text-xl font-bold m-0">تصفّح الدليل حسب التصنيف</h2>
+            <button type="button" data-nav="guide" class="text-sm font-bold m-link inline-flex items-center gap-1">فتح الدليل الكامل ${IC.arrowLeft}</button>
+          </div>
+          <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-2 md:grid-cols-4'} gap-4">
+            ${[
+              ['basics', 'مفاهيم أساسية', 'المقدمة، تعريف الصحة الجنسية، والفرق بين العدوى والمرض (STI / STD).', '#147a7e'],
+              ['viral', 'عدوى فيروسية', 'HIV، التهاب الكبد A وB وC، HPV، الهربس، وجدري القرود Mpox.', '#3b7ea1'],
+              ['bacterial', 'عدوى بكتيرية', 'الزهري، الكلاميديا، السيلان، الميكوبلازما، القرحة اللينة وLGV.', '#8a6d3b'],
+              ['other', 'طفيلية وجلدية أخرى', 'التريكوموناس، قمل العانة، الجرب، المليساء، وحالات تشبه العدوى.', '#5c7a52']
+            ].map(([cat, title, desc, color]) => `
+              <button type="button" data-guide-cat="${cat}" class="m-card p-5 text-start transition hover:-translate-y-0.5">
+                <span class="inline-block w-9 h-1.5 rounded-full mb-3" style="background:${color};"></span>
+                <strong class="block text-[16px] font-bold mb-1.5" style="color: var(--m-navy);">${title}</strong>
+                <span class="block text-[13.5px] leading-relaxed" style="color: var(--m-muted);">${desc}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Free Services Card -->
+        <section class="max-w-[1160px] mx-auto px-4 pb-8">
+          <div class="m-card p-6 sm:p-8 flex flex-col ${isMob ? '' : 'md:flex-row md:items-center md:justify-between'} gap-6" style="background: var(--m-band);">
+            <div class="space-y-2 max-w-xl">
+              <h2 class="text-xl sm:text-2xl font-bold m-0">تواصل معنا مجاناً وبسرية تامة</h2>
+              <p class="text-[15px] m-0 leading-relaxed" style="color: var(--m-muted);">
+                تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. جميع خدمات مبادرة ميريت مجانية بالكامل، ولا تُشارك بيانات المستفيدين دون موافقتهم.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button type="button" data-nav="contact" class="px-6 py-3 rounded-xl text-[15px] font-bold transition hover:opacity-90" style="background: var(--m-navy); color: var(--m-btn-ink);">
+                التواصل عبر واتساب
+              </button>
+              <a href="https://x.com/XErinW1" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl text-[15px] font-bold border m-divider text-center transition hover:opacity-90" style="background: var(--m-surface); color: var(--m-text);">
+                <bdi dir="ltr">@XErinW1</bdi> على X
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gentle Medical Disclaimer -->
+        <section class="max-w-[1160px] mx-auto px-4 pb-10">
+          <div class="rounded-2xl p-5 text-[14.5px] leading-relaxed" style="background: var(--m-note-bg); color: var(--m-note-text); border-inline-start: 4px solid var(--m-note-bar);">
+            <strong>تنبيه طبي لطيف:</strong> هذا الدليل للتثقيف الصحي الأولي فقط وليس بديلاً عن الطبيب أو التحليل. لا يمكن تشخيص عدوى من الأعراض وحدها، ولا تبدأ علاجاً أو مضاداً حيوياً من تلقاء نفسك.
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGuide() {
+      const isMob = state.viewport === 'mobile';
+      const showSidebar = !isMob && !state.tocCollapsed;
+
+      const filtered = Object.entries(ARTICLES).filter(([, a]) => state.guideCat === 'all' || a.cat === state.guideCat);
+
+      const tocHtml = TOC_GROUPS.map(g => {
+        const items = g.items.filter(it => !state.tocFilter || normAr(it.label + ' ' + it.keywords).includes(normAr(state.tocFilter)));
+        if (!items.length) return '';
+        return `
+          <div class="space-y-0.5">
+            <div class="text-[11px] font-bold px-2.5 pt-2 pb-1" style="color: var(--m-subtle);">${g.title}</div>
+            ${items.map(it => {
+              const a = state.activeAnchor === it.id;
+              return `<button type="button" data-toc-go="${it.page ? 'page:' + it.page : 'sec:' + it.id}"
+                class="w-full text-start px-2.5 py-1.5 text-[12.5px] border-r-2 transition flex items-center justify-between gap-2"
+                style="border-right-color:${a ? 'var(--m-navy)' : 'transparent'}; background:${a ? 'var(--m-accent-soft)' : 'transparent'}; color:${a ? 'var(--m-navy)' : 'var(--m-text)'}; font-weight:${a ? '700' : '400'};">
+                <span class="truncate">${it.label}</span>
+                ${it.tag ? `<span class="text-[10.5px] shrink-0" style="color: var(--m-subtle);" dir="ltr">${it.tag}</span>` : ''}
+              </button>`;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      const sidebar = showSidebar ? `
+        <aside aria-label="فهرس الدليل" class="sticky top-[78px] self-start overflow-y-auto thin-scroll border-l m-divider pl-4" style="max-height: 580px;">
+          <div class="flex items-center justify-between pb-2.5 mb-2 border-b m-divider">
+            <strong class="text-xs font-bold" style="color: var(--m-text);">فهرس الدليل</strong>
+            <button id="collapseTocBtn" type="button" class="text-[11px] m-link">إخفاء</button>
+          </div>
+          <input id="sidebarTocFilter" type="search" value="${state.tocFilter}" placeholder="صفّي الأقسام..." class="w-full px-3 py-2 rounded-xl border m-divider text-[13px] outline-none mb-2" style="background: var(--m-surface-muted); color: var(--m-text);" />
+          <div class="space-y-2">${tocHtml || `<p class="text-xs px-2" style="color: var(--m-muted);">لا توجد أقسام مطابقة.</p>`}</div>
+          <div class="mt-5 pt-3 border-t m-divider text-[11.5px] space-y-1.5" style="color: var(--m-muted);">
+            <p class="m-0">المحتوى قيد المراجعة الطبية. آخر إعداد: ديسمبر 2026.</p>
+            <button type="button" data-nav="contact" class="font-semibold m-link block">طلب استشارة أو تحليل مجاني</button>
+          </div>
+        </aside>
+      ` : '';
+
+      const catTabs = [['all','الكل'],['basics','مفاهيم أساسية'],['viral','فيروسية'],['bacterial','بكتيرية'],['other','طفيلية وجلدية']];
+
+      const CAT_COLORS = { basics: '#147a7e', viral: '#3b7ea1', bacterial: '#a0722c', other: '#5c7a52' };
+      const articlesHtml = filtered.map(([id, a]) => `
+        <article id="sec-${id}" class="m-card p-5 sm:p-6 space-y-3.5" style="scroll-margin-top: 120px; border-inline-start: 4px solid ${CAT_COLORS[a.cat] || 'var(--m-navy)'};">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              ${a.kicker ? `<div class="text-[12.5px] font-bold mb-1" style="color: ${CAT_COLORS[a.cat] || 'var(--m-accent)'};">${a.kicker}</div>` : ''}
+              <h2 class="text-xl font-bold m-0 flex flex-wrap items-center gap-2.5" style="color: var(--m-text);">
+                <span>${a.title}</span>
+                ${a.tag ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background: var(--m-accent-soft); color: var(--m-navy);" dir="ltr">${a.tag}</span>` : ''}
+              </h2>
+            </div>
+            <button type="button" data-copy="${id}" class="text-[12.5px] m-link">نسخ الرابط</button>
+          </div>
+
+          <p class="text-[15px] sm:text-[16px] leading-[1.95] m-0 max-w-[70ch]" style="color: var(--m-text);">${a.summary}</p>
+
+          ${a.bullets ? `<ul class="list-disc pr-5 text-[15px] space-y-1.5 m-0 max-w-[70ch]" style="color: var(--m-text);">${a.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+
+          ${a.transmitYes ? `
+            <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-2'} gap-3 pt-2 max-w-[70ch] text-[13.5px]">
+              <div class="p-4 rounded-2xl border-r-[3px]" style="background: var(--m-band); border-right-color: ${CAT_COLORS[a.cat] || 'var(--m-navy)'};">
+                <strong class="block mb-2 font-bold">طرق الانتقال المعروفة</strong>
+                <ul class="space-y-1.5 m-0">${a.transmitYes.map(x => `<li class="flex items-start gap-2"><span style="color: var(--m-navy);" class="mt-1 shrink-0">${IC.check}</span><span>${x}</span></li>`).join('')}</ul>
+              </div>
+              <div class="p-4 rounded-2xl border-r-[3px]" style="background: var(--m-safe-bg); border-right-color: var(--m-safe-bar); color: var(--m-safe-text);">
+                <strong class="block mb-2 font-bold">لا ينتقل عبر</strong>
+                <ul class="space-y-1.5 m-0">${a.transmitNo.map(x => `<li class="flex items-start gap-2"><span class="mt-1 shrink-0">${IC.minus}</span><span>${x}</span></li>`).join('')}</ul>
+              </div>
+            </div>
+          ` : ''}
+
+          ${a.note ? `
+            <div class="p-4 rounded-2xl text-[13.5px] leading-relaxed max-w-[70ch]" style="background: var(--m-note-bg); color: var(--m-note-text); border-inline-start: 4px solid var(--m-note-bar);">
+              <strong>تنبيه لطيف:</strong> ${a.note}
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+
+      return `
+        <div class="max-w-[1160px] mx-auto px-4 py-7">
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold m-0">دليل العدوى المنقولة جنسياً</h1>
+              <p class="text-sm m-0 mt-1" style="color: var(--m-muted);">اختر تصنيفاً أو انتقل مباشرة من الفهرس الجانبي.</p>
+            </div>
+            ${!isMob && state.tocCollapsed ? `<button id="expandTocBtn" type="button" class="text-sm font-bold px-4 py-2 rounded-xl border m-divider" style="color: var(--m-navy); background: var(--m-surface);">إظهار الفهرس</button>` : ''}
+          </div>
+
+          <div class="grid ${showSidebar ? 'grid-cols-[248px_minmax(0,1fr)]' : 'grid-cols-1'} gap-6 items-start">
+            ${sidebar}
+            <div class="min-w-0">
+              <!-- Soft pill Filter Tabs -->
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+                ${catTabs.map(([k, lbl]) => {
+                  const a = state.guideCat === k;
+                  return `<button type="button" data-cat-chip="${k}" class="m-chip px-4 py-2 text-[13.5px] whitespace-nowrap"
+                    style="background:${a ? 'var(--m-navy)' : 'var(--m-surface)'}; color:${a ? 'var(--m-btn-ink)' : 'var(--m-muted)'}; border-color:${a ? 'var(--m-navy)' : 'var(--m-border)'}; font-weight:700;">${lbl}</button>`;
+                }).join('')}
+              </div>
+              <div class="space-y-4">${articlesHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTesting() {
+      return `
+        <div class="max-w-[920px] mx-auto px-4 py-8 space-y-7">
+          <div class="pb-4 border-b m-divider">
+            <h1 class="text-2xl sm:text-3xl font-bold m-0">الفحص وفترة النافذة</h1>
+            <p class="text-sm mt-1.5 m-0" style="color: var(--m-muted);">لا يوجد تحليل واحد يكشف كل العدوى. يختار الطبيب الفحوصات حسب نوع التعرض وموضعه والتوقيت.</p>
+          </div>
+
+          <!-- Clean editorial table-style comparison -->
+          <section class="space-y-4">
+            <h2 class="text-lg font-bold m-0">مقارنة فترات النافذة لفيروس <bdi dir="ltr">HIV</bdi></h2>
+            <p class="text-sm m-0 leading-relaxed" style="color: var(--m-muted);">فترة النافذة هي الوقت بين التعرض للفيروس والوقت الذي يستطيع فيه اختبار معين اكتشاف العدوى. ليست فترة سكون ثابتة مدتها 72 ساعة.</p>
+            <div class="m-card p-4 sm:p-6 space-y-4">
+              ${[
+                ['اختبار الحمض النووي (NAT)', '10–33 يوماً', 37],
+                ['المستضد / الأجسام المضادة المخبري من الوريد', '18–45 يوماً', 50],
+                ['الاختبارات السريعة والمنزلية', 'حتى 90 يوماً', 100]
+              ].map(([name, range, pct]) => `
+                <div class="space-y-2">
+                  <div class="flex flex-wrap justify-between gap-2 text-[15px]">
+                    <span class="font-bold">${name}</span>
+                    <span class="font-bold" style="color: var(--m-navy);" dir="ltr">${range}</span>
+                  </div>
+                  <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--m-surface-muted);">
+                    <div class="h-full rounded-full" style="width:${pct}%; background: var(--m-navy);"></div>
+                  </div>
+                </div>
+              `).join('')}
+              <div class="flex justify-between text-[12px] pt-1" style="color: var(--m-subtle);" dir="ltr">
+                <span>0</span><span>30 days</span><span>60 days</span><span>90 days</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="p-5 rounded-2xl text-[15px] leading-relaxed" style="background: var(--m-note-bg); color: var(--m-note-text); border-inline-start: 4px solid var(--m-note-bar);">
+            <strong>تنبيه لطيف:</strong> النتيجة السلبية المبكرة لا تستبعد دائماً العدوى. أخبر مقدم الرعاية بتاريخ التعرض ونوع الاختبار، والتزم بموعد إعادة الفحص الذي يحدده.
+          </div>
+
+          <button type="button" data-nav="contact" class="px-6 py-3 rounded-xl text-[15px] font-bold transition hover:opacity-90" style="background: var(--m-navy); color: var(--m-btn-ink);">
+            اطلب تحليلاً مجانياً وبسرية تامة
+          </button>
+        </div>
+      `;
+    }
+
+    function renderPrevention() {
+      const isMob = state.viewport === 'mobile';
+      return `
+        <div class="max-w-[920px] mx-auto px-4 py-8 space-y-6">
+          <div class="pb-4 border-b m-divider">
+            <h1 class="text-2xl sm:text-3xl font-bold m-0">الوقاية وتقليل احتمالات انتقال العدوى</h1>
+          </div>
+
+          <div class="p-5 rounded-2xl text-[15px] leading-relaxed" style="background: var(--m-safe-bg); color: var(--m-safe-text); border-inline-start: 4px solid var(--m-safe-bar);">
+            <strong>مبدأ <bdi dir="ltr">U=U</bdi>:</strong> العلاج المنتظم للشخص المتعايش مع HIV قد يخفض الحمل الفيروسي إلى مستوى غير قابل للكشف؛ وعند استمرار عدم الكشف لا يحدث انتقال جنسي للفيروس.
+          </div>
+
+          <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-2'} gap-4 pt-2">
+            ${[
+              ['الواقي الذكري والحواجز الفموية', 'استخدامها بصورة صحيحة في كل مرة، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى.'],
+              ['اللقاحات (HBV وHPV)', 'التطعيم ضد التهاب الكبد B وHPV (مثل Gardasil 9) وفق العمر والحالة والتوصيات الطبية. اللقاح يقي ولا يعالج عدوى موجودة.'],
+              ['الوقاية قبل التعرض (PrEP)', 'أدوية وقائية لـ HIV. نظام 2-1-1 ليس مناسباً لكل الأشخاص أو كل أنواع التعرض، ولا ينبغي تطبيقه دون مشورة مختص.'],
+              ['الوقاية الطارئة بعد التعرض (PEP)', 'يجب طلب الرعاية فوراً وبدء العلاج بأسرع ما يمكن ولا يتجاوز 72 ساعة بعد التعرض، وتستمر الدورة عادة 28 يوماً.'],
+              ['الأدوات الحادة والحقن', 'عدم مشاركة الإبر أو أدوات الحقن أو الأدوات الحادة، والتأكد من التعقيم وسلامة أدوات الوشم والثقب.'],
+              ['الفحص والحوار مع الشريك', 'إجراء الفحوصات المناسبة ومناقشتها مع الشريك دون لوم أو وصم، واتباع تعليمات الطبيب عند التشخيص.']
+            ].map(([t, d]) => `
+              <div class="m-card p-5">
+                <h3 class="text-[16px] font-bold m-0 mb-1.5" style="color: var(--m-navy);">${t}</h3>
+                <p class="text-[14.5px] leading-relaxed m-0" style="color: var(--m-muted);">${d}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUrgent() {
+      const isMob = state.viewport === 'mobile';
+      return `
+        <div class="max-w-[920px] mx-auto px-4 py-8 space-y-6">
+          <div class="pb-4 border-b m-divider">
+            <h1 class="text-2xl sm:text-3xl font-bold m-0">متى يجب طلب المساعدة الطبية؟</h1>
+          </div>
+
+          <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-2'} gap-6">
+            <section class="m-card p-6 space-y-3" style="background: var(--m-urgent-soft); border-color: var(--m-urgent-bar); border-inline-start: 4px solid var(--m-urgent-bar);">
+              <h2 class="text-lg font-bold m-0" style="color: var(--m-urgent-text);">عاجل — اذهب فوراً</h2>
+              <ul class="list-disc pr-5 text-[15px] space-y-2 m-0 leading-relaxed">
+                <li>تعرض محتمل لـ <bdi dir="ltr">HIV</bdi> خلال آخر 72 ساعة: اطلب تقييماً عاجلاً لـ <bdi dir="ltr">PEP</bdi>.</li>
+                <li>ألم مفاجئ أو شديد في الخصية.</li>
+                <li>ألم شديد أسفل البطن، أو حمى مع ألم في الحوض.</li>
+                <li>تغير مفاجئ في الرؤية أو السمع، أو صداع شديد مع أعراض عصبية.</li>
+                <li>اعتداء جنسي حديث: رعاية عاجلة تشمل تقييم PEP والوقاية من التهاب الكبد B ومنع الحمل الطارئ.</li>
+              </ul>
+            </section>
+
+            <section class="m-card p-6 space-y-3" style="background: var(--m-note-bg); border-inline-start: 4px solid var(--m-note-bar); color: var(--m-note-text);">
+              <h2 class="text-lg font-bold m-0">احجز تقييماً قريباً</h2>
+              <ul class="list-disc pr-5 text-[15px] space-y-2 m-0 leading-relaxed">
+                <li>إفرازات غير معتادة.</li>
+                <li>حرقان مستمر عند التبول.</li>
+                <li>قرحة أو طفح تناسلي جديد.</li>
+                <li>حكة أو تقرحات أو ألم حول الشرج.</li>
+                <li>حمل مع احتمال التعرض.</li>
+                <li>تعرض محتمل دون أعراض.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="max-w-[820px] mx-auto px-4 py-8 space-y-6">
+          <div class="pb-4 border-b m-divider">
+            <div class="text-xs font-semibold mb-1" style="color: var(--m-accent);">عن المبادرة</div>
+            <h1 class="text-2xl sm:text-3xl font-bold m-0">مبادرة ميريت</h1>
+          </div>
+          <p class="text-[15px] leading-[1.95] m-0">
+            قررتُ أنا <strong>علي همام</strong>، مؤسس مبادرة ميريت، بعد تلقي أسئلة متكررة حول ماهية العدوى المنقولة جنسياً وطرق انتقالها والفرق بين العدوى والمرض، إعداد هذا الدليل بلغة مبسطة؛ حتى يسهل الوصول إلى المعلومات الصحية وفهمها بعيداً عن التخويف والوصم.
+          </p>
+          <div class="border-t border-b m-divider divide-y m-divider text-sm">
+            ${[
+              ['المجانية الكاملة', 'جميع خدمات مبادرة ميريت مجانية بالكامل.'],
+              ['السرية والخصوصية', 'لا تُشارك بيانات المستفيدين أو تفاصيل تواصلهم دون موافقتهم.'],
+              ['المراجعة الطبية', 'المحتوى قيد المراجعة الطبية. آخر إعداد: ديسمبر 2026.']
+            ].map(([t, d]) => `<div class="py-3.5 grid sm:grid-cols-[180px_1fr] gap-1"><strong style="color: var(--m-navy);">${t}</strong><span style="color: var(--m-muted);">${d}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      const isMob = state.viewport === 'mobile';
+      const reasons = ['تحليل مجاني', 'حزمة وقائية مجانية', 'استشارة سرية', 'سؤال عام'];
+      const previewMsg = `مرحباً، أريد التواصل بخصوص ${state.waReason} من دليل الصحة الجنسية لمبادرة ميريت.`;
+      const waHref = `https://wa.me/201155890128?text=${encodeURIComponent(previewMsg)}`;
+      return `
+        <div class="max-w-[920px] mx-auto px-4 py-8 space-y-6">
+          <div class="pb-4 border-b m-divider">
+            <h1 class="text-2xl sm:text-3xl font-bold m-0">تواصل معنا مجاناً وبسرية تامة</h1>
+            <p class="text-sm mt-1.5 m-0" style="color: var(--m-muted);">لا يجمع هذا الموقع أي بيانات صحية أو شخصية عبر نماذج.</p>
+          </div>
+          <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-[1.4fr_1fr]'} gap-8">
+            <section class="space-y-4">
+              <strong class="text-sm block">اختر سبب التواصل لفتح محادثة واتساب مباشرة:</strong>
+              <div class="flex flex-wrap gap-2">
+                ${reasons.map(r => {
+                  const a = state.waReason === r;
+                  return `<button type="button" data-wa-reason="${r}" class="m-chip px-4 py-2 text-[13.5px] font-bold"
+                    style="background:${a ? 'var(--m-navy)' : 'var(--m-surface)'}; color:${a ? 'var(--m-btn-ink)' : 'var(--m-text)'}; border-color:${a ? 'var(--m-navy)' : 'var(--m-border)'};">${r}</button>`;
+                }).join('')}
+              </div>
+              <div class="p-4 rounded-2xl text-[14.5px] leading-relaxed" style="background: var(--m-band); color: var(--m-muted);">
+                ${previewMsg}
+              </div>
+              <a href="${waHref}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-3 rounded-xl text-[15px] font-bold transition hover:opacity-90" style="background: var(--m-navy); color: var(--m-btn-ink);">
+                فتح محادثة واتساب
+              </a>
+            </section>
+            <div class="border-t sm:border-t-0 sm:border-r m-divider pt-5 sm:pt-0 sm:pr-6 space-y-4 text-sm">
+              <div>
+                <div class="text-xs font-semibold" style="color: var(--m-muted);">اتصال هاتفي مباشر</div>
+                <a href="tel:01155890128" dir="ltr" class="font-bold text-base m-link">01155890128</a>
+              </div>
+              <div>
+                <div class="text-xs font-semibold" style="color: var(--m-muted);">منصة X</div>
+                <a href="https://x.com/XErinW1" target="_blank" rel="noopener" dir="ltr" class="font-semibold m-link inline-flex items-center gap-1">@XErinW1 ${IC.ext}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSources() {
+      const grp = (title, list) => `
+        <section class="space-y-2.5">
+          <h2 class="text-base font-bold pb-2 border-b m-divider m-0" style="color: var(--m-navy);">${title} (${list.length})</h2>
+          <ul class="divide-y m-divider text-sm m-0">
+            ${list.map(s => `<li class="py-2.5"><a href="${s.url}" target="_blank" rel="noopener" class="m-link inline-flex items-center gap-2">${IC.ext}<span>${s.title}</span></a></li>`).join('')}
+          </ul>
+        </section>
+      `;
+      return `
+        <div class="max-w-[920px] mx-auto px-4 py-8 space-y-7">
+          <div class="pb-4 border-b m-divider">
+            <h1 class="text-2xl sm:text-3xl font-bold m-0">المراجع الطبية (12 مرجعاً)</h1>
+            <p class="text-sm mt-1.5 m-0" style="color: var(--m-muted);">قيد المراجعة الطبية — آخر إعداد: ديسمبر 2026.</p>
+          </div>
+          ${grp('منظمة الصحة العالمية (WHO)', SOURCES.who)}
+          ${grp('مراكز السيطرة على الأمراض والوقاية منها (CDC)', SOURCES.cdc)}
+        </div>
+      `;
+    }
+
+    function renderPage() {
+      const box = document.getElementById('pageContainer');
+      const pages = { home: renderHome, guide: renderGuide, testing: renderTesting, prevention: renderPrevention, urgent: renderUrgent, about: renderAbout, contact: renderContact, sources: renderSources };
+      box.innerHTML = (pages[state.page] || renderHome)();
+      syncControls();
+      wirePageEvents(box);
+      renderDrawerLinks();
+      renderSheetToc();
+    }
+
+    function navigate(page, opts = {}) {
+      state.page = page;
+      if (opts.guideCat) state.guideCat = opts.guideCat;
+      closeOverlays();
+      renderPage();
+      if (opts.anchor) setTimeout(() => scrollToAnchor(opts.anchor), 60);
+      else document.getElementById('appScroller').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToAnchor(id) {
+      state.activeAnchor = id;
+      if (state.page !== 'guide') { navigate('guide', { guideCat: 'all', anchor: id }); return; }
+      const el = document.getElementById('sec-' + id);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); syncControls(); }
+    }
+
+    function wireNav(scope) { scope.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav))); }
+
+    function wirePageEvents(box) {
+      wireNav(box);
+      box.querySelectorAll('[data-guide-cat]').forEach(el => el.addEventListener('click', () => navigate('guide', { guideCat: el.dataset.guideCat })));
+      box.querySelectorAll('[data-cat-chip]').forEach(el => el.addEventListener('click', () => { state.guideCat = el.dataset.catChip; renderPage(); }));
+      box.querySelectorAll('[data-toc-go]').forEach(el => el.addEventListener('click', () => {
+        const v = el.dataset.tocGo;
+        if (v.startsWith('page:')) navigate(v.slice(5)); else scrollToAnchor(v.slice(4));
+      }));
+      box.querySelectorAll('[data-wa-reason]').forEach(el => el.addEventListener('click', () => { state.waReason = el.dataset.waReason; renderPage(); }));
+      box.querySelectorAll('[data-copy]').forEach(el => el.addEventListener('click', () => showToast('تم نسخ الرابط: #' + el.dataset.copy)));
+      box.querySelectorAll('.hero-q').forEach(el => el.addEventListener('click', () => openSearch(el.textContent)));
+
+      const cBtn = box.querySelector('#collapseTocBtn'); if (cBtn) cBtn.addEventListener('click', () => { state.tocCollapsed = true; renderPage(); });
+      const eBtn = box.querySelector('#expandTocBtn'); if (eBtn) eBtn.addEventListener('click', () => { state.tocCollapsed = false; renderPage(); });
+      const sf = box.querySelector('#sidebarTocFilter');
+      if (sf) sf.addEventListener('input', e => {
+        state.tocFilter = e.target.value; const pos = sf.selectionStart; renderPage();
+        const f2 = document.getElementById('sidebarTocFilter'); if (f2) { f2.focus(); try { f2.setSelectionRange(pos, pos); } catch {} }
+      });
+      const hi = box.querySelector('#heroSearchInput'), hb = box.querySelector('#heroSearchBtn');
+      if (hi && hb) { hb.addEventListener('click', () => openSearch(hi.value)); hi.addEventListener('keydown', e => { if (e.key === 'Enter') openSearch(hi.value); }); }
+    }
+
+    function renderDrawerLinks() {
+      const links = [['home','الرئيسية'],['guide','دليل العدوى'],['testing','الفحص وفترة النافذة'],['prevention','الوقاية'],['urgent','متى أطلب المساعدة؟'],['sources','المراجع الطبية'],['about','من نحن'],['contact','تواصل معنا']];
+      const box = document.getElementById('drawerLinks');
+      box.innerHTML = links.map(([p, l]) => `<button type="button" data-nav="${p}" class="text-start px-4 py-3 transition" style="background:${state.page === p ? 'var(--m-accent-soft)' : 'transparent'}; color:${state.page === p ? 'var(--m-navy)' : 'var(--m-text)'}; font-weight:${state.page === p ? '700' : '400'};">${l}</button>`).join('');
+      wireNav(box);
+    }
+
+    function renderSheetToc(filter = '') {
+      const body = document.getElementById('sheetTocBody');
+      body.innerHTML = TOC_GROUPS.map(g => {
+        const items = g.items.filter(it => !filter || normAr(it.label + ' ' + it.keywords).includes(normAr(filter)));
+        if (!items.length) return '';
+        return `<div><div class="text-[11px] font-bold pb-1.5 border-b m-divider" style="color: var(--m-subtle);">${g.title}</div>
+          <div class="divide-y m-divider">${items.map(it => `<button type="button" data-sheet-go="${it.page ? 'page:' + it.page : 'sec:' + it.id}" class="w-full text-start py-2.5 flex justify-between items-center">
+            <span class="font-medium">${it.label}</span>${it.tag ? `<span class="text-[11px]" style="color: var(--m-subtle);" dir="ltr">${it.tag}</span>` : ''}
+          </button>`).join('')}</div></div>`;
+      }).join('');
+      body.querySelectorAll('[data-sheet-go]').forEach(b => b.addEventListener('click', () => {
+        const v = b.dataset.sheetGo; closeOverlays();
+        if (v.startsWith('page:')) navigate(v.slice(5)); else scrollToAnchor(v.slice(4));
+      }));
+    }
+
+    function renderSearchResults(qRaw) {
+      const q = normAr(qRaw);
+      const all = TOC_GROUPS.flatMap(g => g.items.map(it => ({ ...it, group: g.title })));
+      const hits = !q ? all.slice(0, 6) : all.filter(it => normAr(`${it.label} ${it.keywords || ''} ${(ARTICLES[it.id] || {}).summary || ''}`).includes(q));
+      const box = document.getElementById('modalSearchResults');
+      if (!hits.length) { box.innerHTML = `<p class="text-center py-6 m-0 text-xs" style="color: var(--m-muted);">لا توجد نتائج مطابقة.</p>`; return; }
+      box.innerHTML = hits.map(it => `<button type="button" data-res-go="${it.page ? 'page:' + it.page : 'sec:' + it.id}" class="w-full text-start px-4 py-3 flex items-center justify-between gap-2 hover:opacity-85" style="background: var(--m-bg);">
+        <div><strong class="block text-sm font-semibold">${it.label}</strong><span class="text-[11px]" style="color: var(--m-muted);">${it.group}</span></div>
+        ${it.tag ? `<span class="text-[11px]" style="color: var(--m-subtle);" dir="ltr">${it.tag}</span>` : ''}
+      </button>`).join('');
+      box.querySelectorAll('[data-res-go]').forEach(b => b.addEventListener('click', () => {
+        const v = b.dataset.resGo; closeOverlays();
+        if (v.startsWith('page:')) navigate(v.slice(5)); else scrollToAnchor(v.slice(4));
+      }));
+    }
+
+    function openSearch(prefill = '') {
+      document.getElementById('searchModal').classList.remove('hidden');
+      const i = document.getElementById('modalSearchInput'); i.value = prefill; renderSearchResults(prefill); setTimeout(() => i.focus(), 40);
+    }
+    function closeOverlays() {
+      ['searchModal', 'mobileDrawer', 'tocSheet'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+
+    document.getElementById('btnDesktop').addEventListener('click', () => { state.viewport = 'desktop'; renderPage(); });
+    document.getElementById('btnMobile').addEventListener('click', () => { state.viewport = 'mobile'; renderPage(); });
+    document.getElementById('btnLight').addEventListener('click', () => { state.theme = 'light'; syncControls(); });
+    document.getElementById('btnDark').addEventListener('click', () => { state.theme = 'dark'; syncControls(); });
+    document.getElementById('inAppThemeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; syncControls(); });
+    document.getElementById('drawerThemeToggle').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; syncControls(); });
+    document.getElementById('dismissPep').addEventListener('click', () => document.getElementById('pepBar').classList.add('hidden'));
+    document.getElementById('openSearchBtn').addEventListener('click', () => openSearch());
+    document.getElementById('closeSearchBtn').addEventListener('click', closeOverlays);
+    document.getElementById('modalSearchInput').addEventListener('input', e => renderSearchResults(e.target.value));
+    document.querySelectorAll('.quick-q').forEach(b => b.addEventListener('click', () => { document.getElementById('modalSearchInput').value = b.textContent; renderSearchResults(b.textContent); }));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('hidden'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeOverlays);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeOverlays);
+    document.getElementById('openTocSheetBtn').addEventListener('click', () => document.getElementById('tocSheet').classList.remove('hidden'));
+    document.getElementById('closeTocSheet').addEventListener('click', closeOverlays);
+    document.getElementById('tocSheetBackdrop').addEventListener('click', closeOverlays);
+    document.getElementById('sheetTocFilter').addEventListener('input', e => renderSheetToc(e.target.value));
+    document.getElementById('toTopBtn').addEventListener('click', () => document.getElementById('appScroller').scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('quickExitHint').addEventListener('click', () => showToast('في النسخة النهائية ينقلك فوراً إلى صفحة محايدة للخصوصية'));
+
+    wireNav(document.getElementById('meritNavbar'));
+    wireNav(document.querySelector('footer'));
+    wireNav(document.getElementById('pepBar'));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+      if (e.key === 'Escape') closeOverlays();
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>

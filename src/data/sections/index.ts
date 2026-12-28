@@ -4,6 +4,7 @@ import { sexualHealthSection } from './sexual-health';
 import { stiStdSection } from './sti-std';
 import { oralSection } from './oral';
 import { hivSection } from './hiv';
+import { uuSection } from './uu';
 import { havSection } from './hav';
 import { hbvSection } from './hbv';
 import { hcvSection } from './hcv';
@@ -28,6 +29,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   stiStdSection,
   oralSection,
   hivSection,
+  uuSection,
   havSection,
   hbvSection,
   hcvSection,

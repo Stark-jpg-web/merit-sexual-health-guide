@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
@@ -33,8 +33,15 @@ export default function HomePage({
   onOpenSearch: (query?: string) => void;
 }) {
   const { t } = useI18n();
-  const { categoryMeta: CATEGORY_META } = useContent();
+  const { categoryMeta: CATEGORY_META, guideSections: GUIDE_SECTIONS } = useContent();
   const [heroQuery, setHeroQuery] = useState('');
+  const [randomSlug] = useState(() => {
+    const pool = GUIDE_SECTIONS.filter((section) => section.slug !== 'intro');
+    return pool[Math.floor(Math.random() * pool.length)]?.slug ?? 'oral';
+  });
+  const randomSection =
+    GUIDE_SECTIONS.find((section) => section.slug === randomSlug && section.slug !== 'intro') ??
+    GUIDE_SECTIONS.find((section) => section.slug !== 'intro');
 
   usePageMeta({
     title: t('site.guideTitle', SITE_CONFIG.guideTitle),
@@ -118,13 +125,13 @@ export default function HomePage({
         <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
           {[
             {
-              key: 'testing',
-              to: '/testing',
+              key: 'urgent',
+              to: '/urgent',
               num: '01',
               chipBg: '#F6DDE1',
               chipText: '#A8434F',
-              title: t('home.qa.testing.title', 'فحص HIV مجاني'),
-              sub: t('home.qa.testing.sub', 'اعرف أقرب مكان للفحص'),
+              title: t('home.qa.urgent.title', 'فحص HIV مجاني'),
+              sub: t('home.qa.urgent.sub', 'اعرف أقرب مكان للفحص'),
             },
             {
               key: 'prevention',
@@ -136,13 +143,13 @@ export default function HomePage({
               sub: t('home.qa.prevention.sub', 'احمِ نفسك بثقة'),
             },
             {
-              key: 'uu',
-              anchor: 'uu-card',
+              key: 'random',
+              to: `/guide/${randomSection?.slug ?? 'oral'}`,
               num: '03',
-              chipBg: '#E6F0D4',
-              chipText: '#5A7A38',
-              title: t('home.qa.uu.title', 'U=U'),
-              sub: t('home.qa.uu.sub', 'غير قابل للكشف = لا ينتقل جنسياً'),
+              chipBg: '#E3F0E8',
+              chipText: '#2F6B4F',
+              title: randomSection?.title ?? t('home.qa.random.title', 'مقال عشوائي'),
+              sub: t('home.qa.random.sub', 'مقال عشوائي من الدليل — اكتشف موضوعاً جديداً'),
             },
           ].map((row) => {
             const content = (
@@ -168,25 +175,8 @@ export default function HomePage({
             const rowClass =
               'flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted';
 
-            if (row.anchor) {
-              return (
-                <button
-                  key={row.key}
-                  type="button"
-                  onClick={() =>
-                    document
-                      .getElementById(row.anchor as string)
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }
-                  className={`${rowClass} w-full text-start`}
-                >
-                  {content}
-                </button>
-              );
-            }
-
             return (
-              <Link key={row.key} to={row.to as string} className={rowClass}>
+              <Link key={row.key} to={row.to} className={rowClass}>
                 {content}
               </Link>
             );
@@ -194,34 +184,8 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* What U=U means, next to quick access */}
-      <section
-        id="uu-card"
-        className="max-w-[1120px] mx-auto px-4 scroll-anchor"
-        aria-labelledby="uu-card-heading"
-      >
-        <div className="rounded-md border border-border bg-surface p-4 sm:p-5 space-y-2.5">
-          <h2 id="uu-card-heading" className="text-[16px] font-bold text-text m-0">
-            {t('home.uu.title', 'إيه هو U=U؟')}
-          </h2>
-          <p className="m-0 text-[14px] leading-[1.75] text-text-muted max-w-[75ch]">
-            {t(
-              'home.uu.body',
-              'U=U اختصار Undetectable = Untransmittable: «غير قابل للكشف = لا ينتقل جنسياً». الشخص المتعايش مع HIV اللي بيواظب على العلاج ويحافظ على حمل فيروسي غير قابل للكشف مش بينقل الفيروس لشركائه جنسياً. الحمل الفيروسي بيتقاس بتحليل دم، والطبيب هو اللي بيحدد إنه وصل للمستوى غير القابل للكشف.',
-            )}
-          </p>
-          <a
-            href="https://www.cdc.gov/global-hiv-tb/php/our-approach/undetectable-untransmittable.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-primary hover:underline underline-offset-4"
-          >
-            <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-            <span>{t('home.uu.source', 'المصدر: CDC — Undetectable = Untransmittable')}</span>
-          </a>
-        </div>
-      </section>
-
+      
+    
       {/* Browse by Category */}
       <section className="max-w-[1120px] mx-auto px-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">

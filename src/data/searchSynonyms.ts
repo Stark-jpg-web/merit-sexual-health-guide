@@ -5,8 +5,28 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
-    terms: ['ايدز', 'aids', 'cd4', 'prep', 'pep', 'بريب', 'بيب', '72 ساعة', 'u=u', '2-1-1', 'ناقص المناعة', 'نقص المناعة'],
-    targetIds: ['hiv', 'testing', 'prevention', 'urgent'],
+    terms: [
+      'ايدز',
+      'aids',
+      'cd4',
+      'prep',
+      'pep',
+      'بريب',
+      'بيب',
+      '72 ساعة',
+      'u=u',
+      'uu',
+      'غير قابل للكشف',
+      'غير قابل للانتقال',
+      'undetectable',
+      'untransmittable',
+      'حمل فيروسي',
+      'viral load',
+      '2-1-1',
+      'ناقص المناعة',
+      'نقص المناعة',
+    ],
+    targetIds: ['uu', 'hiv', 'testing', 'prevention', 'urgent'],
   },
   {
     terms: ['فيروس بي', 'الصفراء', 'يرقان', 'hbsag', 'anti-hbc', 'anti-hbs', 'hbv', 'كبد ب'],

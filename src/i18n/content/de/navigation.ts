@@ -49,6 +49,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
     title: 'Übertragungswege und Vorbeugung',
     items: [
       { id: 'oral', label: 'Oralsex', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oralverkehr mund übertragung rachen infektion' },
+      { id: 'uu', label: 'U=U-Prinzip', tag: 'HIV', route: '/guide/uu', anchorId: 'uu', keywords: 'U=U nicht nachweisbar nicht übertragbar HIV Viruslast Behandlung Vorbeugung' },
     ],
   },
   {

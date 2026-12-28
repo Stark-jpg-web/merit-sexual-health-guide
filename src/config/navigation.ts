@@ -208,6 +208,14 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'oral',
         keywords: 'الجنس الفموي oral sex فم عدوى انتقال حلق',
       },
+      {
+        id: 'uu',
+        label: 'مبدأ U=U',
+        tag: 'HIV',
+        route: '/guide/uu',
+        anchorId: 'uu',
+        keywords: 'U=U غير قابل للكشف غير قابل للانتقال HIV الحمل الفيروسي العلاج',
+      },
     ],
   },
   {

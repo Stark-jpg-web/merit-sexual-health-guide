@@ -1,5 +1,6 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
 import { oralSectionEn } from './oral';
+import { uuSectionEn } from './uu';
 
 export const CATEGORY_META_EN: Record<
   GuideCategory,
@@ -157,16 +158,6 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'When the viral load is undetectable, condoms are not required to prevent HIV transmission, but being undetectable does not protect against other sexually transmitted infections.',
           'U=U applies to transmission through sex only, so it does not cover other routes such as pregnancy, breastfeeding or sharing needles.',
         ],
-        links: [
-          {
-            label: 'Source: aidsmap — Undetectable = Untransmittable (U=U)',
-            url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-          },
-          {
-            label: 'Source: aidsmap — What does U=U mean?',
-            url: 'https://aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
-          },
-        ],
       },
       {
         title: 'A short history',
@@ -214,12 +205,6 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         paragraphs: [
           'This guide does not set out HIV drug treatment details; it notes that consistent treatment can lower the viral load to an undetectable level (U=U).',
           'After diagnosis: if a person stays on treatment, reaches an undetectable viral load and keeps it there for at least six months, the virus is not passed on sexually. See the U=U section at the top of this page.',
-        ],
-        links: [
-          {
-            label: 'Source: aidsmap — Undetectable = Untransmittable (U=U)',
-            url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-          },
         ],
         note: {
           tone: 'note',
@@ -923,4 +908,5 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       'look-alike conditions bacterial vaginosis BV candidiasis yeast thrush urinary tract infection UTI burning urine itching discharge',
   },
   { ...oralSectionEn, slug: 'oral' },
+  { ...uuSectionEn, slug: 'uu' },
 ];

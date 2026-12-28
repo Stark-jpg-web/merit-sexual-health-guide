@@ -49,6 +49,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
     title: 'Routes of transmission and prevention',
     items: [
       { id: 'oral', label: 'Oral sex', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oral sex mouth transmission throat infection' },
+      { id: 'uu', label: 'U=U principle', tag: 'HIV', route: '/guide/uu', anchorId: 'uu', keywords: 'U=U undetectable untransmittable HIV viral load treatment prevention' },
     ],
   },
   {

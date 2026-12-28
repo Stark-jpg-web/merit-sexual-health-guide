@@ -56,7 +56,7 @@ export interface GuideSection {
 
 export interface SourceItem {
   id: string;
-  org: 'WHO' | 'CDC';
+  org: 'WHO' | 'CDC' | 'aidsmap';
   title: string;
   url: string;
   note?: string;
