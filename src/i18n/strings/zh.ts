@@ -480,4 +480,10 @@ export const zh: StringDict = {
   "home.qa.prevention.sub": "安心地保护自己",
   "home.qa.uu.title": "U=U",
   "home.qa.uu.sub": "检测不到 = 不传染",
+  "home.uu.title": "什么是 U=U？",
+  "home.uu.body": "U=U 指 Undetectable = Untransmittable（检测不到 = 不传染）。正在接受治疗并保持病毒载量检测不到的 HIV 感染者，不会把 HIV 传给性伴侣。病毒载量通过血液检测测定，是否达到检测不到的水平由医生判断。",
+  "home.uu.source": "来源：CDC — Undetectable = Untransmittable",
+  "home.aboutTitle": "关于 MERIT",
+  "home.aboutBody": "MERIT 是艾斯尤特的一个社区倡议，致力于减少 HIV 污名，让检测和预防更容易获得，全程保密，且不在网站上保存个人数据。",
+  "home.aboutLink": "了解更多 MERIT",
 };

@@ -563,4 +563,10 @@ export const de: StringDict = {
   'home.qa.prevention.sub': 'Schützen Sie sich mit Sicherheit',
   'home.qa.uu.title': 'U=U',
   'home.qa.uu.sub': 'Nicht nachweisbar = nicht übertragbar',
+  'home.uu.title': 'Was ist U=U?',
+  'home.uu.body': 'U=U steht für Undetectable = Untransmittable (nicht nachweisbar = nicht übertragbar). Wer mit HIV lebt, die Behandlung einhält und eine nicht nachweisbare Viruslast behält, überträgt HIV nicht auf Sexualpartner. Die Viruslast wird per Bluttest gemessen, und die Ärztin oder der Arzt entscheidet, wann der nicht nachweisbare Wert erreicht ist.',
+  'home.uu.source': 'Quelle: CDC — Undetectable = Untransmittable',
+  'home.aboutTitle': 'Über MERIT',
+  'home.aboutBody': 'MERIT ist eine Gemeinschaftsinitiative in Assiut, die HIV-Stigma abbauen und Test und Prävention leichter zugänglich machen will – vertraulich und ohne personenbezogene Daten auf der Website zu speichern.',
+  'home.aboutLink': 'Mehr über MERIT',
 };

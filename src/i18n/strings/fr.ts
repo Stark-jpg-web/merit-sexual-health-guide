@@ -563,4 +563,10 @@ export const fr: StringDict = {
   'home.qa.prevention.sub': 'Protégez-vous en confiance',
   'home.qa.uu.title': 'U=U',
   'home.qa.uu.sub': 'Indétectable = intransmissible',
+  'home.uu.title': 'Qu\'est-ce que U=U ?',
+  'home.uu.body': 'U=U signifie Indétectable = Intransmissible. Une personne vivant avec le VIH qui suit son traitement et garde une charge virale indétectable ne transmet pas le VIH à ses partenaires sexuels. La charge virale se mesure par une prise de sang, et le médecin détermine quand le seuil indétectable est atteint.',
+  'home.uu.source': 'Source : CDC — Undetectable = Untransmittable',
+  'home.aboutTitle': 'À propos de MERIT',
+  'home.aboutBody': 'MERIT est une initiative communautaire à Assiout qui travaille à réduire la stigmatisation liée au VIH et à faciliter l\'accès au dépistage et à la prévention, en toute confidentialité et sans stocker de données personnelles sur le site.',
+  'home.aboutLink': 'En savoir plus sur MERIT',
 };
