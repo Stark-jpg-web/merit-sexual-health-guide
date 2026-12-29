@@ -1,17 +1,17 @@
 import { lazy, Suspense, ReactNode, useCallback, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { PepUrgentBar } from './PepUrgentBar';
 import { Navbar } from './Navbar';
 import { MobileSectionStrip } from './MobileSectionStrip';
 import { MobileNavDrawer } from './MobileNavDrawer';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
-import { SearchModal } from '../search/SearchModal';
 import { MessageCircle, WifiOff } from 'lucide-react';
 import { SectionErrorBoundary } from '../ui/SectionErrorBoundary';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useOfflineStatus } from '../../hooks/useOfflineStatus';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 const SiteAssistant = lazy(() => import('../assistant/SiteAssistant'));
 
@@ -52,17 +52,23 @@ interface RootLayoutProps {
 export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
   const { t, lang, dir, contentReady, loadError, clearLoadError } = useI18n();
   const { isOnline, offlineReady } = useOfflineStatus();
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchInitial, setSearchInitial] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [tocSheetOpen, setTocSheetOpen] = useState(false);
   const { pathname, hash } = useLocation();
   const isHome = pathname === '/';
+  useScrollReveal(pathname);
 
-  const openSearch = useCallback((initial = '') => {
-    setSearchInitial(initial);
-    setSearchOpen(true);
-  }, []);
+  const navigate = useNavigate();
+  const openSearch = useCallback(
+    (initial = '') => {
+      navigate(
+        initial.trim()
+          ? `/search?q=${encodeURIComponent(initial.trim())}`
+          : '/search',
+      );
+    },
+    [navigate],
+  );
 
   useEffect(() => {
     onOpenSearchRef?.(openSearch);
@@ -81,14 +87,14 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openSearch('');
-      } else if (e.key === '/' && !isInput && !searchOpen) {
+      } else if (e.key === '/' && !isInput) {
         e.preventDefault();
         openSearch('');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [openSearch, searchOpen]);
+  }, [openSearch]);
 
   // Scroll to top on route change unless hash is present
   useEffect(() => {
@@ -186,12 +192,6 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
         <AssistantLauncher />
         <FloatingActions />
       </div>
-
-      <SearchModal
-        open={searchOpen}
-        initialQuery={searchInitial}
-        onClose={() => setSearchOpen(false)}
-      />
 
       <MobileNavDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
 

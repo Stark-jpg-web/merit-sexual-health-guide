@@ -33,7 +33,7 @@ const VALUES = [
   'المشاركة المجتمعية: إشراك المجتمع في نشر الوعي وتحسين الوصول إلى الرعاية الصحية.',
 ];
 
-const MOTTO = 'المعرفة حق، والصحة حق، والكرامة حق للجميع.';
+const MOTTO = 'إنشاء مجتمع يمكنه الوصول إلى حقوقه الصحية والقانونية.';
 
 // This editorial page has two editions, like the news articles.
 const english = {
@@ -142,7 +142,7 @@ export default function AboutPage() {
           <h2 className="text-sm font-bold tracking-wide text-text-muted m-0 font-latin">
             {ar ? 'شعارنا' : 'Our motto'}
           </h2>
-          <p className="m-0 text-lg font-bold leading-[1.8] text-text">{ar ? MOTTO : 'Knowledge, health and dignity are rights for everyone.'}</p>
+          <p className="m-0 text-lg font-bold leading-[1.8] text-text">{ar ? MOTTO : 'Building a community that can access its health and legal rights.'}</p>
         </section>
       </div>
 

@@ -220,7 +220,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         },
       },
       {
-        title: 'Dépistage et période fenêtre',
+        title: 'Quand faut-il se faire dépister ?',
         paragraphs: [
           'La période fenêtre est le délai entre l\u2019exposition et le moment où un test donné peut détecter l\u2019infection. Ce n\u2019est pas une période fixe de 72 heures, et elle varie selon le type de test :',
         ],

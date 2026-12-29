@@ -108,7 +108,7 @@ export const NEWS_ARTICLES_EN: NewsArticle[] = [
     egyptBox:
       'The levers we have in Egypt are testing, prevention, and tackling stigma and late diagnosis. Merit offers free, confidential HIV testing, PrEP and PEP in Assiut, and you do not need to explain yourself to ask for help.',
     related: [
-      { label: 'HIV testing', to: '/prevention#testing' },
+      { label: 'HIV testing', to: '/testing' },
       { label: 'HIV prevention and PrEP', to: '/prevention' },
     ],
     image: './images/news-red-ribbon.svg',
@@ -237,7 +237,7 @@ export const NEWS_ARTICLES_EN: NewsArticle[] = [
       'Early treatment protects health, and undetectable means untransmittable.',
     ],
     egyptBox:
-      'The same lesson applies in Egypt: test after a possible exposure, keeping window periods in mind, rather than waiting for symptoms. Merit offers free, confidential HIV testing in Assiut, whatever the result and without judgment.',
-    related: [{ label: 'HIV testing', to: '/prevention#testing' }],
+      'The same lesson applies in Egypt: test after a possible exposure, keeping testing timing in mind, rather than waiting for symptoms. Merit offers free, confidential HIV testing in Assiut, whatever the result and without judgment.',
+    related: [{ label: 'HIV testing', to: '/testing' }],
   },
 ];

@@ -220,7 +220,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         },
       },
       {
-        title: 'Tests und Fensterphase',
+        title: 'Wann sollte man sich testen lassen?',
         paragraphs: [
           'Die Fensterphase ist die Zeit zwischen der Exposition und dem Zeitpunkt, ab dem ein bestimmter Test die Infektion nachweisen kann. Sie ist keine feste Zeitspanne von 72 Stunden und hängt von der Testart ab:',
         ],

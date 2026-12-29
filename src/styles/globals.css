@@ -409,6 +409,29 @@ html[lang='zh'] body {
   animation: page-enter 0.32s ease-out both;
 }
 
+/* Scroll reveal: sections fade/rise in once as they enter the viewport.
+   The hidden state is added by useScrollReveal only, so content is visible
+   without JS; reduced-motion users never get the class. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Expandable article bodies ease in when opened */
 @keyframes expand-enter {
   from {

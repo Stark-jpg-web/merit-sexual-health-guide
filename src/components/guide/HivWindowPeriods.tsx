@@ -14,7 +14,7 @@ export function HivWindowPeriods({ standalone = false }: { standalone?: boolean 
         <div className="flex items-center gap-2">
           <Clock className="w-5 h-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
           <Heading id="hiv-window-heading" className="text-xl font-bold text-text m-0">
-            {t('testing.hivWindowTitle', 'فترة نافذة فيروس')} <bdi dir="ltr">HIV</bdi>
+            {t('testing.hivWindowTitle', 'متى يجب فحص')} <bdi dir="ltr">HIV</bdi>
           </Heading>
         </div>
 

@@ -220,7 +220,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         },
       },
       {
-        title: 'Testler ve pencere dönemi',
+        title: 'Ne zaman test yaptırmalı?',
         paragraphs: [
           'Pencere dönemi, maruz kalma ile belirli bir testin enfeksiyonu saptayabildiği an arasındaki süredir. Sabit bir 72 saat değildir ve test türüne göre değişir:',
         ],

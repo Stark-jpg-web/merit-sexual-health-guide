@@ -8,7 +8,7 @@ import { buildWhatsappUrl } from '../../utils/whatsapp';
 
 export function TestingInformation() {
   const { t } = useI18n();
-  const { testingMethods: TESTING_METHODS } = useContent();
+  const { testingMethods: TESTING_METHODS, generationWindows, windowPeriods } = useContent();
   return (
     <div className="space-y-7">
       <section className="merit-card p-5 sm:p-6 bg-band space-y-4" aria-labelledby="clinic-info-heading">
@@ -66,9 +66,33 @@ export function TestingInformation() {
         </a>
       </section>
 
-      <p className="m-0 text-sm text-text-muted">
-        {t('testing.whenUsefulBody', 'يختلف توقيت ظهور العدوى في الفحص بحسب الفيروس ونوع الاختبار وموضع التعرض.')}
-      </p>
+      <section className="space-y-4" aria-labelledby="when-to-test-heading">
+        <h3 id="when-to-test-heading" className="text-xl font-bold text-text m-0">
+          {t('testing.whenTitle', 'متى يجب الفحص؟')}
+        </h3>
+        <p className="m-0 text-sm text-text-muted">
+          {t('testing.whenIntro', 'بعد 14 يوم من وقت التعرض، وباقي الخيارات حسب نوع التحليل:')}
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {generationWindows.map((item) => (
+            <article key={item.id} className="merit-card p-5 space-y-1">
+              <strong className="block text-2xl font-extrabold text-primary">{item.daysLabel}</strong>
+              <span className="block text-sm font-bold text-text">{item.name}</span>
+              <span className="block text-sm text-text-muted">{t('testing.fromExposure', 'من وقت التعرض')}</span>
+            </article>
+          ))}
+          {windowPeriods.map((item) => (
+            <article key={item.id} className="merit-card p-5 space-y-1">
+              <strong className="block text-2xl font-extrabold text-primary">{item.rangeLabel}</strong>
+              <span className="block text-sm font-bold text-text">{item.name}</span>
+              <span className="block text-sm text-text-muted">{t('testing.fromExposure', 'من وقت التعرض')}</span>
+            </article>
+          ))}
+        </div>
+        <p className="m-0 text-sm text-text-muted">
+          {t('testing.whenUsefulBody', 'يختلف توقيت ظهور العدوى في الفحص بحسب الفيروس ونوع الاختبار وموضع التعرض.')}
+        </p>
+      </section>
       <HivWindowPeriods />
       <section className="space-y-4" aria-labelledby="testing-methods-heading">
         <h3 id="testing-methods-heading" className="text-xl font-bold text-text m-0">
@@ -134,7 +158,7 @@ export function TestingInformation() {
               title: t('testing.whoExposureTitle', 'تعرض أو شريك مصاب'),
               body: t(
                 'testing.whoExposureBody',
-                'فحص فوراً، ثم إعادة الفحص بعد انتهاء فترة النافذة حسب نوع الاختبار، حتى لو النتيجة الأولى سالبة.',
+                'فحص فوراً، ثم إعادة الفحص في الموعد المناسب حسب نوع الاختبار، حتى لو النتيجة الأولى سالبة.',
               ),
             },
             {
@@ -164,12 +188,12 @@ export function TestingInformation() {
 
       <section className="space-y-4" aria-labelledby="non-hiv-window-heading">
         <h3 id="non-hiv-window-heading" className="text-xl font-bold text-text m-0">
-          {t('testing.nonHivWindowTitle', 'فترات النافذة في عدوى أخرى')}
+          {t('testing.nonHivWindowTitle', 'متى يجب الفحص لعدوى أخرى؟')}
         </h3>
         <p className="m-0 text-sm text-text-muted">
           {t(
             'testing.nonHivWindowBody',
-            'فترة النافذة تعني الوقت بين التعرض وظهور النتيجة في التحليل. هذه تقديرات عامة، ويحدد الطبيب موعد إعادة الفحص.',
+            'المواعيد دي تقديرات عامة من وقت التعرض، ويحدد الطبيب موعد إعادة الفحص المناسب لحالتك.',
           )}
         </p>
         <ul className="m-0 p-0 list-none grid gap-2">
