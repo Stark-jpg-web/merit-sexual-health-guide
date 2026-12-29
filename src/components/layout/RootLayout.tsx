@@ -7,6 +7,7 @@ import { MobileNavDrawer } from './MobileNavDrawer';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
 import { SearchModal } from '../search/SearchModal';
+import { SiteAssistant } from '../assistant/SiteAssistant';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
 import { WifiOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -144,6 +145,8 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
       <Footer />
 
       <FloatingActions />
+
+      <SiteAssistant />
 
       <SearchModal
         open={searchOpen}

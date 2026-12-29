@@ -1,0 +1,271 @@
+import type { AssistantDoc, AssistantPassage } from '../../utils/siteAssistant';
+import type { ContentBundle } from '../../i18n/content';
+import type { NewsArticle } from '../../data/news';
+import { SITE_CONFIG } from '../../config/siteConfig';
+
+type Translate = (key: string, fallback: string) => string;
+
+const PILLAR_AR: { title: string; text: string; more: string[] }[] = [
+  {
+    title: 'الواقي الذكري والحواجز الفموية',
+    text: 'استخدامها بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).',
+    more: [
+      'تحقق من تاريخ الصلاحية، واحفظ الواقي بعيداً عن الحرارة والأدوات الحادة، واستخدم واقياً جديداً في كل مرة ولا تعيد استخدامه.',
+      'مع الواقي اللاتكس استخدم مزلقاً مائياً أو سيليكونياً؛ الزيوت قد تضعف اللاتكس. وللجنس الفموي يمكن استخدام الواقي أو الحاجز الفموي (Dental Dam).',
+    ],
+  },
+  {
+    title: 'اللقاحات والتطعيمات (HBV / HAV / HPV / Mpox)',
+    text: 'التطعيم ضد التهاب الكبد B يُعد وسيلة الوقاية الأساسية منه، كما تتوفر لقاحات لـ HPV (مثل Gardasil — يقي ولا يعالج عدوى قائمة)، والتهاب الكبد A، وجدري القرود Mpox لبعض الفئات وفق التوصيات الطبية.',
+    more: [
+      'اللقاحات تقي من العدوى ولا تعالج عدوى قائمة؛ أكمل سلسلة الجرعات واحتفظ بسجل تطعيماتك.',
+      'اسأل الطبيب عن اللقاح المناسب لك، خاصة مع الحمل أو ضعف المناعة أو حساسية سابقة للقاح.',
+    ],
+  },
+  {
+    title: 'الوقاية قبل التعرض (PrEP)',
+    text: 'أدوية وقائية تُستخدم قبل التعرض المحتمل لـ HIV لدى الأشخاص الذين قد يستفيدون منها. توجد نظم يومية ونظم محددة حسب الدواء والإرشادات. نظام 2-1-1 ليس مناسباً لكل الأشخاص أو كل أنواع التعرض، ولا ينبغي تطبيقه دون مشورة مختص.',
+    more: [
+      'قبل البدء يلزم فحص HIV، ومع الاستمرار يلزم متابعة دورية وفحوصات حسب إرشاد مقدم الرعاية.',
+      'PrEP يقي من HIV فقط؛ لا يحمي من بقية العدوى المنقولة جنسياً ولا من الحمل، لذلك يبقى الواقي مفيداً.',
+    ],
+  },
+  {
+    title: 'الوقاية الطارئة بعد التعرض (PEP)',
+    text: 'يجب طلب الرعاية فوراً وبدء العلاج بأسرع ما يمكن بعد تعرض محتمل لـ HIV، ولا يتجاوز البدء 72 ساعة وفق الإرشادات، وتستمر الدورة عادة 28 يوماً.',
+    more: [
+      'كلما بدأت أسرع كان أفضل؛ لا تنتظر ظهور أعراض أو نتيجة فحص قبل طلب الرعاية.',
+      'أكمل الدورة كاملة (عادة 28 يوماً) واتبع مواعيد فحوصات المتابعة التي يحددها مقدم الرعاية.',
+    ],
+  },
+  {
+    title: 'عدم مشاركة الإبر والأدوات الحادة',
+    text: 'تجنّب مشاركة الإبر أو أدوات الحقن أو الأدوات الحادة، والتأكد من التعقيم وسلامة أدوات الوشم والثقب يقي من HIV والتهاب الكبد B وC.',
+    more: [
+      'استخدم أدوات معقمة لمرة واحدة، ولا تشارك شفرات الحلاقة أو فرش الأسنان التي قد تحمل دماً.',
+      'في الوشم والثقب تأكد من إبر معقمة تُفتح أمامك وتُستخدم مرة واحدة، ومن مكان مرخص.',
+    ],
+  },
+  {
+    title: 'الفحص والحوار مع الشريك بلا وصم',
+    text: 'إجراء الفحوصات المناسبة، ومناقشة الفحص مع الشريك دون لوم أو وصم. وعند تشخيص عدوى، يجب اتباع تعليمات الطبيب بشأن العلاج وإبلاغ الشركاء المعنيين بطريقة آمنة.',
+    more: [
+      'افحص بعد شريك جديد وبانتظام عند استمرار احتمالات التعرض، مع مراعاة فترات النافذة لكل فحص.',
+      'عند تشخيص عدوى، أخبر الشركاء المعنيين بطريقة آمنة ليحصلوا على الفحص والعلاج، وتوقف عن الجنس حتى يسمح الطبيب.',
+    ],
+  },
+];
+
+/**
+ * Builds the assistant's index from content already bundled with the site in
+ * the current language. Nothing is fetched and nothing leaves the browser.
+ */
+export function buildAssistantDocs(
+  content: ContentBundle,
+  news: NewsArticle[],
+  t: Translate,
+): AssistantDoc[] {
+  const docs: AssistantDoc[] = [];
+
+  for (const section of content.guideSections) {
+    const passages: AssistantPassage[] = [{ text: section.summary }];
+    section.paragraphs?.forEach((text) => passages.push({ text }));
+    if (section.transmitYes?.length) {
+      passages.push({ text: section.transmitYes.join(' ') });
+    }
+    if (section.transmitNo?.length) {
+      passages.push({ text: section.transmitNo.join(' ') });
+    }
+    section.subsections?.forEach((sub) => {
+      sub.paragraphs?.forEach((text) =>
+        passages.push({ heading: sub.title, text }),
+      );
+      sub.bullets?.forEach((text) =>
+        passages.push({ heading: sub.title, text }),
+      );
+      if (sub.note) passages.push({ heading: sub.title, text: sub.note.text });
+      sub.table?.rows.forEach((row) =>
+        passages.push({ heading: sub.title, text: row.join(' — ') }),
+      );
+    });
+    if (section.callout) passages.push({ text: section.callout.text });
+
+    docs.push({
+      id: section.slug,
+      title: section.title,
+      route: `/guide/${section.slug}`,
+      category: content.categoryMeta[section.category]?.label,
+      keywords: `${section.searchKeywords} ${section.englishTag ?? ''} ${section.shortLabel}`,
+      passages,
+    });
+  }
+
+  for (const article of news) {
+    docs.push({
+      id: `news-${article.slug}`,
+      title: article.title,
+      route: `/news/${article.slug}`,
+      category: t('news.title', 'الأخبار'),
+      keywords: `${article.tag} ${article.source}`,
+      passages: [
+        { text: article.summary },
+        ...article.body.map((text) => ({ text })),
+        ...(article.bullets ?? []).map((text) => ({ text })),
+        { heading: t('news.egyptBoxTitle', 'يعني إيه لينا في مصر؟'), text: article.egyptBox },
+      ],
+    });
+  }
+
+  const PILLAR_IDS = ['barriers', 'vaccines', 'prep', 'pep', 'needles', 'partner'];
+  const PILLAR_KEYWORDS = [
+    'واقي كوندوم حواجز مزلق condom',
+    'لقاح لقاحات تطعيم تطعيمات vaccine vaccines Gardasil HBV HAV HPV Mpox',
+    'PrEP بريب وقاية قبل التعرض 2-1-1',
+    'PEP بيب وقاية بعد التعرض 72 ساعة طارئة جنس بدون واقي تعرض حديث',
+    'إبر ابر حقن وشم ثقب needles',
+    'شريك حوار إبلاغ partner',
+  ];
+  PILLAR_AR.forEach((pillar, i) => {
+    const title = t(`prevention.pillar.${i}.title`, pillar.title);
+    const passages: AssistantPassage[] = [
+      { heading: title, text: t(`prevention.pillar.${i}.text`, pillar.text) },
+      ...pillar.more.map((more, j) => ({
+        heading: title,
+        text: t(`prevention.pillar.${i}.more.${j}`, more),
+      })),
+    ];
+    if (PILLAR_IDS[i] === 'vaccines') {
+      passages.push({
+        heading: t('prevention.vaxTitle', 'جدول سريع لتطعيمات البالغين'),
+        text: `${t('prevention.vaxHbvLabel', 'التهاب الكبد B')}: ${t('prevention.vaxHbvValue', '3 جرعات على 6 أشهر (0، 1، 6) لمعظم البالغين')} ${t('prevention.vaxHavLabel', 'التهاب الكبد A')}: ${t('prevention.vaxHavValue', 'جرعتان على 6 أشهر لمن لديهم خطر أعلى')} ${t('prevention.vaxHpvLabel', 'HPV')}: ${t('prevention.vaxHpvValue', '3 جرعات على 6 أشهر')} ${t('prevention.vaxWhereTitle', 'أين يمكن الحصول على كل لقاح؟')} ${t('prevention.vaxWhereWip', 'أين يمكن الحصول عليه: سيُضاف لاحقاً (قيد الإعداد)')}`,
+      });
+    }
+    docs.push({
+      id: `prevention-${PILLAR_IDS[i]}`,
+      title,
+      route: '/prevention',
+      category: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
+      keywords: PILLAR_KEYWORDS[i],
+      passages,
+    });
+  });
+  docs.push({
+    id: 'prevention-doxy-pep',
+    title: t('prevention.doxyTitle', 'Doxy-PEP: وقاية بعد التعرض لعدوى بكتيرية'),
+    route: '/prevention',
+    category: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
+    keywords: 'doxy doxy-pep دوكسيسيكلين زهري كلاميديا سيلان',
+    passages: [
+      {
+        heading: t('prevention.doxyTitle', 'Doxy-PEP: وقاية بعد التعرض لعدوى بكتيرية'),
+        text: t(
+          'prevention.doxyBody',
+          'جرعة واحدة من الدوكسيسيكلين 200 مجم خلال 72 ساعة بعد جنس بدون واقي تُحدث انخفاضات كبيرة في الزهري والكلاميديا؛ أما تأثيرها على السيلان فأصغر ومتغير حسب مقاومة البكتيريا للمضادات الحيوية محلياً، فلا ينبغي الاعتماد عليها للوقاية من السيلان. تُناقش مع الطبيب لمن لديه خطر متكرر، وهي لا تحمي من HIV، ولا تُغني عن الواقي.',
+        ),
+      },
+    ],
+  });
+  docs.push({
+    id: 'prevention-pack',
+    title: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
+    route: '/prevention',
+    keywords: 'وقاية U=U حزمة وقائية',
+    passages: [
+      {
+        heading: t('prevention.packTitle', 'اطلب حزمة وقائية مجانية'),
+        text: t(
+          'prevention.packBody',
+          'يمكنك طلب حزمة وقائية من ميريت عبر واتساب بسرية تامة.',
+        ),
+      },
+    ],
+  });
+
+  const testingPassages: AssistantPassage[] = [
+    ...content.windowPeriods.map((w) => ({
+      heading: `${w.name} (${w.englishName})`,
+      text: `${w.rangeLabel}. ${w.description}`,
+    })),
+    ...content.generationWindows.map((w) => ({
+      heading: `${w.name} (${w.englishName})`,
+      text: w.daysLabel,
+    })),
+    ...content.testingMethods.map((m) => ({
+      heading: m.title,
+      text: m.description,
+    })),
+  ];
+  docs.push({
+    id: 'testing',
+    title: t('testing.title', 'الفحص وفترة النافذة'),
+    route: '/testing',
+    keywords:
+      'فحص تحليل نافذة فترة النافذة window period NAT PCR HIV سريع جيل رابع متى أفحص',
+    passages: testingPassages,
+  });
+
+  docs.push({
+    id: 'services',
+    title: t('services.title', 'خدماتنا'),
+    route: '/services',
+    keywords:
+      'خدمات خدمة واتساب مجاني مجانا خصم معمل تحاليل أسيوط طلب حزمة PEP PrEP واقي مزلق استشارة',
+    passages: [
+      {
+        text: t(
+          'services.intro',
+          'تقدم ميريت خدماتها في أسيوط بسرية تامة، ويمكن طلب أي خدمة عبر واتساب. كما يوجد خصم على تحاليل المعامل الخارجية.',
+        ),
+      },
+      {
+        heading: t('services.freeHeading', 'خدمات مجانية'),
+        text: SITE_CONFIG.freeServices
+          .map((srv, i) => t(`site.free.${i}`, srv))
+          .join('، '),
+      },
+      {
+        heading: t('services.labHeading', 'خصم على تحاليل المعامل'),
+        text: `${t('services.labBadge', 'حتى 60% خصم')}. ${t('services.cta', 'اطلب عبر واتساب')}`,
+      },
+    ],
+  });
+
+  docs.push({
+    id: 'urgent',
+    title: t('urgent.title', 'متى أطلب المساعدة الطبية؟ (طوارئ)'),
+    route: '/urgent',
+    keywords: 'طوارئ عاجل PEP 72 ساعة اعتداء اغتصاب تعرض حديث',
+    passages: [
+      {
+        text: t(
+          'urgent.metaDescription',
+          'عاجل: تعرض محتمل لـ HIV خلال 72 ساعة يحتاج PEP فوراً. لا تنتظر الأعراض أو نتيجة فحص.',
+        ),
+      },
+    ],
+  });
+
+  docs.push({
+    id: 'about',
+    title: t('about.title', 'من نحن'),
+    route: '/about',
+    keywords: 'ميريت مبادرة أسيوط من نحن تواصل واتساب',
+    passages: [
+      {
+        text: t(
+          'home.aboutBody',
+          'مبادرة ميريت مبادرة مجتمعية في أسيوط للحد من وصم فيروس HIV وتسهيل الوصول للفحص والوقاية، بسرية تامة ودون تسجيل بيانات شخصية على الموقع.',
+        ),
+      },
+      {
+        heading: t('contact.title', 'تواصل معنا'),
+        text: t(
+          'contact.lead',
+          'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بسرية تامة عبر واتساب.',
+        ),
+      },
+    ],
+  });
+
+  return docs;
+}
