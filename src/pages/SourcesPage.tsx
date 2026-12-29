@@ -116,17 +116,18 @@ export default function SourcesPage() {
       <section className="merit-card p-5 sm:p-6 space-y-3">
         <h2 className="text-lg font-bold text-primary pb-2.5 border-b border-border m-0">
           {t('sources.imageCreditsTitle', 'مصادر الصور الطبية')} (
-          {Object.keys(DISEASE_IMAGES).length})
+          {Object.values(DISEASE_IMAGES).flat().length})
         </h2>
         <p className="text-[14px] text-text-muted m-0">
           {t(
             'sources.imageCreditsNote',
-            'الصور الطبية في مقالات الدليل تظهر مباشرة، ما عدا صور الأشخاص الظاهرة عليهم أعراض فتبقى مشوّشة حتى تختار إظهارها. كل صورة من مصدر عام (CDC PHIL أو Wikimedia Commons) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
+            'صور مقالات الدليل صور طبية لأشخاص، وتظهر مشوّشة حتى يختار القارئ إظهارها. كل صورة من مصدر عام (CDC PHIL) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
           )}
         </p>
         <ul className="divide-y divide-border/80 m-0 p-0 list-none">
-          {Object.entries(DISEASE_IMAGES).map(([slug, image]) => (
-            <li key={slug} className="py-3">
+          {Object.entries(DISEASE_IMAGES).flatMap(([slug, images]) =>
+            images.map((image) => (
+            <li key={image.file} className="py-3">
               <a
                 href={image.sourceUrl}
                 target="_blank"
@@ -150,7 +151,8 @@ export default function SourcesPage() {
                 <span dir="ltr">{image.licence}</span>
               </div>
             </li>
-          ))}
+            )),
+          )}
         </ul>
       </section>
     </div>

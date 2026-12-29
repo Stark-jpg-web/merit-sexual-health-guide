@@ -475,7 +475,7 @@ export const tr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Tıbbi görsel kaynakları',
-  'sources.imageCreditsNote': 'Rehber makalelerindeki tıbbi görseller doğrudan gösterilir; belirtileri görünen kişilerin fotoğrafları ise siz görmeyi seçene kadar bulanık kalır. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Wikimedia Commons); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
+  'sources.imageCreditsNote': 'Rehber makalelerindeki görseller, kişilerin tıbbi fotoğraflarıdır ve siz görmeyi seçene kadar bulanık gösterilir. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Sayfa bulunamadı',

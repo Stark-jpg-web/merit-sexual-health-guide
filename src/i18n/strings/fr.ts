@@ -477,7 +477,7 @@ export const fr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Sources des images médicales',
-  'sources.imageCreditsNote': 'Les images médicales des articles du guide s\'affichent directement, sauf les photos de personnes présentant des symptômes visibles, qui restent floutées jusqu\'à ce que vous choisissiez de les voir. Chaque image provient d\'une source publique (CDC PHIL ou Wikimedia Commons), avec mention de la source et de la licence ; cela n\'implique aucune approbation de ce site par l\'organisme source.',
+  'sources.imageCreditsNote': 'Les images des articles du guide sont des photos médicales de personnes, floutées jusqu\'à ce que vous choisissiez de les voir. Chaque image provient d\'une source publique (CDC PHIL), avec mention de la source et de la licence ; cela n\'implique aucune approbation de ce site par l\'organisme source.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page introuvable',

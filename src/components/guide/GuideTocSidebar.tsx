@@ -7,6 +7,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { normalizeArabic } from '../../utils/normalizeArabic';
 import { ReadingProgress } from './ReadingProgress';
+import { diseaseThumb } from '../../data/diseaseImages';
 
 interface GuideTocSidebarProps {
   activeId?: string;
@@ -117,7 +118,19 @@ export function GuideTocSidebar({ activeId, onCollapse }: GuideTocSidebarProps) 
                             : 'border-s-transparent text-text hover:bg-surface-muted font-medium'
                         }`}
                       >
-                        <span className="truncate">{item.label}</span>
+                        {diseaseThumb(item.id) && (
+                          <span className="shrink-0 w-7 h-7 rounded-md border border-border overflow-hidden" aria-hidden="true">
+                            <img
+                              src={diseaseThumb(item.id)}
+                              alt=""
+                              width={160}
+                              height={160}
+                              loading="lazy"
+                              className="w-full h-full object-cover scale-110 blur-[4px] select-none"
+                            />
+                          </span>
+                        )}
+                        <span className="truncate flex-1">{item.label}</span>
                         {item.tag && (
                           <span
                             dir="ltr"

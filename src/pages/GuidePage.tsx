@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { GuideCategory } from '../data/types';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { GuideIcon } from '../components/ui/GuideIcon';
+import { diseaseThumb } from '../data/diseaseImages';
 import { GuideTocSidebar } from '../components/guide/GuideTocSidebar';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 
@@ -264,12 +265,25 @@ export default function GuidePage() {
                     to={`/guide/${sec.slug}`}
                     className="merit-card p-4 flex items-start gap-3 hover:border-primary transition"
                   >
-                    <span
-                      className="shrink-0 w-10 h-10 rounded-xl inline-flex items-center justify-center bg-accent-soft text-primary"
-                      aria-hidden="true"
-                    >
-                      <GuideIcon name={sec.icon} className="w-5 h-5" strokeWidth={2} />
-                    </span>
+                    {diseaseThumb(sec.slug) ? (
+                      <span className="shrink-0 w-[52px] h-[52px] rounded-xl border border-border overflow-hidden" aria-hidden="true">
+                        <img
+                          src={diseaseThumb(sec.slug)}
+                          alt=""
+                          width={160}
+                          height={160}
+                          loading="lazy"
+                          className="w-full h-full object-cover scale-110 blur-[6px] select-none"
+                        />
+                      </span>
+                    ) : (
+                      <span
+                        className="shrink-0 w-10 h-10 rounded-xl inline-flex items-center justify-center bg-accent-soft text-primary"
+                        aria-hidden="true"
+                      >
+                        <GuideIcon name={sec.icon} className="w-5 h-5" strokeWidth={2} />
+                      </span>
+                    )}
                     <span className="min-w-0">
                       <strong className="block text-[15.5px] font-bold text-text">
                         {sec.title}
