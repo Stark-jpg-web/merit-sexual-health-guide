@@ -223,6 +223,106 @@ export default function HomePage({
         </div>
       </section>
 
+      {/* Services: what Merit actually offers, in plain rows */}
+      <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="services-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 id="services-heading" className="text-xl font-bold m-0 text-text">
+            {t('services.title', 'خدماتنا')}
+          </h2>
+          <Link
+            to="/services"
+            className="text-sm font-bold text-primary hover:underline underline-offset-4 inline-flex items-center gap-1"
+          >
+            {t('home.servicesLink', 'اعرف كل الخدمات')}
+            <ForwardArrow className="w-4 h-4" strokeWidth={2} />
+          </Link>
+        </div>
+        <p className="m-0 mb-4 text-[15px] leading-[1.8] text-text-muted max-w-[70ch]">
+          {t(
+            'home.servicesBody',
+            'ميريت موجودة في أسيوط، وكل خدماتها بسرية تامة. لطلب خدمة أو الاستفسار عنها، كلّمنا على واتساب.',
+          )}
+        </p>
+
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+          <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
+            {[
+              {
+                key: 'prevention',
+                label: t('home.servicesGroup.prevention', 'الوقاية'),
+                items: [0, 1, 2, 3],
+              },
+              {
+                key: 'tests',
+                label: t('home.servicesGroup.tests', 'التحاليل'),
+                items: [4, 5],
+              },
+              {
+                key: 'care',
+                label: t('home.servicesGroup.care', 'الاستشارة والمتابعة'),
+                items: [6, 7, 8, 9],
+              },
+            ].map((group) => (
+              <div
+                key={group.key}
+                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 sm:px-5 py-3"
+              >
+                <strong className="shrink-0 text-[15px] font-bold text-text">
+                  {group.label}
+                </strong>
+                <span className="min-w-0 text-[14px] text-text-muted leading-relaxed">
+                  {group.items
+                    .map((i) => t(`site.free.${i}`, SITE_CONFIG.freeServices[i]))
+                    .join(' · ')}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <figure className="m-0 space-y-1.5">
+            <div className="flex gap-2">
+              <img
+                src="./images/pep-bottle.svg"
+                alt={t(
+                  'prevention.pepPhotoAlt',
+                  'علبة أقراص PEP (إيفافيرينز ولاميفودين وتينوفوفير)',
+                )}
+                className="w-1/2 sm:w-[132px] rounded-md border border-border object-cover"
+                loading="lazy"
+              />
+              <img
+                src="./images/prep-bottle.svg"
+                alt={t(
+                  'prevention.prepPhotoAlt',
+                  'علبة أقراص PrEP (إمتريسيتابين وتينوفوفير)',
+                )}
+                className="w-1/2 sm:w-[132px] rounded-md border border-border object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="text-[12.5px] text-text-subtle">
+              {t('home.servicesPhotoCaption', 'أقراص PEP وPrEP المتاحة في ميريت.')}
+            </figcaption>
+          </figure>
+        </div>
+
+        <p className="m-0 mt-3 text-[13.5px] leading-relaxed text-text-muted">
+          {t('site.labDiscount', SITE_CONFIG.labDiscountNote)}
+        </p>
+
+        <div className="mt-4">
+          <a
+            href={buildWhatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-wa-green text-[#052E16] text-[14px] font-bold transition hover:opacity-95"
+          >
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>{t('home.waCta', 'تواصل عبر واتساب')}</span>
+          </a>
+        </div>
+      </section>
+
       {/* A small introduction to MERIT */}
       <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="about-merit-heading">
         <div className="rounded-md border border-border bg-surface p-5 sm:p-6 space-y-3">
@@ -235,27 +335,11 @@ export default function HomePage({
               'مبادرة ميريت مبادرة مجتمعية في أسيوط للحد من وصم فيروس HIV وتسهيل الوصول للفحص والوقاية، بسرية تامة ودون تسجيل بيانات شخصية على الموقع.',
             )}
           </p>
-          <p className="m-0 text-[13.5px] leading-relaxed text-text-subtle">
-            {SITE_CONFIG.freeServices.map((srv, i) => t(`site.free.${i}`, srv)).join(' · ')}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+          <div className="pt-1">
             <Link to="/about" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline underline-offset-4">
               <span>{t('home.aboutLink', 'اعرف أكثر عن ميريت')}</span>
               <ForwardArrow className="w-3.5 h-3.5" strokeWidth={2} />
             </Link>
-            <Link to="/services" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline underline-offset-4">
-              <span>{t('home.servicesLink', 'اعرف كل الخدمات')}</span>
-              <ForwardArrow className="w-3.5 h-3.5" strokeWidth={2} />
-            </Link>
-            <a
-              href={buildWhatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-wa-green text-[#052E16] text-[14px] font-bold transition hover:opacity-95"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>{t('home.waCta', 'تواصل عبر واتساب')}</span>
-            </a>
           </div>
         </div>
       </section>

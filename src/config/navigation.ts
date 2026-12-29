@@ -11,6 +11,7 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/guide', label: 'الدليل الصحي', shortLabel: 'الدليل' },
   { to: '/testing', label: 'الفحص والوقاية', shortLabel: 'الفحص' },
+  { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
   { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
   { to: '/contact', label: 'تواصل معنا', shortLabel: 'تواصل' },
@@ -235,6 +236,13 @@ export const TOC_GROUPS: TocGroup[] = [
         route: '/urgent',
         isPage: true,
         keywords: 'طوارئ عاجل 72 ساعة اعتداء ألم خصية',
+      },
+      {
+        id: 'services',
+        label: 'خدماتنا',
+        route: '/services',
+        isPage: true,
+        keywords: 'خدمات PEP PrEP واقي مزلق تحليل استشارة طبيب خصم معامل',
       },
       {
         id: 'contact',

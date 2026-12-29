@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, Percent, Sparkles } from 'lucide-react';
+import { Check, Percent } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -29,17 +29,13 @@ export default function ServicesPage() {
       />
 
       <div className="space-y-2 pb-4 border-b border-border">
-        <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-          <Sparkles className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>{t('services.kicker', 'ما تقدمه مبادرة ميريت')}</span>
-        </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('services.title', 'خدماتنا')}
         </h1>
         <p className="text-[15.5px] leading-relaxed text-text-muted m-0">
           {t(
             'services.intro',
-            'كل ما تقدمه مبادرة ميريت في مكان واحد: خدمات مجانية بالكامل، وخصم على تحاليل المعامل التي تُجرى خارج المبادرة.',
+            'تقدّم ميريت خدماتها في أسيوط بسرية تامة، ويُطلب أيٌّ منها عبر واتساب. ويوجد أيضاً خصم على تحاليل المعامل الخارجية.',
           )}
         </p>
       </div>

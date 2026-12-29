@@ -5,6 +5,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
+import { DISEASE_IMAGES } from '../data/diseaseImages';
 
 export default function SourcesPage() {
   const { t } = useI18n();
@@ -110,6 +111,48 @@ export default function SourcesPage() {
         cdcSources,
       )}
       {renderGroup(t('sources.aidsmapGroup', 'aidsmap'), aidsmapSources)}
+
+      {/* Disease image credits (licence compliance) */}
+      <section className="merit-card p-5 sm:p-6 space-y-3">
+        <h2 className="text-lg font-bold text-primary pb-2.5 border-b border-border m-0">
+          {t('sources.imageCreditsTitle', 'مصادر الصور الطبية')} (
+          {Object.keys(DISEASE_IMAGES).length})
+        </h2>
+        <p className="text-[14px] text-text-muted m-0">
+          {t(
+            'sources.imageCreditsNote',
+            'الصور الطبية في مقالات الدليل اختيارية ولا تظهر إلا باختيارك. كل صورة من مصدر عام (CDC PHIL أو Wikimedia Commons) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
+          )}
+        </p>
+        <ul className="divide-y divide-border/80 m-0 p-0 list-none">
+          {Object.entries(DISEASE_IMAGES).map(([slug, image]) => (
+            <li key={slug} className="py-3">
+              <a
+                href={image.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+              >
+                <ExternalLink
+                  className="w-4 h-4 shrink-0 mt-1 text-primary"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>
+                  <bdi dir="ltr">{slug}</bdi> — <bdi dir="ltr">{image.credit}</bdi>
+                </span>
+              </a>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
+                <span dir="ltr" className="break-all">
+                  {image.sourceUrl}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr">{image.licence}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

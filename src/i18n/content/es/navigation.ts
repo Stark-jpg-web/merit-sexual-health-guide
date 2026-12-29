@@ -58,6 +58,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'testing', label: 'Pruebas y periodo ventana', route: '/testing', isPage: true, keywords: 'prueba pruebas ventana NAT NAAT rápida casa' },
       { id: 'prevention', label: 'Prevención y vacunas', route: '/prevention', isPage: true, keywords: 'prevención preservativo vacuna PrEP PEP I=I' },
       { id: 'urgent', label: '¿Cuándo consultar?', route: '/urgent', isPage: true, keywords: 'urgencia 72 horas agresión dolor testicular' },
+      { id: 'services', label: 'Nuestros servicios', route: '/services', isPage: true, keywords: 'servicios PEP PrEP condones lubricante pruebas consulta médico descuento laboratorio' },
       { id: 'contact', label: 'Contacto', route: '/contact', isPage: true, keywords: 'whatsapp llamada gratis consulta X' },
       { id: 'privacy', label: 'Política de privacidad', route: '/privacy', isPage: true, keywords: 'confidencialidad privacidad datos' },
       { id: 'news', label: 'Noticias', route: '/news', isPage: true, keywords: 'noticias novedades VIH lenacapavir inyección' },
