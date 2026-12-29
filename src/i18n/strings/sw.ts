@@ -530,6 +530,6 @@ export const sw: StringDict = {
   "home.servicesPhotoCaption": "Vidonge vya PEP na PrEP vinavyopatikana Merit.",
   "guide.images.show": "Onyesha picha",
   "guide.images.hide": "Ficha picha",
-  "guide.images.note": 'Picha ya kitabibu ya mtu mwenye dalili zinazoonekana, imefichwa kwa makusudi. Wewe ndiye unayeamua kugusa na kuiona au la.',
+  "guide.images.note": 'Maudhui nyeti',
   "guide.images.credit": "Picha:",
 };

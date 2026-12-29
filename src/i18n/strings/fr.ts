@@ -614,6 +614,6 @@ export const fr: StringDict = {
   'home.servicesPhotoCaption': 'Comprimés de PEP et de PrEP disponibles chez Merit.',
   'guide.images.show': 'Afficher les images',
   'guide.images.hide': 'Masquer les images',
-  'guide.images.note': 'Photo médicale d\'une personne présentant des symptômes visibles, floutée volontairement. C\'est vous qui choisissez de toucher pour la voir.',
+  'guide.images.note': 'Contenu sensible',
   'guide.images.credit': 'Image :',
 };

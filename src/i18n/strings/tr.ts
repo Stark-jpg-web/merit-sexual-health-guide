@@ -612,6 +612,6 @@ export const tr: StringDict = {
   'home.servicesPhotoCaption': 'Merit\'te bulunan PEP ve PrEP tabletleri.',
   'guide.images.show': 'Görselleri göster',
   'guide.images.hide': 'Görselleri gizle',
-  'guide.images.note': 'Belirtileri görünen bir kişinin tıbbi fotoğrafı, bilerek bulanıklaştırıldı. Dokunup görüp görmemek sizin seçiminiz.',
+  'guide.images.note': 'Hassas içerik',
   'guide.images.credit': 'Görsel:',
 };

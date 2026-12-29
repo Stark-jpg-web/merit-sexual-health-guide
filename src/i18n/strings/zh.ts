@@ -531,6 +531,6 @@ export const zh: StringDict = {
   "home.servicesPhotoCaption": "Merit 提供的 PEP 和 PrEP 药片。",
   "guide.images.show": "显示图片",
   "guide.images.hide": "隐藏图片",
-  "guide.images.note": '一张有可见症状者的医学照片，已特意模糊处理。是否点按查看由你决定。',
+  "guide.images.note": '敏感内容',
   "guide.images.credit": "图片：",
 };

@@ -614,6 +614,6 @@ export const en: StringDict = {
   'home.servicesPhotoCaption': 'PEP and PrEP tablets available at Merit.',
   'guide.images.show': 'Show images',
   'guide.images.hide': 'Hide images',
-  'guide.images.note': 'A medical photo of a person with visible symptoms, blurred on purpose. You choose whether to tap and see it.',
+  'guide.images.note': 'Sensitive content',
   'guide.images.credit': 'Image:',
 };

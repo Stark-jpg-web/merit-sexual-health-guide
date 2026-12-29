@@ -531,6 +531,6 @@ export const ur: StringDict = {
   "home.servicesPhotoCaption": "میرٹ میں دستیاب PEP اور PrEP کی گولیاں۔",
   "guide.images.show": "تصاویر دکھائیں",
   "guide.images.hide": "تصاویر چھپائیں",
-  "guide.images.note": 'ظاہر علامات والے شخص کی طبی تصویر، جان بوجھ کر دھندلی کی گئی ہے۔ اسے چھو کر دیکھنا یا نہ دیکھنا آپ کا انتخاب ہے۔',
+  "guide.images.note": 'حساس مواد',
   "guide.images.credit": "تصویر:",
 };
