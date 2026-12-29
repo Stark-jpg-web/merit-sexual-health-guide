@@ -70,6 +70,14 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     treatment:
       'Antiviral medicines such as acyclovir or valacyclovir reduce the length and frequency of episodes, but do not eliminate the virus.',
   },
+  'genital-herpes': {
+    symptoms:
+      'Small, painful clusters of blisters on the genitals or anus that turn into ulcers, and outbreaks may recur; many people have no clear symptoms.',
+    testing:
+      'A PCR swab taken from an active genital blister or sore is among the most important ways to confirm the diagnosis and identify the type.',
+    treatment:
+      'Antiviral medicines such as acyclovir or valacyclovir during outbreaks or daily as suppressive therapy, but they do not eliminate the virus.',
+  },
   chlamydia: {
     symptoms:
       'Many people have no symptoms; they may include discharge, burning when urinating and lower abdominal pain, and it may affect the rectum or throat.',

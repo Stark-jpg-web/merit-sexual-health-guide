@@ -30,7 +30,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
   },
   {
     terms: ['فقاعات', 'بثور', 'hsv', 'قروح فموية', 'قروح تناسلية', 'herpes', 'acyclovir', 'valacyclovir'],
-    targetIds: ['herpes'],
+    targetIds: ['genital-herpes', 'herpes'],
   },
   {
     terms: ['mpox', 'جدري', 'قرود', 'جدري القرود', 'monkeypox', 'طفح بثور'],
@@ -38,7 +38,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
   },
   {
     terms: ['حرقان البول', 'حرقان التبول', 'إفرازات', 'افرازات', 'مجرى البول', 'التهاب بول'],
-    targetIds: ['chlamydia', 'gonorrhea', 'trich', 'mgen', 'herpes', 'lookalikes', 'urgent'],
+    targetIds: ['chlamydia', 'gonorrhea', 'trich', 'mgen', 'genital-herpes', 'herpes', 'lookalikes', 'urgent'],
   },
   {
     terms: ['رغوية', 'رائحة سمكية', 'طفيلي', 'trichomoniasis', 'تريكوموناس'],

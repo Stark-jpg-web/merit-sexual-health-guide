@@ -2,9 +2,10 @@
  * Disease images: medical photos of humans only (no virus illustrations,
  * microscopy or diagrams), shown blurred until the reader taps to reveal.
  * Diseases with no suitable licence-clean human photo have no image.
- * The HPV and chlamydia photos are explicit clinical images; they sit
- * behind the same blur + «محتوى حساس» label, with captions stating
- * exactly what they show, so revealing them is an informed choice.
+ * The HPV, chlamydia and genital-herpes photos are explicit clinical
+ * images; they sit behind the same blur + «محتوى حساس» label, with
+ * captions stating exactly what they show, so revealing them is an
+ * informed choice.
  *
  * Every image was licence-checked individually at download (2026-12-29):
  * CDC PHIL details pages state "Permission is not required for public
@@ -74,6 +75,19 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
     altEn: 'A red oral herpes blister on a person’s lower lip',
     credit: 'CDC PHIL #1573',
     sourceUrl: phil(1573),
+    licence: PHIL_LICENCE,
+    kind: 'skin',
+  }],
+  'genital-herpes': [{
+    file: './images/diseases/herpes-genital.svg',
+    width: 700,
+    height: 465,
+    captionAr: 'صورة طبية صريحة: بثور حمراء صغيرة على جسم القضيب في نوبة هربس تناسلي. الهربس التناسلي يسببه فيروسا HSV-1 وHSV-2، وشكله يختلف من شخص لآخر وقد يكون خفيفاً جداً أو بلا أي علامات باينة.',
+    captionEn: 'Explicit clinical photo: small red blisters on the shaft of the penis during a genital herpes outbreak. Genital herpes is caused by both HSV-1 and HSV-2; its appearance varies between people and can be very mild or have no visible signs at all.',
+    altAr: 'صورة طبية قريبة لجسم قضيب عليه بثور حمراء صغيرة من الهربس التناسلي',
+    altEn: 'Close clinical photo of a penile shaft with small red genital herpes blisters',
+    credit: 'CDC PHIL #6480 / Susan Lindsley',
+    sourceUrl: phil(6480),
     licence: PHIL_LICENCE,
     kind: 'skin',
   }],

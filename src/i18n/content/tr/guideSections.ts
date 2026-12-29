@@ -566,7 +566,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     icon: 'circle-dot',
     isInfection: true,
     summary:
-      'İki ana tipi olan yaygın bir virüs: HSV-1 daha çok ağız çevresi herpesiyle, HSV-2 genital herpesle ilişkilendirilir; ancak ikisi de ağzı veya genital bölgeyi enfekte edebilir. Virüs sinirlerde gizli kalır ve yeniden etkinleşebilir.',
+      'İki ana tipi olan yaygın bir virüs: HSV-1 daha çok ağız çevresi herpesiyle, HSV-2 genital herpesle ilişkilendirilir; ancak ikisi de ağzı veya genital bölgeyi enfekte edebilir. Virüs sinirlerde gizli kalır ve yeniden etkinleşebilir. Özellikle genital herpes için rehberdeki ayrı «Genital herpes» yazısına bakın.',
     subsections: [
       {
         title: 'Olası belirtiler',
@@ -597,6 +597,84 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     readingMinutes: 3,
     searchKeywords:
       'herpes HSV herpes simpleks ağız genital ülser su toplaması ağrı kaşıntı yanma ateş lenf düğümü PCR asiklovir valasiklovir',
+  },
+  {
+    id: 'genital-herpes',
+    slug: 'genital-herpes',
+    category: 'viral',
+    kicker: 'Viral enfeksiyon',
+    title: 'Genital herpes',
+    englishTag: 'Genital HSV-1 / HSV-2',
+    shortLabel: 'Genital herpes',
+    icon: 'circle-dot',
+    isInfection: true,
+    summary:
+      'HSV-1 ve HSV-2 herpes simpleks virüslerinin yol açtığı, genital bölgeyi, makatı ve çevresindeki deriyi etkileyen yaygın bir viral enfeksiyon; iki tip de genital herpese yol açabilir. Virüs sinirlerde gizli kalır ve ataklar zaman zaman yineleyebilir; birçok kişide belirgin belirti yoktur. Genel olarak herpes ve özellikle ağız çevresi herpesi için rehberdeki ayrı «Herpes simpleks» yazısına bakın.',
+    subsections: [
+      {
+        title: 'Olası belirtiler',
+        bullets: [
+          'Genital bölgede, makatta, kalçalarda veya üst uyluklarda, yüzeysel ülserlere dönüşüp sonra iyileşen küçük, ağrılı su toplaması kümeleri.',
+          'Su toplamaları çıkmadan önce bölgede kaşıntı, karıncalanma, yanma veya ağrı; bu öncü belirtiler çoğu zaman bir ataktan önce gelir.',
+          'Lezyonlar idrar deliğine yakınsa idrar yaparken ağrı veya yanma ve bazen olağandışı akıntı.',
+          'İlk atakta belirtiler daha şiddetli olabilir: ateş, baş ağrısı, kas ağrıları ve kasıkta ağrılı, şişmiş lenf düğümleri.',
+          'Yineleyen ataklar genellikle ilk ataktan daha kısa ve hafiftir ve zamanla azalabilir.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Birçok kişide hiç belirgin belirti olmaz ya da belirtiler fark edilemeyecek kadar hafiftir ve virüs görünür lezyon olmadan da bulaşabilir; bulaşma riski bir atak sırasında daha yüksektir.',
+        },
+      },
+      {
+        title: 'Tanı ve korunma',
+        paragraphs: [
+          'Doğrudan etkin bir su toplamasından veya lezyondan alınan PCR sürüntüsü, genital herpesi doğrulamanın ve tipini belirlemenin en önemli yollarından biridir; bu yüzden bir atak sırasında erken başvurun. Kan testleri genellikle rutin olarak kullanılmaz ve belirtilerden söz etmezseniz rutin cinsel yolla bulaşan enfeksiyon kontrolü herpesi kapsamayabilir.',
+          'Öncü belirtiler ve lezyonlar varken, tamamen iyileşene kadar vajinal, anal ve oral ilişkiden kaçının. Kondomlar bulaşma riskini azaltır ancak ortadan kaldırmaz, çünkü virüsü taşıyabilecek derinin tamamını örtmezler.',
+        ],
+      },
+      {
+        title: 'Enfeksiyon',
+        paragraphs: [
+          'Genital herpes, vajinal, anal veya oral ilişki sırasında virüsü taşıyan deri ya da mukozayla temas yoluyla bulaşır; partnerdeki ağız çevresi herpesi oral ilişki sırasında genital bölgeye geçebilir ve tersi de mümkündür. Virüs, görünür lezyon olmadan deriden saçılabilir ve iki taraf da bilmeden bulaşabilir; ancak bulaşma riski bir atak sırasında ya da öncesinde karıncalanma ve yanma hissedildiğinde çok daha yüksektir.',
+        ],
+        bullets: [
+          'Birçok kişide hiç belirti olmaz; bazılarında ilk atak enfeksiyondan sonraki günler içinde ortaya çıkar, bazılarında ise ilk fark edilen atak yıllar sonra gelir; bu yüzden enfeksiyonun zamanı ve kaynağı genellikle belirlenemez ve bir atak mutlaka yakın zamanda olmuş bir enfeksiyon ya da partnerin sadakatsizliği anlamına gelmez.',
+          'Virüs ömür boyu sinirlerde gizli kalır ve zaman zaman yeniden etkinleşebilir; HSV-2 kaynaklı genital herpes genellikle HSV-1 kaynaklı genital herpesten daha sık yineler.',
+          'Bağışıklık zayıflamışsa hastalık daha şiddetli olabilir; yaygın, yavaş iyileşen veya yayılan lezyonlar görülebilir. Virüs doğum sırasında yenidoğana geçebilir; özellikle doğuma yakın ilk enfeksiyonda veya etkin lezyonlar varken bu, bebek için tehlikeli olabilir.',
+          'İlk ağrılı su toplamalarında veya lezyonlarda, etkin durumdayken sürüntü alınabilmesi için hızla başvurun ve hamileyseniz ya da bağışıklığınız zayıflamışsa hekime söyleyin.',
+        ],
+      },
+      {
+        title: 'Tedavi',
+        paragraphs: [
+          'Hiçbir tedavi virüsü kalıcı olarak ortadan kaldırmaz; ancak asiklovir veya valasiklovir gibi antiviral ilaçlar atakların yönetilmesine yardımcı olur. Her atağın başlangıcında atağı kısaltmak ve şiddetini azaltmak için ya da ataklar sık veya şiddetli olduğunda, veya virüsün partnere geçme olasılığını azaltmak için günlük baskılayıcı tedavi olarak alınabilirler.',
+        ],
+        bullets: [
+          'Tedaviye ilk karıncalanma, yanma veya su toplamalarının ortaya çıkmasında, hekimin planına göre başlayın; ne kadar erken başlarsa o kadar çok yardımcı olur. İlk veya şiddetli bir ataksa ya da bağışıklık zayıflığı veya hamilelik varsa beklemeyin.',
+          'Ağrı kesiciler, bol giysiler, nazik hijyen ve yeterli sıvı içmek yardımcı olur; idrar yaparken bölgeye su dökmek lezyonlardan kaynaklanan ağrıyı azaltabilir. Su toplamalarını patlatmayın, bölgeye dokunduktan sonra ellerinizi yıkayın ve gözlerinize dokunmayın.',
+          'Öncü belirtiler ve lezyonlar varken, tamamen iyileşene kadar oral, vajinal ve anal ilişkiden kaçının; kondomlar riski azaltır ancak ortadan kaldırmaz.',
+          'Partnerinize söyleyin; böylece nelere dikkat edeceğini bilir ve belirtiler ortaya çıkarsa başvurabilir. Belirtisiz bir partnerin genellikle rutin koruyucu tedaviye ihtiyacı yoktur; partner enfekte değilse veya bulaşma kaygısı yüksekse günlük baskılayıcı tedavi konuşulabilir.',
+        ],
+      },
+      {
+        title: 'Enfeksiyondan sonra',
+        paragraphs: [
+          'Genital herpes çok yaygındır ve yönetilebilir; değerinizi azaltmaz ve cinsel yaşamınızın sona erdiği anlamına gelmez. İlişkiden önce partnere söylemek güven oluşturur ve korunma ile tedavi hakkında ortak kararlar almanızı sağlar.',
+        ],
+        bullets: [
+          'Ataklar zamanla genellikle daha seyrek veya hafif olur. Bazı kişiler hastalık, yorgunluk, stres, sürtünme veya adet gibi tetikleyiciler fark eder; bunları fark etmek planlamaya yardımcı olur ve kendinizi suçlamanız için bir neden değildir.',
+          'Ataklar sık veya şiddetliyse ya da duygusal veya cinsel yaşamınızı etkiliyorsa, günlük baskılayıcı tedaviyi bir hekimle konuşun ve zaman zaman gözden geçirin.',
+          'Çok önce olmuş olsa bile genital herpes geçmişinizi hamilelik bakımınızı üstlenen kişiye söyleyin; hamilelik sırasında ilk atak olursa veya doğuma yakın belirtiler ortaya çıkarsa hemen ona ulaşın, böylece gerekirse tedavi ve doğum planlanabilir.',
+          'İdrar yapamıyorsanız ya da göz ağrısı veya kızarıklığı, ışığa duyarlılık veya görmede değişiklik, şiddetli baş ağrısı, boyun sertliği veya kafa karışıklığı, yayılan veya iyileşmeyen lezyonlar, ya da yenidoğanda herhangi bir su toplaması veya ateş varsa acil bakıma başvurun.',
+        ],
+      },
+    ],
+    testNameCopy: [{ label: 'Etkin genital lezyondan herpes sürüntüsü', value: 'HSV PCR Swab' }],
+    sourceIds: ['aidsmap-herpes'],
+    symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
+    readingMinutes: 5,
+    searchKeywords:
+      'genital herpes HSV-2 HSV-1 genital ülser su toplaması ağrı kaşıntı yanma karıncalanma yineleyen atak PCR asiklovir valasiklovir partner hamilelik yenidoğan',
   },
   {
     id: 'chlamydia',

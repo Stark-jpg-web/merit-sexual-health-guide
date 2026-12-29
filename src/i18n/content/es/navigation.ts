@@ -21,6 +21,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'mpox', label: 'Mpox', tag: 'Mpox', route: '/guide/mpox', anchorId: 'mpox', keywords: 'Mpox ampollas erupción vacuna' },
       { id: 'hpv', label: 'VPH (HPV)', tag: 'VPH', route: '/guide/hpv', anchorId: 'hpv', keywords: 'VPH verrugas Gardasil cuello uterino' },
       { id: 'herpes', label: 'Herpes simple', tag: 'VHS', route: '/guide/herpes', anchorId: 'herpes', keywords: 'VHS herpes ampollas úlceras PCR' },
+      { id: 'genital-herpes', label: 'Herpes genital', tag: 'VHS', route: '/guide/genital-herpes', anchorId: 'genital-herpes', keywords: 'VHS herpes genital ampollas úlceras PCR' },
     ],
   },
   {
@@ -77,6 +78,7 @@ export const MOBILE_GUIDE_CHIPS_ES = [
   { id: 'syphilis', label: 'Sífilis' },
   { id: 'hpv', label: 'VPH' },
   { id: 'herpes', label: 'Herpes' },
+  { id: 'genital-herpes', label: 'Herpes genital' },
   { id: 'chlamydia', label: 'Clamidia' },
   { id: 'gonorrhea', label: 'Gonorrea' },
   { id: 'mgen', label: 'Micoplasma' },

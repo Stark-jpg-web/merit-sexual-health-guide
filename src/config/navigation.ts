@@ -113,6 +113,14 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'herpes',
         keywords: 'HSV هربس فقاعات بثور قروح PCR',
       },
+      {
+        id: 'genital-herpes',
+        label: 'الهربس التناسلي',
+        tag: 'HSV',
+        route: '/guide/genital-herpes',
+        anchorId: 'genital-herpes',
+        keywords: 'HSV هربس تناسلي قروح فقاعات بثور PCR',
+      },
     ],
   },
   {
@@ -286,6 +294,7 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'syphilis', label: 'الزهري' },
   { id: 'hpv', label: 'HPV' },
   { id: 'herpes', label: 'الهربس' },
+  { id: 'genital-herpes', label: 'الهربس التناسلي' },
   { id: 'chlamydia', label: 'الكلاميديا' },
   { id: 'gonorrhea', label: 'السيلان' },
   { id: 'mgen', label: 'الميكوبلازما' },

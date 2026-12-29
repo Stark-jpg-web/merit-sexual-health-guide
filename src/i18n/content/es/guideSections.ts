@@ -567,7 +567,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     icon: 'circle-dot',
     isInfection: true,
     summary:
-      'Un virus común con dos tipos principales: el VHS-1 (HSV-1) se relaciona sobre todo con el herpes bucal y el VHS-2 (HSV-2) con el herpes genital, pero uno u otro puede infectar la boca o los genitales. El virus permanece latente en los nervios y puede reactivarse.',
+      'Un virus común con dos tipos principales: el VHS-1 (HSV-1) se relaciona sobre todo con el herpes bucal y el VHS-2 (HSV-2) con el herpes genital, pero uno u otro puede infectar la boca o los genitales. El virus permanece latente en los nervios y puede reactivarse. Para el herpes genital en concreto, consulta el artículo separado de la guía «Herpes genital».',
     subsections: [
       {
         title: 'Síntomas posibles',
@@ -598,6 +598,84 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     readingMinutes: 3,
     searchKeywords:
       'herpes VHS HSV herpes simple bucal genital úlceras ampollas dolor picor ardor fiebre ganglios PCR aciclovir valaciclovir',
+  },
+  {
+    id: 'genital-herpes',
+    slug: 'genital-herpes',
+    category: 'viral',
+    kicker: 'Infección viral',
+    title: 'Herpes genital',
+    englishTag: 'VHS-1 / VHS-2 genital (HSV)',
+    shortLabel: 'Herpes genital',
+    icon: 'circle-dot',
+    isInfection: true,
+    summary:
+      'Una infección viral común de los genitales, el ano y la piel de alrededor, causada por los virus del herpes simple VHS-1 y VHS-2; uno u otro tipo puede causar herpes genital. El virus permanece latente en los nervios y los brotes pueden repetirse de vez en cuando, y muchas personas no tienen síntomas claros. Para el herpes en general, y el herpes bucal en particular, consulta el artículo separado de la guía «Herpes simple».',
+    subsections: [
+      {
+        title: 'Síntomas posibles',
+        bullets: [
+          'Pequeños grupos de ampollas dolorosas en los genitales, el ano, las nalgas o la parte superior de los muslos, que se convierten en úlceras superficiales y luego curan.',
+          'Picor, hormigueo, ardor o dolor en la zona antes de que aparezcan las ampollas; estos síntomas previos suelen preceder a un brote.',
+          'Dolor o ardor al orinar si las lesiones están cerca del meato urinario, y a veces flujo inusual.',
+          'En el primer episodio los síntomas pueden ser más graves: fiebre, dolores de cabeza, dolores musculares y ganglios dolorosos e inflamados en la ingle.',
+          'Los brotes recurrentes suelen ser más cortos y leves que el primer episodio, y pueden atenuarse con el tiempo.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Muchas personas nunca tienen síntomas claros, o son demasiado leves para notarlos, y el virus puede transmitirse incluso sin lesiones visibles, aunque el riesgo de transmisión es mayor durante un brote.',
+        },
+      },
+      {
+        title: 'Diagnóstico y prevención',
+        paragraphs: [
+          'Un hisopado PCR tomado directamente de una ampolla o lesión activa es uno de los medios más importantes para confirmar el herpes genital e identificar su tipo, así que busca atención pronto durante un brote. Los análisis de sangre no suelen usarse de forma rutinaria, y una revisión rutinaria de infecciones de transmisión sexual puede no incluir el herpes si no mencionas síntomas.',
+          'Evita el sexo vaginal, anal y oral durante los síntomas previos y las lesiones hasta que hayan curado por completo. Los condones reducen el riesgo de transmisión pero no lo eliminan, porque no cubren toda la piel que puede portar el virus.',
+        ],
+      },
+      {
+        title: 'La infección',
+        paragraphs: [
+          'El herpes genital se transmite por contacto con la piel o las mucosas que portan el virus, durante el sexo vaginal, anal u oral; el herpes bucal de una pareja puede pasar a los genitales durante el sexo oral, y lo contrario también es posible. El virus puede desprenderse de la piel sin lesiones visibles y transmitirse sin que ninguna de las dos personas lo sepa, pero el riesgo de transmisión es mucho mayor durante un brote o cuando antes se siente hormigueo y ardor.',
+        ],
+        bullets: [
+          'Muchas personas nunca tienen síntomas; en algunas, el primer brote aparece a los pocos días de la infección, y en otras, el primer brote perceptible llega años después, así que por lo general no se puede determinar el momento ni la fuente de la infección, y un brote no significa necesariamente una infección reciente ni una infidelidad de la pareja.',
+          'El virus permanece latente en los nervios de por vida y puede reactivarse de vez en cuando; el herpes genital por VHS-2 suele repetirse con más frecuencia que el herpes genital por VHS-1.',
+          'La enfermedad puede ser más grave con la inmunidad debilitada, con lesiones extendidas, de curación lenta o que se propagan. El virus puede pasar a un recién nacido durante el parto, sobre todo con una primera infección cercana al parto o lesiones activas, y esto puede ser peligroso para el bebé.',
+          'Busca atención rápidamente ante las primeras ampollas o lesiones dolorosas para que se pueda tomar un hisopado mientras están activas, y dile al médico si estás embarazada o tienes la inmunidad debilitada.',
+        ],
+      },
+      {
+        title: 'Tratamiento',
+        paragraphs: [
+          'Ningún tratamiento elimina el virus para siempre, pero los medicamentos antivirales como el aciclovir o el valaciclovir ayudan a controlar los brotes. Pueden tomarse al inicio de cada brote para acortarlo y reducir su gravedad, o a diario como terapia supresora cuando los brotes son frecuentes o graves, o para reducir la probabilidad de transmitir el virus a una pareja.',
+        ],
+        bullets: [
+          'Empieza el tratamiento ante el primer hormigueo, ardor o aparición de ampollas, según el plan del médico; cuanto antes empiece, más ayuda. No esperes si es un primer brote o un brote grave, o con inmunidad debilitada o embarazo.',
+          'Los analgésicos, la ropa holgada, una higiene suave y beber suficientes líquidos ayudan, y verter agua sobre la zona al orinar puede reducir el dolor de las lesiones. No revientes las ampollas, lávate las manos después de tocar la zona y no te toques los ojos.',
+          'Evita el sexo oral, vaginal y anal durante los síntomas previos y las lesiones hasta que hayan curado por completo; los condones reducen el riesgo pero no lo eliminan.',
+          'Cuéntaselo a tu pareja para que sepa a qué estar atenta y pueda buscar atención si aparecen síntomas; una pareja sin síntomas por lo general no necesita tratamiento preventivo rutinario, y la terapia supresora diaria puede comentarse si la pareja no está infectada o la ansiedad por la transmisión es alta.',
+        ],
+      },
+      {
+        title: 'Después de la infección',
+        paragraphs: [
+          'El herpes genital es muy común y manejable, y no disminuye tu valor ni significa que tu vida sexual haya terminado. Contárselo a una pareja antes del sexo genera confianza y les permite tomar decisiones compartidas sobre prevención y tratamiento.',
+        ],
+        bullets: [
+          'Los brotes suelen volverse menos frecuentes o más leves con el tiempo. Algunas personas notan desencadenantes como enfermedad, cansancio, estrés, fricción o menstruación; notarlos ayuda a planificar y no es motivo para culparte.',
+          'Si los brotes son frecuentes, graves o afectan tu vida emocional o sexual, comenta la terapia supresora diaria con un médico y revísala de vez en cuando.',
+          'Cuéntale a quien lleva tu embarazo los antecedentes de herpes genital aunque fueran hace mucho, y contáctale de inmediato si ocurre un primer brote durante el embarazo o aparecen síntomas cerca del parto, para que el tratamiento y el parto puedan planificarse si hace falta.',
+          'Busca atención urgente si no puedes orinar, o con dolor o enrojecimiento en los ojos, sensibilidad a la luz o un cambio en la visión, dolor de cabeza grave, rigidez en el cuello o confusión, lesiones que se propagan o no curan, o cualquier ampolla o fiebre en un recién nacido.',
+        ],
+      },
+    ],
+    testNameCopy: [{ label: 'Hisopado de herpes en una lesión genital activa', value: 'HSV PCR Swab' }],
+    sourceIds: ['aidsmap-herpes'],
+    symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
+    readingMinutes: 5,
+    searchKeywords:
+      'herpes genital VHS-2 VHS-1 HSV úlceras genitales ampollas dolor picor ardor hormigueo brote recurrente PCR aciclovir valaciclovir pareja embarazo recién nacido',
   },
   {
     id: 'chlamydia',

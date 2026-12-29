@@ -797,7 +797,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     icon: 'circle-dot',
     isInfection: true,
     summary:
-      'A common virus with two main types: HSV-1 is mostly linked to oral herpes, and HSV-2 mostly to genital herpes, but either can infect the mouth or the genitals. The virus stays dormant in the nerves and may reactivate.',
+      'A common virus with two main types: HSV-1 is mostly linked to oral herpes, and HSV-2 mostly to genital herpes, but either can infect the mouth or the genitals. The virus stays dormant in the nerves and may reactivate. For genital herpes specifically, see the separate guide article “Genital herpes”.',
     subsections: [
       {
         title: 'Possible symptoms',
@@ -864,6 +864,84 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     readingMinutes: 5,
     searchKeywords:
       'herpes HSV herpes simplex oral genital ulcers blisters pain itching burning tingling fever glands PCR acyclovir valacyclovir',
+  },
+  {
+    id: 'genital-herpes',
+    slug: 'genital-herpes',
+    category: 'viral',
+    kicker: 'Viral infection',
+    title: 'Genital herpes',
+    englishTag: 'Genital HSV-1 / HSV-2',
+    shortLabel: 'Genital herpes',
+    icon: 'circle-dot',
+    isInfection: true,
+    summary:
+      'A common viral infection of the genitals, anus and surrounding skin, caused by herpes simplex viruses HSV-1 and HSV-2; either type can cause genital herpes. The virus stays dormant in the nerves and outbreaks may recur from time to time, and many people have no clear symptoms. For herpes in general, and oral herpes in particular, see the separate guide article “Herpes simplex”.',
+    subsections: [
+      {
+        title: 'Possible symptoms',
+        bullets: [
+          'Small, painful clusters of blisters on the genitals, anus, buttocks or upper thighs, which turn into shallow ulcers and then heal.',
+          'Itching, tingling, burning or pain in the area before the blisters appear; these warning symptoms often precede an outbreak.',
+          'Pain or burning when urinating if the sores are near the opening of the urethra, and sometimes unusual discharge.',
+          'In the first episode symptoms may be more severe: fever, headache, body aches and painful swollen lymph nodes in the groin.',
+          'Recurrent outbreaks are usually shorter and milder than the first episode, and may lessen over time.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Many people never have clear symptoms, or they are too mild to notice, and the virus can be transmitted even without visible sores, although the risk of transmission is higher during an outbreak.',
+        },
+      },
+      {
+        title: 'Diagnosis and prevention',
+        paragraphs: [
+          'A PCR swab taken directly from an active blister or sore is among the most important ways to confirm genital herpes and identify its type, so seek assessment early during an outbreak. Blood tests are not usually used routinely, and a routine sexually transmitted infection check may not include herpes unless you mention symptoms.',
+          'Avoid vaginal, anal and oral sex during warning symptoms and sores until they have fully healed. Condoms reduce the risk of transmission but do not eliminate it, because they do not cover all the skin that may carry the virus.',
+        ],
+      },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Genital herpes spreads through contact with skin or mucous membranes carrying the virus, through vaginal, anal or oral sex; oral herpes in a partner can pass to the genitals through oral sex, and the reverse is also possible. The virus can shed from the skin without visible sores and be passed on without either person knowing, but the risk of transmission is much higher during an outbreak or when tingling and burning are felt beforehand.',
+        ],
+        bullets: [
+          'Many people never have symptoms; in some people the first outbreak appears within days of infection, and in others the first noticeable outbreak comes years later, so the timing and source of infection usually cannot be pinpointed, and an outbreak does not necessarily mean a recent infection or a partner’s infidelity.',
+          'The virus stays dormant in the nerves for life and may reactivate from time to time; genital herpes from HSV-2 usually recurs more often than genital herpes from HSV-1.',
+          'The illness can be more severe with weakened immunity, with widespread, slow-healing or spreading sores. The virus can pass to a newborn during birth, especially with a first infection close to delivery or active sores, and this can be dangerous for the baby.',
+          'Seek assessment quickly at the first painful blisters or sores so a swab can be taken while they are active, and tell the doctor if you are pregnant or have weakened immunity.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'No treatment removes the virus for good, but antiviral medicines such as acyclovir or valacyclovir help manage outbreaks. They can be taken at the start of each outbreak to shorten it and reduce its severity, or daily as suppressive therapy when outbreaks are frequent or severe, or to reduce the chance of passing the virus to a partner.',
+        ],
+        bullets: [
+          'Start treatment at the first tingling, burning or appearance of blisters, following the doctor’s plan; the earlier it starts, the more it helps. Do not wait if it is a first or severe outbreak, or with weakened immunity or pregnancy.',
+          'Painkillers, loose clothing, gentle hygiene and drinking enough fluids help, and pouring water over the area while urinating can reduce pain from sores. Do not pop blisters, wash your hands after touching the area and do not touch your eyes.',
+          'Avoid oral, vaginal and anal sex during warning symptoms and sores until they have fully healed; condoms reduce the risk but do not eliminate it.',
+          'Tell your partner so they know what to watch for and can seek assessment if symptoms appear; a partner without symptoms usually needs no routine preventive treatment, and daily suppressive therapy can be discussed if the partner is not infected or anxiety about transmission is high.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Genital herpes is very common and manageable, and it does not lessen your worth or mean your sex life is over. Telling a partner before sex builds trust and lets you make shared decisions about prevention and treatment.',
+        ],
+        bullets: [
+          'Outbreaks often become less frequent or milder over time. Some people notice triggers such as illness, tiredness, stress, friction or menstruation; noticing them helps with planning and is no reason to blame yourself.',
+          'If outbreaks are frequent, severe or affecting your emotional or sex life, discuss daily suppressive therapy with a doctor and review it from time to time.',
+          'Tell your pregnancy care provider about a history of genital herpes even if it was long ago, and contact them immediately if a first outbreak happens during pregnancy or symptoms appear near delivery, so treatment and birth can be planned if needed.',
+          'Seek urgent care if you cannot urinate, or with eye pain or redness, sensitivity to light or a change in vision, severe headache, neck stiffness or confusion, spreading or non-healing sores, or any blisters or fever in a newborn.',
+        ],
+      },
+    ],
+    testNameCopy: [{ label: 'Herpes swab from an active genital sore', value: 'HSV PCR Swab' }],
+    sourceIds: ['aidsmap-herpes'],
+    symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
+    readingMinutes: 5,
+    searchKeywords:
+      'genital herpes HSV-2 HSV-1 genital ulcers blisters pain itching burning tingling recurrent outbreak PCR acyclovir valacyclovir partner pregnancy newborn',
   },
   {
     id: 'chlamydia',

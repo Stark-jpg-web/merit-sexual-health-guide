@@ -21,6 +21,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'mpox', label: 'Mpox', tag: 'Mpox', route: '/guide/mpox', anchorId: 'mpox', keywords: 'Mpox su toplaması döküntü aşı' },
       { id: 'hpv', label: 'HPV', tag: 'HPV', route: '/guide/hpv', anchorId: 'hpv', keywords: 'HPV siğil Gardasil rahim ağzı' },
       { id: 'herpes', label: 'Herpes simpleks', tag: 'HSV', route: '/guide/herpes', anchorId: 'herpes', keywords: 'HSV herpes su toplaması ülser PCR' },
+      { id: 'genital-herpes', label: 'Genital herpes', tag: 'HSV', route: '/guide/genital-herpes', anchorId: 'genital-herpes', keywords: 'HSV genital herpes su toplaması ülser PCR' },
     ],
   },
   {
@@ -77,6 +78,7 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'syphilis', label: 'Sifiliz' },
   { id: 'hpv', label: 'HPV' },
   { id: 'herpes', label: 'Herpes' },
+  { id: 'genital-herpes', label: 'Genital herpes' },
   { id: 'chlamydia', label: 'Klamidya' },
   { id: 'gonorrhea', label: 'Gonore' },
   { id: 'mgen', label: 'Mikoplazma' },
