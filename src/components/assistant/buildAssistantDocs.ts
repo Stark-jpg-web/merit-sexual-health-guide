@@ -120,7 +120,7 @@ export function buildAssistantDocs(
   const PILLAR_IDS = ['barriers', 'vaccines', 'prep', 'pep', 'needles', 'partner'];
   const PILLAR_KEYWORDS = [
     'واقي كوندوم كاندوم حواجز مزلق مقاس اختيار الكاندوم condom size fit latex',
-    'لقاح لقاحات تطعيم تطعيمات vaccine vaccines Gardasil HBV HAV HPV Mpox',
+    'لقاح لقاحات تطعيم تطعيمات التطعيم فين اللقاح منين فاكسيرا المصل واللقاح العزبي الإسعاف صيدلية vaccine vaccines Gardasil HBV HAV HPV Mpox VACSERA Ezaby Esaaf',
     'PrEP بريب وقاية قبل التعرض 2-1-1',
     'PEP بيب وقاية بعد التعرض 72 ساعة طارئة جنس بدون واقي تعرض حديث',
     'إبر ابر حقن وشم ثقب needles',
@@ -160,7 +160,7 @@ export function buildAssistantDocs(
     if (PILLAR_IDS[i] === 'vaccines') {
       passages.push({
         heading: t('prevention.vaxTitle', 'جدول سريع لتطعيمات البالغين'),
-        text: `${t('prevention.vaxHbvLabel', 'التهاب الكبد B')}: ${t('prevention.vaxHbvValue', '3 جرعات على 6 أشهر (0، 1، 6) لمعظم البالغين')} ${t('prevention.vaxHavLabel', 'التهاب الكبد A')}: ${t('prevention.vaxHavValue', 'جرعتان على 6 أشهر لمن لديهم خطر أعلى')} ${t('prevention.vaxHpvLabel', 'HPV')}: ${t('prevention.vaxHpvValue', '3 جرعات على 6 أشهر')} ${t('prevention.vaxWhereTitle', 'أين يمكن الحصول على كل لقاح؟')} ${t('prevention.vaxWhereWip', 'أين يمكن الحصول عليه: سيُضاف لاحقاً (قيد الإعداد)')}`,
+        text: `${t('prevention.vaxHbvLabel', 'التهاب الكبد B')}: ${t('prevention.vaxHbvValue', '3 جرعات على 6 أشهر (0، 1، 6) لمعظم البالغين')} ${t('prevention.vaxHavLabel', 'التهاب الكبد A')}: ${t('prevention.vaxHavValue', 'جرعتان على 6 أشهر لمن لديهم خطر أعلى')} ${t('prevention.vaxHpvLabel', 'HPV')}: ${t('prevention.vaxHpvValue', '3 جرعات على 6 أشهر')} ${t('prevention.vaxWhereTitle', 'أين يمكن الحصول على كل لقاح؟')} ${t('prevention.vaxWherePlaces', 'فاكسيرا، المصل واللقاح، صيدلية العزبي، صيدلية الإسعاف')} ${t('prevention.vaxWhereNote', 'التوفر بيختلف حسب اللقاح والفرع، فاتأكد قبل ما تروح.')}`,
       });
     }
     if (PILLAR_IDS[i] === 'pep') {
