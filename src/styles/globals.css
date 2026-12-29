@@ -340,3 +340,36 @@ html[dir='ltr'] body {
 html[dir='rtl'] :is(h1, h2, h3, h4) {
   letter-spacing: 0;
 }
+
+/* Page transition: each route fades/slides in on navigation.
+   prefers-reduced-motion above collapses this to ~instant. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: page-enter 0.32s ease-out both;
+}
+
+/* Expandable article bodies ease in when opened */
+@keyframes expand-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.expand-transition {
+  animation: expand-enter 0.25s ease-out both;
+}

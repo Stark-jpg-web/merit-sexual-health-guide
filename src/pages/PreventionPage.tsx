@@ -116,7 +116,7 @@ function ExpandableArticle({
         </button>
       </h2>
       {open && (
-        <div id={`${id}-body`} className="mt-3 space-y-3">
+        <div id={`${id}-body`} className="mt-3 space-y-3 expand-transition">
           {children}
         </div>
       )}
