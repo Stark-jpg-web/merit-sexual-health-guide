@@ -150,6 +150,8 @@ const STOPWORD_SOURCES: string[] = [
   'ده دي دول هذا هذه ذلك اللي اللى الذي التي أي اي كل هي هو كان كانت يكون تكون يبقى بقى صار اصبح',
   'لازم ينفع اقدر أقدر اعرف أعرف اخد آخد اخدها آخدها ياخد المفروض اروح اجي ساعدني شكرا مرحبا اهلا أهلا سلام',
   'امبارح النهاردة النهارده اليوم دلوقتي الآن الان حاليا مؤخرا جدا اوي شوية يعني كمان برضه طب طيب لسه كده كدا',
+  'مثلا مثلاً الخ إلخ حد واحد حاجة حاجه موضوع سؤال استفسار حوالين حول على طول بسرعة',
+  'اعمل أعمل بعمل تعمل وانا وانت نفسي ظهر طلع جالي حصل واخده واخدها اعمله',
   // English
   'what how when where why who which can could should would will i you he she we they me my your',
   'the a an is are was were be been being am do does did to of in on for with at by from about into',
@@ -206,9 +208,12 @@ const URGENT_PHRASES = [
   // Arabic
   'اعتداء جنسي', 'انتهاك جنسي', 'تعرض حديث', 'تعرض محتمل', 'حدث تعرض', 'حصل تعرض',
   'تعرضت', 'اغتصاب', 'طوارئ', 'وخز إبرة',
+  'كاندوم اتقطع', 'اتقطع الكاندوم', 'واقي اتقطع', 'اتقطع الواقي', 'كاندوم اتخرم',
+  'كاندوم وقع', 'كاندوم انزلق', 'انزلق الكاندوم', 'الواقي اتمزق',
   // English
   'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed',
   'exposed to', 'post-exposure', 'post exposure', 'postexposure', 'needle stick', 'needlestick',
+  'condom broke', 'condom slipped', 'condom torn', 'broken condom',
   // French / Spanish / German / Turkish / Swahili
   'agression sexuelle', 'exposition récente',
   'agresión sexual', 'exposición reciente',
@@ -677,7 +682,10 @@ export function askSiteAssistant(docs: AssistantDoc[], query: string): Assistant
       (top.coverage >= 0.5 ||
         (top.hit.score >= 20 && top.coverage >= 0.34) ||
         (top.strongMatch && top.coverage >= 0.34) ||
-        (top.synonymMatch && tokens.length <= 2)),
+        (top.synonymMatch && tokens.length <= 2) ||
+        // A strong synonym hit (e.g. dialect symptom phrasing whose words
+        // never appear verbatim in the docs) is confident on its own.
+        (top.synonymMatch && top.hit.score >= 20)),
   );
 
   return { urgent, hits: ranked.slice(0, MAX_HITS).map((entry) => entry.hit), confident };
