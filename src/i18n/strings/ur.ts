@@ -293,6 +293,7 @@ export const ur: StringDict = {
   "testing.clinicDerm": "جلد کی کلینک: اتوار۔",
   "testing.clinicInternal": "اندرونی طب کی کلینک: پیر۔",
   "testing.clinicPsych": "نفسیات کی کلینک: منگل اور جمعرات، پیشگی بکنگ کے ساتھ۔",
+  "testing.clinicDailyTest": "ہم ہر روز HIV اور آتشک کا ٹیسٹ فراہم کرتے ہیں۔",
   "testing.clinicMapCta": "نقشے پر جگہ دیکھیں",
   "prevention.title": "بچاؤ · PrEP / PEP",
   "prevention.metaDescription": "جنسی انفیکشن سے بچاؤ: کنڈوم، PrEP، PEP اور U=U۔",

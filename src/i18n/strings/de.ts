@@ -328,6 +328,7 @@ export const de: StringDict = {
   "testing.clinicDerm": "Dermatologie-Sprechstunde: Sonntag.",
   "testing.clinicInternal": "Innere-Medizin-Sprechstunde: Montag.",
   "testing.clinicPsych": "Psychiatrie-Sprechstunde: Dienstag und Donnerstag, mit Voranmeldung.",
+  "testing.clinicDailyTest": "Wir bieten jeden Tag HIV- und Syphilis-Tests an.",
   "testing.clinicMapCta": "Ort auf der Karte ansehen",
 
   // ---- prevention page -----------------------------------------------------

@@ -15,9 +15,6 @@ export function TestingInformation() {
         <h3 id="clinic-info-heading" className="m-0 text-xl font-bold text-text">
           {t('testing.clinicTitle', 'اعرف أقرب مكان للفحص')}
         </h3>
-        <p className="m-0 text-lg font-extrabold text-text">
-          {t('testing.clinicAsk', 'هتسأل على الدكتور علي هناك')}
-        </p>
         <div className="space-y-2 text-sm leading-relaxed text-text-muted">
           <p className="m-0 flex items-start gap-2">
             <Clock className="w-5 h-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
@@ -41,6 +38,7 @@ export function TestingInformation() {
         </div>
         <ul className="m-0 p-0 list-none grid gap-2">
           {[
+            t('testing.clinicDailyTest', 'بنقدم فحص HIV والزهري كل يوم.'),
             t('testing.clinicPrep', 'البريب (PrEP) يوم الأربع فقط.'),
             t('testing.clinicPep', 'وPEP كل يوم.'),
             t('testing.clinicDerm', 'عيادة الجلدية يوم الأحد.'),
@@ -55,6 +53,9 @@ export function TestingInformation() {
             </li>
           ))}
         </ul>
+        <p className="m-0 text-lg font-extrabold text-text">
+          {t('testing.clinicAsk', 'هتسأل على الدكتور علي هناك')}
+        </p>
         <a
           href="https://maps.app.goo.gl/EYFaXBKEUBCTf39k8?g_st=awb"
           target="_blank"

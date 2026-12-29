@@ -225,6 +225,7 @@ export function buildAssistantDocs(
           'testing.clinicMapHint',
           'لو احتجت تشوف المكان على الخريطة هتكتب: صيدلية الوكيل نزلة بهجت.',
         ),
+        t('testing.clinicDailyTest', 'بنقدم فحص HIV والزهري كل يوم.'),
         t('testing.clinicPrep', 'البريب (PrEP) يوم الأربع فقط.'),
         t('testing.clinicPep', 'وPEP كل يوم.'),
         t('testing.clinicDerm', 'عيادة الجلدية يوم الأحد.'),
@@ -254,7 +255,7 @@ export function buildAssistantDocs(
     title: t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟'),
     route: '/testing',
     keywords:
-      'فحص تحليل متى يجب الفحص بعد 14 يوم نافذة فترة النافذة window period NAT PCR HIV سريع جيل رابع متى أفحص العنوان فيصل الدكتور علي المواعيد عيادة الجلدية عيادة الباطنة عيادة النفسية مكان الفحص أقرب مكان',
+      'فحص تحليل متى يجب الفحص بعد 14 يوم نافذة فترة النافذة window period NAT PCR HIV سريع جيل رابع متى أفحص العنوان فيصل الدكتور علي المواعيد عيادة الجلدية عيادة الباطنة عيادة النفسية مكان الفحص أقرب مكان فحص كل يوم فحص HIV والزهري كل يوم تحليل كل يوم',
     passages: testingPassages,
   });
 

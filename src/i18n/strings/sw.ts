@@ -292,6 +292,7 @@ export const sw: StringDict = {
   "testing.clinicDerm": "Kliniki ya magonjwa ya ngozi: Jumapili.",
   "testing.clinicInternal": "Kliniki ya magonjwa ya ndani: Jumatatu.",
   "testing.clinicPsych": "Kliniki ya magonjwa ya akili: Jumanne na Alhamisi, kwa miadi ya awali.",
+  "testing.clinicDailyTest": "Tunatoa upimaji wa VVU na kaswende kila siku.",
   "testing.clinicMapCta": "Ona mahali kwenye ramani",
   "prevention.title": "Kinga · PrEP / PEP",
   "prevention.metaDescription": "Njia za kujikinga na maambukizi ya zinaa: kondomu, PrEP, PEP na U=U.",
