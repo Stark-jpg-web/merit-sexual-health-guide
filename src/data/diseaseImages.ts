@@ -2,7 +2,7 @@
  * Disease images: medical photos of humans only (no virus illustrations,
  * microscopy or diagrams), shown blurred until the reader taps to reveal.
  * Diseases with no suitable licence-clean human photo have no image.
- * The HPV, chlamydia and genital-herpes photos are explicit clinical
+ * The HPV and genital-herpes photos are explicit clinical
  * images; they sit behind the same blur + «محتوى حساس» label, with
  * captions stating exactly what they show, so revealing them is an
  * informed choice.
@@ -11,6 +11,8 @@
  * CDC PHIL details pages state "Permission is not required for public
  * domain images … with appropriate attribution" for each PHIL id below;
  * the mpox photo is CC BY 4.0 (Pakala et al., Cureus 2023, PMC10413802),
+ * the chlamydia eye photo CC BY 3.0 (Trobe, via Wikimedia Commons) and
+ * the LGV photo CC BY 2.0 (Fred/van Dijk, via Wikimedia Commons), all
  * cropped/resized with attribution. Genital images are cropped tight to
  * the lesion to minimise surrounding anatomy.
  * Files are SVG-wrapped JPEGs (base64), the same pattern as
@@ -122,28 +124,28 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
   }],
   chlamydia: [{
     file: './images/diseases/chlamydia.svg',
-    width: 322,
-    height: 354,
-    captionAr: 'صورة طبية صريحة: عنق رحم ملتهب (تآكل واحمرار) كما يظهر بمنظار عنق الرحم أثناء فحص طبي لدى مصابة بالكلاميديا. أغلب المصابين بالكلاميديا التناسلية لا تظهر عليهم أي علامات مرئية — والتحليل هو الطريقة الوحيدة للتأكد.',
-    captionEn: 'Explicit clinical photo: inflamed cervix (erosion and redness) seen through a colposcope during a clinical examination in a person with chlamydia. Most people with genital chlamydia have no visible signs at all — testing is the only way to know.',
-    altAr: 'صورة بمنظار عنق الرحم لعنق رحم أحمر ملتهب بسبب الكلاميديا',
-    altEn: 'Colposcopic view of a red, inflamed cervix due to chlamydia',
-    credit: 'CDC PHIL #3795 / Dr. Lourdes Fraw, Jim Pledger',
-    sourceUrl: phil(3795),
-    licence: PHIL_LICENCE,
+    width: 360,
+    height: 269,
+    captionAr: 'الكلاميديا في العين (التهاب الملتحمة بالكلاميديا): احمرار وتورّم وإفرازات تحت الجفن. أما كلاميديا الأعضاء التناسلية فغالباً لا تسبّب أي علامات ظاهرة — والتحليل هو الطريقة الوحيدة للتأكد.',
+    captionEn: 'Chlamydia in the eye (chlamydial conjunctivitis): redness, swelling and discharge under the eyelid. Genital chlamydia usually causes no visible signs at all — testing is the only way to know.',
+    altAr: 'عين بشرية عن قرب، الجفن السفلي مقلوب ليظهر ملتحمة وردية متورمة بسبب الكلاميديا',
+    altEn: 'Close-up of a human eye with the lower eyelid everted, showing pink swollen conjunctiva due to chlamydia',
+    credit: 'Jonathan Trobe, M.D. – University of Michigan Kellogg Eye Center, via Wikimedia Commons, CC BY 3.0 (resized)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chlamydial-conjunctivitis.jpg',
+    licence: 'CC BY 3.0',
     kind: 'skin',
   }],
   lgv: [{
     file: './images/diseases/lgv.svg',
-    width: 700,
-    height: 479,
-    captionAr: 'تضخّم مؤلم في الغدد الليمفاوية بمنطقة الفخذ (أربية) بسبب الورم الحبيبي الليمفي المنقول جنسياً (LGV).',
-    captionEn: 'Painfully swollen lymph glands in the groin (buboes) caused by lymphogranuloma venereum (LGV).',
-    altAr: 'صورة بالأبيض والأسود لتورم واضح في غدة ليمفاوية بمنطقة الفخذ',
-    altEn: 'Black-and-white photo of a prominent swollen lymph gland in the groin',
-    credit: 'CDC PHIL #32188',
-    sourceUrl: phil(32188),
-    licence: PHIL_LICENCE,
+    width: 576,
+    height: 250,
+    captionAr: 'تورّم مؤلم في الغدد الليمفاوية (الدَّبَل) في ناحيتي أعلى الفخذ في حالة الورم الحبيبي الليمفي المنقول جنسياً (LGV). قد تكبر الغدد وتتقرح أو تفرز صديداً إذا لم تُعالج.',
+    captionEn: 'Swollen, tender lymph nodes (buboes) in both groins in lymphogranuloma venereum (LGV). The glands can enlarge and may ulcerate or drain pus if untreated.',
+    altAr: 'صورة ملونة قريبة لناحيتي أعلى الفخذ لشخص بالغ، فيهما تورّم واضح في الغدد الليمفاوية',
+    altEn: 'Colour close-up of both groin folds of a young adult with clearly swollen lymph nodes',
+    credit: 'Herbert L. Fred, MD and Hendrik A. van Dijk, CC BY 2.0, via Wikimedia Commons (cropped/resized)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lymphogranuloma_venerum_-_lymph_nodes.jpg',
+    licence: 'CC BY 2.0',
     kind: 'skin',
   }],
 };
