@@ -771,3 +771,6 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
     .home-layout > section:focus-within { animation: none; }
   }
 }
+
+/* Transparent bottle photography; a soft shadow adapts to both themes. */
+.bottle-render { filter: drop-shadow(3px 8px 7px rgba(0, 0, 0, .22)); max-height: 19rem; }

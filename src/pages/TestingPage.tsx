@@ -1,4 +1,7 @@
-import { Clock, FlaskConical, RotateCcw, TestTube2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, FlaskConical, RotateCcw, ShieldCheck, ShieldPlus, TestTube2 } from 'lucide-react';
+import { ForwardArrow } from '../components/ui/DirIcon';
+import { PEP_URGENCY, PEP_DETAILS, PREP_DETAILS } from '../data/preventionDetails';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { useContent } from '../i18n/useContent';
@@ -15,7 +18,7 @@ export default function TestingPage() {
     testingMethods: TESTING_METHODS,
   } = useContent();
   usePageMeta({
-    title: t('testing.title', 'الفحص وفترة النافذة'),
+    title: t('nav.testing', 'الفحص والوقاية'),
     description: t(
       'testing.metaDescription',
       'معلومات مبسطة عن فحوصات العدوى وفترات النافذة المختلفة واختلاف نتائج HIV حسب نوع الاختبار.',
@@ -27,14 +30,14 @@ export default function TestingPage() {
       <Breadcrumb
         items={[
       { label: t('crumb.home', 'الرئيسية'), to: '/' },
-      { label: t('testing.title', 'الفحص وفترة النافذة') },
+      { label: t('nav.testing', 'الفحص والوقاية') },
     ]}
       />
 
       <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <FlaskConical className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>{t('testing.title', 'الفحص وفترة النافذة')}</span>
+          <span>{t('nav.testing', 'الفحص والوقاية')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('testing.whenUseful', 'متى تُفيد النتيجة؟')}
@@ -46,6 +49,51 @@ export default function TestingPage() {
         )}
         </p>
       </div>
+
+      <section className="space-y-4" aria-labelledby="testing-prevention-heading">
+        <div className="flex items-center gap-2">
+          <ShieldPlus className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+          <h2 id="testing-prevention-heading" className="m-0 text-xl font-bold">{t('nav.preventionFull', 'الوقاية')}</h2>
+        </div>
+        <Callout tone="urgent" title={t('prevention.pepUrgencyTitle', '72 ساعة ممكن تغيّر حياتك')}>
+          <p className="m-0">{t(...PEP_URGENCY)}</p>
+          <p className="mt-2 mb-0">{t(...PEP_DETAILS[2])}</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <Link to="/prevention#pep" className="inline-flex items-center gap-2 font-bold underline">
+              {t('prevention.pillar.3.title', 'الوقاية الطارئة بعد التعرض (PEP)')} <ForwardArrow className="w-4 h-4 shrink-0" />
+            </Link>
+            <a href={buildWhatsappUrl()} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+              {t('testing.waCta', 'تواصل عبر واتساب')}
+            </a>
+          </div>
+        </Callout>
+        <div className="grid gap-3 md:grid-cols-2">
+          <article className="merit-card p-4 space-y-2">
+            <h3 className="m-0 flex items-center gap-2 text-base font-bold">
+              <ShieldPlus className="w-5 h-5 shrink-0 text-primary" aria-hidden="true" />
+              {t('prevention.pillar.2.title', 'الوقاية قبل التعرض (PrEP)')}
+            </h3>
+            <p className="m-0 text-sm text-text-muted">{t(...PREP_DETAILS[0])}</p>
+            <Link to="/prevention#prep" className="inline-flex items-center gap-2 text-primary font-bold underline text-sm">
+              {t('prevention.pillar.2.title', 'الوقاية قبل التعرض (PrEP)')} <ForwardArrow className="w-4 h-4 shrink-0" />
+            </Link>
+          </article>
+          <article className="merit-card p-4 space-y-2">
+            <h3 className="m-0 flex items-center gap-2 text-base font-bold">
+              <ShieldCheck className="w-5 h-5 shrink-0 text-primary" aria-hidden="true" />
+              {t('prevention.pillar.0.title', 'الواقي الذكري')}
+            </h3>
+            <p className="m-0 text-sm text-text-muted">{t('prevention.pillar.0.text', 'استخدام الواقي الذكري بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، لكنه لا يمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).')}</p>
+            <Link to="/prevention#barriers" className="inline-flex items-center gap-2 text-primary font-bold underline text-sm">
+              {t('prevention.condomChooseTitle', 'إزاي تختار الكاندوم المناسب')} <ForwardArrow className="w-4 h-4 shrink-0" />
+            </Link>
+          </article>
+        </div>
+        <div className="flex flex-wrap gap-4 text-primary font-bold text-sm">
+          <Link to="/prevention" className="underline underline-offset-4">{t('nav.preventionFull', 'الوقاية')} <ForwardArrow className="inline w-4 h-4" /></Link>
+          <Link to="/vaccines" className="underline underline-offset-4">{t('nav.vaccines', 'اللقاحات')} <ForwardArrow className="inline w-4 h-4" /></Link>
+        </div>
+      </section>
 
       <section className="space-y-4" aria-labelledby="hiv-window-heading">
         <div className="flex items-center gap-2">

@@ -14,6 +14,7 @@ import {
 import { SOURCES, SOURCE_MAP } from '../../data/sources';
 import { MOBILE_GUIDE_CHIPS, TOC_GROUPS } from '../../config/navigation';
 import type { LangCode } from '../languages';
+import { loadStrings } from '../strings';
 
 export interface ContentBundle {
   sectionFallbacks?: Record<string, 'ar' | 'en'>;
@@ -111,8 +112,17 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
     const translated = sourceById.get(ar.id);
     return translated ? { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed } : ar;
   });
+  const strings = await loadStrings(lang);
+  const tocGroups = bundle.tocGroups.map(group => ({
+    ...group,
+    items: group.items.filter(item => item.id !== 'vaccines').flatMap(item => item.id === 'prevention' ? [
+      { ...item, label: strings['nav.preventionFull'] ?? 'الوقاية', keywords: 'PrEP PEP condom U=U' },
+      { id: 'vaccines', label: strings['nav.vaccines'] ?? 'اللقاحات', route: '/vaccines', isPage: true, keywords: 'HAV HBV HPV Mpox vaccine ' + (strings['nav.vaccines'] ?? 'اللقاحات') },
+    ] : [item]),
+  }));
   return {
     ...bundle,
+    tocGroups,
     sectionFallbacks,
     summaryFallbacks,
     guideSections,

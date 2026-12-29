@@ -41,3 +41,7 @@ Compare the built entry and homepage chunks with the previous version. The assis
 ## 5. Visual changes are multilingual and theme-aware
 
 Every UI change must be checked in all ten supported locales, including RTL Arabic and Urdu and long or mixed-script strings, and in both light and dark modes. Check at least 320px, tablet and desktop widths, enlarged text, touch, keyboard, and reduced motion. Use logical CSS properties, localized accessible labels, and theme tokens rather than fixed colors. Preserve the desktop carousel when editing its phone layout. Keep native scrolling and progressive enhancement; content must remain usable without animation.
+
+## Prevention content update
+
+Prevention and vaccines are separate routes. The emergency PEP message and additional PrEP/PEP explanations are localized in all ten languages and shared with local search and the assistant. The PEP guidance follows [WHO 2024](https://www.who.int/publications/i/item/9789240095137) and [CDC PEP](https://www.cdc.gov/hiv/prevention/pep.html); PrEP follows [CDC PrEP](https://www.cdc.gov/hiv/prevention/PrEP.html). Merit confirms free PEP availability. New translations and public medical wording should receive fluent-speaker and clinical review. The illustrated bottle packaging is not a prescribing recommendation.

@@ -55,6 +55,7 @@ function AppRoutes({ onOpenSearch }: { onOpenSearch: (q?: string) => void }) {
           <Route path="/guide/:slug" element={<TopicDetailPage />} />
           <Route path="/testing" element={<TestingPage />} />
           <Route path="/prevention" element={<PreventionPage />} />
+          <Route path="/vaccines" element={<PreventionPage vaccinesOnly />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/urgent" element={<UrgentHelpPage />} />
           <Route path="/sources" element={<SourcesPage />} />

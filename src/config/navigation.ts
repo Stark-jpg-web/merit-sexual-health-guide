@@ -11,6 +11,8 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/guide', label: 'الدليل الصحي', shortLabel: 'الدليل' },
   { to: '/testing', label: 'الفحص والوقاية', shortLabel: 'الفحص' },
+  { to: '/prevention', label: 'الوقاية' },
+  { to: '/vaccines', label: 'اللقاحات' },
   { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
   { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
@@ -240,10 +242,13 @@ export const TOC_GROUPS: TocGroup[] = [
       },
       {
         id: 'prevention',
-        label: 'الوقاية واللقاحات',
+        label: 'الوقاية',
         route: '/prevention',
         isPage: true,
-        keywords: 'وقاية واقي لقاح PrEP PEP U=U',
+        keywords: 'وقاية واقي PrEP PEP U=U',
+      },
+      {
+        id: 'vaccines', label: 'اللقاحات', route: '/vaccines', isPage: true, keywords: 'لقاح تطعيم HAV HBV HPV Mpox',
       },
       {
         id: 'urgent',
