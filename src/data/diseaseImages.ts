@@ -1,13 +1,16 @@
 /**
  * Disease images: medical photos of humans only (no virus illustrations,
  * microscopy or diagrams), shown blurred until the reader taps to reveal.
- * Diseases with no suitable non-explicit human photo have no image.
+ * Diseases with no suitable licence-clean human photo have no image.
+ * The HPV and chlamydia photos are explicit clinical images; they sit
+ * behind the same blur + «محتوى حساس» label, with captions stating
+ * exactly what they show, so revealing them is an informed choice.
  *
  * Every image was licence-checked individually at download (2026-12-29):
  * CDC PHIL details pages state "Permission is not required for public
  * domain images … with appropriate attribution" for each PHIL id below.
- * No graphic/explicit genital images are used. Files are SVG-wrapped
- * JPEGs (base64), the same pattern as public/images/prep-bottle.svg.
+ * Files are SVG-wrapped JPEGs (base64), the same pattern as
+ * public/images/prep-bottle.svg.
  *
  * Captions/alt exist in Arabic and English; other languages fall back to
  * the English caption (UI strings around the image are translated via the
@@ -84,6 +87,32 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
     altEn: 'A person’s forearm and wrist with redness and a small skin lesion from disseminated gonorrhoea',
     credit: 'CDC PHIL #16325 / Dr. S. E. Thompson, Jim Pledger',
     sourceUrl: phil(16325),
+    licence: PHIL_LICENCE,
+    kind: 'skin',
+  }],
+  hpv: [{
+    file: './images/diseases/hpv.svg',
+    width: 700,
+    height: 1063,
+    captionAr: 'صورة طبية صريحة: ثآليل تناسلية (كونديلوما) حول طرف القضيب والقلفة بسبب فيروس الورم الحليمي البشري (HPV). الثآليل التناسلية شكلها وحجمها يختلفان، وكثير من إصابات HPV لا تظهر لها أي ثآليل.',
+    captionEn: 'Explicit clinical photo: genital warts (condylomata acuminata) around the tip of the penis and foreskin, caused by human papillomavirus (HPV). Genital warts vary in shape and size, and many HPV infections cause no warts at all.',
+    altAr: 'صورة طبية قريبة لقضيب عليه نتوءات جلدية متعددة من الثآليل التناسلية حول الطرف والقلفة',
+    altEn: 'Close clinical photo of a penis with numerous genital wart growths around the tip and foreskin',
+    credit: 'CDC PHIL #16414 / Jim Pledger',
+    sourceUrl: phil(16414),
+    licence: PHIL_LICENCE,
+    kind: 'skin',
+  }],
+  chlamydia: [{
+    file: './images/diseases/chlamydia.svg',
+    width: 700,
+    height: 466,
+    captionAr: 'صورة طبية صريحة: عنق رحم ملتهب (تآكل واحمرار) كما يظهر بمنظار عنق الرحم أثناء فحص طبي لدى مصابة بالكلاميديا. أغلب المصابين بالكلاميديا التناسلية لا تظهر عليهم أي علامات مرئية — والتحليل هو الطريقة الوحيدة للتأكد.',
+    captionEn: 'Explicit clinical photo: inflamed cervix (erosion and redness) seen through a colposcope during a clinical examination in a person with chlamydia. Most people with genital chlamydia have no visible signs at all — testing is the only way to know.',
+    altAr: 'صورة بمنظار عنق الرحم لعنق رحم أحمر ملتهب بسبب الكلاميديا',
+    altEn: 'Colposcopic view of a red, inflamed cervix due to chlamydia',
+    credit: 'CDC PHIL #3795 / Dr. Lourdes Fraw, Jim Pledger',
+    sourceUrl: phil(3795),
     licence: PHIL_LICENCE,
     kind: 'skin',
   }],
