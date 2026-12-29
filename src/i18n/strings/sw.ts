@@ -548,10 +548,6 @@ export const sw: StringDict = {
   "guide.images.note": 'Maudhui nyeti',
   "guide.images.credit": "Picha:",
   'guide.hivTreatmentPhotoCaption': 'Umbo la mfano la vidonge vya matibabu ya VVU — mwonekano wa kidonge na kifungashio hutofautiana kulingana na dawa na mtengenezaji.',
-  'guide.conscriptionPosterCaption': 'Bango la uhamasishaji linalofupisha taratibu za msamaha wa uandikishaji jeshini kwa watu wanaoishi na VVU, kama zilivyoelezwa katika makala hii.',
-  'guide.conscriptionPosterAlt': 'Bango la uhamasishaji lenye kichwa “Taratibu za msamaha wa uandikishaji jeshini kwa watu wanaoishi na VVU”, linalofupisha hatua za msamaha na vidokezo vya faragha, lenye michoro ya wanajeshi na ndege',
-  'guide.hivPensionPosterAlt': 'Bango la uhamasishaji lenye kichwa “Taratibu za pensheni ya ulemavu kwa watu wanaoishi na VVU”, linalofupisha njia mbili za msaada wa kifedha: kamati ya watu watano kwa wenye faili ya bima, na pensheni ya Takaful wa Karama kwa wasio na faili ya bima',
-  'guide.hivPensionPosterCaption': 'Bango la uhamasishaji wa jamii linalofupisha taratibu za pensheni ya ulemavu kwa watu wanaoishi na VVU, kama zilivyoelezwa hapo juu.',
   'guide.hivTreatmentPhotoAlt': 'Vidonge vikubwa vyeupe kwenye blista ya fedha',
   // ---- site assistant ------------------------------------------------------
   'assistant.button': 'Uliza Merit',

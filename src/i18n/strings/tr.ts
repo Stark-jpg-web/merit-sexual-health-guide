@@ -630,10 +630,6 @@ export const tr: StringDict = {
   'guide.images.note': 'Hassas içerik',
   'guide.images.credit': 'Görsel:',
   'guide.hivTreatmentPhotoCaption': 'HIV tedavisi tabletlerinin temsili şekli — tablet ve ambalaj görünümü ilaca ve üreticiye göre değişir.',
-  'guide.conscriptionPosterCaption': 'Bu makalede anlatıldığı şekliyle, HIV ile yaşayanlar için askerlikten muafiyet işlemlerini özetleyen farkındalık afişi.',
-  'guide.conscriptionPosterAlt': '«HIV ile yaşayanlar için askerlikten muafiyet işlemleri» başlıklı, muafiyet adımlarını ve gizlilik ipuçlarını özetleyen, asker ve uçak çizimlerinin bulunduğu farkındalık afişi',
-  'guide.hivPensionPosterAlt': '«HIV ile yaşayanlar için malullük aylığı işlemleri» başlıklı, iki mali destek yolunu özetleyen farkındalık afişi: sigorta dosyası olanlar için beş kişilik komisyon ve sigorta dosyası olmayanlar için Takaful wa Karama aylığı',
-  'guide.hivPensionPosterCaption': 'Yukarıda anlatıldığı şekliyle, HIV ile yaşayanlar için malullük aylığı işlemlerini özetleyen topluluk farkındalık afişi.',
   'guide.hivTreatmentPhotoAlt': 'Gümüş blister ambalajda büyük beyaz tabletler',
   // ---- site assistant ------------------------------------------------------
   'assistant.button': 'Merit’e Sor',
