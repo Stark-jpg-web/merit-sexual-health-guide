@@ -1,17 +1,18 @@
 import type { AssistantDoc, AssistantPassage } from '../../utils/siteAssistant';
 import type { ContentBundle } from '../../i18n/content';
 import type { NewsArticle } from '../../data/news';
+import { PEP_URGENCY, PEP_DETAILS, PREP_DETAILS } from '../../data/preventionDetails';
 import { SITE_CONFIG } from '../../config/siteConfig';
 
 type Translate = (key: string, fallback: string) => string;
 
 const PILLAR_AR: { title: string; text: string; more: string[] }[] = [
   {
-    title: 'الواقي الذكري والحواجز الفموية',
-    text: 'استخدامها بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).',
+    title: 'الواقي الذكري',
+    text: 'استخدام الواقي الذكري بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، لكنه لا يمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).',
     more: [
       'تحقق من تاريخ الصلاحية، واحفظ الواقي بعيداً عن الحرارة والأدوات الحادة، واستخدم واقياً جديداً في كل مرة ولا تعيد استخدامه.',
-      'مع الواقي اللاتكس استخدم مزلقاً مائياً أو سيليكونياً؛ الزيوت قد تضعف اللاتكس. وللجنس الفموي يمكن استخدام الواقي أو الحاجز الفموي (Dental Dam).',
+      'مع الواقي اللاتكس استخدم مزلقاً مائياً أو سيليكونياً؛ الزيوت قد تضعف اللاتكس.',
     ],
   },
   {
@@ -142,7 +143,7 @@ export function buildAssistantDocs(
       const chooseAr = [
         'المقاس والملاءمة: لازم يكون مظبوط على الجسم، لا ضيق يخنق ولا واسع يزحلق. المقاسات والأشكال بتختلف من شركة لشركة، فجرّب أكتر من نوع لحد ما تلاقي المريح — الكاندوم اللي بيزحلق أو بيضغط احتماله أكبر يفشل أو يتشال.',
         'الخامة: اللاتكس هو الأساسي. لو عندك أو عند شريكك حساسية من اللاتكس، استخدم كاندوم بولي أيزوبرين أو بولي يوريثان. الكاندوم المصنوع من جلد الخروف لا يحمي من العدوى المنقولة جنسياً.',
-        'النوع: الكاندوم الخارجي بيتلبس على القضيب، والداخلي بيتحط جوه المهبل أو الشرج. الاتنين بيحموا لو اتستخدموا صح — اختار اللي يريحك إنت وشريكك.',
+        'الاستخدام: الكاندوم الذكري بيتلبس على القضيب قبل بداية الاتصال الجنسي، ويُستخدم طوال العلاقة.',
         'بص على تاريخ الصلاحية والعبوة: لازم تكون مقفولة وفيها فقاعة هوا صغيرة ومن غير قطع أو تلف. واحفظ الكاندوم في مكان بارد وجاف — الحرارة والاحتكاك لفترة طويلة، زي المحفظة، ممكن يضعفوه.',
         'المزلق: مع كاندوم اللاتكس استخدم مزلق مائي أو سيليكوني. المنتجات الزيتية (زيوت، كريمات، فازلين) ممكن تتلف اللاتكس.',
         'المبيد المنوي: الكاندوم اللي فيه نونوكسينول-9 مش موصى به للوقاية من العدوى المنقولة جنسياً — ممكن يسبب تهيج ومش بيضيف حماية.',
@@ -162,11 +163,17 @@ export function buildAssistantDocs(
         text: `${t('prevention.vaxHbvLabel', 'التهاب الكبد B')}: ${t('prevention.vaxHbvValue', '3 جرعات على 6 أشهر (0، 1، 6) لمعظم البالغين')} ${t('prevention.vaxHavLabel', 'التهاب الكبد A')}: ${t('prevention.vaxHavValue', 'جرعتان على 6 أشهر لمن لديهم خطر أعلى')} ${t('prevention.vaxHpvLabel', 'HPV')}: ${t('prevention.vaxHpvValue', '3 جرعات على 6 أشهر')} ${t('prevention.vaxWhereTitle', 'أين يمكن الحصول على كل لقاح؟')} ${t('prevention.vaxWhereWip', 'أين يمكن الحصول عليه: سيُضاف لاحقاً (قيد الإعداد)')}`,
       });
     }
+    if (PILLAR_IDS[i] === 'pep') {
+      passages.push({ heading: title, text: t(...PEP_URGENCY) }, ...PEP_DETAILS.map(([key, fallback]) => ({ heading: title, text: t(key, fallback) })));
+    }
+    if (PILLAR_IDS[i] === 'prep') {
+      passages.push(...PREP_DETAILS.map(([key, fallback]) => ({ heading: title, text: t(key, fallback) })));
+    }
     docs.push({
       id: `prevention-${PILLAR_IDS[i]}`,
       title,
-      route: '/prevention',
-      category: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
+      route: PILLAR_IDS[i] === 'vaccines' ? '/vaccines' : '/prevention#' + PILLAR_IDS[i],
+      category: PILLAR_IDS[i] === 'vaccines' ? t('nav.vaccines', 'اللقاحات') : t('prevention.title', 'الوقاية وPrEP/PEP'),
       keywords: PILLAR_KEYWORDS[i],
       passages,
     });
@@ -175,7 +182,7 @@ export function buildAssistantDocs(
     id: 'prevention-doxy-pep',
     title: t('prevention.doxyTitle', 'Doxy-PEP: وقاية بعد التعرض لعدوى بكتيرية'),
     route: '/prevention',
-    category: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
+    category: t('prevention.title', 'الوقاية وPrEP/PEP'),
     keywords: 'doxy doxy-pep دوكسيسيكلين زهري كلاميديا سيلان',
     passages: [
       {
@@ -189,7 +196,7 @@ export function buildAssistantDocs(
   });
   docs.push({
     id: 'prevention-pack',
-    title: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
+    title: t('prevention.title', 'الوقاية وPrEP/PEP'),
     route: '/prevention',
     keywords: 'وقاية U=U حزمة وقائية',
     passages: [

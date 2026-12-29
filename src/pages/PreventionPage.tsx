@@ -1,6 +1,6 @@
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
   ChevronDown,
   Clock,
@@ -17,17 +17,18 @@ import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 import { IllustrativeFigure } from '../components/ui/IllustrativeFigure';
+import { PEP_URGENCY, PEP_DETAILS, PREP_DETAILS } from '../data/preventionDetails';
 import { VACCINE_FORM_IMAGE } from '../data/illustrativeImages';
 
 const PILLARS = [
   {
     id: 'barriers',
     icon: ShieldCheck,
-    title: 'الواقي الذكري والحواجز الفموية',
-    text: 'استخدامها بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).',
+    title: 'الواقي الذكري',
+    text: 'استخدام الواقي الذكري بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، لكنه لا يمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).',
     more: [
       'تحقق من تاريخ الصلاحية، واحفظ الواقي بعيداً عن الحرارة والأدوات الحادة، واستخدم واقياً جديداً في كل مرة ولا تعيد استخدامه.',
-      'مع الواقي اللاتكس استخدم مزلقاً مائياً أو سيليكونياً؛ الزيوت قد تضعف اللاتكس. وللجنس الفموي يمكن استخدام الواقي أو الحاجز الفموي (Dental Dam).',
+      'مع الواقي اللاتكس استخدم مزلقاً مائياً أو سيليكونياً؛ الزيوت قد تضعف اللاتكس.',
     ],
   },
   {
@@ -127,35 +128,38 @@ function ExpandableArticle({
   );
 }
 
-export default function PreventionPage() {
+export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?: boolean }) {
   const { t } = useI18n();
   const { hash } = useLocation();
-  const [openId, setOpenId] = useState<string | null>('barriers');
+  const [openId, setOpenId] = useState<string | null>(vaccinesOnly ? 'vaccines' : 'pep');
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
 
   usePageMeta({
-    title: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
-    description:
-      t(
+    title: vaccinesOnly ? t('nav.vaccines', 'اللقاحات') : t('prevention.title', 'الوقاية وPrEP/PEP'),
+    description: vaccinesOnly ? t('prevention.pillar.1.text', PILLARS[1].text) : t(
         'prevention.metaDescription',
-        'خطوات عملية للوقاية من العدوى المنقولة جنسياً: الواقي، اللقاحات، PrEP، PEP، ومبدأ U=U.',
+        'خطوات عملية للوقاية من العدوى المنقولة جنسياً: الواقي، PrEP، PEP، ومبدأ U=U.',
       ),
   });
 
   useEffect(() => {
-    if (!hash) return;
+    if (!hash) { setOpenId(vaccinesOnly ? 'vaccines' : 'pep'); return; }
     const id = hash.slice(1);
     setOpenId(id);
     const el = document.getElementById(id);
-    if (el) window.setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-  }, [hash]);
+    if (!el) return;
+    const timer = window.setTimeout(() => el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 60);
+    return () => window.clearTimeout(timer);
+  }, [hash, vaccinesOnly]);
+
+  if (!vaccinesOnly && ['#vaccines', '#adult-vaccines'].includes(hash)) return <Navigate replace to={'/vaccines' + hash} />;
 
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6 sm:py-8 space-y-7">
       <Breadcrumb
         items={[
       { label: t('crumb.home', 'الرئيسية'), to: '/' },
-      { label: t('prevention.crumb', 'الوقاية واللقاحات') },
+      { label: vaccinesOnly ? t('nav.vaccines', 'اللقاحات') : t('prevention.crumb', 'الوقاية') },
     ]}
       />
 
@@ -165,11 +169,22 @@ export default function PreventionPage() {
           <span>{t('prevention.kicker', 'خطوات عملية بلا وصم')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('prevention.heading', 'الوقاية وتقليل احتمالات انتقال العدوى')}
+          {vaccinesOnly ? t('nav.vaccines', 'اللقاحات') : t('prevention.heading', 'الوقاية وتقليل احتمالات انتقال العدوى')}
         </h1>
       </div>
 
-      <Callout
+      <div className="flex flex-wrap gap-3">
+        <Link className="font-bold text-primary underline underline-offset-4" to={vaccinesOnly ? '/prevention' : '/vaccines'}>
+          {vaccinesOnly ? t('nav.preventionFull', 'الوقاية') : t('nav.vaccines', 'اللقاحات')} <ForwardArrow className="inline w-4 h-4" />
+        </Link>
+      </div>
+      {!vaccinesOnly && <Callout tone="urgent" title={t('prevention.pepUrgencyTitle', '72 ساعة ممكن تغيّر حياتك')}>
+        <p className="m-0">{t(...PEP_URGENCY)}</p>
+        <a href={buildWhatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold underline mt-2">
+          <WhatsAppIcon className="w-5 h-5" />{t('prevention.waCta', 'واتساب')}
+        </a>
+      </Callout>}
+      {!vaccinesOnly && <Callout
         tone="safe"
         title={t('prevention.uuTitle', 'مبدأ U=U (غير قابل للكشف = لا ينتقل جنسياً)')}
       >
@@ -179,10 +194,10 @@ export default function PreventionPage() {
           'prevention.uuBodyAfter',
           'قد يخفض الحمل الفيروسي إلى مستوى غير قابل للكشف؛ وعند استمرار عدم الكشف لا يحدث انتقال جنسي للفيروس.',
         )}
-      </Callout>
+      </Callout>}
 
       <div className="space-y-4">
-        {PILLARS.map(({ id, icon, title, text, more }, i) => (
+        {(vaccinesOnly ? [1] : [3, 2, 0, 4, 5]).map(i => ({ ...PILLARS[i], i })).map(({ id, icon, title, text, more, i }) => (
           <ExpandableArticle
             key={id}
             id={id}
@@ -208,7 +223,7 @@ export default function PreventionPage() {
                   {[
                     'المقاس والملاءمة: لازم يكون مظبوط على الجسم، لا ضيق يخنق ولا واسع يزحلق. المقاسات والأشكال بتختلف من شركة لشركة، فجرّب أكتر من نوع لحد ما تلاقي المريح — الكاندوم اللي بيزحلق أو بيضغط احتماله أكبر يفشل أو يتشال.',
                     'الخامة: اللاتكس هو الأساسي. لو عندك أو عند شريكك حساسية من اللاتكس، استخدم كاندوم بولي أيزوبرين أو بولي يوريثان. الكاندوم المصنوع من جلد الخروف لا يحمي من العدوى المنقولة جنسياً.',
-                    'النوع: الكاندوم الخارجي بيتلبس على القضيب، والداخلي بيتحط جوه المهبل أو الشرج. الاتنين بيحموا لو اتستخدموا صح — اختار اللي يريحك إنت وشريكك.',
+                    'الاستخدام: الكاندوم الذكري بيتلبس على القضيب قبل بداية الاتصال الجنسي، ويُستخدم طوال العلاقة.',
                     'بص على تاريخ الصلاحية والعبوة: لازم تكون مقفولة وفيها فقاعة هوا صغيرة ومن غير قطع أو تلف. واحفظ الكاندوم في مكان بارد وجاف — الحرارة والاحتكاك لفترة طويلة، زي المحفظة، ممكن يضعفوه.',
                     'المزلق: مع كاندوم اللاتكس استخدم مزلق مائي أو سيليكوني. المنتجات الزيتية (زيوت، كريمات، فازلين) ممكن تتلف اللاتكس.',
                     'المبيد المنوي: الكاندوم اللي فيه نونوكسينول-9 مش موصى به للوقاية من العدوى المنقولة جنسياً — ممكن يسبب تهيج ومش بيضيف حماية.',
@@ -221,6 +236,11 @@ export default function PreventionPage() {
               </div>
             )}
             {(id === 'prep' || id === 'pep') && (
+              <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,190px)] items-center">
+                <div className="space-y-3 text-sm text-text-muted leading-relaxed">
+                  {(id === 'pep' ? PEP_DETAILS : PREP_DETAILS).map(([key, fallback]) => <p key={key} className="m-0">{t(key, fallback)}</p>)}
+                  <a className="text-primary underline underline-offset-4" href={id === 'pep' ? 'https://www.who.int/publications/i/item/9789240095137' : 'https://www.cdc.gov/hiv/prevention/PrEP.html'} target="_blank" rel="noopener noreferrer">{id === 'pep' ? 'WHO — PEP' : 'CDC — PrEP'}</a>
+                </div>
               <figure className="m-0 space-y-1.5">
                 <div className="max-w-[230px] mx-auto">
                   <BottlePhoto kind={id} />
@@ -234,6 +254,7 @@ export default function PreventionPage() {
                   )}
                 </figcaption>
               </figure>
+              </div>
             )}
             {id === 'vaccines' && (
               <IllustrativeFigure
@@ -258,7 +279,7 @@ export default function PreventionPage() {
                   {[
                     { key: 'hbv', label: t('prevention.vaxHbvLabel', 'التهاب الكبد B') },
                     { key: 'hav', label: t('prevention.vaxHavLabel', 'التهاب الكبد A') },
-                    { key: 'hpv', label: t('prevention.vaxHpvLabel', 'فيروس الورم الحلمي HPV') },
+                    { key: 'hpv', label: t('prevention.vaxHpvLabel', 'فيروس الورم الحليمي HPV') },
                     { key: 'mpox', label: t('prevention.vaxMpoxLabel', 'جدري القرود Mpox') },
                   ].map((row) => (
                     <li
@@ -281,7 +302,7 @@ export default function PreventionPage() {
         ))}
       </div>
 
-      <ExpandableArticle
+      {!vaccinesOnly && <ExpandableArticle
         id="doxy-pep"
         icon={ShieldCheck}
         title={t('prevention.doxyTitle', 'Doxy-PEP: وقاية بعد التعرض لعدوى بكتيرية')}
@@ -314,9 +335,9 @@ export default function PreventionPage() {
             'لا تُؤخذ بشكل متكرر بدون متابعة، ولا تُستخدم بديلاً عن الفحص الدوري. اسأل مقدم الرعاية هل هي مناسبة لحالتك.',
           )}
         </Callout>
-      </ExpandableArticle>
+      </ExpandableArticle>}
 
-      <ExpandableArticle
+      {vaccinesOnly && <ExpandableArticle
         id="adult-vaccines"
         icon={Syringe}
         title={t('prevention.vaxTitle', 'جدول سريع لتطعيمات البالغين')}
@@ -343,7 +364,7 @@ export default function PreventionPage() {
             },
             {
               key: 'hpv',
-              label: t('prevention.vaxHpvLabel', 'فيروس الورم الحلمي HPV'),
+              label: t('prevention.vaxHpvLabel', 'فيروس الورم الحليمي HPV'),
               value: t(
                 'prevention.vaxHpvValue',
                 '3 جرعات على مدى 6 شهور؛ من سن 9 وحتى 26 سنة، والأفضل قبل بداية النشاط الجنسي؛ وفوق 26 يُتخذ القرار مع الطبيب',
@@ -365,9 +386,9 @@ export default function PreventionPage() {
             'قد يختلف الجدول حسب العمر والحالة الصحية والتطعيمات السابقة؛ الطبيب يؤكد الجرعات والمواعيد المناسبة لك، ومن لم يكمل سلسلة بدأها يكملها عادة دون البدء من جديد.',
           )}
         </p>
-      </ExpandableArticle>
+      </ExpandableArticle>}
 
-      <div className="merit-card bg-band p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {!vaccinesOnly && <div className="merit-card bg-band p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <strong className="block text-lg text-text mb-1">
             {t('prevention.packTitle', 'اطلب حزمة وقائية مجانية')}
@@ -402,7 +423,7 @@ export default function PreventionPage() {
             <ForwardArrow className="w-4 h-4" strokeWidth={2} />
           </Link>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }
