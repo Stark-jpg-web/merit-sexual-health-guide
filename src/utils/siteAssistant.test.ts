@@ -390,3 +390,80 @@ describe('assistant explain-more follow-ups', () => {
     expect(simplifyExcerpt('جملة واحدة قصيرة.')).toBe('جملة واحدة قصيرة.');
   });
 });
+
+describe('assistant points-based symptom recommendation', () => {
+  const bundle = {
+    guideSections: GUIDE_SECTIONS,
+    categoryMeta: CATEGORY_META,
+    windowPeriods: [],
+    generationWindows: [],
+    testingMethods: [],
+  } as unknown as Parameters<typeof buildAssistantDocs>[0];
+  const docs = buildAssistantDocs(bundle, [], (_key, fallback) => fallback);
+
+  const cases: [string, string[]][] = [
+    ['عندي إفرازات صفرا سميكة وحرقان في البول ووجع في الخصية', ['gonorrhea']],
+    ['عندي إفرازات رغوية بريحة سمكية وحكة', ['trich']],
+    ['عندي قرحة مش بتوجع وطفح في كف ايدي وباطن رجلي', ['syphilis']],
+    ['حبوب صغيرة متجمعة فيها مية في المنطقة التناسلية وتنميل ووجع', ['genital-herpes']],
+    ['ظهر سنط حوالين الشرج وما بيوجعش', ['hpv']],
+    ['عندي صفرا واصفرار العين وبول غامق وغثيان', ['hav', 'hbv']],
+    ['وجع حاد وقت التبرز ودم أحمر وكتلة حوالين الشرج', ['anal-fissure-hemorrhoids']],
+    ['سخونية ووجع عضلات وطفح على الضهر وقرح في الفم وتضخم غدد', ['hiv']],
+    ['إفرازات شفافة خفيفة وحرقان في البول', ['chlamydia', 'mgen']],
+    ['فقاعات على الشفايف وتنميل', ['herpes']],
+  ];
+
+  it.each(cases)(
+    'strongest recommendation for «%s» is the most compatible condition',
+    (query, expected) => {
+      const answer = askSiteAssistant(docs, query);
+      expect(answer.confident, query).toBe(true);
+      expect(expected, query).toContain(answer.hits[0]?.doc.id);
+      // Points explain the ranking: top hit carries matched symptoms
+      // and at least as many symptom points as any other hit.
+      expect(answer.hits[0]?.matchedSymptoms?.length, query).toBeGreaterThan(0);
+      const topPoints = answer.hits[0]?.symptomScore ?? 0;
+      for (const hit of answer.hits.slice(1)) {
+        expect(topPoints, query).toBeGreaterThanOrEqual(hit.symptomScore ?? 0);
+      }
+      const perSymptom = answer.hits[0]?.symptomPoints ?? [];
+      expect(perSymptom.reduce((sum, e) => sum + e.points, 0)).toBe(topPoints);
+    },
+  );
+
+  it('one distinctive symptom earns more points than several generic ones', () => {
+    const synthetic: AssistantDoc[] = [
+      {
+        id: 'generic',
+        title: 'Generic',
+        route: '/generic',
+        symptoms: 'سخونية وتعب وحكة',
+        passages: [{ text: 'سخونية وتعب وحكة' }],
+      },
+      {
+        id: 'distinctive',
+        title: 'Distinctive',
+        route: '/distinctive',
+        symptoms: 'إفرازات بريحة سمكية',
+        passages: [{ text: 'إفرازات بريحة سمكية' }],
+      },
+    ];
+    const answer = askSiteAssistant(
+      synthetic,
+      'عندي سخونية وتعب وحكة وإفرازات بريحة سمكية',
+    );
+    expect(answer.hits[0]?.doc.id).toBe('distinctive');
+    const fishy = answer.hits[0]?.symptomPoints?.find((e) => e.id === 'fishyOdor');
+    expect(fishy?.points).toBeGreaterThan(15);
+  });
+
+  it('body-location matches add bonus points', () => {
+    const answer = askSiteAssistant(docs, 'فقاعات فيها مية على الشفايف');
+    const herpes = answer.hits.find((h) => h.doc.id === 'herpes');
+    expect(herpes?.matchedSymptoms).toContain('oralArea');
+    expect(
+      herpes?.symptomPoints?.find((e) => e.id === 'oralArea')?.points,
+    ).toBeGreaterThan(0);
+  });
+});
