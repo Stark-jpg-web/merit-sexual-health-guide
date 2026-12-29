@@ -229,8 +229,8 @@ export default function PreventionPage() {
                   {t(
                     id === 'prep' ? 'prevention.prepPhotoCaption' : 'prevention.pepPhotoCaption',
                     id === 'prep'
-                      ? 'أقراص PrEP المتاحة في ميريت.'
-                      : 'أقراص PEP المتاحة في ميريت — ابدأ بأسرع ما يمكن خلال 72 ساعة.',
+                      ? 'صورة توضيحية لأقراص PrEP المتاحة في ميريت — قد تختلف العبوة.'
+                      : 'صورة توضيحية لأقراص PEP المتاحة في ميريت — قد تختلف العبوة؛ ابدأ بأسرع ما يمكن خلال 72 ساعة.',
                   )}
                 </figcaption>
               </figure>
