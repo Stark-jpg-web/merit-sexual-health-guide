@@ -656,7 +656,7 @@ function AssistantAnswerBubble({
           <p className="m-0 text-[14.5px] leading-relaxed text-text">
             {t(
               'assistant.noMatch',
-              'ممكن تسألني بشكل مختلف، ولو عايز إجابة أقوى وأسرع كلمني على الواتساب.',
+              'مش فاهمك. ممكن تسألني بشكل مختلف، ولو عايز إجابة أقوى وأسرع كلمني على الواتساب.',
             )}
           </p>
           <p className="m-0 mt-2 text-[13px] font-medium leading-relaxed text-text-muted">

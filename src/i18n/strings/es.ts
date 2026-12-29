@@ -679,7 +679,7 @@ export const es: StringDict = {
   'assistant.possibilitiesNote': "Son solo posibilidades, no un diagnóstico: muchos síntomas se parecen, y la prueba es lo que lo confirma.",
   'assistant.moreDetails': "Escribe más detalles para una respuesta más clara y explora las páginas de la guía en el sitio para saber más.",
   'assistant.related': 'Quizá también te interese:',
-  'assistant.noMatch': 'Puedes preguntarme de otra manera, y si quieres una respuesta más completa y rápida, escríbeme por WhatsApp.',
+  'assistant.noMatch': 'No te entiendo. Puedes preguntarme de otra manera, y si quieres una respuesta más completa y rápida, escríbeme por WhatsApp.',
   'assistant.detailHint': 'Escribe más detalles para obtener una respuesta más precisa, como: ardor al orinar, secreción, granitos rojos en la espalda, picazón en el pubis, una llaga que no duele, se rompió el condón…',
   'assistant.loading': 'Buscando en el contenido del sitio…',
   'assistant.typing': "Merit está escribiendo…",

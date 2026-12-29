@@ -677,7 +677,7 @@ export const tr: StringDict = {
   'assistant.possibilitiesNote': "Bunlar yalnızca olasılıklardır, tanı değildir — birçok belirti birbirine benzer ve doğrulayan testtir.",
   'assistant.moreDetails': "Daha net bir yanıt için daha fazla ayrıntı yazın ve daha fazlasını öğrenmek için sitedeki rehber sayfalarına göz atın.",
   'assistant.related': 'Şunlar da ilgini çekebilir:',
-  'assistant.noMatch': 'Bana farklı şekilde sorabilirsin; daha güçlü ve hızlı bir yanıt istersen WhatsApp’tan yaz bana.',
+  'assistant.noMatch': 'Seni anlamadım. Bana farklı şekilde sorabilirsin; daha güçlü ve hızlı bir yanıt istersen WhatsApp’tan yaz bana.',
   'assistant.detailHint': 'Daha doğru bir yanıt için daha fazla ayrıntı yaz, örneğin: idrar yaparken yanma, akıntı, sırtımda kırmızı sivilceler, kasıkta kaşıntı, ağrımayan bir yara, prezervatif yırtıldı…',
   'assistant.loading': 'Site içeriğinde aranıyor…',
   'assistant.typing': "Merit yazıyor…",

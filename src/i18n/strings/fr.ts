@@ -679,7 +679,7 @@ export const fr: StringDict = {
   'assistant.possibilitiesNote': "Ce ne sont que des possibilités, pas un diagnostic — beaucoup de symptômes se ressemblent, et le test est ce qui confirme.",
   'assistant.moreDetails': "Écrivez plus de détails pour une réponse plus claire, et parcourez les pages du guide sur le site pour en savoir plus.",
   'assistant.related': 'Vous cherchez peut-être aussi :',
-  'assistant.noMatch': 'Vous pouvez me poser la question autrement, et si vous voulez une réponse plus complète et plus rapide, écrivez-moi sur WhatsApp.',
+  'assistant.noMatch': 'Je ne vous comprends pas. Vous pouvez me poser la question autrement, et si vous voulez une réponse plus complète et plus rapide, écrivez-moi sur WhatsApp.',
   'assistant.detailHint': 'Écrivez plus de détails pour une réponse plus précise, par exemple : brûlure en urinant, écoulement, boutons rouges dans le dos, démangeaisons au pubis, plaie indolore, le préservatif s’est déchiré…',
   'assistant.loading': 'Recherche dans le contenu du site…',
   'assistant.typing': "Merit écrit…",
