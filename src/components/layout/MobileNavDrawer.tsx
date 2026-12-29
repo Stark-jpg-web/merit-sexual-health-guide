@@ -93,8 +93,8 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
                       ? 'bg-urgent-soft text-urgent-text font-bold'
                       : 'bg-accent-soft text-primary font-bold'
                     : urgent
-                      ? 'text-urgent-text hover:bg-urgent-soft font-medium'
-                      : 'text-text hover:bg-surface-muted font-medium'
+                      ? 'text-urgent-text hover:bg-urgent-soft font-semibold'
+                      : 'text-text hover:bg-surface-muted font-semibold'
                 }`
               }
             >

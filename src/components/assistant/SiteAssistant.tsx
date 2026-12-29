@@ -173,7 +173,7 @@ export function SiteAssistant() {
                 <h2 className="m-0 text-[17px] font-bold text-text">
                   {t('assistant.title', 'اسأل ميريت')}
                 </h2>
-                <p className="m-0 text-[12.5px] text-text-muted">
+                <p className="m-0 text-[12.5px] font-semibold text-text-muted">
                   {t('assistant.subtitle', 'إجابات من محتوى الموقع فقط')}
                 </p>
               </div>
@@ -199,7 +199,7 @@ export function SiteAssistant() {
                     'أهلاً، أنا مساعد ميريت. اسألني عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهجاوبك من محتوى الموقع فقط.',
                   )}
                 </p>
-                <p className="m-0 mt-2 text-[13px] leading-relaxed text-text-muted">
+                <p className="m-0 mt-2 text-[13px] font-medium leading-relaxed text-text-muted">
                   {t(
                     'assistant.detailHint',
                     'اكتب المزيد من التفاصيل للحصول على إجابة أدق، زي: حرقان في البول، إفرازات، حبوب حمرا في الضهر، حكة في العانة، قرحة مش بتوجع، الكاندوم اتقطع…',
@@ -274,7 +274,7 @@ export function SiteAssistant() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t('assistant.placeholder', 'اكتب سؤالك هنا…')}
                   aria-label={t('assistant.placeholder', 'اكتب سؤالك هنا…')}
-                  className="h-12 min-w-0 flex-1 rounded-2xl border border-border bg-surface px-4 text-[15px] text-text outline-none placeholder:text-text-subtle focus:border-primary disabled:opacity-60"
+                  className="h-12 min-w-0 flex-1 rounded-2xl border border-border bg-surface px-4 text-[15px] text-text outline-none font-medium placeholder:text-text-muted focus:border-primary disabled:opacity-60"
                 />
                 <button
                   type="submit"
@@ -289,7 +289,7 @@ export function SiteAssistant() {
                   />
                 </button>
               </form>
-              <p className="m-0 mt-2.5 text-center text-[11.5px] leading-relaxed text-text-subtle">
+              <p className="m-0 mt-2.5 text-center text-[12px] font-medium leading-relaxed text-text-muted">
                 {t(
                   'assistant.privacy',
                   'أسئلتك بتتسجل بشكل مجهول (السؤال والإجابة بس، من غير اسم أو بيانات شخصية) عشان نحسّن المساعد، والأسئلة اللي اتجاوب عليها بتتمسح من السجل.',
@@ -368,7 +368,7 @@ function AssistantAnswerBubble({
               'مش لاقي إجابة في محتوى الموقع. جرّب كلمات مختلفة، أو ابعت لميريت على واتساب وهنساعدك.',
             )}
           </p>
-          <p className="m-0 mt-2 text-[13px] leading-relaxed text-text-muted">
+          <p className="m-0 mt-2 text-[13px] font-medium leading-relaxed text-text-muted">
             {t(
               'assistant.noMatchHint',
               'اكتب المزيد من التفاصيل للحصول على إجابة أدق: العرض، ومكانه في الجسم، ومن إمتى — زي «حرقان في البول من يومين» أو «حبوب حمرا في الضهر» أو «حكة في العانة».',

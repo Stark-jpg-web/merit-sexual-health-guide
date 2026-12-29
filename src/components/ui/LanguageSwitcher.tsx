@@ -47,7 +47,7 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
         aria-haspopup="listbox"
         aria-expanded={open}
         title={label}
-        className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13px] font-medium transition"
+        className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13px] font-semibold transition"
       >
         <Globe className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
         {variant === 'full' ? (

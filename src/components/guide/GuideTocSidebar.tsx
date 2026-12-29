@@ -115,7 +115,7 @@ export function GuideTocSidebar({ activeId, onCollapse }: GuideTocSidebarProps) 
                         className={`w-full text-start px-3 py-1.5 rounded-xl border-s-[3px] text-[13px] flex items-center justify-between gap-2 transition ${
                           isActive
                             ? 'border-s-primary bg-accent-soft text-primary font-bold'
-                            : 'border-s-transparent text-text hover:bg-surface-muted font-medium'
+                            : 'border-s-transparent text-text hover:bg-surface-muted font-semibold'
                         }`}
                       >
                         {diseaseThumb(item.id) && (

@@ -243,7 +243,7 @@ export async function renderAnswerCardBlob(
     const isBullet = block.type === 'bullet';
     const isCallout = block.type === 'callout';
     const size = isCallout ? 25 : isBullet ? 26 : 28;
-    ctx.font = font(400, size);
+    ctx.font = font(500, size);
     const maxW = isCallout
       ? CONTENT_W - CALLOUT_PAD * 2 - 6
       : isBullet
@@ -289,7 +289,7 @@ export async function renderAnswerCardBlob(
   bodyH += 26; // divider + gap
   bodyH += footerH;
 
-  ctx.font = font(400, 20);
+  ctx.font = font(500, 20);
   const noteLines = wrapText(ctx, input.disclaimer, CONTENT_W);
   const noteH = noteLines.length * 32 + 16;
   bodyH += noteH;
@@ -411,7 +411,7 @@ export async function renderAnswerCardBlob(
         innerY += CALLOUT_TITLE_H;
       }
 
-      ctx.font = font(400, 25);
+      ctx.font = font(500, 25);
       ctx.fillStyle = palette.text;
       ctx.textAlign = isRtl ? 'right' : 'left';
       ctx.direction = input.dir;
@@ -428,7 +428,7 @@ export async function renderAnswerCardBlob(
       return;
     }
 
-    ctx.font = font(400, size);
+    ctx.font = font(500, size);
     ctx.fillStyle = '#1E3F49';
     ctx.textAlign = isRtl ? 'right' : 'left';
 
@@ -486,7 +486,7 @@ export async function renderAnswerCardBlob(
   }
 
   // Medical disclaimer travels with the image
-  ctx.font = font(400, 20);
+  ctx.font = font(500, 20);
   ctx.fillStyle = '#4C6B73';
   ctx.direction = input.dir;
   ctx.textAlign = isRtl ? 'right' : 'left';

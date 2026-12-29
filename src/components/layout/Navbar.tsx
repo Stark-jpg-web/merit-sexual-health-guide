@@ -60,8 +60,8 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
                   isActive
                     ? 'border-primary text-primary font-bold'
                     : item.to === '/urgent'
-                      ? 'border-transparent text-urgent-text/90 hover:text-urgent-text font-medium'
-                      : 'border-transparent text-text-muted hover:text-text font-medium'
+                      ? 'border-transparent text-urgent-text hover:text-urgent-text font-semibold'
+                      : 'border-transparent text-text-muted hover:text-text font-semibold'
                 }`
               }
             >
@@ -99,7 +99,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             type="button"
             onClick={onOpenSearch}
             aria-label={t('nav.search', 'البحث في الدليل')}
-            className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-11 px-2.5 lg:px-3.5 rounded-lg border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-medium transition min-w-11`}
+            className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-11 px-2.5 lg:px-3.5 rounded-lg border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-semibold transition min-w-11`}
           >
             <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span className="hidden lg:inline">{t('nav.searchPlaceholder', 'ابحث في الدليل...')}</span>
