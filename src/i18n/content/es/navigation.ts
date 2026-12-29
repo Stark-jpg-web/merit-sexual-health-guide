@@ -60,6 +60,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'urgent', label: '¿Cuándo consultar?', route: '/urgent', isPage: true, keywords: 'urgencia 72 horas agresión dolor testicular' },
       { id: 'contact', label: 'Contacto', route: '/contact', isPage: true, keywords: 'whatsapp llamada gratis consulta X' },
       { id: 'privacy', label: 'Política de privacidad', route: '/privacy', isPage: true, keywords: 'confidencialidad privacidad datos' },
+      { id: 'news', label: 'Noticias', route: '/news', isPage: true, keywords: 'noticias novedades VIH lenacapavir inyección' },
       { id: 'sources', label: 'Referencias médicas', route: '/sources', isPage: true, keywords: 'OMS CDC aidsmap referencias' },
     ],
   },

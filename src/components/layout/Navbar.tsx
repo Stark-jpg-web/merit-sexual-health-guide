@@ -16,6 +16,7 @@ const NAV_LABEL_KEYS: Record<string, string> = {
   '/urgent': 'nav.urgent',
   '/contact': 'nav.contact',
   '/about': 'nav.about',
+  '/news': 'nav.news',
 };
 
 interface NavbarProps {

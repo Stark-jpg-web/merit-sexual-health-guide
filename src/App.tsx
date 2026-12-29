@@ -14,6 +14,8 @@ const PreventionPage = lazy(() => import('./pages/PreventionPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const UrgentHelpPage = lazy(() => import('./pages/UrgentHelpPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
+const NewsPage = lazy(() => import('./pages/NewsPage'));
+const NewsArticlePage = lazy(() => import('./pages/NewsArticlePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
@@ -56,6 +58,8 @@ function AppRoutes({ onOpenSearch }: { onOpenSearch: (q?: string) => void }) {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/urgent" element={<UrgentHelpPage />} />
           <Route path="/sources" element={<SourcesPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:slug" element={<NewsArticlePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />

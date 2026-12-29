@@ -11,6 +11,7 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/guide', label: 'الدليل الصحي', shortLabel: 'الدليل' },
   { to: '/testing', label: 'الفحص والوقاية', shortLabel: 'الفحص' },
+  { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
   { to: '/contact', label: 'تواصل معنا', shortLabel: 'تواصل' },
 ];
@@ -248,6 +249,13 @@ export const TOC_GROUPS: TocGroup[] = [
         route: '/privacy',
         isPage: true,
         keywords: 'خصوصية سرية بيانات',
+      },
+      {
+        id: 'news',
+        label: 'الأخبار',
+        route: '/news',
+        isPage: true,
+        keywords: 'أخبار مستجدات HIV حقنة ليناكابافير news',
       },
       {
         id: 'sources',
