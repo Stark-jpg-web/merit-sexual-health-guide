@@ -1,7 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
-// Arabic-only for now: this page has no reviewed translation yet, so it is
-// mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionEs } from './oral';
 
 export const CATEGORY_META_ES: Record<
   GuideCategory,
@@ -216,7 +214,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       { label: 'Prueba de ácido nucleico', value: 'VIH NAT' },
       { label: 'Prueba de antígeno/anticuerpo de laboratorio', value: 'VIH Ag/Ab (4.ª gen.)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -552,7 +550,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -595,7 +593,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Hisopado de herpes en una úlcera activa', value: 'PCR VHS (hisopo)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -641,7 +639,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Prueba de la clamidia', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -686,7 +684,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Prueba de la gonorrea', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -765,7 +763,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       tone: 'info',
       text: 'Todo dolor anal persistente o toda inflamación de los ganglios requiere una evaluación médica y pruebas especializadas, porque el aspecto y los síntomas por sí solos no identifican la causa.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV linfogranuloma venéreo clamidia proctitis dolor anal ganglios',
@@ -893,5 +891,5 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     searchKeywords:
       'afecciones similares vaginosis bacteriana VB candidiasis hongos infección urinaria IU ardor urinario picor flujo',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionEs, slug: 'oral' },
 ];

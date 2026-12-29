@@ -1,7 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
-// Arabic-only for now: this page has no reviewed translation yet, so it is
-// mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionFr } from './oral';
 
 export const CATEGORY_META_FR: Record<
   GuideCategory,
@@ -216,7 +214,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       { label: 'Test d\u2019acide nucléique', value: 'VIH NAT' },
       { label: 'Test antigène/anticorps en laboratoire', value: 'VIH Ag/Ab (4e gén.)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -552,7 +550,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -595,7 +593,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Écouvillonnage d\u2019herpès sur un ulcère actif', value: 'PCR HSV (écouvillon)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -641,7 +639,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Test de la chlamydia', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -686,7 +684,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Test de la gonorrhée', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -765,7 +763,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       tone: 'info',
       text: 'Toute douleur anale persistante ou tout gonflement des ganglions nécessite une évaluation médicale et des tests spécialisés, car l\u2019aspect et les symptômes seuls n\u2019identifient pas la cause.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lymphogranulome vénérien chlamydia rectite douleur anale ganglions',
@@ -893,5 +891,5 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     searchKeywords:
       'affections similaires vaginose bactérienne VB candidose mycose infection urinaire IU brûlures urinaires démangeaisons écoulements',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionFr, slug: 'oral' },
 ];

@@ -37,7 +37,7 @@ export const hpvSection: GuideSection = {
       ],
     },
   ],
-  sourceIds: ['cdc-hpv'],
+  sourceIds: ['aidsmap-hpv'],
   symptomTags: ['rash', 'asymptomatic'],
   readingMinutes: 3,
   searchKeywords:

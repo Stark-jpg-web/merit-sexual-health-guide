@@ -157,16 +157,6 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'When the viral load is undetectable, condoms are not required to prevent HIV transmission, but being undetectable does not protect against other sexually transmitted infections.',
           'U=U applies to transmission through sex only, so it does not cover other routes such as pregnancy, breastfeeding or sharing needles.',
         ],
-        links: [
-          {
-            label: 'Source: aidsmap — Undetectable = Untransmittable (U=U)',
-            url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-          },
-          {
-            label: 'Source: aidsmap — What does U=U mean?',
-            url: 'https://aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
-          },
-        ],
       },
       {
         title: 'A short history',
@@ -215,12 +205,6 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'This guide does not set out HIV drug treatment details; it notes that consistent treatment can lower the viral load to an undetectable level (U=U).',
           'After diagnosis: if a person stays on treatment, reaches an undetectable viral load and keeps it there for at least six months, the virus is not passed on sexually. See the U=U section at the top of this page.',
         ],
-        links: [
-          {
-            label: 'Source: aidsmap — Undetectable = Untransmittable (U=U)',
-            url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-          },
-        ],
         note: {
           tone: 'note',
           text: 'Deciding on treatment and following it up are done with a medical care provider.',
@@ -245,11 +229,11 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       { label: 'Nucleic acid test', value: 'HIV NAT' },
       { label: 'Laboratory antigen/antibody test', value: 'HIV Ag/Ab (4th Gen)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 5,
     searchKeywords:
-      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable aidsmap window 10 33 14 28 56 NAT PCR rapid home test',
+      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable window 10 33 14 28 56 NAT PCR rapid home test',
   },
   {
     id: 'hav',
@@ -581,7 +565,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -624,7 +608,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Herpes swab from an active ulcer', value: 'HSV PCR Swab' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -670,7 +654,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Chlamydia test', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -715,7 +699,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Gonorrhoea test', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -794,7 +778,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       tone: 'info',
       text: 'Any persistent anal pain or swelling of the lymph nodes needs medical assessment and specialist tests, because the appearance and symptoms alone do not identify the cause.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lymphogranuloma venereum chlamydia proctitis anal pain swollen glands',

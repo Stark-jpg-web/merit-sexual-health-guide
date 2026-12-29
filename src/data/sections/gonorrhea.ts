@@ -39,7 +39,7 @@ export const gonorrheaSection: GuideSection = {
     },
   ],
   testNameCopy: [{ label: 'تحليل السيلان', value: 'Gonorrhea NAAT' }],
-  sourceIds: ['cdc-gonorrhea'],
+  sourceIds: ['aidsmap-gonorrhoea'],
   symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
   readingMinutes: 2,
   searchKeywords:

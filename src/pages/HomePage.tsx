@@ -1,6 +1,6 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
@@ -33,8 +33,14 @@ export default function HomePage({
   onOpenSearch: (query?: string) => void;
 }) {
   const { t } = useI18n();
-  const { categoryMeta: CATEGORY_META } = useContent();
+  const { categoryMeta: CATEGORY_META, guideSections } = useContent();
   const [heroQuery, setHeroQuery] = useState('');
+  // Dynamic quick access: a different guide article on each visit,
+  // never the introduction.
+  const randomArticle = useMemo(() => {
+    const pool = guideSections.filter((section) => section.slug !== 'intro');
+    return pool[Math.floor(Math.random() * pool.length)];
+  }, [guideSections]);
 
   usePageMeta({
     title: t('site.guideTitle', SITE_CONFIG.guideTitle),
@@ -110,7 +116,7 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Quick access: three numbered rows to the pages people need first */}
+      {/* Quick access: numbered rows to the pages people need first, plus a random article */}
       <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="quick-access-heading">
         <h2 id="quick-access-heading" className="text-[15px] font-bold text-text-muted m-0 mb-2.5">
           {t('home.quickAccess.title', 'وصول سريع')}
@@ -136,9 +142,18 @@ export default function HomePage({
               sub: t('home.qa.prevention.sub', 'احمِ نفسك بثقة'),
             },
             {
+              key: 'random',
+              to: randomArticle ? `/guide/${randomArticle.slug}` : '/guide',
+              num: '03',
+              chipBg: '#E4E0F6',
+              chipText: '#5B4B8A',
+              title: t('home.qa.random.title', 'مقال عشوائي'),
+              sub: randomArticle ? randomArticle.title : '',
+            },
+            {
               key: 'uu',
               anchor: 'uu-card',
-              num: '03',
+              num: '04',
               chipBg: '#E6F0D4',
               chipText: '#5A7A38',
               title: t('home.qa.uu.title', 'U=U'),
@@ -210,15 +225,6 @@ export default function HomePage({
               'U=U اختصار Undetectable = Untransmittable: «غير قابل للكشف = لا ينتقل جنسياً». الشخص المتعايش مع HIV اللي بيواظب على العلاج ويحافظ على حمل فيروسي غير قابل للكشف مش بينقل الفيروس لشركائه جنسياً. الحمل الفيروسي بيتقاس بتحليل دم، والطبيب هو اللي بيحدد إنه وصل للمستوى غير القابل للكشف.',
             )}
           </p>
-          <a
-            href="https://www.cdc.gov/global-hiv-tb/php/our-approach/undetectable-untransmittable.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-primary hover:underline underline-offset-4"
-          >
-            <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-            <span>{t('home.uu.source', 'المصدر: CDC — Undetectable = Untransmittable')}</span>
-          </a>
         </div>
       </section>
 

@@ -37,7 +37,7 @@ export const herpesSection: GuideSection = {
     },
   ],
   testNameCopy: [{ label: 'مسحة الهربس من قرحة نشطة', value: 'HSV PCR Swab' }],
-  sourceIds: ['cdc-herpes'],
+  sourceIds: ['aidsmap-herpes'],
   symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
   readingMinutes: 3,
   searchKeywords:
