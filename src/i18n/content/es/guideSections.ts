@@ -254,6 +254,20 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'I=I: un tratamiento regular en una persona que vive con el VIH puede reducir la carga viral a un nivel indetectable; mientras se mantiene la indetectabilidad, el virus no se transmite sexualmente.',
         ],
       },
+      {
+        title: 'Pensión por discapacidad y apoyo social',
+        paragraphs: [
+          'Si tu estado de salud significa que no hay ningún trabajo adecuado para ti, los procedimientos compartidos por la comunidad en Egipto describen dos vías de apoyo económico. Es información general, no asesoramiento jurídico.',
+        ],
+        bullets: [
+          'Si tienes un expediente de seguro: acude al distrito de seguros que guarda el expediente de la persona asegurada y presenta una solicitud para ser presentado ante la comisión de cinco miembros, adjuntando un informe de un hospital de enfermedades febriles que indique la infección por el VIH.',
+          'Si no tienes un expediente de seguro, o recibes una pensión como beneficiario de un progenitor fallecido: puedes solicitar la pensión Takaful wa Karama para personas con enfermedades crónicas a través de la unidad social de tu lugar de residencia, con copias de un documento nacional de identidad válido, un informe de un hospital de enfermedades febriles que indique la infección por el VIH, y los datos de la solicitud del programa sobre la situación social de la familia. La familia o la persona debe estar por debajo del umbral de pobreza y no tener ingresos mensuales fijos, pensión del seguro ni ayuda mensual de la seguridad social.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'Los procedimientos y las condiciones pueden cambiar, así que comprueba los pasos y documentos actuales con el distrito de seguros o la unidad social antes de solicitarla. Merit puede asesorarte y orientarte en la dirección adecuada por WhatsApp.',
+        },
+      },
     ],
     callout: {
       tone: 'urgent',
@@ -268,7 +282,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
-      'VIH virus inmunodeficiencia humana sida inmunidad CD4 fiebre erupción ganglios sudores nocturnos pérdida de peso PrEP PEP 2-1-1 I=I ventana 10 33 14 28 56 NAT PCR prueba rápida',
+      'VIH virus inmunodeficiencia humana sida inmunidad CD4 fiebre erupción ganglios sudores nocturnos pérdida de peso PrEP PEP 2-1-1 I=I ventana 10 33 14 28 56 NAT PCR prueba rápida pensión por discapacidad Takaful wa Karama apoyo social',
   },
   {
     id: 'hav',

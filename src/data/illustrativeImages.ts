@@ -15,10 +15,11 @@
  * (prevention.vaccinePhoto*, guide.hivTreatmentPhoto*,
  * guide.conscriptionPoster*) with Arabic fallbacks at the call sites.
  *
- * The conscription poster is a community awareness poster shared with
- * Merit (permission confirmed by Ali; authors' names and organisation
- * logo removed from the image at his request, so no credit beyond
- * 'community awareness poster' and no source URL).
+ * The conscription and disability-pension posters are community
+ * awareness posters shared with Merit (permission confirmed by Ali;
+ * authors' names and organisation logo removed from the images at his
+ * request, so no credit beyond 'community awareness poster' and no
+ * source URL).
  */
 export interface IllustrativeImage {
   id: string;
@@ -65,8 +66,19 @@ export const CONSCRIPTION_POSTER_IMAGE: IllustrativeImage = {
   licence: 'Community awareness poster (permission confirmed)',
 };
 
+export const HIV_DISABILITY_PENSION_POSTER_IMAGE: IllustrativeImage = {
+  id: 'hiv-disability-pension-poster',
+  file: './images/hiv-disability-pension.svg',
+  width: 960,
+  height: 590,
+  credit: 'ملصق توعوي مجتمعي',
+  sourceUrl: '',
+  licence: 'Community awareness poster (permission confirmed)',
+};
+
 export const ILLUSTRATIVE_IMAGES: IllustrativeImage[] = [
   VACCINE_FORM_IMAGE,
   HIV_TREATMENT_FORM_IMAGE,
   CONSCRIPTION_POSTER_IMAGE,
+  HIV_DISABILITY_PENSION_POSTER_IMAGE,
 ];
