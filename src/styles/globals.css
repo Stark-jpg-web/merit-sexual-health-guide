@@ -691,3 +691,83 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
   .support-actions { position: static; }
   .site-nav, .site-nav + nav { position: static; }
 }
+
+/* Native scrollbars follow the selected theme, without a custom JS scroller. */
+:root, .thin-scroll, .category-track {
+  scrollbar-color: var(--primary) var(--accent-soft);
+}
+.thin-scroll, .category-track { scrollbar-width: thin; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track, .thin-scroll::-webkit-scrollbar-track {
+    background: var(--accent-soft);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb, .thin-scroll::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 99px;
+    border: 2px solid var(--accent-soft);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
+}
+
+/* Phone-only peek and pagination; tablet and desktop retain the original grid.
+   Logical padding makes the final card reachable in either reading direction. */
+.category-pagination { display: none; }
+@media screen and (max-width: 639px) {
+  .category-track {
+    grid-auto-columns: 100%;
+    padding-inline-end: 13%;
+    gap: .65rem;
+    padding-block-end: .55rem;
+  }
+  .category-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-block-start: .15rem;
+  }
+  .category-pagination button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 99px;
+    background: transparent;
+    color: var(--primary);
+  }
+  .category-pagination button span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--text-subtle);
+  }
+  .category-pagination button[aria-current='true'] span {
+    width: 27px;
+    background: var(--primary);
+  }
+  .category-pagination button:focus-visible { outline-offset: -3px; }
+  .category-pagination + a { margin-block-start: .15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .category-pagination button span { transition: width .25s ease, background-color .25s ease; }
+}
+
+/* Progressive, scroll-linked entrance: never hide content or animate the hero.
+   Browsers without scroll-driven animations keep the ordinary static layout. */
+@keyframes home-scroll-in {
+  from { translate: 0 8px; opacity: .94; }
+  to { translate: 0 0; opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .home-layout > section:not(.welcome) {
+      animation: home-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .home-layout > section:focus-within { animation: none; }
+  }
+}

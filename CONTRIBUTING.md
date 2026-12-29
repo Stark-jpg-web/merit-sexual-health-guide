@@ -15,6 +15,13 @@ npm run build       # tsc -b && vite build (use build:app for GitHub Pages)
 
 Work on a new branch created from `main` and open a pull request. Do not commit or push directly to `main`.
 
+## UI and accessibility requirements
+
+- Always check **all ten supported languages** and **both light and dark themes** for every visual change. Include RTL Arabic and Urdu, long translations, mixed-script text, text enlargement, and narrow screens; use logical CSS properties and theme variables.
+- Test keyboard navigation, visible focus, touch targets, and accessible labels in the selected language. Keep existing desktop layouts when a change is mobile-only.
+- Respect `prefers-reduced-motion`, stop carousel rotation on interaction, and keep content visible and usable when animations are unavailable. Prefer native scrolling and lightweight progressive enhancements.
+- Record the locales, themes, viewports and accessibility checks exercised in the PR.
+
 ## Adding a new guide section
 
 Arabic (`src/data/`) is the canonical source of truth.
