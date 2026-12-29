@@ -477,7 +477,7 @@ export const de: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Quellen der medizinischen Bilder',
-  'sources.imageCreditsNote': 'Die medizinischen Bilder in den Artikeln des Ratgebers sind optional und erscheinen nur, wenn Sie sie sehen möchten. Jedes Bild stammt aus einer öffentlichen Quelle (CDC PHIL oder Wikimedia Commons) mit Quellen- und Lizenzangabe; dies bedeutet keine Billigung dieser Website durch die Quellenorganisation.',
+  'sources.imageCreditsNote': 'Medizinische Bilder in den Artikeln des Ratgebers werden direkt gezeigt, außer Fotos von Personen mit sichtbaren Symptomen, die unscharf bleiben, bis Sie sie sehen möchten. Jedes Bild stammt aus einer öffentlichen Quelle (CDC PHIL oder Wikimedia Commons) mit Quellen- und Lizenzangabe; dies bedeutet keine Billigung dieser Website durch die Quellenorganisation.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Seite nicht gefunden',
@@ -614,6 +614,6 @@ export const de: StringDict = {
   'home.servicesPhotoCaption': 'PEP- und PrEP-Tabletten bei Merit erhältlich.',
   'guide.images.show': 'Bilder anzeigen',
   'guide.images.hide': 'Bilder ausblenden',
-  'guide.images.note': 'Medizinische Bilder, die für manche Menschen belastend sein können. Du entscheidest, ob du sie sehen möchtest.',
+  'guide.images.note': 'Ein medizinisches Foto einer Person mit sichtbaren Symptomen, absichtlich unscharf. Du entscheidest, ob du es antippst und ansiehst.',
   'guide.images.credit': 'Bild:',
 };

@@ -475,7 +475,7 @@ export const tr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Tıbbi görsel kaynakları',
-  'sources.imageCreditsNote': 'Rehber makalelerindeki tıbbi görseller isteğe bağlıdır ve yalnızca görmeyi seçerseniz görünür. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Wikimedia Commons); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
+  'sources.imageCreditsNote': 'Rehber makalelerindeki tıbbi görseller doğrudan gösterilir; belirtileri görünen kişilerin fotoğrafları ise siz görmeyi seçene kadar bulanık kalır. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Wikimedia Commons); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Sayfa bulunamadı',
@@ -612,6 +612,6 @@ export const tr: StringDict = {
   'home.servicesPhotoCaption': 'Merit\'te bulunan PEP ve PrEP tabletleri.',
   'guide.images.show': 'Görselleri göster',
   'guide.images.hide': 'Görselleri gizle',
-  'guide.images.note': 'Bazı kişiler için hassas olabilecek tıbbi görseller. Görüp görmemek sizin seçiminiz.',
+  'guide.images.note': 'Belirtileri görünen bir kişinin tıbbi fotoğrafı, bilerek bulanıklaştırıldı. Dokunup görüp görmemek sizin seçiminiz.',
   'guide.images.credit': 'Görsel:',
 };

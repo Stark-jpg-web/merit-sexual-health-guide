@@ -397,7 +397,7 @@ export const sw: StringDict = {
   "sources.cdcGroup": "Vituo vya Kudhibiti na Kuzuia Magonjwa (CDC)",
   "sources.aidsmapGroup": "aidsmap",
   "sources.imageCreditsTitle": "Vyanzo vya picha za kitabibu",
-  "sources.imageCreditsNote": "Picha za kitabibu katika makala za mwongozo ni za hiari na huonekana tu ukichagua kuziona. Kila picha imetoka chanzo cha umma (CDC PHIL au Wikimedia Commons) kikiwa na chanzo na leseni yake; hii haimaanishi shirika la chanzo linaidhinisha tovuti hii.",
+  "sources.imageCreditsNote": 'Picha za kitabibu katika makala za mwongozo huonyeshwa moja kwa moja, isipokuwa picha za watu wenye dalili zinazoonekana, ambazo hubaki zimefichwa hadi uchague kuziona. Kila picha imetoka chanzo cha umma (CDC PHIL au Wikimedia Commons) kikiwa na chanzo na leseni yake; hii haimaanishi shirika la chanzo linaidhinisha tovuti hii.',
   "nf.title": "Ukurasa haujapatikana",
   "nf.heading": "Ukurasa unaotafuta haupo",
   "nf.body": "Kiungo kinaweza kuwa kimebadilika au hakijakamilika. Unaweza kutafuta mwongozo au kurudi kwenye ukurasa wa nyumbani.",
@@ -530,6 +530,6 @@ export const sw: StringDict = {
   "home.servicesPhotoCaption": "Vidonge vya PEP na PrEP vinavyopatikana Merit.",
   "guide.images.show": "Onyesha picha",
   "guide.images.hide": "Ficha picha",
-  "guide.images.note": "Picha za kitabibu ambazo zinaweza kuwa nyeti kwa baadhi ya watu. Wewe ndiye unayeamua kuziona au la.",
+  "guide.images.note": 'Picha ya kitabibu ya mtu mwenye dalili zinazoonekana, imefichwa kwa makusudi. Wewe ndiye unayeamua kugusa na kuiona au la.',
   "guide.images.credit": "Picha:",
 };

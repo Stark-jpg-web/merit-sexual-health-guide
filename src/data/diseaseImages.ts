@@ -1,5 +1,7 @@
 /**
- * Opt-in disease images (one per disease article).
+ * Disease images (one per disease article): mild images shown directly;
+ * 'moderate' photos of a person with visible lesions shown blurred until
+ * the reader taps to reveal them.
  *
  * Every image was licence-checked individually at download (2026-12-29):
  * CDC PHIL details pages state "Permission is not required for public

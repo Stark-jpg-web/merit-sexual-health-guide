@@ -477,7 +477,7 @@ export const fr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Sources des images médicales',
-  'sources.imageCreditsNote': 'Les images médicales des articles du guide sont facultatives et ne s\'affichent que si vous choisissez de les voir. Chaque image provient d\'une source publique (CDC PHIL ou Wikimedia Commons), avec mention de la source et de la licence ; cela n\'implique aucune approbation de ce site par l\'organisme source.',
+  'sources.imageCreditsNote': 'Les images médicales des articles du guide s\'affichent directement, sauf les photos de personnes présentant des symptômes visibles, qui restent floutées jusqu\'à ce que vous choisissiez de les voir. Chaque image provient d\'une source publique (CDC PHIL ou Wikimedia Commons), avec mention de la source et de la licence ; cela n\'implique aucune approbation de ce site par l\'organisme source.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page introuvable',
@@ -614,6 +614,6 @@ export const fr: StringDict = {
   'home.servicesPhotoCaption': 'Comprimés de PEP et de PrEP disponibles chez Merit.',
   'guide.images.show': 'Afficher les images',
   'guide.images.hide': 'Masquer les images',
-  'guide.images.note': 'Images médicales pouvant être sensibles pour certaines personnes. C\'est vous qui choisissez de les voir ou non.',
+  'guide.images.note': 'Photo médicale d\'une personne présentant des symptômes visibles, floutée volontairement. C\'est vous qui choisissez de toucher pour la voir.',
   'guide.images.credit': 'Image :',
 };
