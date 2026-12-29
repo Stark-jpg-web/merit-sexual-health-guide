@@ -177,7 +177,7 @@ export const en: StringDict = {
   'home.intent.testing.sub': 'NAT · laboratory Ag/Ab · rapid · home.',
   'home.intent.prevention.kicker': 'Prevention',
   'home.intent.prevention.title': 'Prevention, vaccines and PrEP/PEP',
-  'home.intent.prevention.sub': 'Clear practical steps and the U=U principle.',
+  'home.intent.prevention.sub': 'Clear practical steps.',
 
   // ---- guide ---------------------------------------------------------------
   'guide.metaTitle': 'Guide to sexually transmitted infections',
@@ -580,11 +580,7 @@ export const en: StringDict = {
   'home.qa.testing.sub': 'Find a clinic near you',
   'home.qa.prevention.title': 'PrEP & PEP',
   'home.qa.prevention.sub': 'Protect yourself with confidence',
-  'home.qa.uu.title': 'U=U',
-  'home.qa.uu.sub': 'Undetectable = Untransmittable',
   'home.qa.random.title': 'Random article',
-  'home.uu.title': 'What is U=U?',
-  'home.uu.body': 'U=U stands for Undetectable = Untransmittable. A person living with HIV who stays on treatment and keeps an undetectable viral load does not transmit HIV to their sexual partners. The viral load is measured by a blood test, and the doctor decides when it has reached the undetectable level.',
   'home.aboutTitle': 'About MERIT',
   'home.aboutBody': 'MERIT is a community initiative in Assiut working to reduce HIV stigma and make testing and prevention easier to reach, in confidence and without storing personal data on the site.',
   'home.aboutLink': 'More about MERIT',

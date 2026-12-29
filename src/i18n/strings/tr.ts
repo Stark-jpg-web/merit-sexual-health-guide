@@ -177,7 +177,7 @@ export const tr: StringDict = {
   'home.intent.testing.sub': 'NAT · Laboratuvar Ag/Ab · hızlı · evde.',
   'home.intent.prevention.kicker': 'Korunma',
   'home.intent.prevention.title': 'Korunma, aşılar ve PrEP/PEP',
-  'home.intent.prevention.sub': 'Net pratik adımlar ve I=I ilkesi.',
+  'home.intent.prevention.sub': 'Net pratik adımlar.',
 
   // ---- guide ---------------------------------------------------------------
   'guide.metaTitle': 'Cinsel yolla bulaşan enfeksiyonlar rehberi',
@@ -578,11 +578,7 @@ export const tr: StringDict = {
   'home.qa.testing.sub': 'Yakınınızdaki bir merkezi bulun',
   'home.qa.prevention.title': 'PrEP ve PEP',
   'home.qa.prevention.sub': 'Kendinizi güvenle koruyun',
-  'home.qa.uu.title': 'U=U',
-  'home.qa.uu.sub': 'Saptanamaz = bulaştırmaz',
   'home.qa.random.title': 'Rastgele makale',
-  'home.uu.title': 'U=U nedir?',
-  'home.uu.body': 'U=U, Undetectable = Untransmittable (saptanamaz = bulaştırmaz) demektir. HIV ile yaşayan ve tedavisini sürdürüp saptanamayan viral yükü koruyan bir kişi, HIV\'i cinsel partnerlerine bulaştırmaz. Viral yük kan testiyle ölçülür ve saptanamayan düzeye ne zaman ulaşıldığına hekim karar verir.',
   'home.aboutTitle': 'MERIT hakkında',
   'home.aboutBody': 'MERIT, Asyut\'ta HIV damgalanasını azaltmak ve test ile korunmaya erişimi kolaylaştırmak için çalışan bir topluluk girişimidir; gizlilikle ve sitede kişisel veri saklamadan.',
   'home.aboutLink': 'MERIT hakkında daha fazla',
