@@ -9,7 +9,7 @@ Merit is a community initiative in Assiut, Egypt. This Arabic-first website help
 - Browse 22 guide sections across five categories or search by symptom or topic.
 - Find HIV testing information, prevention options, urgent help and local services.
 - Read news with source links, publication dates and context for Egypt.
-- Adjust text size and theme, pause the homepage carousel, or use the full guide directly.
+- Adjust text size and theme, pause the homepage carousel, select a category with phone-only pagination, or use the full guide directly.
 - Read cached content offline after the service worker has installed.
 
 **Privacy for contributors** — Search runs locally. The Ask Merit panel retrieves excerpts locally and sends question and answer text, match information, language and page path to a configured Google Apps Script endpoint. Use synthetic examples when testing. Contact links open external services such as WhatsApp. Never submit personal or medical information in GitHub issues.
@@ -65,3 +65,5 @@ The Pages build copies the generated React entry to `dist/index.html`. Merges to
 - [Public initiative details](src/config/siteConfig.ts) and [navigation](src/config/navigation.ts)
 
 Read the [contribution guide](CONTRIBUTING.md), [maintenance notes](docs/maintenance-notes.md) and [accessibility and language review plan](docs/overhaul.md) before submitting changes. Automated checks cannot establish medical accuracy or fluency.
+
+For every visual change, verify all ten languages (including RTL), light and dark themes, mobile and desktop widths, keyboard navigation, enlarged text and reduced motion. See the [UI requirements](CONTRIBUTING.md#ui-and-accessibility-requirements).
