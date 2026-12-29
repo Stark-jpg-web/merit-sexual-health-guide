@@ -5,7 +5,7 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     symptoms:
       'There may be no symptoms for years; weeks after infection, flu-like symptoms may appear such as fever, rash and swollen glands.',
     testing:
-      'A blood test; the window period differs by test type: 10 to 33 days for PCR (NAT), 14 days for the fourth-generation rapid test, 28 days for the third generation, and 56 days for the second generation.',
+      'A blood test; when to test differs by test type: 10 to 33 days for PCR (NAT), 14 days for the fourth-generation rapid test, 28 days for the third generation, and 56 days for the second generation.',
     treatmentLabel: 'Prevention',
     treatment:
       'PrEP is a preventive medicine taken before a possible exposure by people who may benefit from it (and long-acting injections exist), while PEP is emergency preventive treatment started after a possible exposure within 72 hours. The difference is timing: PrEP before exposure, PEP after it.',

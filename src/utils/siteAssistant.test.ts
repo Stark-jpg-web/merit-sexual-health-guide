@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { askSiteAssistant, isUrgentQuery, type AssistantDoc } from './siteAssistant';
+import { buildAssistantDocs } from '../components/assistant/buildAssistantDocs';
+import { GUIDE_SECTIONS, CATEGORY_META } from '../data/guideSections';
 
 const DOCS: AssistantDoc[] = [
   {
@@ -236,7 +238,7 @@ const REALISTIC_DOCS: AssistantDoc[] = [
   { id: 'prevention-prep', title: 'الوقاية قبل التعرض (PrEP)', route: '/prevention', keywords: 'PrEP بريب وقاية قبل التعرض', passages: [{ heading: 'الوقاية قبل التعرض (PrEP)', text: 'أدوية وقائية تُستخدم قبل التعرض المحتمل لـ HIV. قبل البدء يلزم فحص HIV ومتابعة دورية.' }] },
   { id: 'prevention-barriers', title: 'الواقي الذكري والحواجز الفموية', route: '/prevention', keywords: 'واقي كاندوم مزلق مقاس condom size fit latex', passages: [{ heading: 'إزاي تختار الكاندوم المناسب', text: 'المقاس والملاءمة: لازم يكون مظبوط على الجسم، لا ضيق يخنق ولا واسع يزحلق. مع كاندوم اللاتكس استخدم مزلق مائي أو سيليكوني، والفازلين والزيوت ممكن تتلف اللاتكس.' }] },
   { id: 'prevention-vaccines', title: 'اللقاحات والتطعيمات', route: '/prevention', keywords: 'لقاح تطعيم vaccine Gardasil HBV HAV HPV Mpox', passages: [{ heading: 'اللقاحات والتطعيمات', text: 'تتوفر لقاحات لالتهاب الكبد B وHPV والتهاب الكبد A وجدري القرود لبعض الفئات. أين يمكن الحصول على كل لقاح؟ سيُضاف لاحقاً.' }] },
-  { id: 'testing', title: 'الفحص وفترة النافذة', route: '/testing', keywords: 'فحص تحليل نافذة window period HIV', passages: [{ heading: 'فترة النافذة', text: 'فترة النافذة هي المدة بين التعرض وموعد ظهور نتيجة تحليل HIV بشكل موثوق، وتختلف حسب نوع الفحص.' }] },
+  { id: 'testing', title: 'متى يجب الفحص؟', route: '/testing', keywords: 'فحص تحليل نافذة window period HIV', passages: [{ heading: 'فترة النافذة', text: 'فترة النافذة هي المدة بين التعرض وموعد ظهور نتيجة تحليل HIV بشكل موثوق، وتختلف حسب نوع الفحص.' }] },
   { id: 'hiv', title: 'HIV (فيروس نقص المناعة)', route: '/guide/hiv', keywords: 'hiv aids ايدز معاش عجز تكافل', passages: [{ heading: 'معاش العجز والدعم الاجتماعي', text: 'يمكن للمتعايش التقدم لمعاش العجز عبر المنطقة التأمينية واللجنة الخماسية، أو معاش تكافل وكرامة من الوحدة الاجتماعية بشروط منها عدم وجود دخل ثابت.' }] },
   { id: 'conscription-exemption', title: 'التجنيد الإجباري للمتعايشين', route: '/guide/conscription-exemption', keywords: 'تجنيد إعفاء لجنة عليا كوبري القبة', passages: [{ text: 'خطوات الإعفاء من التجنيد للمتعايشين تشمل العرض على اللجنة العليا والحصول على كارت غير لائق طبياً.' }] },
   { id: 'gonorrhea', title: 'السيلان', route: '/guide/gonorrhea', keywords: 'سيلان إفرازات حرقان', passages: [{ heading: 'الأعراض المحتملة', text: 'إفرازات من القضيب قد تكون بيضاء أو صفراء أو خضراء، وحرقان أو ألم عند التبول، وأحياناً ألم أو تورم الخصية.' }] },
@@ -291,5 +293,34 @@ describe('askSiteAssistant with realistic Egyptian dialect queries', () => {
   it('does not become confident on generic words with gibberish', () => {
     const answer = askSiteAssistant(REALISTIC_DOCS, 'زقزقة بلابل خرافية وجع');
     expect(answer.confident).toBe(false);
+  });
+});
+
+describe('assistant look/feel questions use the real guide content', () => {
+  const bundle = {
+    guideSections: GUIDE_SECTIONS,
+    categoryMeta: CATEGORY_META,
+    windowPeriods: [],
+    generationWindows: [],
+    testingMethods: [],
+  } as unknown as Parameters<typeof buildAssistantDocs>[0];
+  const docs = buildAssistantDocs(bundle, [], (_key, fallback) => fallback);
+
+  const cases: [string, string[]][] = [
+    ['الزهري شكله ايه', ['syphilis']],
+    ['الهربس بيحسس بايه', ['herpes', 'genital-herpes']],
+    ['الهربس التناسلي بيتحس ازاي', ['genital-herpes']],
+    ['الكلاميديا شكلها ايه', ['chlamydia']],
+    ['السيلان لونه ايه وبيوجع', ['gonorrhea']],
+    ['جدري القرود شكله عامل ازاي', ['mpox']],
+    ['عندي حبة صفرا تحت', ['genital-herpes', 'herpes']],
+    ['حبوب صفرا صغيرة', ['genital-herpes', 'herpes', 'mpox']],
+  ];
+
+  it.each(cases)('answers «%s» from the look/feel subsection', (query, expected) => {
+    const answer = askSiteAssistant(docs, query);
+    expect(answer.confident, query).toBe(true);
+    expect(expected, query).toContain(answer.hits[0]?.doc.id);
+    expect(answer.hits[0]?.heading).toBe('شكله إيه وبيتحس إزاي؟');
   });
 });

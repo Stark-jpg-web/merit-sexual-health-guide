@@ -10,7 +10,8 @@ export interface TopNavItem {
 export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/guide', label: 'الدليل الصحي', shortLabel: 'الدليل' },
-  { to: '/testing', label: 'الفحص والوقاية', shortLabel: 'الفحص' },
+  { to: '/prevention', label: 'الوقاية' },
+  { to: '/vaccines', label: 'اللقاحات' },
   { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
   { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
@@ -233,17 +234,20 @@ export const TOC_GROUPS: TocGroup[] = [
     items: [
       {
         id: 'testing',
-        label: 'الفحص وفترة النافذة',
+        label: 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟',
         route: '/testing',
         isPage: true,
-        keywords: 'تحليل فحص فترة النافذة NAT NAAT منزلي سريع',
+        keywords: 'تحليل فحص متى يجب الفحص بعد 14 يوم NAT NAAT منزلي سريع',
       },
       {
         id: 'prevention',
-        label: 'الوقاية واللقاحات',
+        label: 'الوقاية',
         route: '/prevention',
         isPage: true,
-        keywords: 'وقاية واقي لقاح PrEP PEP U=U',
+        keywords: 'وقاية واقي PrEP PEP U=U',
+      },
+      {
+        id: 'vaccines', label: 'اللقاحات', route: '/vaccines', isPage: true, keywords: 'لقاح تطعيم HAV HBV HPV Mpox',
       },
       {
         id: 'urgent',

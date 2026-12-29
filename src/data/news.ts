@@ -47,8 +47,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     egyptBox:
       'الرسالة العملية لينا في مصر: الفحص السري والوقاية لازم يوصلوا للناس قبل ما الإصابات تكبر. ميريت في أسيوط بتقدم فحص HIV وPrEP وPEP مجاناً وبسرية تامة، من غير ما بياناتك تتشارك مع حد.',
     related: [
-      { label: 'الفحص وفترة النافذة', to: '/testing' },
-      { label: 'الوقاية واللقاحات', to: '/prevention' },
+      { label: 'متى يجب الفحص؟', to: '/testing' },
+      { label: 'الوقاية', to: '/prevention' },
     ],
     image: './images/news-red-ribbon.svg',
     imageAlt: 'شريط أحمر للتوعية بالإيدز مثبّت على قميص أبيض',
@@ -72,11 +72,11 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       '47.4% من تشخيصات 2025 في الاتحاد الأوروبي كانت متأخرة (CD4 أقل من 350).',
       'التأخير شائع أكثر بعد سن الخمسين، وعند اللي ما توقعوش إنهم معرّضين.',
       'العلاج المبكر بيحمي الصحة، وغير القابل للكشف = لا ينتقل جنسياً.',
-      'افحص بعد أي تعرّض محتمل، وخد بالك من فترة النافذة لكل تحليل.',
+      'افحص بعد أي تعرّض محتمل، وخد بالك من موعد الفحص المناسب لكل تحليل.',
     ],
     egyptBox:
-      'الدرس ده ينطبق علينا في مصر بالظبط: ما تستناش أعراض، لأن HIV ممكن يفضل سنين من غير أعراض واضحة. الفحص عند ميريت مجاني وسري، وهنقولك التوقيت الصح للتحليل حسب فترة النافذة.',
-    related: [{ label: 'الفحص وفترة النافذة', to: '/testing' }],
+      'الدرس ده ينطبق علينا في مصر بالظبط: ما تستناش أعراض، لأن HIV ممكن يفضل سنين من غير أعراض واضحة. الفحص عند ميريت مجاني وسري، وهنقولك التوقيت الصح للتحليل حسب موعد الفحص المناسب.',
+    related: [{ label: 'متى يجب الفحص؟', to: '/testing' }],
   },
   {
     slug: 'hiv-funding-falling',
@@ -126,7 +126,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     egyptBox:
       'وجود مصنّع مصري في الاتفاق خبر مشجع لإمكانية الإمداد مستقبلاً، لكن لحد دلوقتي مفيش تاريخ مؤكد لتسجيل الحقنة أو توفرها في مصر. لحد ما ده يحصل، PrEP بالحبوب هو خيار الوقاية المتاح، وميريت بتقدمه مجاناً.',
     notYetInEgypt: true,
-    related: [{ label: 'الوقاية واللقاحات', to: '/prevention' }],
+    related: [{ label: 'الوقاية', to: '/prevention' }],
   },
   {
     slug: 'cabotegravir-injectable-treatment-adolescents',
@@ -177,7 +177,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     egyptBox:
       'الحبة الشهرية لسه في التجارب ومش متاحة في مصر ولا في أي مكان. خيار الوقاية المتاح النهاردة هو PrEP اليومي بالحبوب، وميريت بتقدمه مجاناً مع المتابعة.',
     notYetInEgypt: true,
-    related: [{ label: 'الوقاية واللقاحات', to: '/prevention' }],
+    related: [{ label: 'الوقاية', to: '/prevention' }],
   },
   {
     slug: 'who-doxy-pep-guideline',
@@ -201,7 +201,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     egyptBox:
       'لو بتفكر في Doxy-PEP، ناقشها مع طبيب يعرف تاريخك الصحي وحساسيتك للمضادات، وما تاخدهاش من نفسك. الواقي والفحص الدوري يفضلوا الأساس، وميريت تقدر تنصحك وتوجهك.',
-    related: [{ label: 'الوقاية واللقاحات', to: '/prevention' }],
+    related: [{ label: 'الوقاية', to: '/prevention' }],
   },
   {
     slug: 'hiv-vaccine-lab-progress',
@@ -227,7 +227,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       'مفيش لقاح HIV تقدر تاخده في مصر أو في أي مكان لحد دلوقتي، وأي حد يبيعك «لقاح إيدز» بيخدعك. وسائل الوقاية المثبتة المتاحة هي الواقي وPrEP وPEP والفحص المبكر والعلاج.',
     notYetInEgypt: true,
     related: [
-      { label: 'الوقاية واللقاحات', to: '/prevention' },
+      { label: 'الوقاية', to: '/prevention' },
       { label: 'فيروس نقص المناعة البشرية HIV', to: '/guide/hiv' },
     ],
   },
@@ -256,7 +256,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       'الحقنة مش مسجلة أو متاحة في مصر على حد علمنا لحد دلوقتي، وما تشتريش حقن وقاية من الإنترنت. خيار الوقاية المتاح حالياً هو PrEP بالحبوب، وميريت بتقدمه مجاناً في أسيوط مع الفحص والمتابعة.',
     notYetInEgypt: true,
     related: [
-      { label: 'الوقاية واللقاحات', to: '/prevention' },
+      { label: 'الوقاية', to: '/prevention' },
       { label: 'فيروس نقص المناعة البشرية HIV', to: '/guide/hiv' },
     ],
     image: './images/news-red-ribbon.svg',

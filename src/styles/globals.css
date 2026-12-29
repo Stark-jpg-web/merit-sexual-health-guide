@@ -112,7 +112,7 @@
   html {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-family: 'One UI Sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
     font-size: 17.5px;
     /* Avoid grayscale antialiasing here: it makes Arabic strokes look thin. */
     -webkit-font-smoothing: auto;
@@ -150,7 +150,7 @@
 
   bdi,
   .en-term {
-    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'One UI Sans', 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
   }
 
   :focus-visible {
@@ -166,7 +166,7 @@ html[lang='de'],
 html[lang='tr'],
 html[lang='en'],
 html[lang='sw'] {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'One UI Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html[lang='fr'] .font-brand,
@@ -175,33 +175,33 @@ html[lang='de'] .font-brand,
 html[lang='tr'] .font-brand,
 html[lang='en'] .font-brand,
 html[lang='sw'] .font-brand {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'One UI Sans', 'Inter', system-ui, sans-serif;
 }
 
 html[lang='ur'] {
   /* Naskh over Nastaliq for UI/long text: far more compact and legible at
      small sizes; generous leading below suits Urdu's tall letterforms. */
-  font-family: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
+  font-family: 'One UI Sans', 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
 }
 
 html[lang='ur'] .font-brand {
-  font-family: 'Noto Naskh Arabic', serif;
+  font-family: 'One UI Sans', 'Noto Naskh Arabic', serif;
 }
 
 html[lang='hi'] {
-  font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+  font-family: 'One UI Sans', 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
 }
 
 html[lang='hi'] .font-brand {
-  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-family: 'One UI Sans', 'Noto Sans Devanagari', sans-serif;
 }
 
 html[lang='zh'] {
-  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'One UI Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 html[lang='zh'] .font-brand {
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'One UI Sans', 'Noto Sans SC', sans-serif;
 }
 
 html[lang='zh'] :is(h1, h2, h3, h4) {
@@ -407,6 +407,29 @@ html[lang='zh'] body {
 
 .page-transition {
   animation: page-enter 0.32s ease-out both;
+}
+
+/* Scroll reveal: sections fade/rise in once as they enter the viewport.
+   The hidden state is added by useScrollReveal only, so content is visible
+   without JS; reduced-motion users never get the class. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Expandable article bodies ease in when opened */
@@ -691,3 +714,86 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
   .support-actions { position: static; }
   .site-nav, .site-nav + nav { position: static; }
 }
+
+/* Native scrollbars follow the selected theme, without a custom JS scroller. */
+:root, .thin-scroll, .category-track {
+  scrollbar-color: var(--primary) var(--accent-soft);
+}
+.thin-scroll, .category-track { scrollbar-width: thin; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track, .thin-scroll::-webkit-scrollbar-track {
+    background: var(--accent-soft);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb, .thin-scroll::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 99px;
+    border: 2px solid var(--accent-soft);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
+}
+
+/* Phone-only peek and pagination; tablet and desktop retain the original grid.
+   Logical padding makes the final card reachable in either reading direction. */
+.category-pagination { display: none; }
+@media screen and (max-width: 639px) {
+  .category-track {
+    grid-auto-columns: 100%;
+    padding-inline-end: 13%;
+    gap: .65rem;
+    padding-block-end: .55rem;
+  }
+  .category-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-block-start: .15rem;
+  }
+  .category-pagination button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 99px;
+    background: transparent;
+    color: var(--primary);
+  }
+  .category-pagination button span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--text-subtle);
+  }
+  .category-pagination button[aria-current='true'] span {
+    width: 27px;
+    background: var(--primary);
+  }
+  .category-pagination button:focus-visible { outline-offset: -3px; }
+  .category-pagination + a { margin-block-start: .15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .category-pagination button span { transition: width .25s ease, background-color .25s ease; }
+}
+
+/* Progressive, scroll-linked entrance: never hide content or animate the hero.
+   Browsers without scroll-driven animations keep the ordinary static layout. */
+@keyframes home-scroll-in {
+  from { translate: 0 8px; opacity: .94; }
+  to { translate: 0 0; opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .home-layout > section:not(.welcome) {
+      animation: home-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .home-layout > section:focus-within { animation: none; }
+  }
+}
+
+/* Transparent bottle photography; a soft shadow adapts to both themes. */
+.bottle-render { filter: drop-shadow(3px 8px 7px rgba(0, 0, 0, .22)); max-height: 19rem; }

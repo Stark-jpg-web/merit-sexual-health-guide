@@ -237,7 +237,7 @@ export const NEWS_ARTICLES_EN: NewsArticle[] = [
       'Early treatment protects health, and undetectable means untransmittable.',
     ],
     egyptBox:
-      'The same lesson applies in Egypt: test after a possible exposure, keeping window periods in mind, rather than waiting for symptoms. Merit offers free, confidential HIV testing in Assiut, whatever the result and without judgment.',
+      'The same lesson applies in Egypt: test after a possible exposure, keeping testing timing in mind, rather than waiting for symptoms. Merit offers free, confidential HIV testing in Assiut, whatever the result and without judgment.',
     related: [{ label: 'HIV testing', to: '/testing' }],
   },
 ];

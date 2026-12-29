@@ -32,11 +32,12 @@ export function Footer() {
                 {t('footer.guide', 'دليل العدوى')}
               </Link>
               <Link to="/testing" className="hover:text-white transition">
-                {t('footer.testing', 'الفحوصات والنافذة')}
+                {t('footer.testing', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')}
               </Link>
               <Link to="/prevention" className="hover:text-white transition">
-                {t('footer.prevention', 'الوقاية واللقاحات')}
+                {t('footer.prevention', 'الوقاية')}
               </Link>
+              <Link to="/vaccines" className="hover:text-white transition">{t('nav.vaccines', 'اللقاحات')}</Link>
               <Link to="/urgent" className="hover:text-white transition">
                 {t('footer.urgent', 'متى أطلب المساعدة؟')}
               </Link>
@@ -98,14 +99,14 @@ export function Footer() {
                 </a>
               </p>
               <p className="m-0">
+                Facebook:{' '}
                 <a
                   href="https://www.facebook.com/profile.php?id=61581875152583"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white font-bold hover:underline"
-                  dir="ltr"
                 >
-                  Facebook
+                  {t('contact.facebookName', 'ميريت')}
                 </a>
               </p>
             </div>

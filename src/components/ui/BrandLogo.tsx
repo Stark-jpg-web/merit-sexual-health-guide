@@ -1,4 +1,3 @@
-import { HeartPulse } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { useI18n } from '../../i18n/I18nProvider';

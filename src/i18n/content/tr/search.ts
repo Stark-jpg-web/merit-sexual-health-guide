@@ -1,7 +1,7 @@
 export const STATIC_PAGES_TR = [
   {
     id: 'testing',
-    title: 'Testler ve pencere dönemi',
+    title: 'Ne zaman test yaptırmalı?',
     subtitle: 'Ayrı sayfa',
     route: '/testing',
     text: 'Hiçbir test tüm enfeksiyonları saptamaz. HIV pencere dönemleri: PCR (NAT) testi 10 ile 33 gün, 4. nesil hızlı test 14 gün, 3. nesil test 28 gün ve 2. nesil test 56 gün.',

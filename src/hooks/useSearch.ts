@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { PEP_URGENCY, PEP_DETAILS, PREP_DETAILS } from '../data/preventionDetails';
 import { SEARCH_SYNONYMS } from '../data/searchSynonyms';
 import { buildSnippet, normalizeArabic } from '../utils/normalizeArabic';
 import { useContent } from '../i18n/useContent';
@@ -34,11 +35,11 @@ const STATIC_PAGE_TRANSLATION_KEYS: Record<string, { title: string; description:
 const STATIC_PAGES = [
   {
     id: 'testing',
-    title: 'الفحص وفترة النافذة',
+    title: 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟',
     subtitle: 'صفحة مخصصة',
     route: '/testing',
-    text: 'لا يوجد تحليل واحد يكشف كل العدوى. فترات النافذة لـ HIV: اختبار PCR (NAT) من 10 إلى 33 يوماً، والاختبار السريع من الجيل الرابع 14 يوماً، واختبار الجيل الثالث 28 يوماً، واختبار الجيل الثاني 56 يوماً.',
-    keywords: 'فحص تحليل نافذة window period NAT NAAT PCR HIV منزلي سريع',
+    text: 'لا يوجد تحليل واحد يكشف كل العدوى. مواعيد فحص HIV: اختبار PCR (NAT) من 10 إلى 33 يوماً، والاختبار السريع من الجيل الرابع 14 يوماً، واختبار الجيل الثالث 28 يوماً، واختبار الجيل الثاني 56 يوماً.',
+    keywords: 'فحص تحليل متى يجب الفحص بعد 14 يوم NAT NAAT PCR HIV منزلي سريع',
   },
   {
     id: 'prevention',
@@ -176,7 +177,18 @@ export function useSearchState(query: string): SearchState {
                           keywords: `${page.keywords} ${title} ${text}`,
                         };
                       });
-      const pages = pageSet.map((p) => ({
+      const localizedPages = pageSet.map(p => p.id === 'prevention' ? {
+        ...p,
+        title: t('prevention.title', 'الوقاية وPrEP/PEP'),
+        text: [t(...PEP_URGENCY), ...PEP_DETAILS.map(([key, fallback]) => t(key, fallback)), ...PREP_DETAILS.map(([key, fallback]) => t(key, fallback)), t('prevention.pillar.0.title', 'الواقي الذكري')].join(' '),
+        keywords: 'PrEP PEP HIV condom واقي وقاية 72 ساعة',
+      } : p);
+      localizedPages.push({
+        id: 'prevention-vaccines', title: t('nav.vaccines', 'اللقاحات'), subtitle: pageLabel,
+        route: '/vaccines', text: t('prevention.pillar.1.text', 'اللقاحات ضد التهاب الكبد A وB وHPV وMpox'),
+        keywords: 'vaccines vaccination HAV HBV HPV Mpox لقاحات تطعيم ' + t('nav.vaccines', 'اللقاحات'),
+      });
+      const pages = localizedPages.map((p) => ({
         id: p.id,
         title: p.title,
         subtitle: p.subtitle,

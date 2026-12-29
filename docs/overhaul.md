@@ -2,7 +2,7 @@
 
 ## 1. Make the guide easier to navigate
 
-The homepage now presents all five categories as native scrollable links. Three fit on a wide screen, two on a tablet and one on a phone. Previous and next follow the reading direction. Rotation advances every 6.5 seconds while visible, pauses on hover and stops on manual navigation. Reduced motion disables automatic scrolling and smooth transitions. The full guide remains a separate link.
+The homepage now presents all five categories as native scrollable links. Three fit on a wide screen, two on a tablet and one plus a peek of the next card on a phone. Phone-only category dots follow the current snap position and allow direct navigation. Previous and next follow the reading direction. Rotation advances every 5.5 seconds on phones and 6.5 seconds on larger screens while visible, pauses on hover and stops on manual navigation. Reduced motion disables automatic scrolling and smooth transitions. The full guide remains a separate link.
 
 Check every category destination with a keyboard and a touch device. Verify that a reader can pause, move back, and open a card without its destination changing. Check that the skip link moves focus to the main region without replacing the route.
 
@@ -37,3 +37,15 @@ For each locale, record the source revision, reviewer, reviewed sections and unr
 ## 4. Maintain performance and access
 
 Compare the built entry and homepage chunks with the previous version. The assistant loads on first use. The offline worker still precaches built assets, so check total transfer separately from initial JavaScript execution. Test a cold visit, a repeat visit and offline navigation on a slower phone. Exercise the language picker, news list, article links and search after each translation change. Run the checks in the README on each pull request.
+
+## 5. Visual changes are multilingual and theme-aware
+
+Every UI change must be checked in all ten supported locales, including RTL Arabic and Urdu and long or mixed-script strings, and in both light and dark modes. Check at least 320px, tablet and desktop widths, enlarged text, touch, keyboard, and reduced motion. Use logical CSS properties, localized accessible labels, and theme tokens rather than fixed colors. Preserve the desktop carousel when editing its phone layout. Keep native scrolling and progressive enhancement; content must remain usable without animation.
+
+## Prevention content update
+
+Prevention and vaccines are separate routes. The emergency PEP message and additional PrEP/PEP explanations are localized in all ten languages and shared with local search and the assistant. The PEP guidance follows [WHO 2024](https://www.who.int/publications/i/item/9789240095137) and [CDC PEP](https://www.cdc.gov/hiv/prevention/pep.html); PrEP follows [CDC PrEP](https://www.cdc.gov/hiv/prevention/PrEP.html). Merit confirms free PEP availability. New translations and public medical wording should receive fluent-speaker and clinical review. The illustrated bottle packaging is not a prescribing recommendation.
+
+## Testing consolidation
+
+The HIV article and the prevention testing section share the same localized window-period component. Sample types, screening recommendations, other window periods and the free-testing contact card live under `/prevention#testing`; the former standalone testing URL redirects there. Existing clinical wording is retained.

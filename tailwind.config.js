@@ -33,9 +33,9 @@ export default {
         'wa-green': 'var(--wa-green)',
       },
       fontFamily: {
-        sans: ['IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
-        brand: ['IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'sans-serif'],
-        latin: ['IBM Plex Sans', 'IBM Plex Sans Arabic', 'sans-serif'],
+        sans: ['One UI Sans', 'IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+        brand: ['One UI Sans', 'IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'sans-serif'],
+        latin: ['One UI Sans', 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'sans-serif'],
       },
       fontSize: {
         xs: ['0.78rem', { lineHeight: '1.15rem' }],

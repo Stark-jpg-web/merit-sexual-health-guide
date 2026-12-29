@@ -10,8 +10,8 @@ import { useI18n } from '../../i18n/I18nProvider';
 const NAV_LABEL_KEYS: Record<string, string> = {
   '/': 'nav.home',
   '/guide': 'nav.guide',
-  '/testing': 'nav.testing',
   '/prevention': 'nav.prevention',
+  '/vaccines': 'nav.vaccines',
   '/services': 'nav.services',
   '/urgent': 'nav.urgent',
   '/contact': 'nav.contact',

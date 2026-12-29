@@ -9,8 +9,9 @@ import { SectionErrorBoundary } from './components/ui/SectionErrorBoundary';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const GuidePage = lazy(() => import('./pages/GuidePage'));
 const TopicDetailPage = lazy(() => import('./pages/TopicDetailPage'));
-const TestingPage = lazy(() => import('./pages/TestingPage'));
 const PreventionPage = lazy(() => import('./pages/PreventionPage'));
+const TestingPage = lazy(() => import('./pages/TestingPage'));
+const SearchPage = lazy(() => import('./pages/SearchPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const UrgentHelpPage = lazy(() => import('./pages/UrgentHelpPage'));
 const UrgentConsultPage = lazy(() => import('./pages/UrgentConsultPage'));
@@ -55,7 +56,9 @@ function AppRoutes({ onOpenSearch }: { onOpenSearch: (q?: string) => void }) {
           <Route path="/guide" element={<GuidePage />} />
           <Route path="/guide/:slug" element={<TopicDetailPage />} />
           <Route path="/testing" element={<TestingPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/prevention" element={<PreventionPage />} />
+          <Route path="/vaccines" element={<PreventionPage vaccinesOnly />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/urgent" element={<UrgentHelpPage />} />
           <Route path="/urgent/consult" element={<UrgentConsultPage />} />

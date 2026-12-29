@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   brandName: 'ميريت',
   initiativeName: 'مبادرة ميريت',
   guideTitle: 'دليل الصحة الجنسية',
-  slogan: 'معلومة موثوقة… بسرية تامة وبلا وصم',
+  slogan: 'إنشاء مجتمع يمكنه الوصول إلى حقوقه الصحية والقانونية',
   statusBadge: 'محتوى تثقيفي — تمت المراجعة الطبية',
   lastPrepared: 'ديسمبر 2026',
   lastMedicalReview: '', // يُترك فارغاً حتى تتم المراجعة الطبية الفعلية

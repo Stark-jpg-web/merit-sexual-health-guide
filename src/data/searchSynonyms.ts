@@ -249,6 +249,14 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     targetIds: ['prevention-prep', 'news-lenacapavir-twice-yearly-injection', 'news-cabotegravir-injectable-treatment-adolescents'],
   },
   {
+    terms: ['اللمس', 'ملامسة الجلد', 'جلد لجلد', 'من غير إيلاج', 'بدون إيلاج', 'skin-to-skin', 'skin to skin'],
+    targetIds: ['prevention-barriers', 'herpes', 'genital-herpes', 'syphilis', 'hpv'],
+  },
+  {
+    terms: ['لقاح hpv بيحمي امتى', 'لقاح HPV بيحمي امتى', 'تطعيم hpv بيحمي امتى', 'لقاح الورم الحليمي بيحمي امتى', 'hpv vaccine when protect'],
+    targetIds: ['prevention-vaccines', 'hpv'],
+  },
+  {
     terms: ['تطعيم فين', 'اللقاح فين', 'فين اتطعم', 'فين أتطعم', 'اماكن التطعيم', 'أماكن التطعيم', 'مصل', 'vaccine where', 'where vaccine', 'vaccination'],
     targetIds: ['prevention-vaccines'],
   },
@@ -273,7 +281,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     targetIds: ['services', 'testing'],
   },
   {
-    terms: ['فين اعمل تحليل', 'فين أعمل تحليل', 'مكان التحليل', 'عنوان', 'اسيوط', 'أسيوط', 'الصعيد', 'test near me', 'where test', 'near me'],
+    terms: ['فين اعمل تحليل', 'فين أعمل تحليل', 'مكان التحليل', 'العنوان', 'عنوان', 'فيصل', 'شارع العشرين', 'الدكتور علي', 'دكتور علي', 'المواعيد', 'مواعيدكم', 'عيادة الجلدية', 'عيادة الباطنة', 'عيادة النفسية', 'أقرب مكان للفحص', 'مكان الفحص', 'اسيوط', 'أسيوط', 'الصعيد', 'test near me', 'where test', 'near me', 'clinic address', 'opening hours'],
     targetIds: ['services', 'testing'],
   },
   {
@@ -303,5 +311,16 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
     terms: ['اعراض', 'الأعراض', 'اعراض ايه', 'symptoms', 'signs'],
     targetIds: ['sti-std', 'testing'],
+  },
+  {
+    // Look/feel questions («شكله ايه؟» / «بيتحس ازاي؟»): boost every disease
+    // article equally so the disease named in the question decides, and the
+    // hint tokens steer the excerpt to «شكله إيه وبيتحس إزاي؟».
+    terms: ['شكله ايه', 'شكلها ايه', 'شكله عامل ازاي', 'شكلها عامل ازاي', 'بيتحس ازاي', 'بيحسس بايه', 'احساسه ايه', 'لونه ايه', 'لونها ايه', 'بيوجع ولا لا', 'what does it look like', 'what does it feel like', 'look and feel'],
+    targetIds: ['hiv', 'hav', 'hbv', 'hcv', 'mpox', 'syphilis', 'hpv', 'herpes', 'genital-herpes', 'chlamydia', 'gonorrhea', 'mgen', 'chancroid', 'lgv', 'trich'],
+  },
+  {
+    terms: ['حبة صفرا', 'حبوب صفرا', 'حبه صفرا', 'حبوب فيها مية', 'حبة فيها مية', 'فقاعات صفرا', 'yellow blister', 'yellow pimples'],
+    targetIds: ['genital-herpes', 'herpes', 'mpox'],
   },
 ];

@@ -234,9 +234,9 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'Testing and the window period',
+        title: 'When should you test?',
         paragraphs: [
-          'The window period is the time between exposure and the point at which a particular test can detect the infection. It is not a fixed 72-hour dormancy, and it differs by test type:',
+          'The time between exposure and the point at which a particular test can detect the infection differs by test type. It is not a fixed 72-hour dormancy, and it differs by test type:',
         ],
         bullets: [
           'PCR test (NAT): usually 10 to 33 days.',
@@ -259,13 +259,22 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: HIV itself has no distinctive look on the skin or genitals, and there is no sign you can see and call an infection. In the first weeks, some people get a flu-like illness: fever, sore throat, a red rash often on the chest and back, small mouth ulcers, and swollen lymph glands.',
+          'What it feels like: early on you may feel generally unwell, with muscle and joint aches and headache — or feel nothing at all. Then comes a long stage with no symptoms, where the person looks completely healthy while living with HIV.',
+          'Its forms: acute infection (the first illness), then a silent chronic stage for years, then — without treatment — an advanced stage where immunity weakens and opportunistic infections appear, such as pneumonia, thrush of the mouth or gullet, or severe weight loss. With modern treatment, people can live a normal life.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
+      {
         title: 'The infection',
         paragraphs: [
           'Infection happens in practice when the virus reaches the blood or mucous membranes: during vaginal or anal sex without a condom with a partner living with HIV whose viral load is not suppressed, when sharing injecting equipment contaminated with blood, or from mother to child during pregnancy, birth or breastfeeding. Once inside, the virus targets CD4 immune cells and multiplies within them.',
           'The first weeks may pass with no symptoms at all, or with flu-like symptoms as in the symptoms section above. After that, a person may live for years without symptoms while the virus gradually weakens the immune system. Without treatment, susceptibility to opportunistic infections and some cancers increases; that is the advanced stage called AIDS.',
         ],
         bullets: [
-          'Get tested after any possible exposure, keeping the window period mentioned above in mind; and if the exposure was very recent, ask for a PEP assessment immediately without waiting for a test result.',
+          'Get tested after any possible exposure, keeping the timing mentioned above in mind; and if the exposure was very recent, ask for a PEP assessment immediately without waiting for a test result.',
           'Get tested if a sexual partner or injecting partner has been diagnosed with HIV, or when another sexually transmitted infection is diagnosed.',
           'Testing also matters during pregnancy or when planning one, because care and treatment greatly reduce the chance of the virus passing to the baby.',
           'Even without symptoms, testing is the only way to know your status, and early diagnosis allows treatment to start before the immune system is damaged.',
@@ -295,7 +304,8 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
         bullets: [
           'Keep up regular follow-up visits covering viral load and CD4 cells, monitoring of liver, kidney and heart health as your doctor advises, and testing for other sexually transmitted infections and hepatitis when needed.',
-          'Ask your doctor about the vaccines appropriate for your situation, and about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
+          'Ask your doctor about the vaccines appropriate for your situation — the hepatitis B vaccine is available free of charge at fever hospitals for people living with HIV.',
+          'Ask about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
           'Telling partners is a personal and sensitive decision; you can ask your care provider for support on how to tell them safely, and choose the timing and way that suit you.',
           'Anxiety or depression after diagnosis are common and are not a sign of weakness; seek psychological support or trusted support groups if you need them.',
           'See a doctor urgently for a persistent fever, noticeable weight loss, a cough or diarrhoea that does not improve, shortness of breath, or any severe or unusual infection.',
@@ -376,6 +386,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Prevention',
         paragraphs: [
           'An effective vaccine prevents hepatitis A. Vaccination, good handwashing and using suitable barriers are among the most important means of protection.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: the standout sign is jaundice — yellowing of the whites of the eyes and the skin — with dark, tea-coloured urine and pale stools. Some people also get a mild rash or skin redness.',
+          'What it feels like: tiredness and sluggishness, nausea and loss of appetite, an ache or heaviness in the upper right abdomen where the liver is, and mild fever. Some people itch as the jaundice appears.',
+          'Its forms: children often have no obvious symptoms, while adults usually feel it more clearly. Hepatitis A is always acute and never becomes chronic; very rarely it can be severe and affect liver function.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {
@@ -461,6 +480,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'A pregnant woman needs an HBsAg test, and a baby born to a mother carrying the virus receives the vaccine with immunoglobulin in the first hours after birth.',
           'An unvaccinated partner exposed sexually to someone with the infection needs prompt vaccination, and sometimes immunoglobulin, as the doctor assesses.',
           'Incubation averages 90 days (60 to 150), so a very early test may not show the infection; the doctor sets when to retest.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: most people have no visible sign at all. Those who do get symptoms show jaundice (yellowing of the eyes and skin), dark urine and pale stools — like other forms of hepatitis.',
+          'What it feels like: general tiredness, nausea, loss of appetite, and a mild ache in the upper right abdomen. Chronic infection is usually silent for years and the person feels normal.',
+          'Its forms: an acute infection that clears in most adults, or a chronic infection that stays in the body and can, over years, cause liver scarring or liver cancer without you feeling it. In advanced stages, swelling of the abdomen or legs and obvious yellowing can appear.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {
@@ -553,6 +581,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: hepatitis C usually has no look and no visible sign; jaundice is uncommon. You can live with it for years and look completely normal.',
+          'What it feels like: most people feel nothing. Some notice general tiredness or sluggishness with no clear cause — a non-specific feeling that happens with many other things too.',
+          'Its forms: an acute infection that is usually silent, which in most people becomes a chronic infection that slowly damages the liver over years and can lead to scarring or liver cancer. That is why testing is the only way to know.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
+      {
         title: 'The infection',
         paragraphs: [
           'Infection happens when blood contaminated with the virus reaches another person\'s blood: most often when sharing injecting equipment or its accessories, or using unsterile sharp instruments in medical or cosmetic procedures such as tattooing and piercing. Sexual transmission is less common, and its likelihood rises with practices that involve blood exposure; the virus can also pass from a mother to her baby in less common cases.',
@@ -631,6 +668,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Testing and prevention',
         paragraphs: [
           'It is usually diagnosed by taking a swab directly from a blister or the rash for laboratory testing. A vaccine against mpox exists for some groups at risk.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: a rash that goes through stages — red spots, raised bumps, fluid-filled blisters, then pus-filled spots often with a small dent in the middle, then scabs that fall off. Spots can appear on the face, palms and soles, or around the genitals and anus, ranging from a single spot to a widespread rash.',
+          'What it feels like: the spots are often painful or tender to touch, sometimes with fever, muscle aches and painful swollen glands. Anal pain or trouble swallowing can happen depending on where the spots are.',
+          'Its forms: some people get only a few spots in one place (such as the genital area), others a rash over the whole body. Spots in the same area are usually at the same stage, which helps tell it apart from chickenpox, where spots at different stages appear together.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {
@@ -719,9 +765,18 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: in the primary stage, usually a single ulcer — round, with slightly firm edges and a clean base, small to medium in size, where the bacteria entered (genitals, anus or mouth). In the secondary stage, a body rash that shows especially on the palms and soles, sometimes with flat moist growths around the anus and genitals, white patches in the mouth, and patchy hair loss.',
+          'What it feels like: the first ulcer usually does not hurt at all — which is why many people never notice it. The secondary rash usually does not itch, and may come with mild fever, tiredness and swollen glands.',
+          'Its forms: primary (ulcer), secondary (widespread rash), latent (no symptoms, only tests show it), and late, which after years without treatment can affect the heart, blood vessels and nerves. The ulcer and rash disappear on their own, and their disappearance does not mean cure.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
+      {
         title: 'The infection',
         paragraphs: [
-          'Infection happens through direct contact with an infectious sore or lesion during vaginal, anal or oral sex. The sore may be hidden inside the vagina, rectum or mouth and is often painless, so the person may not notice it. Condoms reduce the risk, but they do not cover every area where a sore may be.',
+          'Infection happens through direct contact with an infectious sore or lesion during vaginal, anal or oral sex. The sore may be hidden inside the vagina, rectum or mouth and is often painless, so the person may not notice it. Condoms reduce the risk, but they do not cover every area where a sore may be. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin.',
         ],
         bullets: [
           'The sore usually appears weeks after exposure and may disappear on its own without the infection clearing; many people have no symptoms or do not notice them, and in the latent stage there are no symptoms but a blood test detects the infection.',
@@ -808,9 +863,18 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: genital warts look like small skin-coloured or pink growths, flat or raised and rough like tiny cauliflowers, single or in clusters around the genitals and anus. Other types of the virus cause changes in cervical cells that cannot be seen with the naked eye.',
+          'What it feels like: warts usually do not hurt; they may itch slightly or bleed a little if rubbed. Cervical changes cannot be felt at all, which is why regular screening matters.',
+          'Its forms: a silent infection the body clears on its own in most people, visible warts, or pre-cancerous changes in the cervix, anus or throat that only screening detects. Not everyone with HPV develops warts.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
+      {
         title: 'The infection',
         paragraphs: [
-          'HPV spreads mainly through intimate skin-to-skin contact in the genital area, including vaginal and anal sex and sometimes oral sex, and it can spread through sharing sex toys without cleaning or covering them. Condoms reduce the risk but do not cover all the skin. Because infection usually has no symptoms and warts may appear months later, it is usually impossible to know when infection happened or which partner it came from.',
+          'HPV spreads mainly through intimate skin-to-skin contact in the genital area, including vaginal and anal sex and sometimes oral sex, and it can spread through sharing sex toys without cleaning or covering them. Condoms reduce the risk but do not cover all the skin. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin. Because infection usually has no symptoms and warts may appear months later, it is usually impossible to know when infection happened or which partner it came from.',
         ],
         bullets: [
           'Most infections have no symptoms and are cleared by the immune system or become undetectable over time; high-risk types are usually silent and do not cause visible warts.',
@@ -822,7 +886,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       {
         title: 'Treatment',
         paragraphs: [
-          'No medicine removes the virus directly or cures the infection itself; the immune system clears most infections over time. Treatment deals with what the virus causes: warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection.',
+          'No medicine removes the virus directly or cures the infection itself; the immune system clears most infections over time. Treatment deals with what the virus causes: warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection. The HPV vaccine prevents and protects against future infection, but protection is not immediate: it builds over time, at least 3 months after starting vaccination and completing the doses on schedule, and the vaccine does not treat an existing infection.',
         ],
         bullets: [
           'Do not use ordinary wart treatments or home remedies on the genitals; the doctor chooses the method based on the site and size of the warts, pregnancy and immune status, and treatment may need to be repeated.',
@@ -882,7 +946,16 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Diagnosis and prevention',
         paragraphs: [
           'A PCR swab taken directly from an active ulcer or blister is among the most important ways to confirm a herpes diagnosis, so it is best to seek assessment early during an outbreak. Blood tests are not usually used routinely, and a routine sexually transmitted infection check may not include herpes unless you mention symptoms.',
-          'Avoid sexual or oral contact while sores or warning symptoms are present, and use barrier methods knowing that they do not cover all the skin that may carry the virus.',
+          'Avoid sexual or oral contact while sores or warning symptoms are present, and use barrier methods knowing that they do not cover all the skin that may carry the virus. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: small clustered pimples — blisters filled with clear fluid at first, which can turn yellowish — on a red base, usually at the lip border or around the mouth; they then break, form a yellow or brown crust, and heal usually without a mark.',
+          'What it feels like: a day or two before, you may feel tingling, burning or itching in the spot, then pain or stinging, especially when eating and drinking. The first episode is the worst and may come with fever and swollen glands.',
+          'Its forms: episodes that come and go, each usually milder than the last. It can appear inside the mouth or on the nose, and sometimes is just redness or a small crack with no clear blisters. The virus stays dormant in the nerves between episodes.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {
@@ -960,7 +1033,16 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Diagnosis and prevention',
         paragraphs: [
           'A PCR swab taken directly from an active blister or sore is among the most important ways to confirm genital herpes and identify its type, so seek assessment early during an outbreak. Blood tests are not usually used routinely, and a routine sexually transmitted infection check may not include herpes unless you mention symptoms.',
-          'Avoid vaginal, anal and oral sex during warning symptoms and sores until they have fully healed. Condoms reduce the risk of transmission but do not eliminate it, because they do not cover all the skin that may carry the virus.',
+          'Avoid vaginal, anal and oral sex during warning symptoms and sores until they have fully healed. Condoms reduce the risk of transmission but do not eliminate it, because they do not cover all the skin that may carry the virus. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: small clustered pimples — blisters filled with clear fluid at first, which can turn cloudy or yellowish — on a red base in the genital area, around the anus or on the upper thigh; they break quickly into small shallow ulcers, then dry, crust and heal. It can also be a single spot, small cracks, or just redness.',
+          'What it feels like: usually painful — soreness, burning or itching, and burning when peeing if ulcers are near the urethra. Before an episode you may feel tingling or prickling in the area. The first episode is the most severe and may come with fever and muscle aches.',
+          'Its forms: recurring episodes that become milder over time for many people, with normal skin between episodes. Some people never show a clear sign despite being infected and able to pass the virus on.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {
@@ -1030,6 +1112,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: usually there is no look and no visible sign at all — chlamydia is famously silent. When symptoms do appear: clear or milky discharge from the penis or vagina, and slight redness at the urethral opening.',
+          'What it feels like: most people feel nothing. Those who do may notice mild burning when peeing, slight itching, pain in a testicle or the lower abdomen, or light bleeding between periods or after sex in women.',
+          'Its forms: infection of the urethra or cervix, or of the rectum or throat — usually completely silent — or of the eye (redness and discharge) if it reaches it. Untreated, it can cause pelvic inflammation or epididymitis in some people.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
+      {
         title: 'The infection',
         paragraphs: [
           'Chlamydia usually spreads during vaginal, anal or oral sex without a condom with a person who has it, even if they have no symptoms. The infection can settle in the cervix, urethra, rectum or throat depending on the site of exposure, and having no symptoms does not mean there is no infection or that it cannot pass to a partner.',
@@ -1092,6 +1183,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'In women: increased or changed vaginal discharge, burning when urinating, bleeding between periods or after sex, and lower abdominal or pelvic pain.',
           'Rectum: discharge, itching, pain, bleeding, or pain when passing stool.',
           'Throat: there may be throat inflammation or pain, but the infection often has no symptoms.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: thick yellow or green pus-like discharge from the penis, or heavier-than-usual vaginal discharge possibly with light bleeding. The urethral opening may look red and slightly swollen.',
+          'What it feels like: clear burning when peeing and aching or heaviness in a testicle in men. In women, lower abdominal pain is possible. Rectal infection can cause discharge, itching and pain when passing stool; throat infection usually causes nothing or a mild sore throat.',
+          'Its forms: genital, rectal or throat infection, the last two often silent. Rarely it spreads into the blood, causing joint pain and small pus spots on the skin — that needs urgent care.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {
@@ -1161,6 +1261,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: usually no visible sign. When it shows: clear or milky discharge from the penis, especially in the morning, or vaginal discharge and light bleeding after sex in women.',
+          'What it feels like: burning or stinging when peeing and mild itching in the urethra, sometimes testicular or lower abdominal pain. Symptoms are often milder than gonorrhoea and resemble chlamydia.',
+          'Its forms: urethritis in men, cervicitis or pelvic inflammation in women, and it can also be rectal. Many people carry it with no symptoms at all.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
+      {
         title: 'The infection',
         paragraphs: [
           'Genital mycoplasma usually spreads during vaginal or anal sex without a condom, and can infect the urethra or cervix, and sometimes the rectum. Many people feel nothing, while in others it causes urethritis or cervicitis, and symptoms may persist or come back after treatment for another infection.',
@@ -1217,6 +1326,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     summary:
       'A less common bacterial infection spread by sexual contact, usually marked by a painful genital ulcer that may come with painful swelling of the inguinal lymph nodes.',
     subsections: [
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: one or more genital ulcers with irregular, ragged edges and a grey or yellow-coated base that bleeds easily when touched. Ulcers may appear opposite each other on facing skin.',
+          'What it feels like: unlike a syphilis ulcer, a chancroid ulcer is clearly painful. It may come with a painful swollen gland in the groin, usually on one side.',
+          'Its forms: a single ulcer or several, and the inflamed gland can enlarge, break open and drain pus if untreated. It can be confused with herpes and syphilis, so testing matters.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
       {
         title: 'The infection',
         paragraphs: [
@@ -1279,6 +1397,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     summary:
       'A bacterial infection caused by certain types of chlamydia bacteria. It may cause a small transient genital ulcer, or swelling and pain in the lymph nodes, or inflammation, pain or discharge in the rectum.',
     subsections: [
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: it starts as a small bump or shallow ulcer where the bacteria entered, which disappears quickly and may go unnoticed. Weeks later, swollen glands appear in the groin, usually on one side, sometimes with red skin over them.',
+          'What it feels like: the first ulcer usually does not hurt. The swollen glands that follow are painful and may come with fever and tiredness. The rectal form causes pain, discharge and bleeding when passing stool, and a constant feeling of needing the toilet.',
+          'Its forms: a genital form with groin glands, or a rectal form with proctitis that is sometimes confused with inflammatory bowel disease. Untreated, advanced cases can cause fistulas, narrowing, or chronic genital swelling.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
+        ],
+      },
       {
         title: 'The infection',
         paragraphs: [
@@ -1347,6 +1474,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         bullets: [
           'In women: vaginal discharge that may be increased, thin, or yellow/green and sometimes noticeably odorous; itching, redness or pain in the genital area; burning when urinating or pain during sex.',
           'In men: itching or irritation inside the penis, burning after urinating or ejaculating, or discharge from the penis.',
+        ],
+      },
+      {
+        title: 'What it looks and feels like',
+        bullets: [
+          'What it looks like: in women, frothy yellow or green vaginal discharge with a bad smell, and vaginal redness. In men, usually nothing visible, or a slight clear discharge from the penis.',
+          'What it feels like: vaginal itching and burning, and pain when peeing or during sex in women. Men usually feel nothing, or mild burning and slight itching inside the urethra.',
+          'Its forms: vaginal infection in women is the commonest; in men it is usually a silent urethral infection. Its symptoms resemble other vaginal infections, so testing is what tells them apart.',
+          'Appearance and sensation vary from person to person and by body site, and other conditions can look similar. Appearance alone is not enough to diagnose — testing is what confirms it.',
         ],
       },
       {

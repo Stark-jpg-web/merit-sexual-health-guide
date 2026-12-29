@@ -1,10 +1,10 @@
 export const STATIC_PAGES_EN = [
   {
     id: 'testing',
-    title: 'Testing and the window period',
+    title: 'When should you test?',
     subtitle: 'Dedicated page',
     route: '/testing',
-    text: 'No single test detects every infection. HIV window periods: the PCR (NAT) test 10 to 33 days, the fourth-generation rapid test 14 days, the third-generation test 28 days, and the second-generation test 56 days.',
+    text: 'No single test detects every infection. When to test for HIV: the PCR (NAT) test 10 to 33 days, the fourth-generation rapid test 14 days, the third-generation test 28 days, and the second-generation test 56 days.',
     keywords: 'test testing window period NAT NAAT PCR HIV rapid home',
   },
   {
