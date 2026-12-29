@@ -200,23 +200,55 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'Treatment',
-        paragraphs: [
-          'This guide does not set out HIV drug treatment details; it notes that consistent treatment can lower the viral load to an undetectable level (U=U).',
-          'After diagnosis: if a person stays on treatment, reaches an undetectable viral load and keeps it there for at least six months, the virus is not passed on sexually. See the U=U section at the top of this page.',
-        ],
-        note: {
-          tone: 'note',
-          text: 'Deciding on treatment and following it up are done with a medical care provider.',
-        },
-      },
-      {
         title: 'Prevention: PrEP, PEP and U=U',
         bullets: [
           'PrEP: preventive medicines taken before a possible HIV exposure by people who may benefit from them. Daily regimens exist, and there are regimens that depend on the medicine, the type of exposure and the guidelines. The 2-1-1 regimen is not suitable for everyone or every type of exposure, and should not be used without specialist advice.',
           'PEP: emergency preventive treatment after a possible exposure. Seek care immediately and start treatment as soon as possible; per the guidelines, starting must not be later than 72 hours after exposure, and the course usually lasts 28 days.',
           'Long-acting injectable PrEP: there is a form given every two months (cabotegravir), and another given as two injections a year (lenacapavir); WHO recommends both as additional pre-exposure prevention options. Their availability in Egypt is limited or unclear so far; ask your doctor or the Ministry of Health programme about what is actually available.',
           'U=U: consistent treatment for a person living with HIV can lower the viral load to an undetectable level; while undetectability continues, the virus is not transmitted sexually.',
+        ],
+      },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Infection happens in practice when the virus reaches the blood or mucous membranes: during vaginal or anal sex without a condom with a partner living with HIV whose viral load is not suppressed, when sharing injecting equipment contaminated with blood, or from mother to child during pregnancy, birth or breastfeeding. Once inside, the virus targets CD4 immune cells and multiplies within them.',
+          'The first weeks may pass with no symptoms at all, or with flu-like symptoms as in the symptoms section above. After that, a person may live for years without symptoms while the virus gradually weakens the immune system. Without treatment, susceptibility to opportunistic infections and some cancers increases; that is the advanced stage called AIDS.',
+        ],
+        bullets: [
+          'Get tested after any possible exposure, keeping the window period mentioned above in mind; and if the exposure was very recent, ask for a PEP assessment immediately without waiting for a test result.',
+          'Get tested if a sexual partner or injecting partner has been diagnosed with HIV, or when another sexually transmitted infection is diagnosed.',
+          'Testing also matters during pregnancy or when planning one, because care and treatment greatly reduce the chance of the virus passing to the baby.',
+          'Even without symptoms, testing is the only way to know your status, and early diagnosis allows treatment to start before the immune system is damaged.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'There is still no treatment that cures HIV completely, but the infection can be controlled to a great extent with antiretroviral therapy. This guide does not set out specific drug regimens; the doctor chooses the regimen that suits each person, and treatment is usually started as soon as possible after diagnosis, without waiting for symptoms or for CD4 cells to fall.',
+        ],
+        bullets: [
+          'Taking treatment every day as prescribed is essential; missing doses can let the virus multiply again and develop resistance that makes later treatment harder.',
+          'Response is followed with viral load and CD4 count tests, to confirm the virus is suppressed and to check the state of the immune system.',
+          'Tell your doctor about every medicine and supplement you take, as some interact with HIV treatment. Do not stop or change treatment on your own even if side effects are troublesome; there are usually better-suited alternatives.',
+          'Treatment continues for life, and while the viral load stays suppressed the virus is not passed on sexually, as explained in the U=U section at the top of this page.',
+          'Sexual partners should be tested, and should ask a doctor which pre- or post-exposure prevention options suit them.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'Deciding on treatment and following it up are done with a medical care provider, and treatment is not started or changed without their advice.',
+        },
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'With consistent treatment and follow-up, many people living with HIV can live a long and healthy life. A diagnosis is not a judgement on a person or their worth, and psychological and social support are an essential part of care, not a luxury.',
+        ],
+        bullets: [
+          'Keep up regular follow-up visits covering viral load and CD4 cells, monitoring of liver, kidney and heart health as your doctor advises, and testing for other sexually transmitted infections and hepatitis when needed.',
+          'Ask your doctor about the vaccines appropriate for your situation, and about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
+          'Telling partners is a personal and sensitive decision; you can ask your care provider for support on how to tell them safely, and choose the timing and way that suit you.',
+          'Anxiety or depression after diagnosis are common and are not a sign of weakness; seek psychological support or trusted support groups if you need them.',
+          'See a doctor urgently for a persistent fever, noticeable weight loss, a cough or diarrhoea that does not improve, shortness of breath, or any severe or unusual infection.',
         ],
       },
     ],
@@ -231,7 +263,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     ],
     sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
-    readingMinutes: 5,
+    readingMinutes: 7,
     searchKeywords:
       'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable window 10 33 14 28 56 NAT PCR rapid home test',
   },
@@ -277,31 +309,52 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'Treatment',
-        paragraphs: [
-          'There is no specific antiviral treatment for hepatitis A; treatment is supportive: rest, enough fluids and balanced nutrition.',
-        ],
-        bullets: [
-          'Avoid unnecessary medicines that can affect the liver, including paracetamol (acetaminophen); an inflamed liver handles it differently, so it should only be used under medical advice.',
-          'Recovery may take weeks or months; most people recover fully and gain lifelong immunity.',
-          'Hospital care is needed only in severe illness or acute liver failure.',
-        ],
-        note: {
-          tone: 'note',
-          text: 'Contacts may need post-exposure prevention (vaccine and/or immunoglobulin) given within two weeks of exposure; check with a care provider.',
-        },
-      },
-      {
         title: 'Prevention',
         paragraphs: [
           'An effective vaccine prevents hepatitis A. Vaccination, good handwashing and using suitable barriers are among the most important means of protection.',
+        ],
+      },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'The virus leaves the body in the stool of an infected person, and infection happens when a tiny amount of it reaches the mouth: through hands not washed well after the toilet, contaminated food or water, close household contact, or oral-anal contact during sex. The incubation period is usually 14 to 28 days before symptoms appear, and a person can pass the infection to others before feeling ill.',
+          'The infection may pass with no symptoms, especially in children, while adults usually show symptoms more clearly, as in the symptoms section above. Hepatitis A does not turn into chronic liver disease, but it can rarely cause acute liver failure, and that risk rises with older age or pre-existing liver disease.',
+        ],
+        bullets: [
+          'Get tested if the eyes or skin turn yellow, or if dark urine comes with fatigue and nausea, as symptoms alone cannot tell it apart from other types of hepatitis.',
+          'Get tested or see a doctor if you are a close household contact or a sexual partner of a confirmed case, even if no symptoms have appeared yet.',
+          'Anyone who has never been infected and has not had the vaccine can catch it; someone who has recovered from the infection or completed vaccination usually has immunity.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'There is no specific antiviral treatment for hepatitis A, and the vaccine is a means of prevention, not a treatment for an existing infection. Treatment is supportive: rest, enough fluids, balanced nutrition, and medical follow-up until the liver recovers.',
+        ],
+        bullets: [
+          'Avoid unnecessary medicines that can affect the liver, including paracetamol (acetaminophen); an inflamed liver handles it differently, so it should only be used under medical advice. Avoid alcohol while ill.',
+          'While infectious: wash your hands well after the toilet and before eating, do not prepare food for others, and avoid sex until your doctor tells you that you are no longer infectious.',
+          'Close contacts and partners may need post-exposure prevention (vaccine and/or immunoglobulin) given within two weeks of exposure; see a care provider quickly and do not wait for symptoms.',
+          'Hospital care is needed only in severe illness, such as persistent vomiting, dehydration, or signs of acute liver failure.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Most people recover fully, although fatigue and loss of appetite may take weeks or months to fade. After recovery, a person usually gains lifelong immunity, so they do not catch hepatitis A again, and the virus does not stay in the body as a chronic infection.',
+        ],
+        bullets: [
+          'In some people symptoms return in a milder form after an initial improvement and then go away; tell your doctor if that happens, or if recovery takes longer than you expected.',
+          'Your doctor may repeat liver enzymes and bilirubin to confirm improvement; ask about when you can fully return to work or study, or to preparing food for others.',
+          'Tell your household contacts and your partner so they can see a doctor about testing or post-exposure prevention, without embarrassment; the infection spreads easily in daily life and does not mean poor personal hygiene.',
+          'Seek urgent care for worsening yellowing, confusion or unusual sleepiness, persistent vomiting that stops you drinking fluids, severe abdominal pain, or unexplained bleeding or bruising.',
         ],
       },
     ],
     testNameCopy: [{ label: 'Hepatitis A test', value: 'Anti-HAV IgM / Total' }],
     sourceIds: ['who-hav', 'cdc-hav', 'cdc-hepatitis-sex'],
     symptomTags: ['pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'hepatitis A HAV virus faecal-oral jaundice dark urine nausea vaccine',
   },
@@ -347,19 +400,42 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
-        title: 'Treatment',
+        title: 'The infection',
         paragraphs: [
-          'There is no specific treatment for acute hepatitis B. Chronic infection can be treated with oral antiviral medicines, such as tenofovir or entecavir, and the doctor decides whether they are needed and for how long.',
+          'Infection happens when blood, semen or vaginal fluids from a person with hepatitis B reach the body of someone who is not immune: during sex without a condom, when sharing injecting equipment or sharp instruments contaminated with blood such as razors, or from a mother to her baby at birth. Symptoms may take months to appear, as in the testing and vaccination section above, and many people feel nothing at all.',
+          'In most adults the body clears the acute infection and gains immunity, but in some people — and far more often when infection happens at birth or in early childhood — the infection persists and becomes chronic. Without follow-up or treatment, chronic inflammation can over the years lead to liver cirrhosis, liver failure or liver cancer, even with no clear symptoms along the way.',
         ],
         bullets: [
-          'Most people who start treatment for chronic infection stay on it for life.',
+          'Get tested if you are unvaccinated and have had sex without a condom with a partner whose status you do not know, have shared injecting equipment or sharp instruments, or your partner or a household contact has the infection.',
+          'Testing matters in pregnancy, before any treatment that weakens the immune system, and when liver enzymes are raised without a clear cause.',
+          'Having no symptoms does not mean having no infection, and does not prevent transmission; only a blood test can show whether you are infected, immune, or in need of vaccination.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'There is no specific treatment for acute hepatitis B; care is supportive, with monitoring of the liver until the body clears the virus. Chronic infection, on the other hand, can be controlled but usually not cured completely: oral antiviral medicines, such as tenofovir or entecavir, suppress the virus multiplying and reduce liver damage and its complications, but in most cases they do not eliminate it for good. The vaccine is a means of prevention, not a treatment for an existing infection.',
+          'Not everyone with chronic infection starts treatment straight away; the doctor assesses the viral load, liver enzymes and degree of liver scarring to decide whether treatment is needed and when, with follow-up continuing even if medication has not started yet.',
+        ],
+        bullets: [
+          'Most people who start treatment for chronic infection stay on it for life, and it is not stopped or changed without medical follow-up, because stopping suddenly can cause a severe flare of liver inflammation.',
           'The 2024 WHO guidelines widened who needs treatment; estimates suggest more than half of people with chronic infection may meet the treatment criteria.',
           'In Egypt, hepatitis B treatment is provided free of charge at the treatment centres of the National Committee for Control of Viral Hepatitis (NCCVH), with no cost sharing by the patient.',
+          'Sexual partners and household contacts should be tested and those who are not immune vaccinated, and condoms used until the partner\'s immunity is confirmed. Avoid alcohol and sharing sharp instruments.',
         ],
-        note: {
-          tone: 'note',
-          text: 'Treatment does not usually eliminate the virus, but it reduces liver damage and its complications, and it is started or stopped only under medical follow-up.',
-        },
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Someone whose body has cleared the acute infection usually gains immunity that protects them from a new infection. Chronic infection, however, needs long-term follow-up even when you feel completely well, because the state of the liver can change silently over time.',
+        ],
+        bullets: [
+          'Regular follow-up includes liver enzymes, viral load and assessment of liver scarring, plus periodic screening for early detection of liver cancer for those at higher risk, as your doctor advises.',
+          'Tell any doctor treating you that you have, or have had, hepatitis B before immune-suppressing treatments, because the virus can become active again with them and needs special prevention.',
+          'Ask your doctor about vaccination against hepatitis A if you are not immune, as an added infection in an already inflamed liver can be more severe.',
+          'Tell your partner and household contacts so they can be tested and vaccinated if needed; this protects them, and having hepatitis B is common and no cause for embarrassment.',
+          'Seek urgent care for worsening yellowing, confusion or unusual sleepiness, swelling of the abdomen or legs, vomiting blood or black stool, or severe abdominal pain.',
+        ],
       },
     ],
     callout: {
@@ -370,7 +446,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     testNameCopy: [{ label: 'Hepatitis B markers test', value: 'HBsAg / anti-HBc / anti-HBs' }],
     sourceIds: ['cdc-hbv-symptoms', 'cdc-hepatitis-sex'],
     symptomTags: ['pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'hepatitis B HBV symptoms jaundice dark urine pale stool nausea vomiting abdominal pain fatigue joints fever vaccine HBsAg anti-HBc anti-HBs',
   },
@@ -402,14 +478,51 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
-        title: 'Testing, treatment and prevention',
+        title: 'Testing and prevention',
         paragraphs: [
           'Testing usually starts with anti-HCV antibodies, and if positive an HCV RNA test is used to show whether there is an active infection.',
-          'Modern oral treatments cure more than 95% of cases in many settings. There is no approved vaccine for hepatitis C yet; prevention means avoiding shared injecting equipment and blood-contaminated instruments.',
+          'There is no approved vaccine for hepatitis C yet; prevention means avoiding shared injecting equipment and blood-contaminated instruments.',
         ],
         bullets: [
           'Window period: HCV RNA shows up about 1 to 2 weeks after exposure, while anti-HCV antibodies can take 8 to 11 weeks; an early negative does not rule out infection.',
           'In Egypt the "100 Million Seha" campaign expanded free hepatitis C testing and treatment, and the World Health Organization validated Egypt as the first country to reach the "gold tier" on the path to eliminating the virus (2023).',
+        ],
+      },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Infection happens when blood contaminated with the virus reaches another person\'s blood: most often when sharing injecting equipment or its accessories, or using unsterile sharp instruments in medical or cosmetic procedures such as tattooing and piercing. Sexual transmission is less common, and its likelihood rises with practices that involve blood exposure; the virus can also pass from a mother to her baby in less common cases.',
+          'Acute infection usually has no symptoms, and some people\'s bodies clear the virus on their own. In many people, though, the infection persists and becomes chronic silently for years, and untreated chronic inflammation can lead to liver cirrhosis, liver failure or liver cancer.',
+        ],
+        bullets: [
+          'Get tested if you have ever injected or shared injecting equipment, had a procedure with unsterile instruments, have a partner with the infection, or your liver enzymes are raised without a clear cause.',
+          'Testing also matters for people living with HIV and in pregnancy, because finding the infection early allows treatment before the liver is damaged.',
+          'Keep the window period mentioned above in mind when timing a test after a recent exposure, and ask your doctor about when to retest.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'Hepatitis C can be cured in most cases: modern oral direct-acting antiviral treatments cure more than 95% of cases in many settings. The doctor chooses the right treatment after confirming active infection with an HCV RNA test and assessing the state of the liver; there are no doses or course lengths to prescribe for yourself.',
+        ],
+        bullets: [
+          'Taking treatment consistently and completing it as your doctor prescribed is essential for cure, and tell your doctor about every medicine and supplement you take, because some interact with hepatitis C treatment.',
+          'Avoid alcohol during and after treatment, as it adds to liver damage, and ask your doctor about any new medicine before taking it.',
+          'There is no vaccine that protects against hepatitis C, so prevention means not sharing injecting equipment or sharp instruments, and using condoms especially where blood exposure is possible until your doctor confirms cure.',
+          'People who shared injecting equipment with you or were exposed to your blood, and your sexual partner, should be tested, so that anyone who needs treatment gets it early.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Your doctor confirms cure with an HCV RNA test after treatment ends; ask about the right timing for retesting in your case. Cure does not give immunity: you can be infected again if you are exposed to contaminated blood once more, and a new infection can then be treated too.',
+        ],
+        bullets: [
+          'Anti-HCV antibodies usually stay positive even after cure, and on their own they do not mean an active infection; if a new infection is suspected, the test needed is HCV RNA.',
+          'If you had advanced scarring or cirrhosis of the liver before treatment, liver follow-up and periodic screening for early detection of liver cancer continue even after cure, as your doctor advises.',
+          'Ask your doctor about vaccination against hepatitis A and B if you are not immune, keep a healthy weight, and avoid alcohol to protect the liver.',
+          'Tell people who shared injecting equipment with you or were exposed to your blood so they can be tested; asking for a test is a step to protect them, and having hepatitis C is no cause for embarrassment.',
+          'Seek urgent care for worsening yellowing, confusion or unusual sleepiness, swelling of the abdomen or legs, vomiting blood or black stool, or severe abdominal pain.',
         ],
       },
     ],
@@ -424,7 +537,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     ],
     sourceIds: ['who-hcv', 'cdc-hepatitis-sex'],
     symptomTags: ['pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'hepatitis C HCV symptoms fatigue nausea abdominal pain dark urine pale stool jaundice blood shared needles Anti-HCV HCV RNA',
   },
@@ -457,19 +570,46 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'The infection',
+        paragraphs: [
+          'Infection mainly happens through close direct contact with the rash, blisters, scabs or body fluids of a person with mpox, including during sex, kissing or prolonged hugging, and it can also spread through sharing contaminated bedding, towels or clothing. Condoms reduce some sexual risks, but they do not cover all the skin that can pass on the virus.',
+        ],
+        bullets: [
+          'Symptoms usually begin within a week of exposure, and can start from 1 to 21 days afterwards; some people have no symptoms.',
+          'A person can pass on the infection from the start of symptoms until all blisters have healed, the scabs have fallen off and a new layer of skin has formed, including blisters in the mouth, eyes, genitals and anus.',
+          'Most people recover within weeks, but the illness can be more severe in young children, pregnant people and people with weakened immunity, especially with uncontrolled HIV; complications can include bacterial skin infection, eye or lung problems, or painful inflammation of the rectum or genitals.',
+          'Seek testing and assessment if a new rash or blisters appear after close or sexual contact, especially with anal or genital pain, fever or swollen glands, and tell the care provider before you arrive so others are less exposed.',
+        ],
+      },
+      {
         title: 'Treatment',
         paragraphs: [
           'There is as yet no antiviral treatment proven effective for mpox; the main treatment is supportive: controlling pain and fever, adequate nutrition and fluids, skin care, preventing secondary bacterial infection and treating any accompanying infection.',
         ],
         bullets: [
-          'Painkillers and fever reducers such as paracetamol or ibuprofen can be used as needed, unless there is hepatitis or liver disease, in which case follow the doctor’s advice.',
-          'Some antivirals have received emergency use authorisations in some countries and are being assessed in studies; they are used in severe or high-risk cases under medical supervision.',
-          'Severe cases, such as eye, brain or heart involvement, or widespread or growing rash, or severely weakened immunity or advanced HIV, need hospital care.',
+          'Painkillers and fever reducers such as paracetamol or ibuprofen can be used as needed, unless there is hepatitis or liver disease, in which case follow the doctor’s advice. Keep the skin clean and dry, and do not pop blisters or scratch scabs.',
+          'Isolate from close and sexual contact until all blisters have fully healed, cover the rash and wear a well-fitting mask around others if you must be with them, and do not share bedding, towels or eating utensils.',
+          'Some antivirals have received emergency use authorisations in some countries and are being assessed in studies; they are used in severe or high-risk cases under medical supervision. Severe cases, such as eye, brain or heart involvement, or widespread or growing rash, or severely weakened immunity or advanced HIV, need hospital care.',
           'Vaccination lowers the risk of infection before exposure, and can be given to contacts after exposure in the first days (up to 14 days if no symptoms have appeared).',
         ],
         note: {
           tone: 'note',
           text: 'It is preferable to see a specialist doctor for diagnosis and to follow up treatment, especially with a widespread rash, severe pain or signs of bacterial infection.',
+        },
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Once all scabs have fallen off, new skin has formed and blisters in the mouth, eyes, genitals and anus have healed, a person is usually no longer considered infectious. Marks, changes in skin colour or scars may remain and usually improve gradually over time; protect new skin from friction and sun, and do not shave over areas that have not fully healed.',
+        ],
+        bullets: [
+          'Tell close contacts and sexual partners so they can watch for symptoms, seek assessment, and ask a doctor whether post-exposure vaccination is suitable for them.',
+          'A previous infection probably gives some protection, but it does not guarantee you cannot get mpox again; discuss with a doctor whether vaccination would help if you are in a group at risk. Using condoms is advised as a precaution for up to 12 weeks after recovery.',
+          'Seek urgent care for eye pain or a change in vision, difficulty breathing, rapidly spreading blisters or severe pain, increasing redness, pus or returning fever, or difficulty urinating or swallowing.',
+        ],
+        note: {
+          tone: 'safe',
+          text: 'The isolation period can be hard emotionally and socially, and that is normal. Ask people you trust for support, and remember that this is an infection needing care, not a reason for shame or blame.',
         },
       },
     ],
@@ -479,7 +619,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     },
     sourceIds: ['who-mpox', 'cdc-mpox'],
     symptomTags: ['rash', 'ulcers-blisters', 'pain'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords: 'mpox monkeypox rash blisters fever swollen lymph nodes vaccine skin contact',
   },
   {
@@ -505,15 +645,54 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
-        title: 'Diagnosis and treatment',
+        title: 'Diagnosis',
         paragraphs: [
-          'Diagnosis usually relies on blood tests such as RPR or VDRL together with a suitable confirmatory test, and the doctor determines the stage and the treatment. Penicillin is the main treatment, and the plan differs by stage, pregnancy and health status. The infection is curable, but damage that occurred before treatment may not fully reverse.',
-          'Treatment and follow-up are best done with a specialist doctor, because penicillin allergy is possible; in that case the doctor prescribes a suitable alternative.',
+          'Diagnosis usually relies on blood tests such as RPR or VDRL together with a suitable confirmatory test, and the doctor determines the stage from the results, the examination and your health history.',
+        ],
+        bullets: [
+          'In primary syphilis the blood test can be negative in the first days of the sore; if the sore is suspicious and the test negative, the doctor repeats the test or relies on the clinical exam.',
+          'When syphilis is diagnosed, testing for HIV and other sexually transmitted infections is also recommended.',
+        ],
+      },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Infection happens through direct contact with an infectious sore or lesion during vaginal, anal or oral sex. The sore may be hidden inside the vagina, rectum or mouth and is often painless, so the person may not notice it. Condoms reduce the risk, but they do not cover every area where a sore may be.',
+        ],
+        bullets: [
+          'The sore usually appears weeks after exposure and may disappear on its own without the infection clearing; many people have no symptoms or do not notice them, and in the latent stage there are no symptoms but a blood test detects the infection.',
+          'Without treatment, syphilis can affect the heart, blood vessels, brain and nerves years later, and it can affect the eye or ear at any stage of infection.',
+          'In pregnancy, untreated syphilis can pass to the fetus and cause miscarriage, stillbirth or premature birth, or a baby may be born with congenital syphilis, which can cause long-term health problems.',
+          'Get tested if a sore or rash appears, especially on the palms or soles, if a partner has syphilis, during pregnancy, or as part of routine sexually transmitted infection screening even without symptoms.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'Syphilis is curable, and penicillin is the main treatment; the plan differs by stage, pregnancy and health status. However, damage that occurred before treatment may not fully reverse. Treatment and follow-up are best done with a specialist doctor, because penicillin allergy is possible; in that case the doctor prescribes a suitable alternative.',
         ],
         bullets: [
           'In pregnancy, penicillin is the only treatment with proven efficacy, and if there is a penicillin allergy, desensitisation is done in hospital and then penicillin is given; it is not replaced with another drug in pregnancy.',
-          'In primary syphilis the blood test can be negative in the first days of the sore; if the sore is suspicious and the test negative, the doctor repeats the test or relies on the clinical exam.',
+          'Telling sexual partners, and assessing and treating them if needed, is essential even if they have no symptoms, to prevent reinfection and spread; the doctor will advise which partners need this based on the stage of infection.',
+          'Avoid sex until treatment is complete, any sores have healed and the doctor says you can resume; the same applies to partners until they have been assessed and treated if needed.',
+          'After starting treatment, fever, chills, headache or muscle aches may appear within the first day, or a rash may temporarily worsen; this is a known reaction called Jarisch-Herxheimer, it usually settles quickly and is not a drug allergy. Seek urgent care for difficulty breathing, swelling or a severe rash.',
         ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Follow-up after treatment is part of the cure, even if symptoms have completely disappeared. Telling partners is a step to protect them and to protect you from reinfection, not a matter of blame.',
+        ],
+        bullets: [
+          'Keep the blood test appointments the doctor sets to confirm that infection markers are falling and treatment is working. Some confirmatory tests can stay positive after successful treatment, so do not interpret results on your own without the doctor.',
+          'Treatment does not give lasting immunity; reinfection is possible if you are exposed again. Condoms, routine screening and partner treatment reduce this risk.',
+          'If you are pregnant or planning pregnancy, tell the doctor about the past infection and treatment so you can be followed up and the newborn tested if needed.',
+          'Seek urgent care for a change in vision or hearing, eye pain, severe headache, weakness, numbness or balance problems, or a returning sore or rash.',
+        ],
+        note: {
+          tone: 'safe',
+          text: 'Syphilis is a common, treatable infection; it does not define your worth and is no cause for shame. What matters is completing treatment and follow-up and protecting partners.',
+        },
       },
     ],
     callout: {
@@ -524,7 +703,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     testNameCopy: [{ label: 'Syphilis test', value: 'RPR / VDRL' }],
     sourceIds: ['who-syphilis'],
     symptomTags: ['ulcers-blisters', 'rash', 'asymptomatic'],
-    readingMinutes: 3,
+    readingMinutes: 5,
     searchKeywords:
       'syphilis Treponema painless ulcer rash palms soles glands latent stage nerves eye hearing RPR VDRL penicillin',
   },
@@ -555,19 +734,55 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'Treatment and prevention',
+        title: 'Testing and prevention',
         paragraphs: [
-          'No medicine removes the virus directly. Warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection. There is no single approved test that detects all HPV types in everyone; cervical screening is used according to age and local guidelines.',
+          'There is no single approved test that detects all HPV types in everyone; cervical screening is used according to age and local guidelines.',
         ],
         bullets: [
           'Regular cervical screening is recommended from age 21 to 65: a smear every 3 years, or an HPV test every 5 years, according to local guidance.',
           'Vaccination is recommended for girls and boys at 11-12, can start from age 9, and is available up to 26 for those who did not have it younger; above 26 the decision is made with the doctor.',
         ],
       },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'HPV spreads mainly through intimate skin-to-skin contact in the genital area, including vaginal and anal sex and sometimes oral sex, and it can spread through sharing sex toys without cleaning or covering them. Condoms reduce the risk but do not cover all the skin. Because infection usually has no symptoms and warts may appear months later, it is usually impossible to know when infection happened or which partner it came from.',
+        ],
+        bullets: [
+          'Most infections have no symptoms and are cleared by the immune system or become undetectable over time; high-risk types are usually silent and do not cause visible warts.',
+          'If a high-risk type persists for years, it can cause precancerous cell changes that may develop into cancer of the cervix, anus, genitals, mouth or throat; regular screening detects cervical changes early so they can be treated before they become cancer.',
+          'Weakened immunity can make persistent infection or returning warts more likely, and calls for closer follow-up with a doctor.',
+          'There is no routine general HPV test for every person or every partner; seek assessment if new warts or growths appear, keep up regular cervical screening if you have a cervix, and test for other sexually transmitted infections when needed.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'No medicine removes the virus directly or cures the infection itself; the immune system clears most infections over time. Treatment deals with what the virus causes: warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection.',
+        ],
+        bullets: [
+          'Do not use ordinary wart treatments or home remedies on the genitals; the doctor chooses the method based on the site and size of the warts, pregnancy and immune status, and treatment may need to be repeated.',
+          'If cervical screening shows cell changes, follow-up or treatment depends on their grade, and treating precancerous changes is effective, especially when they are found early.',
+          'A partner usually needs neither preventive treatment nor routine HPV testing; assessment helps if they develop warts, along with discussing vaccination and cervical screening if it applies to them.',
+          'Avoid direct skin contact with visible warts and use condoms, and follow the doctor’s advice after removal or topical treatment before resuming sex if the skin is irritated or broken.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'HPV is very common, and most people acquire a type of it at some point in their lives. A diagnosis is no cause for shame and does not prove a partner has been unfaithful; the infection may be old and have been silent for years.',
+        ],
+        bullets: [
+          'Warts may return months after treatment, because treatment removes visible warts and does not remove the virus immediately; a return does not necessarily mean a new partner.',
+          'Keep up regular cervical screening even after vaccination, wart treatment or a previous reassuring result, at the intervals the doctor sets.',
+          'Infection with one HPV type does not prevent infection with other types; vaccination may still help protect against types you have not been exposed to, depending on age and medical advice, and the same applies to partners.',
+          'See a doctor if a growth grows quickly, bleeds or does not heal, or with pain or bleeding after sex, unusual bleeding or discharge, difficulty urinating, or widespread warts with weakened immunity or during pregnancy.',
+        ],
+      },
     ],
     sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
-    readingMinutes: 3,
+    readingMinutes: 5,
     searchKeywords:
       'HPV human papillomavirus genital warts cauliflower bumps vaccine Gardasil cervical cancer',
   },
@@ -600,17 +815,53 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'Diagnosis, treatment and prevention',
+        title: 'Diagnosis and prevention',
         paragraphs: [
-          'A PCR swab taken directly from an active ulcer or blister is among the most important ways to confirm a herpes diagnosis.',
-          'Antiviral medicines such as acyclovir or valacyclovir can reduce the length and frequency of episodes and the chance of transmission, but they do not eliminate the virus. Avoid sexual or oral contact while sores or warning symptoms are present, and use barrier methods knowing that they do not cover all the skin that may carry the virus.',
+          'A PCR swab taken directly from an active ulcer or blister is among the most important ways to confirm a herpes diagnosis, so it is best to seek assessment early during an outbreak. Blood tests are not usually used routinely, and a routine sexually transmitted infection check may not include herpes unless you mention symptoms.',
+          'Avoid sexual or oral contact while sores or warning symptoms are present, and use barrier methods knowing that they do not cover all the skin that may carry the virus.',
+        ],
+      },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Herpes spreads through contact with skin or mucous membranes carrying the virus in the mouth, genitals or anus, through kissing or oral, vaginal or anal sex. The virus can shed from the skin without visible sores and be passed on without either person knowing, but the risk of transmission is much higher during an outbreak or when tingling and burning are felt beforehand.',
+        ],
+        bullets: [
+          'Many people never have symptoms; in some people the first outbreak appears within days of infection, and in others the first noticeable outbreak comes years later, so the timing and source of infection usually cannot be pinpointed.',
+          'The virus stays dormant in the nerves for life and may reactivate from time to time; genital herpes from HSV-2 usually recurs more often than genital herpes from HSV-1.',
+          'The illness can be more severe with weakened immunity, with widespread, slow-healing or spreading sores. The virus can pass to a newborn during birth, especially with a first infection close to delivery or active sores, and this can be dangerous for the baby.',
+          'Seek assessment quickly at the first painful blisters or sores so a swab can be taken while they are active, and tell the doctor if you are pregnant, have weakened immunity, or have sores near the eye.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'No treatment removes the virus for good, but antiviral medicines such as acyclovir or valacyclovir help manage outbreaks. They can be taken at the start of each outbreak to shorten it and reduce its severity, or daily as suppressive therapy when outbreaks are frequent or severe, or to reduce the chance of passing the virus to a partner.',
+        ],
+        bullets: [
+          'Start treatment at the first tingling, burning or appearance of blisters, following the doctor’s plan; the earlier it starts, the more it helps. Do not wait if it is a first or severe outbreak, or with weakened immunity or pregnancy.',
+          'Painkillers, loose clothing, gentle hygiene and drinking enough fluids help, and pouring water over the area while urinating can reduce pain from sores. Do not pop blisters, wash your hands after touching the area and do not touch your eyes.',
+          'Avoid oral, vaginal and anal sex, and kissing if sores are in the mouth, during warning symptoms and sores until they have fully healed; condoms reduce the risk but do not eliminate it.',
+          'Tell your partner so they know what to watch for and can seek assessment if symptoms appear; a partner without symptoms usually needs no routine preventive treatment, and daily suppressive therapy can be discussed if the partner is not infected or anxiety about transmission is high.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Herpes is very common and manageable, and it does not lessen your worth. Telling a partner before sex builds trust and lets you make shared decisions about prevention and treatment.',
+        ],
+        bullets: [
+          'Outbreaks often become less frequent or milder over time. Some people notice triggers such as illness, tiredness, stress, friction or menstruation, and sunlight for oral herpes; noticing them helps with planning and is no reason to blame yourself.',
+          'If outbreaks are frequent, severe or affecting your emotional or sex life, discuss daily suppressive therapy with a doctor and review it from time to time.',
+          'Tell your pregnancy care provider about a history of genital herpes even if it was long ago, and contact them immediately if a first outbreak happens during pregnancy or symptoms appear near delivery, so treatment and birth can be planned if needed.',
+          'Seek urgent care if you cannot urinate, or with eye pain or redness, sensitivity to light or a change in vision, severe headache, neck stiffness or confusion, spreading or non-healing sores, or any blisters or fever in a newborn.',
         ],
       },
     ],
     testNameCopy: [{ label: 'Herpes swab from an active ulcer', value: 'HSV PCR Swab' }],
     sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
-    readingMinutes: 3,
+    readingMinutes: 5,
     searchKeywords:
       'herpes HSV herpes simplex oral genital ulcers blisters pain itching burning tingling fever glands PCR acyclovir valacyclovir',
   },
@@ -635,28 +886,47 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'Rectal infection: pain, discharge or bleeding from the anus, and it may cause no symptoms.',
           'Throat infection: often no symptoms, and sometimes a sore throat.',
         ],
-        note: {
-          tone: 'note',
-          text: 'If left untreated, it can cause pelvic inflammatory disease and fertility complications in some women, and can cause epididymitis in men.',
-        },
       },
       {
-        title: 'Diagnosis and treatment',
+        title: 'The infection',
         paragraphs: [
-          'A nucleic acid amplification test (NAAT) is usually used. The sample should be taken from the site of exposure (genitals, rectum or throat), because a urine test alone is not always enough if there was oral or anal exposure.',
-          'Chlamydia is treatable with antibiotics chosen by the doctor. Partners should be assessed and treated when needed, and sex should be avoided until treatment is completed as the doctor instructs.',
+          'Chlamydia usually spreads during vaginal, anal or oral sex without a condom with a person who has it, even if they have no symptoms. The infection can settle in the cervix, urethra, rectum or throat depending on the site of exposure, and having no symptoms does not mean there is no infection or that it cannot pass to a partner.',
+          'If left untreated, the infection can move up in some women to the uterus and fallopian tubes and cause pelvic inflammatory disease, which can be linked to chronic pelvic pain, difficulty getting pregnant, or pregnancy outside the uterus. In men it can cause epididymitis, inflammation of the tube near the testicle. These complications are not inevitable, and early testing and treatment lower the chance of them.',
         ],
         bullets: [
-          'Retest about 3 months after treatment, even if the partner was treated.',
-          'Partners from the last 60 days need testing and preventive treatment, and should avoid sex until their treatment is complete.',
-          'At diagnosis, HIV, gonorrhoea and syphilis are tested too.',
+          'Get tested if symptoms appear, if a partner tells you they have it, or if you had sex without a condom with a new partner or more than one partner.',
+          'A nucleic acid amplification test (NAAT) is usually used, and the sample should be taken from the site of exposure; a urine test alone is not always enough if there was anal or oral exposure.',
+          'At diagnosis, HIV, gonorrhoea and syphilis are tested too, because more than one infection can be present together.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'Chlamydia is a bacterial infection that can be cured with antibiotics chosen by the doctor according to the site of infection, pregnancy and general health. Complete the treatment as prescribed even if symptoms improve quickly, and do not take leftover antibiotics of your own or someone else\'s on your own; they may not suit the infection or its site, and may delay the right diagnosis.',
+        ],
+        bullets: [
+          'Partners from the last 60 days need prompt assessment, testing and preventive treatment when needed, even if they have no symptoms.',
+          'Avoid sex until your treatment is complete, partners have been treated and symptoms have resolved, as the doctor instructs, so the infection does not pass back and forth.',
+          'Tell the doctor about pregnancy or possible pregnancy, or drug allergies, before starting treatment.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Being cured of chlamydia does not give lasting immunity, and getting it again is common, especially if a partner was not treated or there is a new exposure. That is why retesting still matters after symptoms go away. It is normal for a diagnosis to cause worry or embarrassment; this is a common, treatable infection, and seeking care is a step to protect your health and your partners\', not a reason to blame yourself.',
+        ],
+        bullets: [
+          'Retest about 3 months after treatment to check for a new infection, even if the partner was treated.',
+          'An early test to confirm cure is not usually needed unless the doctor asks for one, for example in pregnancy or if symptoms persist.',
+          'Tell the partners concerned calmly and clearly so they can test and get treated, and use condoms regularly to lower the chance of getting it again.',
+          'Seek urgent assessment for severe or worsening pelvic or lower abdominal pain, fever, testicular pain or swelling, or symptoms during pregnancy.',
         ],
       },
     ],
     testNameCopy: [{ label: 'Chlamydia test', value: 'Chlamydia NAAT' }],
     sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'chlamydia trachomatis discharge burning urination testicular pain pelvic pain bleeding between periods rectal pain rectal bleeding NAAT swab',
   },
@@ -681,27 +951,47 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'Rectum: discharge, itching, pain, bleeding, or pain when passing stool.',
           'Throat: there may be throat inflammation or pain, but the infection often has no symptoms.',
         ],
-        note: {
-          tone: 'note',
-          text: 'Untreated infection can lead to pelvic inflammatory disease or fertility complications, and rarely can spread to the blood or joints. Antibiotic resistance is increasing, so do not use an antibiotic on your own.',
-        },
       },
       {
-        title: 'Diagnosis and treatment',
+        title: 'The infection',
         paragraphs: [
-          'It is usually diagnosed with a NAAT from the site of exposure (genitals, throat or rectum); a urine test alone is not always enough. The doctor determines treatment according to the latest guidelines and resistance patterns, and testing for chlamydia may also be needed.',
+          'Gonorrhoea usually spreads during vaginal, anal or oral sex without a condom with a person who has it. The bacterium can infect the genitals, rectum or throat, and sometimes the eyes. Many infections, especially in the throat or cervix, pass without clear symptoms, but they can still be transmitted and can cause complications.',
+          'If the infection is left untreated, it can cause pelvic inflammatory disease in women, with its possible links to chronic pain, difficulty getting pregnant, or pregnancy outside the uterus, and in men it can cause epididymitis, inflammation near the testicle. Rarely, the bacterium can spread to the blood, joints and skin, which needs urgent care.',
         ],
         bullets: [
-          'Retest about 3 months after treatment, even if the partner was treated.',
-          'Partners from the last 60 days need testing and preventive treatment, and should avoid sex until their treatment is complete.',
-          'At diagnosis, HIV, chlamydia and syphilis are tested too.',
+          'Get tested if symptoms appear, if a partner tells you they have it, or if you had sex without a condom with a new partner or more than one partner.',
+          'It is usually diagnosed with a NAAT from the site of exposure; a urine test alone is not always enough if there was anal or oral exposure.',
+          'At diagnosis, HIV, chlamydia and syphilis are tested too, because a co-infection is not uncommon.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'Gonorrhoea is a bacterial infection that can be cured, but treating it has become harder as the bacterium\'s resistance to antibiotics increases. The doctor therefore chooses treatment according to the latest guidelines and resistance patterns, and treatment may be given at the health facility. Do not use leftover antibiotics or treatment advised by a non-specialist; it may not work against this bacterium, may delay cure, and may add to resistance.',
+        ],
+        bullets: [
+          'Partners from the last 60 days need prompt assessment, testing and preventive treatment when needed, even if they have no symptoms.',
+          'Avoid sex until your treatment is complete, partners have been treated and symptoms have resolved, as the doctor instructs.',
+          'If symptoms persist after treatment, the doctor may request a culture and antibiotic sensitivity testing to check for resistance or treatment failure, instead of repeating an antibiotic on your own.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Being cured of gonorrhoea does not leave lasting immunity, and getting it again is common, especially with an untreated partner or a new exposure. A diagnosis may cause stress or embarrassment, but it is a common, treatable medical infection, and follow-up and telling partners protect you and others without any need for blame or stigma.',
+        ],
+        bullets: [
+          'Retest about 3 months after treatment to check for a new infection, even if the partner was treated.',
+          'A test to confirm cure may be needed for throat infection, in pregnancy, or if symptoms persist; the doctor decides its timing and type.',
+          'Tell the partners concerned so they can test and get treated, and use condoms regularly to lower the chance of it happening again.',
+          'Seek urgent assessment for pelvic pain with fever, testicular pain or swelling, painful swollen joints with a rash or fever, a painful red eye with discharge, or symptoms during pregnancy.',
         ],
       },
     ],
     testNameCopy: [{ label: 'Gonorrhoea test', value: 'Gonorrhea NAAT' }],
     sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'gonorrhoea gonorrhea Neisseria purulent discharge yellow green burning urination testicle pelvis rectal bleeding sore throat eye antibiotic resistance NAAT',
   },
@@ -728,16 +1018,47 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'Many infections cause no symptoms.',
         ],
       },
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Genital mycoplasma usually spreads during vaginal or anal sex without a condom, and can infect the urethra or cervix, and sometimes the rectum. Many people feel nothing, while in others it causes urethritis or cervicitis, and symptoms may persist or come back after treatment for another infection.',
+          'In women this bacterium has been associated with cervicitis, pelvic inflammatory disease and some pregnancy and fertility problems, but having it does not mean a complication will inevitably happen. Because it is common without symptoms and some strains are hard to treat, random testing of everyone without symptoms is not usually advised; testing is done when there is a medical reason.',
+        ],
+        bullets: [
+          'Testing is considered especially when urethritis or cervicitis persists or keeps coming back, with pelvic inflammatory disease, or if an ongoing partner is confirmed to have it.',
+          'A molecular NAAT test is used on a sample the doctor specifies, and routine throat or rectal testing for this bacterium is not usually advised.',
+          'Testing for chlamydia, gonorrhoea and other infections is also done as the case requires, because symptoms can look alike or more than one infection can be present.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'Genital mycoplasma is a bacterial infection that can be treated with antibiotics, but choosing the medicine is more delicate than with many other infections: the bacterium has no cell wall, so some common antibiotics do not work on it, and its resistance to some medicines, including the macrolide group, is a growing problem. The doctor may therefore rely on a resistance test, if available, to guide treatment, and the plan may be in stages depending on the result and the case.',
+          'Do not take leftover antibiotics or repeat a previous treatment on your own; it may not clear the bacterium, may make its resistance stronger, and may make later treatment harder.',
+        ],
+        bullets: [
+          'Ongoing partners need medical assessment, and may be advised to test and to treat those who test positive, so the infection does not come back.',
+          'Avoid sex until treatment is complete, the partners concerned have been treated and symptoms have resolved, as the doctor instructs.',
+          'Tell the doctor about any antibiotics taken recently, drug allergies, or pregnancy or possible pregnancy.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Symptoms may come back either because of a new infection from a partner who was not assessed, or because the bacterium did not respond to the first treatment due to resistance, and telling the two apart needs medical follow-up, not guesswork. Being cured does not give lasting immunity. If the journey of symptoms and tests drags on, it is understandable to feel frustrated or anxious; ask for a clear explanation of the follow-up plan, and remember that needing another treatment does not mean you did something wrong.',
+        ],
+        bullets: [
+          'The doctor may request a test after treatment to confirm cure, especially if symptoms persist or no resistance test was available, and will set its suitable timing.',
+          'If discharge, burning or pelvic pain persists, go back to the doctor instead of repeating antibiotics yourself.',
+          'Tell ongoing partners so they can be assessed, and use condoms regularly to lower the chance of getting it again.',
+          'Seek urgent assessment for severe pelvic or lower abdominal pain, fever, testicular pain or swelling, or bleeding or pain during pregnancy.',
+        ],
+      },
     ],
-    callout: {
-      tone: 'note',
-      title: 'Important note on testing and treatment',
-      text: 'A molecular test is used when there is a medical reason. The bacterium may be resistant to some antibiotics, so the doctor must determine treatment; random testing or self-treatment is not advised.',
-    },
     testNameCopy: [{ label: 'Mycoplasma test', value: 'M. genitalium NAAT' }],
     sourceIds: ['cdc-mgen'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'genital mycoplasma Mycoplasma genitalium Mgen discharge burning urination bleeding after sex cervix urethra antibiotic resistance',
   },
@@ -753,13 +1074,54 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     isInfection: true,
     summary:
       'A less common bacterial infection spread by sexual contact, usually marked by a painful genital ulcer that may come with painful swelling of the inguinal lymph nodes.',
+    subsections: [
+      {
+        title: 'The infection',
+        paragraphs: [
+          'Chancroid is caused by the bacterium Haemophilus ducreyi and is passed on through direct sexual contact with the ulcer or its discharge. Symptoms usually appear a few days after exposure (around 4 to 10 days), and may start as a small painful bump or pustule that then breaks open to form an ulcer.',
+        ],
+        bullets: [
+          'One or more ulcers on the genitals or around the anus, usually clearly painful, with irregular edges and a soft base, which may bleed easily when touched.',
+          'The lymph nodes in the groin may swell and become tender, usually on one side, and may fill with pus and form an abscess (a bubo) that can break open through the skin if untreated.',
+          'An open ulcer increases the chance of acquiring or passing on HIV, and another sexually transmitted infection is often present at the same time.',
+          'Diagnosis is usually clinical, because direct tests for this bacterium are of limited availability; the clinician examines the ulcer, rules out syphilis and herpes, and tests for HIV and other accompanying infections.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'Chancroid can be cured with antibiotics prescribed by a clinician, and starting treatment early eases the pain and reduces complications in the lymph nodes. Do not take an antibiotic on your own, because the choice of medicine is affected by allergies, pregnancy, and having HIV or another infection.',
+        ],
+        bullets: [
+          'Avoid sex until the ulcer has fully healed and your clinician tells you it is safe to resume, so you do not pass on the infection or delay healing.',
+          'Sexual partners from the 10 days before symptoms began need examination and treatment, even if they have no symptoms.',
+          'If a lymph node fills with pus, it may need to be aspirated or opened and drained by a clinician; do not squeeze it or try to open it yourself.',
+          'At the time of diagnosis, HIV, syphilis, and other sexually transmitted infections are also tested for, and anything found is treated.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Follow up with your clinician until the ulcer heals and the swollen nodes settle; the nodes may take longer than the ulcer to calm down, and a scar may remain where the ulcer or node was after healing. Being cured does not give immunity, and you can be infected again if exposed again.',
+        ],
+        bullets: [
+          'Tell sexual partners so they can get tested and treated, and use condoms in future sex; they reduce the risk but may not cover all infected skin.',
+          'Your clinician may ask you to repeat HIV and syphilis testing after an interval they set, because some tests may not show positive in the first days.',
+          'Seek urgent care if groin swelling grows quickly or pain becomes severe, if you develop a fever, if pus drains from a node, or if the ulcer does not improve with treatment.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'It is normal to feel anxious or embarrassed, but this is a treatable medical infection and it does not define your worth. Seeking care early and calmly telling partners are steps that protect your health and the health of those around you.',
+        },
+      },
+    ],
     callout: {
       tone: 'info',
       text: 'Any genital ulcer needs medical assessment and tests, because the appearance of the ulcer alone cannot distinguish chancroid from syphilis and herpes.',
     },
     sourceIds: ['who-sti'],
     symptomTags: ['ulcers-blisters', 'pain'],
-    readingMinutes: 1,
+    readingMinutes: 3,
     searchKeywords: 'chancroid painful ulcer swollen lymph nodes genital ulcer',
   },
   {
@@ -774,13 +1136,55 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     isInfection: true,
     summary:
       'A bacterial infection caused by certain types of chlamydia bacteria. It may cause a small transient genital ulcer, or swelling and pain in the lymph nodes, or inflammation, pain or discharge in the rectum.',
+    subsections: [
+      {
+        title: 'The infection',
+        paragraphs: [
+          'LGV is caused by invasive types of the bacterium Chlamydia trachomatis (types L1, L2, and L3), which differ from ordinary chlamydia because they spread to the lymph nodes and deeper tissues. The infection is passed on through sexual contact, and symptoms may develop in stages.',
+        ],
+        bullets: [
+          'First stage: a small bump or ulcer, usually painless, where the bacteria entered, which may disappear quickly without being noticed; its disappearance does not mean the infection is gone.',
+          'After that, the lymph nodes in the groin may swell and become painful, usually on one side, and may fill with pus and form an abscess (a bubo). Sometimes the swelling appears both above and below the groin crease, with a groove-like fold between the two.',
+          'Rectal infection, especially after receptive anal sex: pain in the anus or rectum, mucus or pus discharge, bleeding, constipation, and a repeated feeling of needing to pass stool, sometimes with fever. Rectal infection can sometimes cause no symptoms.',
+          'If not treated early, it can lead to chronic inflammation, scarring, fistulas, narrowing (stricture) of the rectum or colon, and damage to the lymphatic vessels.',
+          'Diagnosis relies on a NAAT test for chlamydia from the site of symptoms (a swab from the rectum, ulcer, or node), with LGV typing where that specialised test is available. Where it is not available, the clinician relies on the clinical picture, the chlamydia test result, and ruling out other causes; anyone with rectal inflammation or painful nodes after sexual exposure needs testing.',
+        ],
+      },
+      {
+        title: 'Treatment',
+        paragraphs: [
+          'LGV can be cured with antibiotics prescribed by a clinician, and it usually needs a longer course of treatment than ordinary chlamydia because the bacteria reach deeper tissues. Complete the treatment as prescribed even if symptoms improve early, and do not start or stop an antibiotic on your own.',
+        ],
+        bullets: [
+          'Avoid sex until you have completed treatment, symptoms have resolved, and your clinician tells you it is safe to resume.',
+          'Sexual partners from the 60 days before symptoms began need evaluation and testing based on the site of exposure, and treatment as the clinician decides for their situation, even if they have no symptoms.',
+          'If a lymph node fills with pus, it may need to be aspirated or drained by a clinician to reduce the chance of it breaking open and leaving scars; do not squeeze it or try to open it yourself.',
+          'At the time of diagnosis, HIV, syphilis, gonorrhoea, and other sexually transmitted infections are also tested for, and anything found is treated.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Follow up with your clinician until symptoms resolve and the swollen nodes settle; the inflammation may take time to calm down completely. Treatment stops the infection, but it may not remove scarring or narrowing that happened before treatment began, and those complications may need specialist follow-up. Being cured does not give immunity, and you can be infected again if exposed again.',
+        ],
+        bullets: [
+          'Tell sexual partners so they can get tested and treated, and use condoms in future sex to reduce the risk of infection again.',
+          'Your clinician may ask you to repeat chlamydia testing after an interval they set (usually around 3 months), and to repeat HIV and other infection testing as needed.',
+          'Seek urgent care if groin swelling grows quickly or pain becomes severe, if you develop a fever, if there is rectal bleeding or severe anal pain, if a node breaks open and drains pus, or if symptoms do not improve with treatment.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'It is normal to feel anxious or embarrassed, but this is a treatable medical infection and it does not define your worth. Seeking care early and calmly telling partners are steps that protect your health and the health of those around you.',
+        },
+      },
+    ],
     callout: {
       tone: 'info',
       text: 'Any persistent anal pain or swelling of the lymph nodes needs medical assessment and specialist tests, because the appearance and symptoms alone do not identify the cause.',
     },
     sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
-    readingMinutes: 1,
+    readingMinutes: 3,
     searchKeywords: 'LGV lymphogranuloma venereum chlamydia proctitis anal pain swollen glands',
   },
   {
@@ -804,26 +1208,44 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
-        title: 'Testing',
+        title: 'The infection',
         paragraphs: [
-          'Trichomoniasis is diagnosed with a laboratory test on a sample or swab (such as NAAT), and testing for other sexually transmitted infections at the same time may also be done.',
+          'Trichomoniasis usually spreads during vaginal sex without a condom with a person who has it. The parasite infects the vagina in women and the urethra in men, and most people have no symptoms; symptoms may go away and come back while the infection continues untreated and can still pass to a partner.',
+          'Having trichomoniasis can increase susceptibility to HIV if exposed to it, and in pregnancy it is associated with some unwanted outcomes such as preterm birth. Testing and treatment therefore deserve attention even if symptoms are mild, especially in pregnancy or with other risk factors.',
         ],
         bullets: [
-          'In women, the test is repeated about 3 months after treatment.',
-          'In women the multi-dose regimen (metronidazole 500 mg twice daily for 7 days) is better than a single dose.',
-          'Trichomoniasis raises the risk of HIV infection about 1.5-fold.',
+          'Get tested if discharge, itching or burning appears, if a partner tells you they have it, or if the doctor requests testing as part of assessing a sexually transmitted infection.',
+          'It is diagnosed with a laboratory test on a sample or swab, such as a NAAT, and chlamydia, gonorrhoea, syphilis and HIV may be tested at the same time as the case requires.',
+          'A partner having no symptoms does not rule out infection, especially in men.',
         ],
       },
       {
         title: 'Treatment',
         paragraphs: [
-          'Symptoms may come and go, and the infection may persist without treatment. It can be treated with an antiparasitic medicine prescribed by a doctor, and the partner or partners should be assessed to avoid reinfection.',
+          'Trichomoniasis is a parasitic infection that can be cured with an antiparasitic medicine prescribed by the doctor, and the treatment regimen differs according to sex, pregnancy and general health. Complete the treatment as prescribed, and do not take leftover medicine or your partner\'s treatment on your own; the regimen may not suit you, and an insufficient course may hide symptoms without clearing the infection.',
+        ],
+        bullets: [
+          'Treating all current partners at the same time is essential, even if they have no symptoms, because most repeat infections come from an untreated partner.',
+          'Avoid sex until your treatment is complete, all partners have been treated and symptoms have resolved, as the doctor instructs.',
+          'Tell the doctor about pregnancy or possible pregnancy, or drug allergies, before starting treatment.',
+        ],
+      },
+      {
+        title: 'After the infection',
+        paragraphs: [
+          'Being cured of trichomoniasis does not give lasting immunity, and repeat infection is common, usually because of an untreated partner or a new exposure. A diagnosis may cause embarrassment or worry about a partner, but it is a common, treatable infection, and telling partners calmly is a practical step to protect everyone, not an accusation against anyone.',
+        ],
+        bullets: [
+          'In women, the test is repeated about 3 months after treatment, because getting it again is common even after the partner was treated.',
+          'If symptoms persist or come back, go back to the doctor to assess possible reinfection or non-response to treatment, instead of repeating the medicine yourself.',
+          'Use condoms regularly to lower the chance of getting it again, and tell any current partner so they are treated at the same time.',
+          'Seek urgent assessment for severe pelvic or lower abdominal pain, fever, testicular pain or swelling, or discharge, bleeding or pain during pregnancy.',
         ],
       },
     ],
     sourceIds: ['cdc-trich'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
-    readingMinutes: 2,
+    readingMinutes: 4,
     searchKeywords:
       'trichomoniasis trichomonas parasite frothy discharge fishy odour itching redness burning urination pain ejaculation',
   },
