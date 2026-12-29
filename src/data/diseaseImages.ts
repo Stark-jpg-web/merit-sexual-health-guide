@@ -1,22 +1,20 @@
 /**
- * Disease images (one per disease article): mild images shown directly;
- * 'moderate' photos of a person with visible lesions shown blurred until
- * the reader taps to reveal them.
+ * Disease images: medical photos of humans only (no virus illustrations,
+ * microscopy or diagrams), shown blurred until the reader taps to reveal.
+ * Diseases with no suitable non-explicit human photo have no image.
  *
  * Every image was licence-checked individually at download (2026-12-29):
  * CDC PHIL details pages state "Permission is not required for public
- * domain images … with appropriate attribution" for each PHIL id below;
- * the two Wikimedia Commons files are marked Public domain on their file
- * pages (verified via the Commons API extmetadata). No graphic/explicit
- * genital images are used. Files are SVG-wrapped JPEGs (base64), the same
- * pattern as public/images/prep-bottle.svg, resized to ≤1000px wide.
+ * domain images … with appropriate attribution" for each PHIL id below.
+ * No graphic/explicit genital images are used. Files are SVG-wrapped
+ * JPEGs (base64), the same pattern as public/images/prep-bottle.svg.
  *
  * Captions/alt exist in Arabic and English; other languages fall back to
  * the English caption (UI strings around the image are translated via the
  * guide.images.* dictionary keys).
  */
 export interface DiseaseImage {
-  /** Relative path served from public/, e.g. ./images/diseases/hiv.svg */
+  /** Relative path served from public/, e.g. ./images/diseases/syphilis.svg */
   file: string;
   width: number;
   height: number;
@@ -29,79 +27,28 @@ export interface DiseaseImage {
   /** Page the image came from (licence record). */
   sourceUrl: string;
   licence: string;
-  sensitivity: 'mild' | 'moderate';
+  /** All disease images are human clinical photos. */
+  kind: 'skin';
 }
 
 const phil = (id: number) => `https://phil.cdc.gov/Details.aspx?pid=${id}`;
 const PHIL_LICENCE = 'Public domain (CDC PHIL)';
 
-export const DISEASE_IMAGES: Record<string, DiseaseImage> = {
-  hiv: {
-    file: './images/diseases/hiv.svg',
+export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
+  mpox: [{
+    file: './images/diseases/mpox-rash.svg',
     width: 700,
-    height: 700,
-    captionAr: 'رسم توضيحي لفيروس نقص المناعة البشرية (HIV) يبيّن الغلاف الخارجي والمادة الوراثية بداخله.',
-    captionEn: 'Illustration of the human immunodeficiency virus (HIV), showing its outer envelope and the genetic material inside.',
-    altAr: 'رسم ثلاثي الأبعاد لجسيم فيروس HIV الكروي بسطح مغطى بنتوءات',
-    altEn: '3D illustration of a spherical HIV particle covered in surface spikes',
-    credit: 'CDC PHIL #18163 / NIAID',
-    sourceUrl: phil(18163),
+    height: 459,
+    captionAr: 'طفح المبوكس (جدري القردة) على ظهر اليدين في مرحلة التعافي، من تحقيق في تفشٍّ بالكونغو الديمقراطية عام 1997. شكل الطفح ومواضعه يختلفان من شخص لآخر، وقد يظهر في أماكن أخرى من الجسم.',
+    captionEn: 'Mpox rash on the backs of the hands during recovery, from a 1997 outbreak investigation in the Democratic Republic of the Congo. The rash varies between people and can appear elsewhere on the body.',
+    altAr: 'ظهر يدي شخص عليهما بثور صغيرة مرتفعة من طفح المبوكس في مرحلة التعافي',
+    altEn: 'Backs of a person’s hands with small raised mpox rash lesions during recovery',
+    credit: 'CDC PHIL #12763 / Brian W. J. Mahy',
+    sourceUrl: phil(12763),
     licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  hav: {
-    file: './images/diseases/hav.svg',
-    width: 700,
-    height: 537,
-    captionAr: 'صورة بالمجهر الإلكتروني لمجموعة صغيرة من فيروس التهاب الكبد A.',
-    captionEn: 'Electron micrograph of a small cluster of hepatitis A virus particles.',
-    altAr: 'جسيمات فيروس التهاب الكبد A كما تظهر تحت المجهر الإلكتروني',
-    altEn: 'Hepatitis A virus particles seen under an electron microscope',
-    credit: 'CDC PHIL #2739',
-    sourceUrl: phil(2739),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  hbv: {
-    file: './images/diseases/hbv.svg',
-    width: 700,
-    height: 493,
-    captionAr: 'صورة بالمجهر الإلكتروني لجسيمات فيروس التهاب الكبد B (الجسيمات الدائرية المعروفة بجسيمات داين).',
-    captionEn: 'Electron micrograph of hepatitis B virus particles (the round virions known as Dane particles).',
-    altAr: 'جسيمات برتقالية دائرية لفيروس التهاب الكبد B تحت المجهر الإلكتروني',
-    altEn: 'Round orange hepatitis B virus particles under an electron microscope',
-    credit: 'CDC PHIL #10755',
-    sourceUrl: phil(10755),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  hcv: {
-    file: './images/diseases/hcv.svg',
-    width: 960,
-    height: 720,
-    captionAr: 'رسم مبسّط لدورة تكاثر فيروس التهاب الكبد C داخل خلية الكبد (التسميات داخل الرسم بالإنجليزية).',
-    captionEn: 'Simplified diagram of the hepatitis C virus replication cycle inside a liver cell.',
-    altAr: 'رسم يوضح مراحل دخول فيروس التهاب الكبد C إلى الخلية وتكاثره وخروجه منها',
-    altEn: 'Diagram showing hepatitis C virus entering a cell, replicating, and being released',
-    credit: 'Graham Beards, via Wikimedia Commons',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:HepC_replication.png',
-    licence: 'Public domain (Wikimedia Commons)',
-    sensitivity: 'mild',
-  },
-  mpox: {
-    file: './images/diseases/mpox.svg',
-    width: 700,
-    height: 640,
-    captionAr: 'صورة ملوّنة بالمجهر الإلكتروني لجسيمات فيروس جدري القردة (المبوكس).',
-    captionEn: 'Colourised electron micrograph of mpox virus particles.',
-    altAr: 'جسيمات خضراء لفيروس المبوكس تحت المجهر الإلكتروني',
-    altEn: 'Green mpox virus particles under an electron microscope',
-    credit: 'CDC PHIL #26499 / NIAID',
-    sourceUrl: phil(26499),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  syphilis: {
+    kind: 'skin',
+  }],
+  syphilis: [{
     file: './images/diseases/syphilis.svg',
     width: 700,
     height: 460,
@@ -112,22 +59,9 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage> = {
     credit: 'CDC PHIL #16749',
     sourceUrl: phil(16749),
     licence: PHIL_LICENCE,
-    sensitivity: 'moderate',
-  },
-  hpv: {
-    file: './images/diseases/hpv.svg',
-    width: 1000,
-    height: 752,
-    captionAr: 'رسم ثلاثي الأبعاد لغلاف فيروس الورم الحليمي البشري (HPV) فوق صورة بالمجهر الإلكتروني لجسيمات الفيروس.',
-    captionEn: '3D rendering of the human papillomavirus (HPV) capsid over an electron micrograph of HPV particles.',
-    altAr: 'كرات حمراء تمثل غلاف فيروس HPV فوق خلفية من جسيمات الفيروس بالمجهر الإلكتروني',
-    altEn: 'Red spheres representing the HPV capsid over a background of virus particles from an electron micrograph',
-    credit: 'NIAID, via Wikimedia Commons',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:HumanPapillomavirus.jpg',
-    licence: 'Public domain (Wikimedia Commons)',
-    sensitivity: 'mild',
-  },
-  herpes: {
+    kind: 'skin',
+  }],
+  herpes: [{
     file: './images/diseases/herpes.svg',
     width: 700,
     height: 485,
@@ -138,61 +72,22 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage> = {
     credit: 'CDC PHIL #1573',
     sourceUrl: phil(1573),
     licence: PHIL_LICENCE,
-    sensitivity: 'moderate',
-  },
-  chlamydia: {
-    file: './images/diseases/chlamydia.svg',
-    width: 700,
-    height: 460,
-    captionAr: 'صورة مجهرية لأجسام الاحتواء التي تكوّنها بكتيريا الكلاميديا داخل خلايا مزروعة في المختبر.',
-    captionEn: 'Micrograph of the inclusion bodies Chlamydia trachomatis bacteria form inside cultured cells in the laboratory.',
-    altAr: 'خلايا تحت المجهر بداخلها تجمعات داكنة من بكتيريا الكلاميديا',
-    altEn: 'Cells under a microscope containing dark clusters of chlamydia bacteria',
-    credit: 'CDC PHIL #3802',
-    sourceUrl: phil(3802),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  gonorrhea: {
+    kind: 'skin',
+  }],
+  gonorrhea: [{
     file: './images/diseases/gonorrhea.svg',
     width: 700,
-    height: 464,
-    captionAr: 'صورة مجهرية بصبغة غرام لبكتيريا السيلان (النيسيرية البنية) داخل خلايا الدم البيضاء.',
-    captionEn: 'Gram-stained micrograph of gonorrhoea bacteria (Neisseria gonorrhoeae) inside white blood cells.',
-    altAr: 'خلايا وردية تحت المجهر بداخلها أزواج صغيرة من بكتيريا السيلان',
-    altEn: 'Pink cells under a microscope containing small pairs of gonorrhoea bacteria',
-    credit: 'CDC PHIL #3846',
-    sourceUrl: phil(3846),
+    height: 460,
+    captionAr: 'آفة جلدية على المعصم والساعد في حالة سيلان منتشر في الجسم. هذه مضاعفة غير شائعة وليست الشكل المعتاد للسيلان، لكنها علامة تستدعي تقييماً طبياً عاجلاً.',
+    captionEn: 'Skin lesion on the wrist and forearm in disseminated gonorrhoea. This is an uncommon complication, not the usual presentation of gonorrhoea, but it needs urgent medical assessment.',
+    altAr: 'ساعد ومعصم شخص عليهما احمرار وآفة جلدية صغيرة بسبب سيلان منتشر',
+    altEn: 'A person’s forearm and wrist with redness and a small skin lesion from disseminated gonorrhoea',
+    credit: 'CDC PHIL #16325 / Dr. S. E. Thompson, Jim Pledger',
+    sourceUrl: phil(16325),
     licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  mgen: {
-    file: './images/diseases/mgen.svg',
-    width: 700,
-    height: 540,
-    captionAr: 'رسم طبي لبكتيريا الميكوبلازما التناسلية (Mycoplasma genitalium).',
-    captionEn: 'Medical illustration of Mycoplasma genitalium bacteria.',
-    altAr: 'رسم لبكتيريا ميكوبلازما صغيرة غير منتظمة الشكل',
-    altEn: 'Illustration of small, irregularly shaped mycoplasma bacteria',
-    credit: 'CDC PHIL #23243 / Jennifer Oosthuizen',
-    sourceUrl: phil(23243),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  chancroid: {
-    file: './images/diseases/chancroid.svg',
-    width: 700,
-    height: 472,
-    captionAr: 'صورة مجهرية بصبغة غرام لبكتيريا المستدمية الدوكرية المسببة للقرحة اللينة (الشَانكرويد).',
-    captionEn: 'Gram-stained micrograph of Haemophilus ducreyi, the bacterium that causes chancroid.',
-    altAr: 'بكتيريا صغيرة وردية مصطفة تحت المجهر',
-    altEn: 'Small pink bacteria in rows under a microscope',
-    credit: 'CDC PHIL #2775',
-    sourceUrl: phil(2775),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
-  lgv: {
+    kind: 'skin',
+  }],
+  lgv: [{
     file: './images/diseases/lgv.svg',
     width: 700,
     height: 479,
@@ -203,19 +98,17 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage> = {
     credit: 'CDC PHIL #32188',
     sourceUrl: phil(32188),
     licence: PHIL_LICENCE,
-    sensitivity: 'moderate',
-  },
-  trich: {
-    file: './images/diseases/trich.svg',
-    width: 700,
-    height: 464,
-    captionAr: 'صورة مجهرية لطفيلي المشعّرة المهبلية (التريكوموناس) في عيّنة مختبرية، ويظهر بسوطه المميز.',
-    captionEn: 'Micrograph of the Trichomonas vaginalis parasite in a laboratory sample, showing its characteristic flagella.',
-    altAr: 'طفيلي التريكوموناس بيضاوي الشكل بأسواط رفيعة تحت المجهر',
-    altEn: 'Oval Trichomonas parasite with thin flagella under a microscope',
-    credit: 'CDC PHIL #5238',
-    sourceUrl: phil(5238),
-    licence: PHIL_LICENCE,
-    sensitivity: 'mild',
-  },
+    kind: 'skin',
+  }],
 };
+
+/**
+ * Small thumbnail for guide cards/TOC (160px files in
+ * public/images/diseases/thumbs/), displayed blurred in the list.
+ */
+export function diseaseThumb(slug: string): string | undefined {
+  const images = DISEASE_IMAGES[slug];
+  if (!images?.length) return undefined;
+  const chosen = images[0];
+  return chosen.file.replace('/images/diseases/', '/images/diseases/thumbs/');
+}

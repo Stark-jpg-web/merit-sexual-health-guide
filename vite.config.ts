@@ -27,9 +27,9 @@ function offlineServiceWorkerPlugin(): Plugin {
       if (existsSync(imagesDir)) {
         // Recursive so subdirectories are precached as files, not as a bare
         // directory entry. images/diseases/ is excluded on purpose: those
-        // medical images are opt-in, so they must not download before the
-        // user chooses to see them. The service worker runtime-caches each
-        // one after its first reveal, so offline viewing still works then.
+        // human medical photos are shown blurred, so they are not precached
+        // for offline use before the reader has seen them. The service
+        // worker runtime-caches each one after it is first loaded.
         const walk = (dir: string, prefix: string) => {
           for (const entry of readdirSync(dir, { withFileTypes: true }).sort(
             (a, b) => a.name.localeCompare(b.name),

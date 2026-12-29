@@ -397,7 +397,7 @@ export const sw: StringDict = {
   "sources.cdcGroup": "Vituo vya Kudhibiti na Kuzuia Magonjwa (CDC)",
   "sources.aidsmapGroup": "aidsmap",
   "sources.imageCreditsTitle": "Vyanzo vya picha za kitabibu",
-  "sources.imageCreditsNote": 'Picha za kitabibu katika makala za mwongozo huonyeshwa moja kwa moja, isipokuwa picha za watu wenye dalili zinazoonekana, ambazo hubaki zimefichwa hadi uchague kuziona. Kila picha imetoka chanzo cha umma (CDC PHIL au Wikimedia Commons) kikiwa na chanzo na leseni yake; hii haimaanishi shirika la chanzo linaidhinisha tovuti hii.',
+  "sources.imageCreditsNote": 'Picha za makala za mwongozo ni picha za kitabibu za watu, huonyeshwa zikiwa zimefichwa hadi uchague kuziona. Kila picha imetoka chanzo cha umma (CDC PHIL) kikiwa na chanzo na leseni yake; hii haimaanishi shirika la chanzo linaidhinisha tovuti hii.',
   "nf.title": "Ukurasa haujapatikana",
   "nf.heading": "Ukurasa unaotafuta haupo",
   "nf.body": "Kiungo kinaweza kuwa kimebadilika au hakijakamilika. Unaweza kutafuta mwongozo au kurudi kwenye ukurasa wa nyumbani.",

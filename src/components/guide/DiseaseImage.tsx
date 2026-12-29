@@ -1,47 +1,39 @@
 import { useId, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { DISEASE_IMAGES } from '../../data/diseaseImages';
+import { DISEASE_IMAGES, type DiseaseImage as DiseaseImageData } from '../../data/diseaseImages';
 import { useI18n } from '../../i18n/I18nProvider';
 
 /**
- * Disease image, always present in the article.
- *
- * Mild images (virus illustrations, microscopy, diagrams) are shown
- * directly. Photos of a person with visible lesions ('moderate') are
- * shown blurred, and the reader chooses whether to tap to reveal them;
- * tapping again re-blurs. One choice per article.
+ * Human medical photo, always present in the article but blurred.
+ * The reader chooses whether to tap to reveal it; tapping hide
+ * re-blurs. One choice per photo.
  */
-export function DiseaseImage({ slug }: { slug: string }) {
+function BlurredPhoto({ image }: { image: DiseaseImageData }) {
   const { t, lang } = useI18n();
   const [revealed, setRevealed] = useState(false);
   const panelId = useId();
-  const image = DISEASE_IMAGES[slug];
-  if (!image) return null;
-
   const caption = lang === 'ar' ? image.captionAr : image.captionEn;
   const alt = lang === 'ar' ? image.altAr : image.altEn;
-  const needsBlur = image.sensitivity === 'moderate';
-  const blurred = needsBlur && !revealed;
 
   return (
-    <figure id={panelId} className="m-0 max-w-[70ch] space-y-1.5">
+    <figure id={panelId} className="m-0 space-y-1.5">
       <div
         className="relative w-full max-w-[560px] overflow-hidden rounded-2xl border border-border bg-surface-muted"
         style={{ aspectRatio: `${image.width} / ${image.height}` }}
       >
         <img
           src={image.file}
-          alt={blurred ? '' : alt}
-          aria-hidden={blurred || undefined}
+          alt={revealed ? alt : ''}
+          aria-hidden={!revealed || undefined}
           width={image.width}
           height={image.height}
           loading="lazy"
           draggable={false}
           className={`absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-300 motion-reduce:transition-none ${
-            blurred ? 'scale-110 blur-[18px] select-none' : ''
+            revealed ? '' : 'scale-110 blur-[18px] select-none'
           }`}
         />
-        {blurred && (
+        {!revealed && (
           <button
             type="button"
             aria-expanded={false}
@@ -54,10 +46,7 @@ export function DiseaseImage({ slug }: { slug: string }) {
               <span>{t('guide.images.show', 'إظهار الصورة')}</span>
             </span>
             <span className="max-w-[42ch] text-[13px] leading-relaxed [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
-              {t(
-                'guide.images.note',
-                'محتوى حساس',
-              )}
+              {t('guide.images.note', 'محتوى حساس')}
             </span>
           </button>
         )}
@@ -77,7 +66,7 @@ export function DiseaseImage({ slug }: { slug: string }) {
         </a>{' '}
         · <bdi dir="ltr">{image.licence}</bdi>
       </p>
-      {needsBlur && revealed && (
+      {revealed && (
         <button
           type="button"
           aria-expanded={true}
@@ -90,5 +79,17 @@ export function DiseaseImage({ slug }: { slug: string }) {
         </button>
       )}
     </figure>
+  );
+}
+
+export function DiseaseImage({ slug }: { slug: string }) {
+  const images = DISEASE_IMAGES[slug];
+  if (!images?.length) return null;
+  return (
+    <div className="max-w-[70ch] space-y-5">
+      {images.map((image) => (
+        <BlurredPhoto key={image.file} image={image} />
+      ))}
+    </div>
   );
 }

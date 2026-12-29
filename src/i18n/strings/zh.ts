@@ -398,7 +398,7 @@ export const zh: StringDict = {
   "sources.cdcGroup": "疾病控制与预防中心 (CDC)",
   "sources.aidsmapGroup": "aidsmap",
   "sources.imageCreditsTitle": "医学图片来源",
-  "sources.imageCreditsNote": '指南文章中的医学图片会直接显示，但有可见症状者的照片会保持模糊，直到你选择查看。每张图片均来自公共来源（CDC PHIL 或 Wikimedia Commons），并注明来源和许可；这并不意味着来源机构认可本网站。',
+  "sources.imageCreditsNote": '指南文章中的图片是人物的医学照片，在你选择查看之前会保持模糊。每张图片均来自公共来源（CDC PHIL），并注明来源和许可；这并不意味着来源机构认可本网站。',
   "nf.title": "找不到页面",
   "nf.heading": "您要查找的页面不存在",
   "nf.body": "该链接可能已更改或不完整。您可以搜索指南或返回主页。",
