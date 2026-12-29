@@ -230,3 +230,66 @@ describe('isUrgentQuery', () => {
     expect(isUrgentQuery('')).toBe(false);
   });
 });
+
+const REALISTIC_DOCS: AssistantDoc[] = [
+  { id: 'prevention-pep', title: 'الوقاية الطارئة بعد التعرض (PEP)', route: '/prevention', keywords: 'PEP بيب وقاية بعد التعرض 72 ساعة جنس بدون واقي', passages: [{ heading: 'الوقاية الطارئة بعد التعرض (PEP)', text: 'يجب طلب الرعاية فوراً وبدء العلاج بأسرع ما يمكن بعد تعرض محتمل لـ HIV، ولا يتجاوز البدء 72 ساعة، وتستمر الدورة عادة 28 يوماً.' }] },
+  { id: 'prevention-prep', title: 'الوقاية قبل التعرض (PrEP)', route: '/prevention', keywords: 'PrEP بريب وقاية قبل التعرض', passages: [{ heading: 'الوقاية قبل التعرض (PrEP)', text: 'أدوية وقائية تُستخدم قبل التعرض المحتمل لـ HIV. قبل البدء يلزم فحص HIV ومتابعة دورية.' }] },
+  { id: 'prevention-barriers', title: 'الواقي الذكري والحواجز الفموية', route: '/prevention', keywords: 'واقي كاندوم مزلق مقاس condom size fit latex', passages: [{ heading: 'إزاي تختار الكاندوم المناسب', text: 'المقاس والملاءمة: لازم يكون مظبوط على الجسم، لا ضيق يخنق ولا واسع يزحلق. مع كاندوم اللاتكس استخدم مزلق مائي أو سيليكوني، والفازلين والزيوت ممكن تتلف اللاتكس.' }] },
+  { id: 'prevention-vaccines', title: 'اللقاحات والتطعيمات', route: '/prevention', keywords: 'لقاح تطعيم vaccine Gardasil HBV HAV HPV Mpox', passages: [{ heading: 'اللقاحات والتطعيمات', text: 'تتوفر لقاحات لالتهاب الكبد B وHPV والتهاب الكبد A وجدري القرود لبعض الفئات. أين يمكن الحصول على كل لقاح؟ سيُضاف لاحقاً.' }] },
+  { id: 'testing', title: 'الفحص وفترة النافذة', route: '/testing', keywords: 'فحص تحليل نافذة window period HIV', passages: [{ heading: 'فترة النافذة', text: 'فترة النافذة هي المدة بين التعرض وموعد ظهور نتيجة تحليل HIV بشكل موثوق، وتختلف حسب نوع الفحص.' }] },
+  { id: 'hiv', title: 'HIV (فيروس نقص المناعة)', route: '/guide/hiv', keywords: 'hiv aids ايدز معاش عجز تكافل', passages: [{ heading: 'معاش العجز والدعم الاجتماعي', text: 'يمكن للمتعايش التقدم لمعاش العجز عبر المنطقة التأمينية واللجنة الخماسية، أو معاش تكافل وكرامة من الوحدة الاجتماعية بشروط منها عدم وجود دخل ثابت.' }] },
+  { id: 'conscription-exemption', title: 'التجنيد الإجباري للمتعايشين', route: '/guide/conscription-exemption', keywords: 'تجنيد إعفاء لجنة عليا كوبري القبة', passages: [{ text: 'خطوات الإعفاء من التجنيد للمتعايشين تشمل العرض على اللجنة العليا والحصول على كارت غير لائق طبياً.' }] },
+  { id: 'gonorrhea', title: 'السيلان', route: '/guide/gonorrhea', keywords: 'سيلان إفرازات حرقان', passages: [{ heading: 'الأعراض المحتملة', text: 'إفرازات من القضيب قد تكون بيضاء أو صفراء أو خضراء، وحرقان أو ألم عند التبول، وأحياناً ألم أو تورم الخصية.' }] },
+  { id: 'chlamydia', title: 'الكلاميديا', route: '/guide/chlamydia', keywords: 'كلاميديا إفرازات حرقان', passages: [{ text: 'قد تسبب الكلاميديا حرقاناً عند التبول وإفرازات، وكثير من الإصابات بلا أعراض.' }] },
+  { id: 'trich', title: 'داء المشعرات (تريكوموناس)', route: '/guide/trich', keywords: 'تريكوموناس رائحة سمكية إفرازات رغوية', passages: [{ text: 'قد يسبب إفرازات رغوية ذات رائحة سمكية وحكة وحرقاناً.' }] },
+  { id: 'syphilis', title: 'الزهري', route: '/guide/syphilis', keywords: 'زهري سفلس قرحة غير مؤلمة طفح كف اليد القدم', passages: [{ heading: 'المراحل والأعراض', text: 'المرحلة الأولية قرحة غالباً غير مؤلمة. وفي المرحلة الثانية قد يظهر طفح جلدي يشمل كف اليد وباطن القدم.' }] },
+  { id: 'hpv', title: 'فيروس الورم الحليمي HPV', route: '/guide/hpv', keywords: 'hpv سنط ثآليل', passages: [{ text: 'قد يسبب فيروس الورم الحليمي ثآليل تناسلية (سنط) حول الأعضاء التناسلية أو الشرج.' }] },
+  { id: 'herpes', title: 'الهربس', route: '/guide/herpes', keywords: 'هربس فقاعات شفايف', passages: [{ text: 'يظهر الهربس الفموي غالباً على شكل فقاعات صغيرة مؤلمة على الشفايف أو حول الفم.' }] },
+  { id: 'genital-herpes', title: 'الهربس التناسلي', route: '/guide/genital-herpes', keywords: 'هربس تناسلي فقاعات قرح', passages: [{ text: 'يسبب الهربس التناسلي فقاعات وقرحاً مؤلمة على الأعضاء التناسلية أو حول الشرج.' }] },
+  { id: 'mpox', title: 'جدري القرود Mpox', route: '/guide/mpox', keywords: 'mpox جدري قرود طفح بثور', passages: [{ text: 'يسبب جدري القرود طفحاً وبثوراً على الوجه والجسم مع حمى وتضخم الغدد.' }] },
+  { id: 'other', title: 'قمل العانة والجرب والمليساء', route: '/guide/other', keywords: 'قمل جرب مليساء حكة', passages: [{ text: 'قمل العانة والجرب يسببان حكة شديدة وحبوباً في منطقة العانة والجسم.' }] },
+  { id: 'lookalikes', title: 'حالات تشبه العدوى', route: '/guide/lookalikes', keywords: 'فطريات التهاب مهبلي مسالك بولية', passages: [{ text: 'التهاب المسالك البولية والفطريات قد يسببان حرقاناً وحكة وإفرازات تشبه العدوى المنقولة جنسياً.' }] },
+  { id: 'services', title: 'خدماتنا', route: '/services', keywords: 'خدمات واتساب مجاني أسيوط', passages: [{ text: 'تقدم ميريت خدماتها في أسيوط بسرية تامة، ويمكن طلب أي خدمة عبر واتساب.' }] },
+  { id: 'urgent', title: 'متى أطلب المساعدة الطبية؟ (طوارئ)', route: '/urgent', keywords: 'طوارئ PEP 72 ساعة اعتداء', passages: [{ text: 'تعرض محتمل لـ HIV خلال 72 ساعة يحتاج PEP فوراً. لا تنتظر الأعراض.' }] },
+];
+
+describe('askSiteAssistant with realistic Egyptian dialect queries', () => {
+  const cases: [string, string[]][] = [
+    ['الكاندوم اتقطع امبارح اعمل ايه', ['prevention-pep', 'urgent']],
+    ['عندي حرقان وانا بعمل حمام', ['gonorrhea', 'chlamydia', 'lookalikes', 'trich']],
+    ['عايز اطمن على نفسي اعمل تحليل امتى', ['testing']],
+    ['الكاندوم ضيق عليا اختار مقاس ايه', ['prevention-barriers']],
+    ['ازاي اخد معاش العجز وانا متعايش', ['hiv']],
+    ['عايز اعفاء من الجيش', ['conscription-exemption']],
+    ['التطعيم فين واخده ازاي', ['prevention-vaccines']],
+    ['عندي افرازات بريحة سمكية', ['trich']],
+    ['ظهر عندي سنط حوالين العانة', ['hpv']],
+    ['عندي قرحة مش بتوجع', ['syphilis']],
+    ['عايز اعمل تحليل قبل الجواز', ['testing']],
+    ['ايه دوا الوقاية قبل العلاقة', ['prevention-prep']],
+    ['عندي حبوب حمرا في الضهر', ['syphilis', 'mpox', 'other', 'lookalikes', 'herpes', 'genital-herpes', 'hpv']],
+    ['حبوب في زبي', ['genital-herpes', 'syphilis', 'hpv', 'other']],
+    ['طفح في كف ايدي وباطن رجلي', ['syphilis']],
+    ['فقاعات على الشفايف بتوجعني', ['herpes']],
+    ['حكة وحبوب في العانة', ['other', 'hpv']],
+    ['the condom broke yesterday what should I do', ['prevention-pep', 'urgent']],
+    ['burning when peeing and discharge', ['gonorrhea', 'chlamydia', 'trich', 'lookalikes']],
+  ];
+
+  it.each(cases)('answers «%s» confidently with a relevant doc', (query, expected) => {
+    const answer = askSiteAssistant(REALISTIC_DOCS, query);
+    expect(answer.confident, query).toBe(true);
+    expect(expected, query).toContain(answer.hits[0]?.doc.id);
+  });
+
+  it('flags a broken condom as urgent in Arabic and English', () => {
+    expect(isUrgentQuery('الكاندوم اتقطع امبارح')).toBe(true);
+    expect(isUrgentQuery('the condom broke')).toBe(true);
+    expect(isUrgentQuery('ازاي اختار مقاس الكاندوم')).toBe(false);
+  });
+
+  it('does not become confident on generic words with gibberish', () => {
+    const answer = askSiteAssistant(REALISTIC_DOCS, 'زقزقة بلابل خرافية وجع');
+    expect(answer.confident).toBe(false);
+  });
+});
