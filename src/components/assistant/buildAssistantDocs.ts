@@ -226,8 +226,8 @@ export function buildAssistantDocs(
   ];
   docs.push({
     id: 'testing',
-    title: t('testing.title', 'الفحص وفترة النافذة'),
-    route: '/testing',
+    title: t('testing.title', 'الفحوصات وفترة النافذة'),
+    route: '/prevention#testing',
     keywords:
       'فحص تحليل نافذة فترة النافذة window period NAT PCR HIV سريع جيل رابع متى أفحص',
     passages: testingPassages,

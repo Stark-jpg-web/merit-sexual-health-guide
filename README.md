@@ -7,7 +7,7 @@ Merit is a community initiative in Assiut, Egypt. This Arabic-first website help
 ## What readers can do
 
 - Browse 22 guide sections across five categories or search by symptom or topic.
-- Find HIV testing information, prevention options (including PrEP and emergency PEP), a separate vaccines page, urgent help and local services.
+- Find HIV window periods in the HIV article and testing information in the prevention section, prevention options (including PrEP and emergency PEP), a separate vaccines page, urgent help and local services.
 - Read news with source links, publication dates and context for Egypt.
 - Adjust text size and theme, pause the homepage carousel, select a category with phone-only pagination, or use the full guide directly.
 - Read cached content offline after the service worker has installed.

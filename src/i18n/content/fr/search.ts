@@ -3,7 +3,7 @@ export const STATIC_PAGES_FR = [
     id: 'testing',
     title: 'Dépistage et période fenêtre',
     subtitle: 'Page dédiée',
-    route: '/testing',
+    route: '/prevention#testing',
     text: 'Aucun test ne détecte toutes les infections. Périodes fenêtres du VIH : le test PCR (NAT) 10 à 33 jours, le test rapide de 4e génération 14 jours, le test de 3e génération 28 jours et le test de 2e génération 56 jours.',
     keywords: 'test dépistage période fenêtre NAT NAAT PCR VIH rapide domicile',
   },

@@ -3,7 +3,7 @@ export const STATIC_PAGES_ES = [
     id: 'testing',
     title: 'Pruebas y periodo ventana',
     subtitle: 'Página propia',
-    route: '/testing',
+    route: '/prevention#testing',
     text: 'Ninguna prueba detecta todas las infecciones. Periodos ventana del VIH: la prueba PCR (NAT) 10 a 33 días, la prueba rápida de 4.ª generación 14 días, la prueba de 3.ª generación 28 días y la prueba de 2.ª generación 56 días.',
     keywords: 'prueba pruebas periodo ventana NAT NAAT PCR VIH rápida casa',
   },

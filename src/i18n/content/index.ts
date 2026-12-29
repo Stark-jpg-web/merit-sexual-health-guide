@@ -63,7 +63,10 @@ function build(
     testingMethods,
     sources,
     sourceMap: Object.fromEntries(sources.map((source) => [source.id, source])),
-    tocGroups,
+    tocGroups: tocGroups.map(group => ({
+      ...group,
+      items: group.items.map(item => item.id === 'testing' ? { ...item, route: '/prevention#testing' } : item),
+    })),
     mobileChips,
   };
 }

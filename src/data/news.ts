@@ -47,7 +47,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     egyptBox:
       'الرسالة العملية لينا في مصر: الفحص السري والوقاية لازم يوصلوا للناس قبل ما الإصابات تكبر. ميريت في أسيوط بتقدم فحص HIV وPrEP وPEP مجاناً وبسرية تامة، من غير ما بياناتك تتشارك مع حد.',
     related: [
-      { label: 'الفحص وفترة النافذة', to: '/testing' },
+      { label: 'الفحص وفترة النافذة', to: '/prevention#testing' },
       { label: 'الوقاية', to: '/prevention' },
     ],
     image: './images/news-red-ribbon.svg',
@@ -76,7 +76,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     ],
     egyptBox:
       'الدرس ده ينطبق علينا في مصر بالظبط: ما تستناش أعراض، لأن HIV ممكن يفضل سنين من غير أعراض واضحة. الفحص عند ميريت مجاني وسري، وهنقولك التوقيت الصح للتحليل حسب فترة النافذة.',
-    related: [{ label: 'الفحص وفترة النافذة', to: '/testing' }],
+    related: [{ label: 'الفحص وفترة النافذة', to: '/prevention#testing' }],
   },
   {
     slug: 'hiv-funding-falling',

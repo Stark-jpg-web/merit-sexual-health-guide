@@ -27,10 +27,13 @@ describe('language coverage', () => {
       const toc = bundle.tocGroups.flatMap(group => group.items);
       expect(toc.filter(item => item.route === '/vaccines')).toHaveLength(1);
       expect(toc.filter(item => item.route === '/prevention')).toHaveLength(1);
+      expect(toc.find(item => item.id === 'testing')?.route).toBe('/prevention#testing');
+      expect(toc.some(item => item.route === '/testing')).toBe(false);
       const dict = await loadStrings(code);
       const docs = buildAssistantDocs(bundle, news.articles, (key, ar) => dict[key] ?? ar);
       expect(docs.find(doc => doc.id === 'prevention-vaccines')?.route).toBe('/vaccines');
       expect(docs.find(doc => doc.id === 'prevention-pep')?.route).toBe('/prevention#pep');
+      expect(docs.find(doc => doc.id === 'testing')?.route).toBe('/prevention#testing');
       if (code === 'ar') return;
       for (const [key] of [PEP_URGENCY, ...PEP_DETAILS, ...PREP_DETAILS]) expect(dict[key]).toBeTruthy();
       expect(dict[PEP_URGENCY[0]]).toContain('72');

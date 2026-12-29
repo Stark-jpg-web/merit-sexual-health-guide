@@ -16,6 +16,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
 import { Callout } from './Callout';
+import { HivWindowPeriods } from './HivWindowPeriods';
 import { TransmissionGrid } from './TransmissionGrid';
 import { DiseaseImage } from './DiseaseImage';
 import { IllustrativeFigure } from '../ui/IllustrativeFigure';
@@ -458,6 +459,8 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           )}
         </div>
       ))}
+
+      {standalone && section.slug === 'hiv' && <HivWindowPeriods standalone />}
 
       {/* Main Callout */}
       {section.callout && (

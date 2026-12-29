@@ -7,7 +7,6 @@ import {
   Info,
   Lock,
   MessageCircle,
-  Microscope,
   Newspaper,
   ShieldPlus,
   Syringe,
@@ -32,7 +31,6 @@ interface MobileNavDrawerProps {
 const DRAWER_LINKS: { to: string; label: string; icon: typeof Home; end?: boolean; urgent?: boolean; key: string }[] = [
   { to: '/', label: 'الرئيسية', icon: Home, end: true, key: 'nav.home' },
   { to: '/guide', label: 'دليل العدوى', icon: BookOpen, key: 'nav.guideFull' },
-  { to: '/testing', label: 'الفحوصات وفترة النافذة', icon: Microscope, key: 'nav.testingFull' },
   { to: '/prevention', label: 'الوقاية', icon: ShieldPlus, key: 'nav.preventionFull' },
   { to: '/vaccines', label: 'اللقاحات', icon: Syringe, key: 'nav.vaccines' },
   { to: '/urgent', label: 'متى أطلب المساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true, key: 'nav.urgentFull' },

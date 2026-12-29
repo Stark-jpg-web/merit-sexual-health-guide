@@ -10,7 +10,6 @@ export interface TopNavItem {
 export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/guide', label: 'الدليل الصحي', shortLabel: 'الدليل' },
-  { to: '/testing', label: 'الفحص والوقاية', shortLabel: 'الفحص' },
   { to: '/prevention', label: 'الوقاية' },
   { to: '/vaccines', label: 'اللقاحات' },
   { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
@@ -235,8 +234,8 @@ export const TOC_GROUPS: TocGroup[] = [
     items: [
       {
         id: 'testing',
-        label: 'الفحص وفترة النافذة',
-        route: '/testing',
+        label: 'الفحوصات وفترة النافذة',
+        route: '/prevention#testing',
         isPage: true,
         keywords: 'تحليل فحص فترة النافذة NAT NAAT منزلي سريع',
       },

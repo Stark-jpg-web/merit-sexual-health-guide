@@ -45,3 +45,7 @@ Every UI change must be checked in all ten supported locales, including RTL Arab
 ## Prevention content update
 
 Prevention and vaccines are separate routes. The emergency PEP message and additional PrEP/PEP explanations are localized in all ten languages and shared with local search and the assistant. The PEP guidance follows [WHO 2024](https://www.who.int/publications/i/item/9789240095137) and [CDC PEP](https://www.cdc.gov/hiv/prevention/pep.html); PrEP follows [CDC PrEP](https://www.cdc.gov/hiv/prevention/PrEP.html). Merit confirms free PEP availability. New translations and public medical wording should receive fluent-speaker and clinical review. The illustrated bottle packaging is not a prescribing recommendation.
+
+## Testing consolidation
+
+The HIV article and the prevention testing section share the same localized window-period component. Sample types, screening recommendations, other window periods and the free-testing contact card live under `/prevention#testing`; the former standalone testing URL redirects there. Existing clinical wording is retained.
