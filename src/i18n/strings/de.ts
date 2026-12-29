@@ -619,5 +619,7 @@ export const de: StringDict = {
   'guide.images.note': 'Sensibler Inhalt',
   'guide.images.credit': 'Bild:',
   'guide.hivTreatmentPhotoCaption': 'Illustrative Form von HIV-Behandlungstabletten – Aussehen von Tablette und Verpackung variiert je nach Medikament und Hersteller.',
+  'guide.conscriptionPosterCaption': 'Aufklärungsplakat, das die Verfahren zur Befreiung von der Wehrpflicht für Menschen mit HIV zusammenfasst, wie sie in diesem Artikel dargestellt sind.',
+  'guide.conscriptionPosterAlt': 'Aufklärungsplakat mit dem Titel „Verfahren zur Befreiung von der Wehrpflicht für Menschen mit HIV“, das die Befreiungsschritte und Tipps zum Schutz der Privatsphäre zusammenfasst, mit Zeichnungen von Soldaten und Flugzeugen',
   'guide.hivTreatmentPhotoAlt': 'Große weiße Tabletten in einem silbernen Blister',
 };

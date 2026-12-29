@@ -536,5 +536,7 @@ export const zh: StringDict = {
   "guide.images.note": '敏感内容',
   "guide.images.credit": "图片：",
   'guide.hivTreatmentPhotoCaption': 'HIV 治疗药片的示意形态——药片和包装外观因药物和生产商而异。',
+  'guide.conscriptionPosterCaption': '一张宣传海报，概述了 HIV 感染者豁免兵役征召的程序，如本文所述。',
+  'guide.conscriptionPosterAlt': '题为“HIV 感染者豁免兵役征召的程序”的宣传海报，概述了豁免步骤和隐私提示，并绘有士兵和飞机',
   'guide.hivTreatmentPhotoAlt': '银色泡罩包装中的大号白色药片',
 };

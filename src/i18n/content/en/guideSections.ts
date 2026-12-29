@@ -120,6 +120,56 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     searchKeywords: 'infection disease STI STD difference terminology stigma',
   },
   {
+    id: 'conscription-exemption',
+    slug: 'conscription-exemption',
+    category: 'basics',
+    kicker: 'Rights and procedures in Egypt',
+    title: 'Compulsory conscription for people living with HIV',
+    englishTag: 'Conscription exemption — Egypt',
+    shortLabel: 'Conscription & exemption',
+    icon: 'scale',
+    summary:
+      'The procedures for exemption from compulsory military conscription for people living with HIV in Egypt, step by step as set out in a community awareness poster, with tips for protecting your privacy during examinations and tests. Procedures can change, so check the current steps before you start.',
+    subsections: [
+      {
+        title: 'Exemption procedures, step by step',
+        bullets: [
+          'Referral to a higher committee and examination by a doctor; you can tell the doctor about your condition, while keeping your privacy when your test result is shown.',
+          'A blood sample is taken for virus testing.',
+          'Signing in a register, and your paper is stamped in red.',
+          'Examination at all the other clinics.',
+          'Handing in Form 110 and the card for the higher internal-medicine committee, plus two copies of your ID card (both sides of the card on the same side).',
+          'Receiving a blue form stating your health condition.',
+          'Going to Kobri El-Qobba Hospital for the test.',
+          'Receiving a green “medically unfit” card at conscription; ask for the phrase “unable to earn a living” to be changed if it appears.',
+          'Buying a medical form and filling it in.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'These steps are as set out in an awareness poster shared by people living with HIV from their own experience; they are not legal advice and do not guarantee a particular outcome.',
+        },
+      },
+      {
+        title: 'Privacy tips',
+        bullets: [
+          'Do not read the test result aloud in front of the nurse.',
+          'You do not need to go to the authority if you are nominated as an officer, since you have already been examined by the higher committee.',
+          'You can ask to speak to the doctor in private when your test result is shown, so you can protect your privacy.',
+        ],
+      },
+      {
+        title: 'Before you start',
+        paragraphs: [
+          'Conscription and exemption procedures can change from time to time, and details may differ from place to place. Check the current steps with the conscription authority or a trusted organisation before you start, and if you need advice or guidance, Merit can help you on WhatsApp.',
+        ],
+      },
+    ],
+    symptomTags: [],
+    readingMinutes: 3,
+    searchKeywords:
+      'conscription exemption military Egypt people living with HIV higher committee Kobri El-Qobba medically unfit Form 110 green card تجنيد إعفاء متعايشين',
+  },
+  {
     id: 'hiv',
     slug: 'hiv',
     category: 'viral',

@@ -156,26 +156,38 @@ export default function SourcesPage() {
           )}
           {ILLUSTRATIVE_IMAGES.map((image) => (
             <li key={image.file} className="py-3">
-              <a
-                href={image.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
-              >
-                <ExternalLink
-                  className="w-4 h-4 shrink-0 mt-1 text-primary"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span>
-                  <bdi dir="ltr">{image.id}</bdi> — <bdi dir="ltr">{image.credit}</bdi>
+              {image.sourceUrl ? (
+                <a
+                  href={image.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+                >
+                  <ExternalLink
+                    className="w-4 h-4 shrink-0 mt-1 text-primary"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <bdi dir="ltr">{image.id}</bdi> — <bdi>{image.credit}</bdi>
+                  </span>
+                </a>
+              ) : (
+                <span className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text break-words">
+                  <span>
+                    <bdi dir="ltr">{image.id}</bdi> — <bdi>{image.credit}</bdi>
+                  </span>
                 </span>
-              </a>
+              )}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
-                <span dir="ltr" className="break-all">
-                  {image.sourceUrl}
-                </span>
-                <span aria-hidden="true">·</span>
+                {image.sourceUrl && (
+                  <>
+                    <span dir="ltr" className="break-all">
+                      {image.sourceUrl}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )}
                 <span dir="ltr">{image.licence}</span>
               </div>
             </li>

@@ -619,5 +619,7 @@ export const es: StringDict = {
   'guide.images.note': 'Contenido sensible',
   'guide.images.credit': 'Imagen:',
   'guide.hivTreatmentPhotoCaption': 'Forma ilustrativa de los comprimidos del tratamiento del VIH: el aspecto del comprimido y del envase varía según el medicamento y el fabricante.',
+  'guide.conscriptionPosterCaption': 'Cartel de sensibilización que resume los trámites de exención del servicio militar para las personas que viven con el VIH, tal como se exponen en este artículo.',
+  'guide.conscriptionPosterAlt': 'Cartel de sensibilización titulado «Trámites de exención del servicio militar para las personas que viven con el VIH», que resume los pasos de la exención y los consejos de privacidad, con dibujos de soldados y aviones',
   'guide.hivTreatmentPhotoAlt': 'Comprimidos blancos grandes en un blíster plateado',
 };

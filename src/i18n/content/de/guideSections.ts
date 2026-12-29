@@ -120,6 +120,56 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     searchKeywords: 'infektion krankheit sti std unterschied terminologie stigma',
   },
   {
+    id: 'conscription-exemption',
+    slug: 'conscription-exemption',
+    category: 'basics',
+    kicker: 'Rechte und Verfahren in Ägypten',
+    title: 'Wehrpflicht für Menschen mit HIV',
+    englishTag: 'Conscription exemption — Egypt',
+    shortLabel: 'Wehrpflicht und Befreiung',
+    icon: 'scale',
+    summary:
+      'Die Verfahren zur Befreiung von der Wehrpflicht für Menschen mit HIV in Ägypten, Schritt für Schritt, wie sie auf einem Aufklärungsplakat aus der Community dargestellt sind, mit Tipps zum Schutz Ihrer Privatsphäre bei Untersuchungen und Tests. Die Verfahren können sich ändern, prüfen Sie daher vor Beginn die aktuellen Schritte.',
+    subsections: [
+      {
+        title: 'Das Befreiungsverfahren Schritt für Schritt',
+        bullets: [
+          'Überweisung an eine höhere Kommission und Untersuchung durch einen Arzt; Sie können mit dem Arzt über Ihre Situation sprechen und dabei Ihre Privatsphäre wahren, wenn Ihr Testergebnis gezeigt wird.',
+          'Es wird eine Blutprobe für den Virustest entnommen.',
+          'Unterschrift in einem Register, und Ihr Papier wird rot gestempelt.',
+          'Untersuchung in allen anderen Kliniken.',
+          'Abgabe des Form 110 und der Karte für die höhere Kommission für Innere Medizin sowie zweier Kopien Ihres Personalausweises (beide Seiten der Karte auf derselben Seite).',
+          'Erhalt eines blauen Formulars, das Ihren Gesundheitszustand angibt.',
+          'Zum Kobri El-Qobba Hospital für den Test gehen.',
+          'Erhalt einer grünen Karte „aus medizinischen Gründen untauglich“ bei der Einberufung; bitten Sie darum, dass der Satz „unfähig, seinen Lebensunterhalt zu verdienen“ geändert wird, wenn er darauf steht.',
+          'Ein medizinisches Formular kaufen und ausfüllen.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Diese Schritte entsprechen einem Aufklärungsplakat, das Menschen mit HIV aus eigener Erfahrung geteilt haben; sie sind keine Rechtsberatung und garantieren kein bestimmtes Ergebnis.',
+        },
+      },
+      {
+        title: 'Tipps zum Schutz der Privatsphäre',
+        bullets: [
+          'Lesen Sie das Testergebnis nicht laut vor dem Pflegepersonal vor.',
+          'Sie müssen nicht zur Behörde gehen, wenn Sie als Offizier nominiert werden, da Sie bereits von der höheren Kommission untersucht wurden.',
+          'Sie können darum bitten, unter vier Augen mit dem Arzt zu sprechen, wenn Ihr Testergebnis gezeigt wird, um Ihre Privatsphäre zu schützen.',
+        ],
+      },
+      {
+        title: 'Bevor Sie beginnen',
+        paragraphs: [
+          'Die Verfahren zur Einberufung und Befreiung können sich von Zeit zu Zeit ändern, und Einzelheiten können von Ort zu Ort unterschiedlich sein. Prüfen Sie vor Beginn die aktuellen Schritte bei der Einberufungsbehörde oder einer vertrauenswürdigen Organisation, und wenn Sie Rat oder Orientierung brauchen, kann Merit Ihnen über WhatsApp helfen.',
+        ],
+      },
+    ],
+    symptomTags: [],
+    readingMinutes: 3,
+    searchKeywords:
+      'wehrpflicht befreiung militär Ägypten menschen mit HIV höhere kommission Kobri El-Qobba untauglich Form 110 grüne karte conscription exemption military Egypt HIV تجنيد إعفاء متعايشين',
+  },
+  {
     id: 'hiv',
     slug: 'hiv',
     category: 'viral',

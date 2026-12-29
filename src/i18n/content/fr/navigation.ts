@@ -8,6 +8,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
       { id: 'intro', label: 'Introduction', route: '/guide/intro', anchorId: 'intro', keywords: 'introduction initiative merit' },
       { id: 'sexual-health', label: 'Qu\u2019est-ce que la santé sexuelle ?', route: '/guide/sexual-health', anchorId: 'sexual-health', keywords: 'santé sexuelle OMS' },
       { id: 'sti-std', label: 'Infection ou maladie ?', tag: 'IST/MST', route: '/guide/sti-std', anchorId: 'sti-std', keywords: 'infection maladie IST MST différence' },
+      { id: 'conscription-exemption', label: 'Service militaire obligatoire pour les personnes vivant avec le VIH', route: '/guide/conscription-exemption', anchorId: 'conscription-exemption', keywords: 'conscription exemption service militaire Égypte personnes vivant avec le VIH commission supérieure Kobri El-Qobba inapte military Egypt HIV' },
     ],
   },
   {
@@ -70,6 +71,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS_FR = [
   { id: 'intro', label: 'Intro' },
+  { id: 'conscription-exemption', label: 'Conscription' },
   { id: 'hiv', label: 'VIH' },
   { id: 'hav', label: 'Hép. A' },
   { id: 'hbv', label: 'Hép. B' },
