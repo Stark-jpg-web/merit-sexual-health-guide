@@ -311,6 +311,17 @@ export const en: StringDict = {
   'testing.freeTestBody': 'HIV and syphilis tests are free from Merit, in full confidence.',
   'testing.waMessage': 'Hello, I would like to ask about a free test and the right testing for my situation.',
   'testing.waCta': 'Contact us on WhatsApp',
+  "testing.clinicTitle": "Find a testing place near you",
+  "testing.clinicAsk": "Ask for Dr Ali when you get there",
+  "testing.clinicHours": "Our days are Sunday to Thursday.",
+  "testing.clinicAddress": "We are in Faisal, El Eshreen Street, El Nour Tower, first upper floor, next to Al Taim Jewellery, opposite El Wakeel Pharmacy.",
+  "testing.clinicMapHint": "To see the place on the map, search for: El Wakeel Pharmacy, Nazlet Bahgat.",
+  "testing.clinicPrep": "PrEP is on Wednesdays only.",
+  "testing.clinicPep": "PEP is available every day.",
+  "testing.clinicDerm": "Dermatology clinic: Sunday.",
+  "testing.clinicInternal": "Internal medicine clinic: Monday.",
+  "testing.clinicPsych": "Psychiatry clinic: Tuesday and Thursday, by prior booking.",
+  "testing.clinicMapCta": "See the place on the map",
 
   // ---- prevention page -----------------------------------------------------
   "prevention.title": "Prevention · PrEP / PEP",

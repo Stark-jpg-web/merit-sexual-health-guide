@@ -311,6 +311,17 @@ export const es: StringDict = {
   'testing.freeTestBody': 'Las pruebas del VIH y de sífilis son gratuitas en Merit, con total confidencialidad.',
   'testing.waMessage': 'Hola, quiero informarme sobre una prueba gratuita y las pruebas adecuadas a mi situación.',
   'testing.waCta': 'Contactar por WhatsApp',
+  "testing.clinicTitle": "Encuentra un lugar de pruebas cerca de ti",
+  "testing.clinicAsk": "Pregunta por el Dr. Ali al llegar",
+  "testing.clinicHours": "Nuestros días son de domingo a jueves.",
+  "testing.clinicAddress": "Estamos en Faisal, calle El Eshreen, torre El Nour, primer piso superior, junto a la joyería Al Taim, frente a la farmacia El Wakeel.",
+  "testing.clinicMapHint": "Para ver el lugar en el mapa, busca: farmacia El Wakeel, Nazlet Bahgat.",
+  "testing.clinicPrep": "La PrEP es solo los miércoles.",
+  "testing.clinicPep": "La PEP está disponible todos los días.",
+  "testing.clinicDerm": "Consulta de dermatología: domingo.",
+  "testing.clinicInternal": "Consulta de medicina interna: lunes.",
+  "testing.clinicPsych": "Consulta de psiquiatría: martes y jueves, con cita previa.",
+  "testing.clinicMapCta": "Ver el lugar en el mapa",
 
   // ---- prevention page -----------------------------------------------------
   "prevention.title": "Prevención · PrEP / PEP",

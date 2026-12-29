@@ -311,6 +311,17 @@ export const tr: StringDict = {
   'testing.freeTestBody': 'HIV ve sifiliz testleri Merit’te ücretsizdir ve gizlilikle yapılır.',
   'testing.waMessage': 'Merhaba, ücretsiz test ve durumuma uygun testler hakkında bilgi almak istiyorum.',
   'testing.waCta': 'WhatsApp’tan iletişime geç',
+  "testing.clinicTitle": "Yakınınızdaki test yerini bulun",
+  "testing.clinicAsk": "Oraya vardığınızda Dr. Ali'yi sorun",
+  "testing.clinicHours": "Çalışma günlerimiz Pazar'dan Perşembe'ye kadardır.",
+  "testing.clinicAddress": "Faisal'deyiz: El Eshreen Caddesi, El Nour Kulesi, birinci üst kat, Al Taim Kuyumcusu'nun yanında, El Wakeel Eczanesi'nin karşısında.",
+  "testing.clinicMapHint": "Yeri haritada görmek için şunu arayın: El Wakeel Eczanesi, Nazlet Bahgat.",
+  "testing.clinicPrep": "PrEP yalnızca Çarşamba günleri verilir.",
+  "testing.clinicPep": "PEP her gün mevcuttur.",
+  "testing.clinicDerm": "Dermatoloji kliniği: Pazar.",
+  "testing.clinicInternal": "İç hastalıkları kliniği: Pazartesi.",
+  "testing.clinicPsych": "Psikiyatri kliniği: Salı ve Perşembe, önceden randevu ile.",
+  "testing.clinicMapCta": "Yeri haritada gör",
 
   // ---- prevention page -----------------------------------------------------
   "prevention.title": "Korunma · PrEP / PEP",

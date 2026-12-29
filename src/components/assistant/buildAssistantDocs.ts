@@ -211,6 +211,26 @@ export function buildAssistantDocs(
   });
 
   const testingPassages: AssistantPassage[] = [
+    {
+      heading: t('testing.clinicTitle', 'اعرف أقرب مكان للفحص'),
+      text: [
+        t('testing.clinicAsk', 'هتسأل على الدكتور علي هناك'),
+        t('testing.clinicHours', 'مواعيدنا من الأحد للخميس.'),
+        t(
+          'testing.clinicAddress',
+          'مكاننا: فيصل، شارع العشرين، برج النور، الدور الأول علوي، بجوار مجوهرات آل تيم، أمام صيدلية الوكيل.',
+        ),
+        t(
+          'testing.clinicMapHint',
+          'لو احتجت تشوف المكان على الخريطة هتكتب: صيدلية الوكيل نزلة بهجت.',
+        ),
+        t('testing.clinicPrep', 'البريب (PrEP) يوم الأربع فقط.'),
+        t('testing.clinicPep', 'وPEP كل يوم.'),
+        t('testing.clinicDerm', 'عيادة الجلدية يوم الأحد.'),
+        t('testing.clinicInternal', 'عيادة الباطنة يوم الاتنين.'),
+        t('testing.clinicPsych', 'عيادة النفسية يوم التلات والخميس بحجز مسبق.'),
+      ].join(' '),
+    },
     ...content.windowPeriods.map((w) => ({
       heading: `${w.name} (${w.englishName})`,
       text: `${w.rangeLabel}. ${w.description}`,
@@ -229,7 +249,7 @@ export function buildAssistantDocs(
     title: t('testing.title', 'الفحوصات وفترة النافذة'),
     route: '/prevention#testing',
     keywords:
-      'فحص تحليل نافذة فترة النافذة window period NAT PCR HIV سريع جيل رابع متى أفحص',
+      'فحص تحليل نافذة فترة النافذة window period NAT PCR HIV سريع جيل رابع متى أفحص العنوان فيصل الدكتور علي المواعيد عيادة الجلدية عيادة الباطنة عيادة النفسية مكان الفحص أقرب مكان',
     passages: testingPassages,
   });
 
