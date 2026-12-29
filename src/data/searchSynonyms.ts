@@ -304,4 +304,15 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     terms: ['اعراض', 'الأعراض', 'اعراض ايه', 'symptoms', 'signs'],
     targetIds: ['sti-std', 'testing'],
   },
+  {
+    // Look/feel questions («شكله ايه؟» / «بيتحس ازاي؟»): boost every disease
+    // article equally so the disease named in the question decides, and the
+    // hint tokens steer the excerpt to «شكله إيه وبيتحس إزاي؟».
+    terms: ['شكله ايه', 'شكلها ايه', 'شكله عامل ازاي', 'شكلها عامل ازاي', 'بيتحس ازاي', 'بيحسس بايه', 'احساسه ايه', 'لونه ايه', 'لونها ايه', 'بيوجع ولا لا', 'what does it look like', 'what does it feel like', 'look and feel'],
+    targetIds: ['hiv', 'hav', 'hbv', 'hcv', 'mpox', 'syphilis', 'hpv', 'herpes', 'genital-herpes', 'chlamydia', 'gonorrhea', 'mgen', 'chancroid', 'lgv', 'trich'],
+  },
+  {
+    terms: ['حبة صفرا', 'حبوب صفرا', 'حبه صفرا', 'حبوب فيها مية', 'حبة فيها مية', 'فقاعات صفرا', 'yellow blister', 'yellow pimples'],
+    targetIds: ['genital-herpes', 'herpes', 'mpox'],
+  },
 ];

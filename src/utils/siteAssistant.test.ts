@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { askSiteAssistant, isUrgentQuery, type AssistantDoc } from './siteAssistant';
+import { buildAssistantDocs } from '../components/assistant/buildAssistantDocs';
+import { GUIDE_SECTIONS, CATEGORY_META } from '../data/guideSections';
 
 const DOCS: AssistantDoc[] = [
   {
@@ -291,5 +293,34 @@ describe('askSiteAssistant with realistic Egyptian dialect queries', () => {
   it('does not become confident on generic words with gibberish', () => {
     const answer = askSiteAssistant(REALISTIC_DOCS, 'زقزقة بلابل خرافية وجع');
     expect(answer.confident).toBe(false);
+  });
+});
+
+describe('assistant look/feel questions use the real guide content', () => {
+  const bundle = {
+    guideSections: GUIDE_SECTIONS,
+    categoryMeta: CATEGORY_META,
+    windowPeriods: [],
+    generationWindows: [],
+    testingMethods: [],
+  } as unknown as Parameters<typeof buildAssistantDocs>[0];
+  const docs = buildAssistantDocs(bundle, [], (_key, fallback) => fallback);
+
+  const cases: [string, string[]][] = [
+    ['الزهري شكله ايه', ['syphilis']],
+    ['الهربس بيحسس بايه', ['herpes', 'genital-herpes']],
+    ['الهربس التناسلي بيتحس ازاي', ['genital-herpes']],
+    ['الكلاميديا شكلها ايه', ['chlamydia']],
+    ['السيلان لونه ايه وبيوجع', ['gonorrhea']],
+    ['جدري القرود شكله عامل ازاي', ['mpox']],
+    ['عندي حبة صفرا تحت', ['genital-herpes', 'herpes']],
+    ['حبوب صفرا صغيرة', ['genital-herpes', 'herpes', 'mpox']],
+  ];
+
+  it.each(cases)('answers «%s» from the look/feel subsection', (query, expected) => {
+    const answer = askSiteAssistant(docs, query);
+    expect(answer.confident, query).toBe(true);
+    expect(expected, query).toContain(answer.hits[0]?.doc.id);
+    expect(answer.hits[0]?.heading).toBe('شكله إيه وبيتحس إزاي؟');
   });
 });
