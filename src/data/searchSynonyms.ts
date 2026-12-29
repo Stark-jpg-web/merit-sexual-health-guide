@@ -273,7 +273,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     targetIds: ['services', 'testing'],
   },
   {
-    terms: ['فين اعمل تحليل', 'فين أعمل تحليل', 'مكان التحليل', 'عنوان', 'اسيوط', 'أسيوط', 'الصعيد', 'test near me', 'where test', 'near me'],
+    terms: ['فين اعمل تحليل', 'فين أعمل تحليل', 'مكان التحليل', 'العنوان', 'عنوان', 'فيصل', 'شارع العشرين', 'الدكتور علي', 'دكتور علي', 'المواعيد', 'مواعيدكم', 'عيادة الجلدية', 'عيادة الباطنة', 'عيادة النفسية', 'أقرب مكان للفحص', 'مكان الفحص', 'اسيوط', 'أسيوط', 'الصعيد', 'test near me', 'where test', 'near me', 'clinic address', 'opening hours'],
     targetIds: ['services', 'testing'],
   },
   {

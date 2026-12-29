@@ -1,4 +1,4 @@
-import { RotateCcw, TestTube2 } from 'lucide-react';
+import { Clock, MapPin, RotateCcw, TestTube2 } from 'lucide-react';
 import { Callout } from './Callout';
 import { HivWindowPeriods } from './HivWindowPeriods';
 import { useContent } from '../../i18n/useContent';
@@ -11,6 +11,61 @@ export function TestingInformation() {
   const { testingMethods: TESTING_METHODS } = useContent();
   return (
     <div className="space-y-7">
+      <section className="merit-card p-5 sm:p-6 bg-band space-y-4" aria-labelledby="clinic-info-heading">
+        <h3 id="clinic-info-heading" className="m-0 text-xl font-bold text-text">
+          {t('testing.clinicTitle', 'اعرف أقرب مكان للفحص')}
+        </h3>
+        <p className="m-0 text-lg font-extrabold text-text">
+          {t('testing.clinicAsk', 'هتسأل على الدكتور علي هناك')}
+        </p>
+        <div className="space-y-2 text-sm leading-relaxed text-text-muted">
+          <p className="m-0 flex items-start gap-2">
+            <Clock className="w-5 h-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+            <span>{t('testing.clinicHours', 'مواعيدنا من الأحد للخميس.')}</span>
+          </p>
+          <p className="m-0 flex items-start gap-2">
+            <MapPin className="w-5 h-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+            <span>
+              {t(
+                'testing.clinicAddress',
+                'مكاننا: فيصل، شارع العشرين، برج النور، الدور الأول علوي، بجوار مجوهرات آل تيم، أمام صيدلية الوكيل.',
+              )}
+            </span>
+          </p>
+          <p className="m-0">
+            {t(
+              'testing.clinicMapHint',
+              'لو احتجت تشوف المكان على الخريطة هتكتب: صيدلية الوكيل نزلة بهجت.',
+            )}
+          </p>
+        </div>
+        <ul className="m-0 p-0 list-none grid gap-2">
+          {[
+            t('testing.clinicPrep', 'البريب (PrEP) يوم الأربع فقط.'),
+            t('testing.clinicPep', 'وPEP كل يوم.'),
+            t('testing.clinicDerm', 'عيادة الجلدية يوم الأحد.'),
+            t('testing.clinicInternal', 'عيادة الباطنة يوم الاتنين.'),
+            t('testing.clinicPsych', 'عيادة النفسية يوم التلات والخميس بحجز مسبق.'),
+          ].map((line) => (
+            <li
+              key={line}
+              className="rounded-xl bg-surface-muted border border-border px-4 py-3 text-sm font-bold text-text"
+            >
+              {line}
+            </li>
+          ))}
+        </ul>
+        <a
+          href="https://maps.app.goo.gl/EYFaXBKEUBCTf39k8?g_st=awb"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-primary-hover text-primary-ink text-sm font-bold"
+        >
+          <MapPin className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          {t('testing.clinicMapCta', 'شوف المكان على الخريطة')}
+        </a>
+      </section>
+
       <p className="m-0 text-sm text-text-muted">
         {t('testing.whenUsefulBody', 'يختلف توقيت ظهور العدوى في الفحص بحسب الفيروس ونوع الاختبار وموضع التعرض.')}
       </p>
