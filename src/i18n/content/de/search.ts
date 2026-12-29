@@ -3,7 +3,7 @@ export const STATIC_PAGES_DE = [
     id: 'testing',
     title: 'Tests und Fensterphase',
     subtitle: 'Eigene Seite',
-    route: '/testing',
+    route: '/prevention#testing',
     text: 'Kein Test erkennt alle Infektionen. Fensterphasen bei HIV: der PCR-Test (NAT) 10 bis 33 Tage, der Schnelltest der 4. Generation 14 Tage, der Test der 3. Generation 28 Tage und der Test der 2. Generation 56 Tage.',
     keywords: 'test tests fensterphase NAT NAAT PCR HIV schnell zu hause',
   },

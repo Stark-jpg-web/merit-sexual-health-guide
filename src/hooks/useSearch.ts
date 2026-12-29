@@ -35,9 +35,9 @@ const STATIC_PAGE_TRANSLATION_KEYS: Record<string, { title: string; description:
 const STATIC_PAGES = [
   {
     id: 'testing',
-    title: 'الفحص وفترة النافذة',
+    title: 'الفحوصات وفترة النافذة',
     subtitle: 'صفحة مخصصة',
-    route: '/testing',
+    route: '/prevention#testing',
     text: 'لا يوجد تحليل واحد يكشف كل العدوى. فترات النافذة لـ HIV: اختبار PCR (NAT) من 10 إلى 33 يوماً، والاختبار السريع من الجيل الرابع 14 يوماً، واختبار الجيل الثالث 28 يوماً، واختبار الجيل الثاني 56 يوماً.',
     keywords: 'فحص تحليل نافذة window period NAT NAAT PCR HIV منزلي سريع',
   },

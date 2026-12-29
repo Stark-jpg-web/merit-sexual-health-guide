@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Clock,
   HeartHandshake,
+  Microscope,
   ShieldCheck,
   ShieldPlus,
   Syringe,
@@ -15,6 +16,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
+import { TestingInformation } from '../components/guide/TestingInformation';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 import { IllustrativeFigure } from '../components/ui/IllustrativeFigure';
 import { PEP_URGENCY, PEP_DETAILS, PREP_DETAILS } from '../data/preventionDetails';
@@ -177,6 +179,9 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
         <Link className="font-bold text-primary underline underline-offset-4" to={vaccinesOnly ? '/prevention' : '/vaccines'}>
           {vaccinesOnly ? t('nav.preventionFull', 'الوقاية') : t('nav.vaccines', 'اللقاحات')} <ForwardArrow className="inline w-4 h-4" />
         </Link>
+        {!vaccinesOnly && <Link to="/prevention#testing" onClick={() => setOpenId('testing')} className="font-bold text-primary underline underline-offset-4">
+          {t('testing.title', 'الفحوصات وفترة النافذة')} <ForwardArrow className="inline w-4 h-4" />
+        </Link>}
       </div>
       {!vaccinesOnly && <Callout tone="urgent" title={t('prevention.pepUrgencyTitle', '72 ساعة ممكن تغيّر حياتك')}>
         <p className="m-0">{t(...PEP_URGENCY)}</p>
@@ -307,6 +312,16 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
           </ExpandableArticle>
         ))}
       </div>
+
+      {!vaccinesOnly && <ExpandableArticle
+        id="testing"
+        icon={Microscope}
+        title={t('testing.title', 'الفحوصات وفترة النافذة')}
+        open={openId === 'testing'}
+        onToggle={() => toggle('testing')}
+      >
+        <TestingInformation />
+      </ExpandableArticle>}
 
       {!vaccinesOnly && <ExpandableArticle
         id="doxy-pep"

@@ -57,7 +57,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
     id: 'help',
     title: 'Testler, korunma ve yardım',
     items: [
-      { id: 'testing', label: 'Testler ve pencere dönemi', route: '/testing', isPage: true, keywords: 'test tarama pencere NAT NAAT hızlı evde' },
+      { id: 'testing', label: 'Testler ve pencere dönemi', route: '/prevention#testing', isPage: true, keywords: 'test tarama pencere NAT NAAT hızlı evde' },
       { id: 'prevention', label: 'Korunma ve aşılar', route: '/prevention', isPage: true, keywords: 'korunma prezervatif aşı PrEP PEP I=I' },
       { id: 'urgent', label: 'Ne zaman hekime gitmeli?', route: '/urgent', isPage: true, keywords: 'acil 72 saat saldırı testis ağrısı' },
       { id: 'services', label: 'Hizmetlerimiz', route: '/services', isPage: true, keywords: 'hizmetler PEP PrEP kondom kayganlaştırıcı test danışma doktor laboratuvar indirimi' },

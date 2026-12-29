@@ -31,7 +31,7 @@ export function Footer() {
               <Link to="/guide" className="hover:text-white transition">
                 {t('footer.guide', 'دليل العدوى')}
               </Link>
-              <Link to="/testing" className="hover:text-white transition">
+              <Link to="/prevention#testing" className="hover:text-white transition">
                 {t('footer.testing', 'الفحوصات والنافذة')}
               </Link>
               <Link to="/prevention" className="hover:text-white transition">

@@ -113,7 +113,7 @@ export default function HomePage({
         <h2 id="quick-access-heading" className="sr-only">
           {t('home.quickAccess.title', 'وصول سريع')}
         </h2>
-        <Link to="/testing">
+        <Link to="/prevention#testing">
           <FlaskConical aria-hidden />
           <span>
             <strong>{t('home.qa.testing.title', 'فحص HIV مجاني')}</strong>

@@ -57,7 +57,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
     id: 'help',
     title: 'Dépistage, prévention et aide',
     items: [
-      { id: 'testing', label: 'Dépistage et période fenêtre', route: '/testing', isPage: true, keywords: 'test dépistage fenêtre NAT NAAT rapide domicile' },
+      { id: 'testing', label: 'Dépistage et période fenêtre', route: '/prevention#testing', isPage: true, keywords: 'test dépistage fenêtre NAT NAAT rapide domicile' },
       { id: 'prevention', label: 'Prévention et vaccins', route: '/prevention', isPage: true, keywords: 'prévention préservatif vaccin PrEP PEP I=I' },
       { id: 'urgent', label: 'Quand consulter ?', route: '/urgent', isPage: true, keywords: 'urgence 72 heures agression douleur testiculaire' },
       { id: 'services', label: 'Nos services', route: '/services', isPage: true, keywords: 'services PEP PrEP préservatifs lubrifiant dépistage consultation médecin réduction laboratoire' },
