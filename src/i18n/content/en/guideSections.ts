@@ -301,6 +301,20 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'See a doctor urgently for a persistent fever, noticeable weight loss, a cough or diarrhoea that does not improve, shortness of breath, or any severe or unusual infection.',
         ],
       },
+      {
+        title: 'Disability pension and social support',
+        paragraphs: [
+          'If your health condition means there is no work that suits you, community-shared procedures in Egypt describe two routes to financial support. This is general information, not legal advice.',
+        ],
+        bullets: [
+          'If you have an insurance file: go to the insurance district that holds the insured person’s file and submit a request to be presented to the five-member committee, attaching a report from a fever hospital stating the HIV infection.',
+          'If you have no insurance file, or you receive a pension as a beneficiary of a deceased parent: you may apply for the Takaful wa Karama pension for people with chronic diseases through the social unit for your place of residence, with copies of a valid national ID card, a fever-hospital report stating the HIV infection, and the programme’s application details about the family’s social circumstances. The family or individual must be below the poverty line and have no fixed monthly income, insurance pension, or monthly social-security assistance.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'Procedures and conditions can change, so check the current steps and documents with the insurance district or social unit before applying. Merit can advise and point you in the right direction on WhatsApp.',
+        },
+      },
     ],
     callout: {
       tone: 'urgent',
@@ -315,7 +329,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 7,
     searchKeywords:
-      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable window 10 33 14 28 56 NAT PCR rapid home test',
+      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable window 10 33 14 28 56 NAT PCR rapid home test disability pension Takaful Karama social support',
   },
   {
     id: 'hav',

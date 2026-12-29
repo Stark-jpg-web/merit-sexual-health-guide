@@ -254,6 +254,20 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'I=I: HIV ile yaşayan bir kişide düzenli tedavi viral yükü saptanamayan düzeye indirebilir; saptanamazlık sürdüğü sürece virüs cinsel yolla bulaşmaz.',
         ],
       },
+      {
+        title: 'Malullük aylığı ve sosyal destek',
+        paragraphs: [
+          'Sağlık durumunuz size uygun hiçbir iş olmadığı anlamına geliyorsa, Mısır’da topluluk içinde paylaşılan işlemler mali desteğe giden iki yolu anlatır. Bu genel bilgidir, hukuki tavsiye değildir.',
+        ],
+        bullets: [
+          'Sigorta dosyanız varsa: sigortalı kişinin dosyasını tutan sigorta bölgesine gidin ve HIV enfeksiyonunu belirten bir humma hastanesi raporu ekleyerek beş üyeli kurula çıkarılmak için bir başvuru sunun.',
+          'Sigorta dosyanız yoksa veya vefat etmiş bir ebeveynin hak sahibi olarak aylık alıyorsanız: ikamet yerinizin sosyal birimi aracılığıyla, geçerli ulusal kimlik kartının kopyaları, HIV enfeksiyonunu belirten bir humma hastanesi raporu ve programın ailenin sosyal durumuna ilişkin başvuru bilgileriyle, kronik hastalığı olan kişiler için Takaful wa Karama aylığına başvurabilirsiniz. Aile veya kişi yoksulluk sınırının altında olmalı ve sabit aylık geliri, sigorta aylığı veya aylık sosyal güvenlik yardımı olmamalıdır.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'İşlemler ve koşullar değişebilir, bu yüzden başvurmadan önce güncel adımları ve belgeleri sigorta bölgesi veya sosyal birimle kontrol edin. Merit WhatsApp üzerinden size tavsiye verebilir ve doğru yöne yönlendirebilir.',
+        },
+      },
     ],
     callout: {
       tone: 'urgent',
@@ -268,7 +282,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
-      'HIV bağışıklık yetmezliği aids bağışıklık CD4 ateş döküntü lenf düğümü gece terlemesi kilo kaybı PrEP PEP 2-1-1 I=I pencere 10 33 14 28 56 NAT PCR hızlı test',
+      'HIV bağışıklık yetmezliği aids bağışıklık CD4 ateş döküntü lenf düğümü gece terlemesi kilo kaybı PrEP PEP 2-1-1 I=I pencere 10 33 14 28 56 NAT PCR hızlı test malullük aylığı Takaful wa Karama sosyal destek',
   },
   {
     id: 'hav',

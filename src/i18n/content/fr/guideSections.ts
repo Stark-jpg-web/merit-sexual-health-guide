@@ -254,6 +254,20 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'I=I : un traitement régulier chez une personne vivant avec le VIH peut réduire la charge virale à un niveau indétectable ; tant que l\u2019indétectabilité persiste, le virus ne se transmet pas sexuellement.',
         ],
       },
+      {
+        title: 'Pension d\u2019invalidité et soutien social',
+        paragraphs: [
+          'Si votre état de santé signifie qu\u2019il n\u2019y a aucun travail qui vous convienne, des procédures partagées par la communauté en Égypte décrivent deux voies d\u2019aide financière. Il s\u2019agit d\u2019informations générales, et non d\u2019un avis juridique.',
+        ],
+        bullets: [
+          'Si vous avez un dossier d\u2019assurance : rendez-vous au district d\u2019assurance qui détient le dossier de la personne assurée et déposez une demande pour être présenté à la commission de cinq membres, en joignant un rapport d\u2019un hôpital des fièvres indiquant l\u2019infection au VIH.',
+          'Si vous n\u2019avez pas de dossier d\u2019assurance, ou si vous recevez une pension en tant que bénéficiaire d\u2019un parent décédé : vous pouvez demander la pension Takaful wa Karama pour les personnes atteintes de maladies chroniques auprès de l\u2019unité sociale de votre lieu de résidence, avec des copies d\u2019une carte d\u2019identité nationale valide, d\u2019un rapport d\u2019un hôpital des fièvres indiquant l\u2019infection au VIH, et les informations demandées par le programme sur la situation sociale de la famille. La famille ou la personne doit être en dessous du seuil de pauvreté et ne pas avoir de revenu mensuel fixe, de pension d\u2019assurance ou d\u2019aide mensuelle de sécurité sociale.',
+        ],
+        note: {
+          tone: 'note',
+          text: 'Les procédures et les conditions peuvent changer ; vérifiez donc les étapes et les documents actuels auprès du district d\u2019assurance ou de l\u2019unité sociale avant de faire une demande. Merit peut vous conseiller et vous orienter dans la bonne direction sur WhatsApp.',
+        },
+      },
     ],
     callout: {
       tone: 'urgent',
@@ -268,7 +282,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
-      'VIH virus immunodéficience humaine sida immunité CD4 fièvre éruption ganglions sueurs nocturnes perte de poids PrEP PEP 2-1-1 I=I fenêtre 10 33 14 28 56 NAT PCR test rapide',
+      'VIH virus immunodéficience humaine sida immunité CD4 fièvre éruption ganglions sueurs nocturnes perte de poids PrEP PEP 2-1-1 I=I fenêtre 10 33 14 28 56 NAT PCR test rapide pension invalidité Takaful wa Karama soutien social',
   },
   {
     id: 'hav',
