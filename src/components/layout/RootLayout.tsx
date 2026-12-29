@@ -136,7 +136,9 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
       )}
 
       <main id="main-content" className="flex-1 min-w-0">
-        {children}
+        <div key={pathname} className="page-transition">
+          {children}
+        </div>
       </main>
 
       <Footer />
