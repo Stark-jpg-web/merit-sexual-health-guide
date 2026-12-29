@@ -91,12 +91,27 @@ export function buildAssistantDocs(
     });
     if (section.callout) passages.push({ text: section.callout.text });
 
+    // Documented symptoms for compatibility ranking: the look/feel and
+    // possible-symptoms subsections, in whichever language is bundled.
+    const symptomText = (section.subsections ?? [])
+      .filter((sub) =>
+        /شكله|أعراض|symptom|signs|looks and feels|sintoma|síntoma|symptôm|belirti|dalili|علامات|लक्षण|症状/i.test(
+          sub.title,
+        ),
+      )
+      .flatMap((sub) => [
+        ...(sub.paragraphs ?? []),
+        ...(sub.bullets ?? []),
+        ...(sub.note ? [sub.note.text] : []),
+      ])
+      .join(' ');
     docs.push({
       id: section.slug,
       title: section.title,
       route: `/guide/${section.slug}`,
       category: content.categoryMeta[section.category]?.label,
       keywords: `${section.searchKeywords} ${section.englishTag ?? ''} ${section.shortLabel}`,
+      symptoms: symptomText || undefined,
       passages,
     });
   }

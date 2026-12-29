@@ -797,3 +797,56 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
 
 /* Transparent bottle photography; a soft shadow adapts to both themes. */
 .bottle-render { filter: drop-shadow(3px 8px 7px rgba(0, 0, 0, .22)); max-height: 19rem; }
+
+/* Merit pharaonic avatar (Eye of Horus): waiting / typing / talking.
+   Transform/opacity only; disabled under prefers-reduced-motion. */
+@keyframes merit-avatar-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+@keyframes merit-avatar-glance {
+  0%, 100% { transform: translateX(-2.4px); }
+  50% { transform: translateX(2.4px); }
+}
+@keyframes merit-avatar-glow {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes merit-avatar-bob {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-1.6px); }
+  60% { transform: translateY(0.8px); }
+}
+.merit-avatar__eye,
+.merit-avatar__sun {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.merit-avatar--waiting .merit-avatar__eye {
+  animation: merit-avatar-blink 4.2s ease-in-out infinite;
+}
+.merit-avatar--waiting .merit-avatar__sun {
+  animation: merit-avatar-glow 3.2s ease-in-out infinite;
+}
+.merit-avatar--typing .merit-avatar__eye {
+  animation: merit-avatar-glance 0.7s ease-in-out infinite;
+}
+.merit-avatar--typing .merit-avatar__sun {
+  animation: merit-avatar-glow 0.7s ease-in-out infinite;
+}
+.merit-avatar--talking {
+  animation: merit-avatar-bob 0.9s ease-in-out 3;
+}
+.merit-avatar--talking .merit-avatar__sun {
+  animation: merit-avatar-glow 0.45s ease-in-out 6;
+}
+.merit-avatar--talking .merit-avatar__eye {
+  animation: merit-avatar-blink 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .merit-avatar,
+  .merit-avatar__eye,
+  .merit-avatar__sun {
+    animation: none !important;
+  }
+}

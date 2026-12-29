@@ -20,6 +20,12 @@ export interface AssistantDoc {
   route: string;
   category?: string;
   keywords?: string;
+  /**
+   * Documented symptoms for this doc (e.g. the guide's
+   * «شكله إيه وبيتحس إزاي؟» / "Possible symptoms" text), used to rank
+   * symptom descriptions by compatibility. Omit for non-condition docs.
+   */
+  symptoms?: string;
   passages: AssistantPassage[];
 }
 
@@ -28,6 +34,13 @@ export interface AssistantHit {
   excerpt: string;
   heading?: string;
   score: number;
+  /** Symptom concept ids (see SYMPTOM_CONCEPTS) matching both the query
+   * and this doc's documented symptoms, strongest first. */
+  matchedSymptoms?: string[];
+  /** Total symptom points (points-based compatibility; most points wins). */
+  symptomScore?: number;
+  /** Points earned per matched symptom, strongest first. */
+  symptomPoints?: { id: string; points: number }[];
 }
 
 export interface AssistantAnswer {
@@ -119,7 +132,9 @@ function tokenVariants(token: string): Set<string> {
   for (let guard = 0; guard < 3; guard += 1) {
     if (current.startsWith('ال') && current.length > 4) {
       current = current.slice(2);
-    } else if (/^[وفبلك]/.test(current) && current.length >= 5) {
+    } else if (/^[وف]/.test(current) && current.length >= 4) {
+      current = current.slice(1);
+    } else if (/^[بلك]/.test(current) && current.length >= 5) {
       current = current.slice(1);
     } else {
       break;
@@ -521,6 +536,195 @@ function buildExcerpt(
 }
 
 /* ------------------------------------------------------------------ */
+/* Symptom compatibility («أكتر حاجة متوافقة مع أعراضك»)               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Symptom concepts recognised in a visitor's description and in each
+ * condition's documented symptoms. A concept matches a text when every
+ * group has at least one term present (so حرقان alone is not "burning
+ * urination", and إفرازات صفرا is the distinctive thick/yellow-green
+ * discharge, not just discharge), or when one of its phrases appears.
+ *
+ * Points-based scoring: each matched symptom earns its base points —
+ * distinctive symptoms that point strongly at few conditions (fishy
+ * odour 20, palms/soles rash 20, painless sore 19, warts 18) earn far
+ * more than generic ones shared by many (fever 4, fatigue 4, itching
+ * 5), and body-location matches (genital/anal/oral area) add a small
+ * bonus. An inverse-document-frequency factor over the docs' symptom
+ * texts further rewards symptoms documented for only one or two
+ * conditions over ones documented for half the guide. The condition
+ * with the most points is the strongest recommendation. This only
+ * ranks possibilities — it never diagnoses; testing confirms.
+ */
+interface SymptomConcept {
+  id: string;
+  /** Base points for this symptom; distinctive symptoms earn more. */
+  points: number;
+  groups?: string[][];
+  phrases?: string[];
+}
+
+const SYMPTOM_CONCEPTS: SymptomConcept[] = [
+  { id: 'burningUrination', points: 10, groups: [['حرقان', 'لسعة', 'burning', 'stinging'], ['بول', 'تبول', 'حمام', 'peeing', 'urination', 'urine', 'urinating']] },
+  { id: 'discharge', points: 6, groups: [['إفرازات', 'إفراز', 'افرازات', 'discharge']] },
+  { id: 'thickDischarge', points: 16, groups: [['إفرازات', 'افرازات', 'discharge', 'صديد', 'pus'], ['أصفر', 'اصفر', 'صفرا', 'أخضر', 'خضرا', 'سميكة', 'سميك', 'thick', 'yellow', 'green']] },
+  { id: 'clearDischarge', points: 11, groups: [['إفرازات', 'افرازات', 'discharge'], ['شفافة', 'شفاف', 'بيضا', 'خفيفة', 'clear', 'white', 'light']] },
+  { id: 'fishyOdor', points: 20, phrases: ['ريحة سمكية', 'رائحة سمكية', 'ريحتها وحشة', 'رائحة كريهة', 'fishy'] },
+  { id: 'frothyDischarge', points: 18, groups: [['إفرازات', 'افرازات', 'discharge'], ['رغوية', 'رغوة', 'frothy', 'foamy']] },
+  { id: 'painlessSore', points: 19, phrases: ['قرحة مش بتوجع', 'قرحة ما بتوجعش', 'قرحة غير مؤلمة', 'قرحة بدون ألم', 'قرحة من غير وجع', 'painless sore', 'painless ulcer'] },
+  { id: 'painfulSore', points: 14, phrases: ['قرحة مؤلمة', 'قرح مؤلمة', 'قرحة بتوجع', 'painful sore', 'painful ulcer'] },
+  { id: 'blisters', points: 15, groups: [['فقاعات', 'فقاعة', 'blisters', 'blister']], phrases: ['حبوب فيها مية', 'حبة فيها مية', 'حبوب صغيرة متجمعة', 'حبة صفرا', 'حبوب صفرا'] },
+  { id: 'warts', points: 18, groups: [['سنط', 'ثآليل', 'ثؤلول', 'warts', 'wart']], phrases: ['زوائد جلدية', 'شبه القرنبيط'] },
+  { id: 'rash', points: 6, groups: [['طفح', 'rash']] },
+  { id: 'palmsSoles', points: 20, phrases: ['كف ايدي', 'كف الإيد', 'كف اليد', 'باطن رجلي', 'باطن القدم', 'باطن الرجل', 'palms and soles', 'palms', 'soles'] },
+  { id: 'itching', points: 5, groups: [['حكة', 'هرش', 'itching', 'itch', 'itchy']] },
+  { id: 'testicularPain', points: 15, groups: [['خصية', 'خصيتين', 'testicle', 'testicular'], ['وجع', 'ألم', 'الم', 'تورم', 'ثقل', 'pain', 'swelling', 'swollen']] },
+  { id: 'pelvicPain', points: 10, phrases: ['وجع أسفل البطن', 'ألم أسفل البطن', 'وجع في الحوض', 'ألم الحوض', 'pelvic pain', 'lower abdominal pain'] },
+  { id: 'rectalPainBleeding', points: 15, groups: [['شرج', 'مستقيم', 'تبرز', 'براز', 'rectal', 'anus', 'bowel'], ['وجع', 'ألم', 'الم', 'نزيف', 'دم', 'حرقان', 'pain', 'bleeding', 'blood']] },
+  { id: 'analLump', points: 17, phrases: ['كتلة حوالين الشرج', 'تورم حوالين الشرج', 'كتلة طرية', 'بواسير', 'شرخ شرجي', 'anal lump', 'hemorrhoids', 'haemorrhoids', 'anal fissure'] },
+  { id: 'jaundice', points: 16, groups: [['اصفرار', 'jaundice']], phrases: ['اصفرار بياض العين', 'اصفرار العين', 'عندي صفرا', 'الصفرا', 'صفرا في العين', 'yellow eyes'] },
+  { id: 'darkUrine', points: 14, phrases: ['بول غامق', 'لون الشاي', 'dark urine'] },
+  { id: 'fever', points: 4, groups: [['سخونية', 'حمى', 'fever']] },
+  { id: 'soreThroat', points: 7, phrases: ['وجع زور', 'وجع في الزور', 'وجع حلق', 'ألم الحلق', 'sore throat'] },
+  { id: 'swollenGlands', points: 12, groups: [['غدد', 'غدة', 'glands', 'lymph'], ['تضخم', 'متضخمة', 'تورم', 'swollen', 'enlarged']] },
+  { id: 'mouthSores', points: 12, phrases: ['قرح في الفم', 'قرح الفم', 'قرح صغيرة في الفم', 'mouth sores', 'mouth ulcers'] },
+  { id: 'hairLoss', points: 15, phrases: ['تساقط شعر', 'تساقط الشعر', 'hair loss'] },
+  { id: 'weightLoss', points: 8, phrases: ['فقدان وزن', 'خسارة وزن', 'weight loss'] },
+  { id: 'fatigue', points: 4, groups: [['تعب', 'خمول', 'إرهاق', 'fatigue', 'tired']] },
+  { id: 'musclePain', points: 5, phrases: ['وجع عضلات', 'وجع في العضلات', 'وجع مفاصل', 'muscle pain', 'joint pain'] },
+  { id: 'nausea', points: 6, groups: [['غثيان', 'nausea']], phrases: ['فقدان شهية', 'فقدان الشهية', 'loss of appetite'] },
+  { id: 'bleedingAfterSex', points: 13, phrases: ['نزيف بعد العلاقة', 'نزيف بين الدورات', 'bleeding after sex', 'bleeding between periods'] },
+  { id: 'painfulSex', points: 8, phrases: ['وجع مع العلاقة', 'ألم أثناء العلاقة', 'وجع أثناء الجنس', 'painful sex', 'pain during sex'] },
+  { id: 'tingling', points: 11, groups: [['تنميل', 'وخز', 'tingling']] },
+  { id: 'pustules', points: 14, groups: [['بثور', 'بثرة', 'pustules', 'pustule']], phrases: ['حبوب صديدية', 'انخفاض صغير'] },
+  { id: 'genitalArea', points: 3, groups: [['تناسلي', 'تناسلية', 'عانة', 'قضيب', 'مهبل', 'زبي', 'genital', 'penis', 'vagina', 'pubic']] },
+  { id: 'analArea', points: 4, groups: [['شرج', 'مستقيم', 'anal', 'rectum']] },
+  { id: 'oralArea', points: 4, groups: [['شفايف', 'شفة', 'فم', 'lips', 'lip', 'mouth']] },
+];
+
+function conceptMatchesText(concept: SymptomConcept, field: FieldIndex): boolean {
+  return conceptMatchStrength(concept, field) > 0;
+}
+
+/**
+ * How tightly a concept is documented in a text: 1 when its terms sit
+ * close together («حرقان خفيف مع التبول»), less when they only co-occur
+ * far apart in a long symptom list. Points scale with this strength.
+ */
+const TERM_TOKEN_CACHE = new Map<string, string>();
+function termToken(term: string): string {
+  let cached = TERM_TOKEN_CACHE.get(term);
+  if (!cached) {
+    cached = tokenize(normalizeForSearch(term))[0] ?? term;
+    TERM_TOKEN_CACHE.set(term, cached);
+  }
+  return cached;
+}
+
+function conceptMatchStrength(concept: SymptomConcept, field: FieldIndex): number {
+  if (concept.phrases?.some((phrase) => field.joined.includes(tokenize(normalizeForSearch(phrase)).join(' ')))) {
+    return 1;
+  }
+  if (!concept.groups) return 0;
+  const positionsByGroup = concept.groups.map((group) => {
+    const positions: { pos: number; quality: number }[] = [];
+    field.tokens.forEach((token, index) => {
+      const quality = Math.max(
+        0,
+        ...group.map((term) => tokenMatchQuality(termToken(term), token)),
+      );
+      if (quality > 0) positions.push({ pos: index, quality });
+    });
+    return positions;
+  });
+  if (positionsByGroup.some((positions) => positions.length === 0)) return 0;
+  if (positionsByGroup.length === 1) {
+    return Math.max(...positionsByGroup[0].map((e) => e.quality));
+  }
+  let bestStrength = 0;
+  for (const first of positionsByGroup[0]) {
+    let low = first.pos;
+    let high = first.pos;
+    const qualities = [first.quality];
+    for (const positions of positionsByGroup.slice(1)) {
+      const nearest = positions.reduce((best, entry) =>
+        Math.abs(entry.pos - first.pos) < Math.abs(best.pos - first.pos)
+          ? entry
+          : best,
+      );
+      low = Math.min(low, nearest.pos);
+      high = Math.max(high, nearest.pos);
+      qualities.push(nearest.quality);
+    }
+    const span = high - low;
+    const spanFactor = span <= 5 ? 1 : span <= 10 ? 0.8 : 0.6;
+    // Exact wording («إفرازات شفافة خفيفة») earns full points;
+    // approximate forms («إفراز خفيف شفاف») earn slightly fewer.
+    const qualityFactor =
+      qualities.reduce((sum, q) => sum + q, 0) / qualities.length;
+    bestStrength = Math.max(bestStrength, spanFactor * qualityFactor);
+  }
+  return bestStrength;
+}
+
+interface SymptomRanking {
+  /** Concept ids present in the query. */
+  queryConcepts: string[];
+  /** Per-doc matched concepts + compatibility score. */
+  byDocId: Map<string, { matched: string[]; points: { id: string; value: number }[]; score: number }>;
+}
+
+function rankSymptoms(docs: AssistantDoc[], query: string): SymptomRanking {
+  const queryField = indexField(query);
+  const queryConcepts = SYMPTOM_CONCEPTS.filter((c) => conceptMatchesText(c, queryField));
+  const byDocId = new Map<string, { matched: string[]; points: { id: string; value: number }[]; score: number }>();
+  if (queryConcepts.length === 0) return { queryConcepts: [], byDocId };
+
+  const symptomDocs = docs.filter((doc) => doc.symptoms);
+  // Document frequency per concept across documented symptom texts.
+  const df = new Map<string, number>();
+  const docConcepts = new Map<string, Map<string, number>>();
+  for (const doc of symptomDocs) {
+    const field = indexField(doc.symptoms);
+    const present = new Map<string, number>();
+    for (const concept of SYMPTOM_CONCEPTS) {
+      const strength = conceptMatchStrength(concept, field);
+      if (strength > 0) {
+        present.set(concept.id, strength);
+        df.set(concept.id, (df.get(concept.id) ?? 0) + 1);
+      }
+    }
+    docConcepts.set(doc.id, present);
+  }
+
+  const total = Math.max(symptomDocs.length, 1);
+  for (const doc of symptomDocs) {
+    const present = docConcepts.get(doc.id) ?? new Map<string, number>();
+    const scored = queryConcepts
+      .filter((concept) => present.has(concept.id))
+      .map((concept) => {
+        // Rare-in-the-guide symptoms earn bonus points over ones
+        // documented everywhere: +0..~60% by inverse document frequency.
+        const idfBonus = 1 + 0.35 * Math.log((total + 1) / ((df.get(concept.id) ?? 0) + 1));
+        return { id: concept.id, value: Math.round(concept.points * idfBonus * (present.get(concept.id) ?? 1)) };
+      })
+      .sort((a, b) => b.value - a.value);
+    if (scored.length === 0) continue;
+    // Total points = sum of matched symptom points. Agreement across
+    // several symptoms accumulates, while one distinctive symptom
+    // (20 points) still beats several generic ones (4-6 each).
+    const score = scored.reduce((sum, entry) => sum + entry.value, 0);
+    byDocId.set(doc.id, {
+      matched: scored.map((e) => e.id),
+      points: scored,
+      score,
+    });
+  }
+  return { queryConcepts: queryConcepts.map((c) => c.id), byDocId };
+}
+
+/* ------------------------------------------------------------------ */
 /* Main entry point                                                    */
 /* ------------------------------------------------------------------ */
 
@@ -641,6 +845,7 @@ export function askSiteAssistant(
   }
   const contentPhrase = tokens.length >= 2 ? tokens.join(' ') : '';
   const synonyms = matchSynonyms(tokens, normalizeForSearch(query));
+  const symptomRanking = rankSymptoms(availableDocs, query);
 
   const scored: ScoredDoc[] = [];
 
@@ -723,6 +928,16 @@ export function askSiteAssistant(
         if (headingField.joined.includes(contentPhrase)) passageScore += 6;
         else if (passageField.joined.includes(contentPhrase)) passageScore += 6;
       }
+      // Symptom descriptions should excerpt the documented-symptoms
+      // passage («شكله إيه وبيتحس إزاي؟» / "Possible symptoms").
+      if (
+        symptomRanking.queryConcepts.length > 0 &&
+        /شكله|أعراض|symptom|signs|looks and feels|sintoma|síntoma|symptôm|belirti|dalili/.test(
+          passages[passageIndex].heading ?? '',
+        )
+      ) {
+        passageScore += 4;
+      }
       if (passageScore > bestPassageScore) {
         bestPassageScore = passageScore;
         bestPassageIndex = passageIndex;
@@ -749,8 +964,14 @@ export function askSiteAssistant(
       !hintInTitleOrKeywords
         ? rawSynonymBoost * 0.25
         : rawSynonymBoost;
+    const symptomMatch = symptomRanking.byDocId.get(doc.id);
+    // Symptom points count double in the overall ranking, so the
+    // condition with the most points is the strongest recommendation
+    // even when generic text matching slightly favours another doc.
     const score =
-      (tokenScore + phraseScore + coherence) * coverageMultiplier + synonymBoost;
+      (tokenScore + phraseScore + coherence) * coverageMultiplier +
+      synonymBoost +
+      (symptomMatch?.score ?? 0) * 2;
 
     if (score < HIT_SCORE_FLOOR) return;
 
@@ -764,6 +985,12 @@ export function askSiteAssistant(
         excerpt: excerpt || doc.title,
         heading: bestPassage?.heading,
         score: Math.round(score * 100) / 100,
+        matchedSymptoms: symptomMatch?.matched,
+        symptomScore: symptomMatch?.score,
+        symptomPoints: symptomMatch?.points.map((e) => ({
+          id: e.id,
+          points: e.value,
+        })),
       },
       coverage,
       strongMatch: titleOrKeywordMatch || phraseMatch || synonymBoost > 0,
@@ -791,7 +1018,10 @@ export function askSiteAssistant(
         (top.synonymMatch && tokens.length <= 2) ||
         // A strong synonym hit (e.g. dialect symptom phrasing whose words
         // never appear verbatim in the docs) is confident on its own.
-        (top.synonymMatch && top.hit.score >= 20)),
+        (top.synonymMatch && top.hit.score >= 20) ||
+        // A strong symptom-compatibility match (several agreeing
+        // symptoms, or one highly distinctive one) is confident.
+        (top.hit.symptomScore ?? 0) >= 18),
   );
 
   return { urgent, hits: ranked.slice(0, MAX_HITS).map((entry) => entry.hit), confident };
