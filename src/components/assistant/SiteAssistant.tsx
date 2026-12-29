@@ -162,6 +162,7 @@ export function SiteAssistant() {
                 ),
               )}
 
+              {messages.length === 0 && (
               <div className="space-y-2 pt-1">
                 <p className="m-0 text-[12.5px] font-bold text-text-muted">
                   {t('assistant.suggestedLabel', 'أسئلة مقترحة')}
@@ -179,6 +180,7 @@ export function SiteAssistant() {
                   ))}
                 </div>
               </div>
+              )}
             </div>
 
             <div className="border-t border-border px-4 pb-4 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)' }}>
