@@ -35,7 +35,7 @@ export const tr: StringDict = {
   'services.cta': 'WhatsApp’tan iste',
   'services.metaDescription': 'Merit’in tüm hizmetleri tek yerde: ücretsiz hizmetler ve laboratuvar testlerinde indirim.',
   "services.quiz.heading": "İstediğiniz hizmetleri seçin",
-  "services.quiz.intro": "İhtiyacınız olan ücretsiz hizmetlere dokunun, sonra «Bize ulaşın» düğmesine basın; seçimlerinizle bir WhatsApp mesajı hazırlayalım.",
+  "services.quiz.intro": "İhtiyacınız olan hizmetlere dokunun, sonra «Bize ulaşın» düğmesine basın; seçimlerinizle bir WhatsApp mesajı hazırlayalım.",
   "services.quiz.pepNote": "PEP acildir: maruziyetten sonraki 72 saat içinde başlamalıdır ve her saat önemlidir. Önce en yakın sağlık kuruluşuna gidin ve aynı anda WhatsApp’tan bize yazın.",
   "services.quiz.noneHint": "Henüz bir şey seçmediniz — yukarıdan bir veya daha fazla hizmete dokunun.",
   "services.quiz.selected": "{n} hizmet seçtiniz: {list}",

@@ -35,7 +35,7 @@ export const de: StringDict = {
   'services.cta': 'Per WhatsApp anfragen',
   'services.metaDescription': 'Alle Angebote von Merit an einem Ort: kostenlose Angebote und Rabatt auf Laboruntersuchungen.',
   "services.quiz.heading": "Wähle die Angebote, die du möchtest",
-  "services.quiz.intro": "Tippe auf die kostenlosen Angebote, die du brauchst, und drücke dann auf „Kontakt“ – wir bereiten eine WhatsApp-Nachricht mit deiner Auswahl vor.",
+  "services.quiz.intro": "Tippe auf die Angebote, die du brauchst, und drücke dann auf „Kontakt“ – wir bereiten eine WhatsApp-Nachricht mit deiner Auswahl vor.",
   "services.quiz.pepNote": "PEP ist dringend: Sie muss innerhalb von 72 Stunden nach der Exposition beginnen, und jede Stunde zählt. Geh zuerst zur nächsten medizinischen Einrichtung und schreib uns gleichzeitig auf WhatsApp.",
   "services.quiz.noneHint": "Du hast noch nichts ausgewählt – tippe oben auf ein oder mehrere Angebote.",
   "services.quiz.selected": "Du hast {n} Angebot(e) gewählt: {list}",

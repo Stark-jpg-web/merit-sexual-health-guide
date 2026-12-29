@@ -32,7 +32,7 @@ export const zh: StringDict = {
   "services.cta": "通过 WhatsApp 申请",
   "services.metaDescription": "Merit 的所有服务集中在一处：免费服务和实验室检测折扣。",
   "services.quiz.heading": "选择您想要的服务",
-  "services.quiz.intro": "点按您需要的免费服务，然后按“联系我们”，我们会为您准备一条包含所选服务的 WhatsApp 消息。",
+  "services.quiz.intro": "点按您需要的服务，然后按“联系我们”，我们会为您准备一条包含所选服务的 WhatsApp 消息。",
   "services.quiz.pepNote": "PEP 很紧急：必须在暴露后 72 小时内开始，每一小时都很重要。请先去最近的医疗机构，同时通过 WhatsApp 联系我们。",
   "services.quiz.noneHint": "您还没有选择任何服务——请点按上方的一项或多项服务。",
   "services.quiz.selected": "您选择了 {n} 项服务：{list}",
