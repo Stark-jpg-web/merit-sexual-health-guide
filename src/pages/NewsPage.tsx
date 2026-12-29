@@ -53,7 +53,7 @@ export default function NewsPage() {
         ]}
       />
 
-      <div className="space-y-2 pb-4 border-b border-border">
+      <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <Newspaper className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           <span>{t('news.kicker', 'مستجدات HIV والصحة الجنسية')}</span>

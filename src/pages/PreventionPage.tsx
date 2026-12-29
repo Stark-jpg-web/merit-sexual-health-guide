@@ -159,7 +159,7 @@ export default function PreventionPage() {
     ]}
       />
 
-      <div className="space-y-2 pb-4 border-b border-border">
+      <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <ShieldPlus className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           <span>{t('prevention.kicker', 'خطوات عملية بلا وصم')}</span>
@@ -222,7 +222,7 @@ export default function PreventionPage() {
             )}
             {(id === 'prep' || id === 'pep') && (
               <figure className="m-0 space-y-1.5">
-                <div className="max-w-[280px]">
+                <div className="max-w-[230px] mx-auto">
                   <BottlePhoto kind={id} />
                 </div>
                 <figcaption className="text-xs text-text-subtle">

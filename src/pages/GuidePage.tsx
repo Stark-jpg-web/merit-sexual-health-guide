@@ -109,7 +109,7 @@ export default function GuidePage() {
         ]}
       />
 
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+      <div className="page-intro flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
             {t('guide.title', 'دليل العدوى المنقولة جنسياً')}
@@ -144,7 +144,7 @@ export default function GuidePage() {
         <div className="min-w-0 space-y-5">
           {/* Category Filter Chips + Symptom Filter toggle */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="guide-filters flex flex-wrap items-center gap-2 pb-1">
               {CATEGORY_TABS.map((tab) => {
                 const active = category === tab.key;
                 const dotColor =
@@ -248,7 +248,7 @@ export default function GuidePage() {
               </button>
             </div>
           ) : (
-            <ul className="list-none p-0 m-0 grid grid-cols-1 gap-3.5">
+            <ul className="guide-results list-none p-0 m-0 grid grid-cols-1 gap-3.5">
               {filteredSections.map((sec) => (
                 <li key={sec.id}>
                   <Link

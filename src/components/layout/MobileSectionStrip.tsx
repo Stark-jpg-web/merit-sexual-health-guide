@@ -28,7 +28,7 @@ export function MobileSectionStrip({
         aria-label={t('strip.label', 'التنقل السريع')}
         className="print:hidden lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg"
       >
-        <div className="grid grid-cols-3 h-[44px]">
+        <div className="grid grid-cols-3 min-h-[44px] [overflow-wrap:anywhere]">
           <button
             type="button"
             onClick={onOpenToc}
@@ -59,7 +59,7 @@ export function MobileSectionStrip({
       aria-label={t('strip.label', 'التنقل السريع')}
       className="print:hidden lg:hidden sticky top-[60px] z-30 border-b border-border bg-bg"
     >
-      <div className="grid grid-cols-4 h-[44px]">
+      <div className="grid grid-cols-4 min-h-[44px] [overflow-wrap:anywhere]">
         {MOBILE_FLOAT_NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}

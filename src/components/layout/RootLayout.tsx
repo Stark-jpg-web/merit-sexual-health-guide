@@ -26,11 +26,12 @@ function AssistantLauncher() {
         onClick={() => { setOpened(true); setOpen(true); }}
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-label={t('assistant.button', 'اسأل ميريت')}
         title={t('assistant.button', 'اسأل ميريت')}
-        className="print:hidden fixed end-3 bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] z-30 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-ink w-[52px] h-[52px] min-[1500px]:w-auto min-[1500px]:px-4 text-[15px] font-bold shadow-md"
+        className="assistant-action inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-ink w-[52px] h-[52px] text-[15px] font-bold shadow-md"
       >
         <MessageCircle className="w-6 h-6" aria-hidden />
-        <span className="sr-only min-[1500px]:not-sr-only">{t('assistant.button', 'اسأل ميريت')}</span>
+        <span className="action-name">{t('assistant.button', 'اسأل ميريت')}</span>
       </button>
       {opened && (
         <SectionErrorBoundary>
@@ -181,9 +182,10 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
 
       <Footer />
 
-      <FloatingActions />
-
-      <AssistantLauncher />
+      <div className="support-actions print:hidden">
+        <AssistantLauncher />
+        <FloatingActions />
+      </div>
 
       <SearchModal
         open={searchOpen}

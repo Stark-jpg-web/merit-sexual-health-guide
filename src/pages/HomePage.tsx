@@ -1,7 +1,7 @@
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, HeartHandshake } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
@@ -48,11 +48,11 @@ export default function HomePage({
   };
 
   return (
-    <div className="space-y-8 sm:space-y-10 pb-12">
-      {/* Calm editorial hero: flat surface, one search, three ways in */}
-      <section className="max-w-[1120px] mx-auto px-4 pt-6 sm:pt-8">
-        <div className="px-1 sm:px-2 py-3 lg:py-5">
-          <p className="m-0 mb-2 text-xs font-semibold text-text-muted">
+    <div className="home-layout pb-12">
+      <section className="welcome">
+        <div className="welcome-copy">
+          <p className="trust-line">
+            <ShieldCheck size={18} aria-hidden />
             {t('home.trustLine', 'محتوى طبي مراجَع · سري 100%')}
           </p>
 
@@ -61,7 +61,7 @@ export default function HomePage({
           </h1>
 
           <p className="text-base sm:text-lg leading-[1.7] m-0 mb-5 max-w-[60ch] text-text-muted">
-            «{t('site.slogan', SITE_CONFIG.slogan)}»
+            {t('site.slogan', SITE_CONFIG.slogan)}
           </p>
 
           <form
@@ -71,7 +71,7 @@ export default function HomePage({
           >
             <div className="flex items-center flex-1 min-w-0 px-3">
               <Search
-                className="w-5 h-5 shrink-0 text-[var(--text-muted)]"
+                className="hidden sm:block w-5 h-5 shrink-0 text-[var(--text-muted)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -79,7 +79,7 @@ export default function HomePage({
                 type="search"
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder={t('home.searchPlaceholder', 'ابحث عن عدوى أو عرض...')}
+                placeholder={t('nav.searchPlaceholder', 'ابحث في الدليل...')}
                 aria-label={t('home.searchAria', 'ابحث في دليل الصحة الجنسية')}
                 className="flex-1 min-w-0 px-2.5 py-3 text-base outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
@@ -88,12 +88,12 @@ export default function HomePage({
               type="submit"
               className="inline-flex items-center justify-center gap-2 min-h-11 px-4 shrink-0 bg-primary hover:bg-primary-hover text-primary-ink text-sm font-bold transition"
             >
-              <Search className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
-              {t('home.searchNow', 'بحث الآن')}
+              <Search className="w-[18px] h-[18px] sm:hidden" strokeWidth={2} aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">{t('home.searchNow', 'بحث الآن')}</span>
             </button>
           </form>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <div className="suggested-search">
             {QUICK_CHIPS.map((chip) => (
               <button
                 key={chip.key}
@@ -106,86 +106,48 @@ export default function HomePage({
             ))}
           </div>
         </div>
+        <img src="./images/community.webp" width="920" height="690" alt="" className="welcome-art" />
       </section>
 
-      {/* Quick access: numbered rows to the pages people need first, plus a random article */}
-      <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="quick-access-heading">
-        <h2 id="quick-access-heading" className="text-base font-bold text-text-muted m-0 mb-2.5">
+      <section className="quick-access" aria-labelledby="quick-access-heading">
+        <h2 id="quick-access-heading" className="sr-only">
           {t('home.quickAccess.title', 'وصول سريع')}
         </h2>
-        <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
-          {[
-            {
-              key: 'testing',
-              to: '/testing',
-              num: '01',
-              chipBg: '#F6DDE1',
-              chipText: '#A8434F',
-              title: t('home.qa.testing.title', 'فحص HIV مجاني'),
-              sub: t('home.qa.testing.sub', 'اعرف أقرب مكان للفحص'),
-            },
-            {
-              key: 'prevention',
-              to: '/prevention',
-              num: '02',
-              chipBg: '#DDE7F6',
-              chipText: '#3C5A8A',
-              title: t('home.qa.prevention.title', 'PrEP وPEP'),
-              sub: t('home.qa.prevention.sub', 'احمِ نفسك بثقة'),
-            },
-            {
-              key: 'random',
-              to: randomArticle ? `/guide/${randomArticle.slug}` : '/guide',
-              num: '03',
-              chipBg: '#E4E0F6',
-              chipText: '#5B4B8A',
-              title: randomArticle ? randomArticle.title : '',
-              sub: randomArticle ? randomArticle.summary : '',
-            },
-          ].map((row) => {
-            const content = (
-              <>
-                <span
-                  className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 text-xs font-bold font-latin"
-                  style={{ backgroundColor: row.chipBg, color: row.chipText }}
-                  aria-hidden="true"
-                >
-                  {row.num}
-                </span>
-                <span
-                  key={row.key === 'random' ? row.to : row.key}
-                  className="min-w-0 flex-1 expand-transition"
-                >
-                  <strong className="block text-base font-bold text-text leading-snug">
-                    {row.title}
-                  </strong>
-                  <span className="block text-sm text-text-muted leading-relaxed">
-                    {row.sub}
-                  </span>
-                </span>
-                <ForwardArrow className="w-4 h-4 shrink-0 text-text-subtle" strokeWidth={2} />
-              </>
-            );
-            const rowClass =
-              'flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted';
-
-            return (
-              <Link
-                key={row.key}
-                to={row.to}
-                className={rowClass}
-              >
-                {content}
-              </Link>
-            );
-          })}
-        </div>
+        <Link to="/testing">
+          <FlaskConical aria-hidden />
+          <span>
+            <strong>{t('home.qa.testing.title', 'فحص HIV مجاني')}</strong>
+            {t('home.qa.testing.sub', 'اعرف أقرب مكان للفحص')}
+          </span>
+          <ForwardArrow />
+        </Link>
+        <Link to="/prevention">
+          <ShieldPlus aria-hidden />
+          <span>
+            <strong>{t('home.qa.prevention.title', 'PrEP وPEP')}</strong>
+            {t('home.qa.prevention.sub', 'احمِ نفسك بثقة')}
+          </span>
+          <ForwardArrow />
+        </Link>
       </section>
 
       <GuideCarousel />
 
+      {randomArticle && (
+        <section className="featured-reading">
+          <Link to={`/guide/${randomArticle.slug}`}>
+            <BookOpenText aria-hidden />
+            <div>
+              <h2 className="text-lg font-bold">{randomArticle.title}</h2>
+              <p className="text-sm leading-relaxed text-text-muted">{randomArticle.summary}</p>
+            </div>
+            <ForwardArrow className="shrink-0" />
+          </Link>
+        </section>
+      )}
+
       {/* Services: what Merit actually offers, in plain rows */}
-      <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="services-heading">
+      <section className="services-panel" aria-labelledby="services-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
           <h2 id="services-heading" className="text-xl font-bold m-0 text-text">
             {t('services.title', 'خدماتنا')}
@@ -205,8 +167,8 @@ export default function HomePage({
           )}
         </p>
 
-        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
-          <div className="rounded-md border border-border bg-surface overflow-hidden divide-y divide-border">
+        <div className="services-content">
+          <div className="service-list divide-y divide-border">
             {[
               {
                 key: 'prevention',
@@ -240,8 +202,8 @@ export default function HomePage({
             ))}
           </div>
 
-          <figure className="m-0 space-y-1.5">
-            <div className="grid grid-cols-2 gap-2 max-w-[320px] mx-auto sm:w-[280px]">
+          <figure className="medicine-display">
+            <div className="grid grid-cols-2 gap-1 mx-auto">
               <BottlePhoto kind="pep" />
               <BottlePhoto kind="prep" />
             </div>
@@ -269,8 +231,9 @@ export default function HomePage({
       </section>
 
       {/* A small introduction to MERIT */}
-      <section className="max-w-[1120px] mx-auto px-4" aria-labelledby="about-merit-heading">
-        <div className="rounded-md border border-border bg-surface p-5 sm:p-6 space-y-3">
+      <section className="mission" aria-labelledby="about-merit-heading">
+        <div className="space-y-3">
+          <HeartHandshake aria-hidden size={38} />
           <h2 id="about-merit-heading" className="text-lg font-bold m-0 text-text">
             {t('home.aboutTitle', 'عن ميريت')}
           </h2>

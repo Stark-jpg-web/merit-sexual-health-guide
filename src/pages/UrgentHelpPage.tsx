@@ -84,7 +84,7 @@ export default function UrgentHelpPage() {
         ]}
       />
 
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-border">
+      <div className="page-intro urgent-intro flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-sm font-bold text-urgent-text">
             <TriangleAlert className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
