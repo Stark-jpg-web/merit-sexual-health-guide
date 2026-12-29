@@ -475,7 +475,7 @@ export const tr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Tıbbi görsel kaynakları',
-  'sources.imageCreditsNote': 'Rehber makalelerindeki görseller, siz görmeyi seçene kadar bulanık gösterilen tıbbi insan fotoğraflarıdır; aşı ve tedavi şeklini gösteren temsili fotoğraflar doğrudan gösterilir. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Pexels); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
+  'sources.imageCreditsNote': 'Rehber makalelerindeki görseller, siz görmeyi seçene kadar bulanık gösterilen tıbbi insan fotoğraflarıdır; aşı ve tedavi şeklini gösteren temsili fotoğraflar doğrudan gösterilir. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Pexels, CC); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Sayfa bulunamadı',
@@ -526,7 +526,7 @@ export const tr: StringDict = {
   'testing.nonHivCalloutTitle': 'Erken negatif sonuç temiz olduğunuz anlamına gelmez',
   'testing.nonHivCalloutBody': 'Maruziyet yakın zamandaysa erken test enfeksiyonu kaçırabilir. Durumunuza göre ne zaman tekrarlanacağını sağlık uzmanınıza sorun.',
   'prevention.doxyTitle': 'Doxy-PEP: bakteriyel enfeksiyonlara maruziyet sonrası korunma',
-  'prevention.doxyBody': 'Korunmasız cinsel ilişkiden sonraki 72 saat içinde tek doz 200 mg doksisiklin, sifiliz ve klamidyayı belirgin şekilde azaltır. Tekrarlayan risk altındakilerde (erkeklerle seks yapan erkekler veya son 12 ayda bakteriyel CYBE geçirenler) hekimle görüşülerek kullanılır. HIV ve gonoreye karşı korumaz, prezervatifin yerini tutmaz.',
+  'prevention.doxyBody': 'Korunmasız cinsel ilişkiden sonraki 72 saat içinde tek doz 200 mg doksisiklin, sifiliz ve klamidyayı büyük ölçüde azaltır; gonore üzerindeki etkisi daha küçük ve yerel antibiyotik direncine göre değişkendir, bu yüzden gonoreyi önlemek için ona güvenilmemelidir. Tekrarlayan risk altındakilerde (erkeklerle seks yapan erkekler veya son 12 ayda bakteriyel CYBE geçirenler) hekimle görüşülerek kullanılır. HIV\'e karşı korumaz, prezervatifin yerini tutmaz.',
   'prevention.doxyCalloutTitle': 'Kullanmadan önce',
   'prevention.doxyCalloutBody': 'Takip olmadan tekrar tekrar kullanmayın ve düzenli testlerin yerine kullanmayın. Durumunuza uygun olup olmadığını sağlık uzmanınıza sorun.',
   'prevention.vaxTitle': 'Yetişkin aşıları için kısa takvim',

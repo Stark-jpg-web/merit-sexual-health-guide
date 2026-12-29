@@ -9,7 +9,10 @@
  *
  * Every image was licence-checked individually at download (2026-12-29):
  * CDC PHIL details pages state "Permission is not required for public
- * domain images … with appropriate attribution" for each PHIL id below.
+ * domain images … with appropriate attribution" for each PHIL id below;
+ * the mpox photo is CC BY 4.0 (Pakala et al., Cureus 2023, PMC10413802),
+ * cropped/resized with attribution. Genital images are cropped tight to
+ * the lesion to minimise surrounding anatomy.
  * Files are SVG-wrapped JPEGs (base64), the same pattern as
  * public/images/prep-bottle.svg.
  *
@@ -41,15 +44,15 @@ const PHIL_LICENCE = 'Public domain (CDC PHIL)';
 export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
   mpox: [{
     file: './images/diseases/mpox-rash.svg',
-    width: 700,
-    height: 459,
-    captionAr: 'طفح المبوكس (جدري القردة) على ظهر اليدين في مرحلة التعافي، من تحقيق في تفشٍّ بالكونغو الديمقراطية عام 1997. شكل الطفح ومواضعه يختلفان من شخص لآخر، وقد يظهر في أماكن أخرى من الجسم.',
-    captionEn: 'Mpox rash on the backs of the hands during recovery, from a 1997 outbreak investigation in the Democratic Republic of the Congo. The rash varies between people and can appear elsewhere on the body.',
-    altAr: 'ظهر يدي شخص عليهما بثور صغيرة مرتفعة من طفح المبوكس في مرحلة التعافي',
-    altEn: 'Backs of a person’s hands with small raised mpox rash lesions during recovery',
-    credit: 'CDC PHIL #12763 / Brian W. J. Mahy',
-    sourceUrl: phil(12763),
-    licence: PHIL_LICENCE,
+    width: 690,
+    height: 520,
+    captionAr: 'آفات المبوكس (جدري القردة) على ذراع شخص بالغ: بثور بارزة شاحبة وصلبة، بعضها له انخفاض في المنتصف. الشكل يختلف كثيراً من شخص لآخر — قد تكون الآفات قليلة أو كثيرة وتظهر في أي مكان، بما فيه الوجه واليدين والفم والأعضاء التناسلية أو حول فتحة الشرج؛ وهذه الصورة مثال واحد فقط.',
+    captionEn: 'Mpox lesions on an adult’s arm: raised, pale, firm spots/pustules, some with a dimpled centre. Presentation varies a lot — lesions can be few or many and may appear anywhere, including the face, hands, mouth, genitals or around the anus; this photo shows only one example.',
+    altAr: 'صورة قريبة لذراع وكوع شخص بالغ عليهما عدة بثور بارزة شاحبة للمبوكس، بعضها له انخفاض في المنتصف',
+    altEn: 'Close-up of an adult’s arm and elbow with several raised pale mpox pustules, some dimpled in the centre',
+    credit: 'Pakala et al., Cureus 2023, CC BY 4.0 (cropped/resized)',
+    sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10413802/',
+    licence: 'CC BY 4.0',
     kind: 'skin',
   }],
   syphilis: [{
@@ -80,8 +83,8 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
   }],
   'genital-herpes': [{
     file: './images/diseases/herpes-genital.svg',
-    width: 700,
-    height: 465,
+    width: 476,
+    height: 358,
     captionAr: 'صورة طبية صريحة: بثور حمراء صغيرة على جسم القضيب في نوبة هربس تناسلي. الهربس التناسلي يسببه فيروسا HSV-1 وHSV-2، وشكله يختلف من شخص لآخر وقد يكون خفيفاً جداً أو بلا أي علامات باينة.',
     captionEn: 'Explicit clinical photo: small red blisters on the shaft of the penis during a genital herpes outbreak. Genital herpes is caused by both HSV-1 and HSV-2; its appearance varies between people and can be very mild or have no visible signs at all.',
     altAr: 'صورة طبية قريبة لجسم قضيب عليه بثور حمراء صغيرة من الهربس التناسلي',
@@ -106,12 +109,12 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
   }],
   hpv: [{
     file: './images/diseases/hpv.svg',
-    width: 700,
-    height: 1063,
+    width: 315,
+    height: 297,
     captionAr: 'صورة طبية صريحة: ثآليل تناسلية (كونديلوما) حول طرف القضيب والقلفة بسبب فيروس الورم الحليمي البشري (HPV). الثآليل التناسلية شكلها وحجمها يختلفان، وكثير من إصابات HPV لا تظهر لها أي ثآليل.',
     captionEn: 'Explicit clinical photo: genital warts (condylomata acuminata) around the tip of the penis and foreskin, caused by human papillomavirus (HPV). Genital warts vary in shape and size, and many HPV infections cause no warts at all.',
-    altAr: 'صورة طبية قريبة لقضيب عليه نتوءات جلدية متعددة من الثآليل التناسلية حول الطرف والقلفة',
-    altEn: 'Close clinical photo of a penis with numerous genital wart growths around the tip and foreskin',
+    altAr: 'صورة طبية قريبة مقصوصة لمجموعة ثآليل تناسلية بجانب حشفة القضيب',
+    altEn: 'Tightly cropped close clinical photo of a cluster of genital warts beside the glans',
     credit: 'CDC PHIL #16414 / Jim Pledger',
     sourceUrl: phil(16414),
     licence: PHIL_LICENCE,
@@ -119,8 +122,8 @@ export const DISEASE_IMAGES: Record<string, DiseaseImage[]> = {
   }],
   chlamydia: [{
     file: './images/diseases/chlamydia.svg',
-    width: 700,
-    height: 466,
+    width: 322,
+    height: 354,
     captionAr: 'صورة طبية صريحة: عنق رحم ملتهب (تآكل واحمرار) كما يظهر بمنظار عنق الرحم أثناء فحص طبي لدى مصابة بالكلاميديا. أغلب المصابين بالكلاميديا التناسلية لا تظهر عليهم أي علامات مرئية — والتحليل هو الطريقة الوحيدة للتأكد.',
     captionEn: 'Explicit clinical photo: inflamed cervix (erosion and redness) seen through a colposcope during a clinical examination in a person with chlamydia. Most people with genital chlamydia have no visible signs at all — testing is the only way to know.',
     altAr: 'صورة بمنظار عنق الرحم لعنق رحم أحمر ملتهب بسبب الكلاميديا',

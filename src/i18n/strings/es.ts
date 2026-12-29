@@ -477,7 +477,7 @@ export const es: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Fuentes de imágenes médicas',
-  'sources.imageCreditsNote': 'Las imágenes de los artículos de la guía son fotos médicas de personas, desenfocadas hasta que eliges verlas; las fotos ilustrativas de la vacuna y de la forma del tratamiento se muestran directamente. Cada imagen procede de una fuente pública (CDC PHIL o Pexels), con su fuente y licencia acreditadas; esto no implica que la organización de origen respalde este sitio.',
+  'sources.imageCreditsNote': 'Las imágenes de los artículos de la guía son fotos médicas de personas, desenfocadas hasta que eliges verlas; las fotos ilustrativas de la vacuna y de la forma del tratamiento se muestran directamente. Cada imagen procede de una fuente pública (CDC PHIL o Pexels, CC), con su fuente y licencia acreditadas; esto no implica que la organización de origen respalde este sitio.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Página no encontrada',
@@ -528,7 +528,7 @@ export const es: StringDict = {
   'testing.nonHivCalloutTitle': 'Un negativo temprano no significa que estés libre',
   'testing.nonHivCalloutBody': 'Si la exposición fue reciente, una prueba temprana puede no detectar la infección. Pregunta a tu profesional cuándo repetirla en tu caso.',
   'prevention.doxyTitle': 'Doxy-PEP: prevención tras la exposición a infecciones bacterianas',
-  'prevention.doxyBody': 'Una dosis única de 200 mg de doxiciclina en las 72 horas siguientes a una relación sin preservativo reduce claramente la sífilis y la clamidia. Se valora con un médico en personas con riesgo repetido (como hombres que tienen sexo con hombres, o quien tuvo una ITS bacteriana en los últimos 12 meses). No protege del VIH ni de la gonorrea, y no sustituye al preservativo.',
+  'prevention.doxyBody': 'Una dosis única de 200 mg de doxiciclina en las 72 horas siguientes a una relación sin preservativo produce grandes reducciones de la sífilis y la clamidia; su efecto sobre la gonorrea es menor y más variable según la resistencia local a los antibióticos, por lo que no debe confiarse en ella para prevenir la gonorrea. Se valora con un médico en personas con riesgo repetido (como hombres que tienen sexo con hombres, o quien tuvo una ITS bacteriana en los últimos 12 meses). No protege del VIH y no sustituye al preservativo.',
   'prevention.doxyCalloutTitle': 'Antes de usarlo',
   'prevention.doxyCalloutBody': 'No lo tomes de forma repetida sin seguimiento ni lo uses en lugar de las pruebas periódicas. Pregunta a tu profesional si encaja en tu caso.',
   'prevention.vaxTitle': 'Calendario rápido de vacunas para adultos',

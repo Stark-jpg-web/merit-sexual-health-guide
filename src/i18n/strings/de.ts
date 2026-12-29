@@ -477,7 +477,7 @@ export const de: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Quellen der medizinischen Bilder',
-  'sources.imageCreditsNote': 'Die Bilder in den Ratgeberartikeln sind medizinische Fotos von Personen, unscharf, bis Sie sie sehen möchten; die illustrativen Fotos von Impfstoff und Behandlungsform werden direkt gezeigt. Jedes Bild stammt aus einer öffentlichen Quelle (CDC PHIL oder Pexels) mit Quellen- und Lizenzangabe; dies bedeutet keine Billigung dieser Website durch die Quellenorganisation.',
+  'sources.imageCreditsNote': 'Die Bilder in den Ratgeberartikeln sind medizinische Fotos von Personen, unscharf, bis Sie sie sehen möchten; die illustrativen Fotos von Impfstoff und Behandlungsform werden direkt gezeigt. Jedes Bild stammt aus einer öffentlichen Quelle (CDC PHIL oder Pexels, CC) mit Quellen- und Lizenzangabe; dies bedeutet keine Billigung dieser Website durch die Quellenorganisation.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Seite nicht gefunden',
@@ -528,7 +528,7 @@ export const de: StringDict = {
   'testing.nonHivCalloutTitle': 'Ein frühes negatives Ergebnis bedeutet nicht, dass alles in Ordnung ist',
   'testing.nonHivCalloutBody': 'Bei einer kürzlichen Exposition kann ein früher Test die Infektion verfehlen. Fragen Sie Ihre Ärztin oder Ihren Arzt, wann Sie in Ihrer Situation erneut testen sollten.',
   'prevention.doxyTitle': 'Doxy-PEP: Vorbeugung nach Exposition gegenüber bakteriellen Infektionen',
-  'prevention.doxyBody': 'Eine Einzeldosis Doxycyclin 200 mg innerhalb von 72 Stunden nach Sex ohne Kondom senkt Syphilis und Chlamydien deutlich. Sie wird mit einer Ärztin oder einem Arzt für Menschen mit wiederkehrendem Risiko besprochen (etwa Männer, die Sex mit Männern haben, oder wer in den letzten 12 Monaten eine bakterielle STI hatte). Sie schützt nicht vor HIV oder Gonorrhoe und ersetzt kein Kondom.',
+  'prevention.doxyBody': 'Eine Einzeldosis Doxycyclin 200 mg innerhalb von 72 Stunden nach Sex ohne Kondom senkt Syphilis und Chlamydien stark; ihre Wirkung gegen Gonorrhoe ist geringer und je nach lokaler Antibiotikaresistenz unterschiedlich, sodass man sich zur Vorbeugung von Gonorrhoe nicht auf sie verlassen sollte. Sie wird mit einer Ärztin oder einem Arzt für Menschen mit wiederkehrendem Risiko besprochen (etwa Männer, die Sex mit Männern haben, oder wer in den letzten 12 Monaten eine bakterielle STI hatte). Sie schützt nicht vor HIV und ersetzt kein Kondom.',
   'prevention.doxyCalloutTitle': 'Bevor Sie es anwenden',
   'prevention.doxyCalloutBody': 'Nehmen Sie es nicht wiederholt ohne ärztliche Begleitung ein und nutzen Sie es nicht statt regelmäßiger Tests. Fragen Sie Ihre Ärztin oder Ihren Arzt, ob es zu Ihrer Situation passt.',
   'prevention.vaxTitle': 'Kurzüberblick über Impfungen für Erwachsene',
