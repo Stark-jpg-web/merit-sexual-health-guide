@@ -1034,4 +1034,88 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       'afecciones similares vaginosis bacteriana VB candidiasis hongos infección urinaria IU ardor urinario picor flujo',
   },
   { ...oralSectionEs, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "No es una infección de transmisión sexual",
+    title: "Fisura anal y hemorroides",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fisura y hemorroides",
+    icon: "stethoscope",
+    summary: "La fisura anal es un pequeño desgarro en el revestimiento del ano y las hemorroides son venas hinchadas alrededor o dentro del ano. Son frecuentes y no son infecciones de transmisión sexual, pero pueden confundirse con ellas; el examen médico las distingue.",
+    subsections: [
+      {
+        title: "Aspecto y sensación",
+        bullets: [
+          "Fisura: pequeño corte, sangre roja brillante en el papel, dolor agudo o ardor durante y después de evacuar. Hemorroides: hinchazón o bulto blando, sangrado a veces sin dolor, o muy doloroso si se forma un coágulo. Las hemorroides a veces se parecen al VPH y pueden confundirse con verrugas genitales; el examen del médico las distingue. El aspecto solo no basta para diagnosticar."
+        ]
+      },
+      {
+        title: "Causas y riesgo",
+        bullets: [
+          "La fisura suele venir de heces duras, estreñimiento y esfuerzo, diarrea repetida o fricción; el sexo anal sin suficiente lubricante puede lesionar. Las hemorroides empeoran con estreñimiento, esfuerzo, estar mucho en el inodoro, embarazo y sobrepeso. Una fisura anal puede aumentar el riesgo de adquirir VIH: la piel abierta y la sangre facilitan la entrada del virus, sobre todo en sexo anal sin condón. Pospone el sexo anal hasta que sane."
+        ]
+      },
+      {
+        title: "Tratamiento y cuidado",
+        bullets: [
+          "Heces blandas sin esfuerzo: fibra, agua y movimiento. Baños de agua tibia y limpieza suave con agua ayudan. No uses cremas, supositorios o laxantes por tu cuenta durante mucho tiempo; el médico elige el tratamiento y algunos casos necesitan un procedimiento o cirugía. Recomendamos un médico dermatólogo-venereólogo para confirmar y descartar verrugas, herpes, sífilis u otra infección."
+        ]
+      },
+      {
+        title: "Después, y cuándo consultar rápido",
+        bullets: [
+          "Una fisura pequeña suele sanar en semanas; las hemorroides pueden volver si vuelve el estreñimiento. Consulta rápido si el sangrado es abundante o persistente, dolor intenso, fiebre con hinchazón (posible absceso), bulto que no entra, heces negras, pérdida de peso o fisura sin mejoría tras semanas. Posible exposición al VIH: pregunta por PEP de inmediato, límite 72 horas."
+        ]
+      },
+      {
+        title: "Visita a nuestro médico",
+        bullets: [
+          "Recomendamos dermatología-venereología; nuestra clínica de dermatología es el domingo: pregunta por el Dr. Ali. Estamos en Faisal, calle El Eshreen, Borg El Nour, primer piso superior, junto a joyería Al Taym, frente a farmacia El Wakeel; detalles y mapa en la página de lugares de prueba (/testing). Escucha, preguntas, examen externo simple y pruebas si hacen falta, con confidencialidad y sin juicios. Pruebas de VIH y sífilis todos los días."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "fisura anal hemorroides sangrado rectal dolor evacuar verrugas VPH dermatología anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Vivir con VIH",
+    title: "Después de la infección y U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Después de la infección y U=U",
+    icon: "ribbon",
+    summary: "Carga viral, principio U=U — indetectable significa intransmisible sexualmente — y vida saludable después del VIH, en un solo lugar.",
+    subsections: [
+      {
+        title: "Carga viral: qué significa el número de copias en la sangre",
+        bullets: [
+          "La carga viral es la cantidad de VIH en la sangre, en copias por mililitro (copias/ml). Alta, el virus se multiplica activamente, debilita la inmunidad y aumenta el riesgo de transmisión. Baja, el tratamiento controla el virus; con tratamiento regular se vuelve «indetectable», normalmente menos de 200 copias/ml. Indetectable no significa curado: el tratamiento debe continuar. Es la medida principal del éxito del tratamiento; los CD4 miden la fuerza inmunitaria."
+        ]
+      },
+      {
+        title: "U=U: indetectable = intransmisible",
+        bullets: [
+          "U=U: una persona con VIH, carga viral indetectable y en tratamiento, no transmite el VIH sexualmente. Condición: supresión sostenida, normalmente menos de 200 copias/ml durante al menos 6 meses, tratamiento diario y seguimiento regular. U=U se refiere solo a la transmisión sexual, no a compartir jeringas ni embarazo y lactancia, y no protege de otras ITS ni del embarazo."
+        ]
+      },
+      {
+        title: "Después de la infección: vivir bien",
+        bullets: [
+          "Con tratamiento regular y seguimiento, la mayoría de las personas con VIH viven vidas largas y saludables. Seguimiento de carga viral y CD4, vacunas adecuadas — vacuna de hepatitis B gratuita en hospitales de fiebres para personas con VIH — apoyo psicológico y social. Consulta rápido ante fiebre persistente, pérdida de peso, tos o diarrea que no mejora, falta de aire o infección grave."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "carga viral copias indetectable intransmisible u=u después infección viral load"
+  },
 ];

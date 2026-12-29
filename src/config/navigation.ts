@@ -74,6 +74,13 @@ export const TOC_GROUPS: TocGroup[] = [
         keywords: 'HIV ايدز AIDS CD4 PrEP PEP نافذة U=U',
       },
       {
+        id: 'living-with-hiv-uu',
+        label: 'ما بعد الإصابة وU=U',
+        route: '/guide/living-with-hiv-uu',
+        anchorId: 'living-with-hiv-uu',
+        keywords: 'الحمل الفيروسي عدد النسخ copies u=u غير قابل للكشف ما بعد الإصابة',
+      },
+      {
         id: 'hav',
         label: 'التهاب الكبد A',
         tag: 'HAV',
@@ -212,6 +219,13 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'lookalikes',
         keywords: 'BV فطريات مبيضات مسالك بولية UTI',
       },
+      {
+        id: 'anal-fissure-hemorrhoids',
+        label: 'الشرخ الشرجي والبواسير',
+        route: '/guide/anal-fissure-hemorrhoids',
+        anchorId: 'anal-fissure-hemorrhoids',
+        keywords: 'شرخ شرجي بواسير نزيف من الشرج ألم عند التبرز',
+      },
     ],
   },
   {
@@ -299,6 +313,7 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'intro', label: 'المقدمة' },
   { id: 'conscription-exemption', label: 'التجنيد والإعفاء' },
   { id: 'hiv', label: 'HIV' },
+  { id: 'living-with-hiv-uu', label: 'ما بعد الإصابة وU=U' },
   { id: 'hav', label: 'الكبد A' },
   { id: 'hbv', label: 'الكبد B' },
   { id: 'hcv', label: 'الكبد C' },
@@ -315,4 +330,5 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'trich', label: 'التريكوموناس' },
   { id: 'other', label: 'جلدية أخرى' },
   { id: 'lookalikes', label: 'حالات مشابهة' },
+  { id: 'anal-fissure-hemorrhoids', label: 'الشرخ والبواسير' },
 ];

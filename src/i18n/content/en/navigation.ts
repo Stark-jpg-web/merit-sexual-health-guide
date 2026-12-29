@@ -16,6 +16,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
     title: 'Viral infections',
     items: [
       { id: 'hiv', label: 'HIV', tag: 'HIV', route: '/guide/hiv', anchorId: 'hiv', keywords: 'HIV AIDS CD4 PrEP PEP window U=U' },
+      { id: 'living-with-hiv-uu', label: 'After infection and U=U', route: '/guide/living-with-hiv-uu', anchorId: 'living-with-hiv-uu', keywords: 'viral load copies u=u undetectable' },
       { id: 'hav', label: 'Hepatitis A', tag: 'HAV', route: '/guide/hav', anchorId: 'hav', keywords: 'HAV liver faecal-oral vaccine' },
       { id: 'hbv', label: 'Hepatitis B', tag: 'HBV', route: '/guide/hbv', anchorId: 'hbv', keywords: 'HBV jaundice vaccine HBsAg' },
       { id: 'hcv', label: 'Hepatitis C', tag: 'HCV', route: '/guide/hcv', anchorId: 'hcv', keywords: 'HCV blood Anti-HCV RNA' },
@@ -44,6 +45,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'trich', label: 'Trichomoniasis', tag: 'Trich', route: '/guide/trich', anchorId: 'trich', keywords: 'trichomonas parasite discharge itching' },
       { id: 'other', label: 'Pubic lice, scabies and molluscum', route: '/guide/other', anchorId: 'other', keywords: 'pubic lice scabies molluscum' },
       { id: 'lookalikes', label: 'Conditions resembling infections', tag: 'BV/UTI', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV yeast UTI urinary' },
+      { id: 'anal-fissure-hemorrhoids', label: 'Anal fissure and haemorrhoids', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissure hemorrhoids piles rectal bleeding' },
     ],
   },
   {
@@ -73,6 +75,7 @@ export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'intro', label: 'Intro' },
   { id: 'conscription-exemption', label: 'Conscription' },
   { id: 'hiv', label: 'HIV' },
+  { id: 'living-with-hiv-uu', label: 'After infection & U=U' },
   { id: 'hav', label: 'Hep A' },
   { id: 'hbv', label: 'Hep B' },
   { id: 'hcv', label: 'Hep C' },
@@ -89,4 +92,5 @@ export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'trich', label: 'Trich' },
   { id: 'other', label: 'Other skin' },
   { id: 'lookalikes', label: 'Look-alikes' },
+  { id: 'anal-fissure-hemorrhoids', label: 'Fissure & piles' },
 ];

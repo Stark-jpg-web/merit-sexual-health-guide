@@ -196,19 +196,6 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     ],
     subsections: [
       {
-        title: 'U=U: undetectable = untransmittable',
-        paragraphs: [
-          'U=U stands for Undetectable = Untransmittable. The idea is that a person living with HIV who is on effective treatment and has an undetectable viral load does not pass the virus on sexually.',
-          'Effective treatment lowers the amount of virus in the blood, the viral load. When it falls very low, below 200 copies/ml, the viral load is called undetectable, also known medically as virally suppressed. At that stage, HIV cannot be passed on sexually.',
-        ],
-        bullets: [
-          'The condition: the viral load has been undetectable for at least six months, and the person continues to take treatment as prescribed.',
-          'The studies behind this included thousands of heterosexual and gay couples where one partner had HIV and the other did not, and there was not a single transmission from a partner with an undetectable viral load.',
-          'When the viral load is undetectable, condoms are not required to prevent HIV transmission, but being undetectable does not protect against other sexually transmitted infections.',
-          'U=U applies to transmission through sex only, so it does not cover other routes such as pregnancy, breastfeeding or sharing needles.',
-        ],
-      },
-      {
         title: 'A short history',
         paragraphs: [
           'Preserved samples show HIV in humans since at least the late 1950s. AIDS was recognised medically in 1981, and the virus was isolated and described in the early 1980s.',
@@ -281,6 +268,19 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'HIV versus AIDS, and when does AIDS develop?',
+        paragraphs: [
+          'HIV (human immunodeficiency virus) is the virus that causes AIDS. HIV is the infection itself; AIDS is not another virus or another name for HIV — AIDS is the advanced stage of the infection, when the immune system is severely damaged and can no longer fight infections and illnesses it once could.',
+        ],
+        bullets: [
+          'Without treatment, AIDS usually develops years after HIV infection — often 8 to 10 years or more, and the timing varies from person to person; some progress faster, some slower.',
+          'At this stage the CD4 immune cell count falls very low, and opportunistic infections or certain cancers appear, which define the AIDS stage.',
+          'Not everyone with HIV has AIDS: most people who start treatment early and stay on it never develop AIDS and live a near-normal lifespan.',
+          'Early treatment prevents AIDS: the sooner HIV treatment starts and the viral load stays suppressed, the more the immune system is protected and progression is prevented.',
+          'An anal fissure can increase the risk of acquiring HIV, because broken skin and blood make it easier for the virus to enter, especially during anal sex without a condom.',
+        ],
+      },
+      {
         title: 'Treatment',
         paragraphs: [
           'There is still no treatment that cures HIV completely, but the infection can be controlled to a great extent with antiretroviral therapy. This guide does not set out specific drug regimens; the doctor chooses the regimen that suits each person, and treatment is usually started as soon as possible after diagnosis, without waiting for symptoms or for CD4 cells to fall.',
@@ -298,17 +298,9 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'After the infection',
+        title: 'After infection and U=U',
         paragraphs: [
-          'With consistent treatment and follow-up, many people living with HIV can live a long and healthy life. A diagnosis is not a judgement on a person or their worth, and psychological and social support are an essential part of care, not a luxury.',
-        ],
-        bullets: [
-          'Keep up regular follow-up visits covering viral load and CD4 cells, monitoring of liver, kidney and heart health as your doctor advises, and testing for other sexually transmitted infections and hepatitis when needed.',
-          'Ask your doctor about the vaccines appropriate for your situation — the hepatitis B vaccine is available free of charge at fever hospitals for people living with HIV.',
-          'Ask about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
-          'Telling partners is a personal and sensitive decision; you can ask your care provider for support on how to tell them safely, and choose the timing and way that suit you.',
-          'Anxiety or depression after diagnosis are common and are not a sign of weakness; seek psychological support or trusted support groups if you need them.',
-          'See a doctor urgently for a persistent fever, noticeable weight loss, a cough or diarrhoea that does not improve, shortness of breath, or any severe or unusual infection.',
+          'Viral load and the number of virus copies in the blood, the U=U principle (undetectable = untransmittable), and healthy life after infection are all in their own guide article: “After infection and U=U” (/guide/living-with-hiv-uu).',
         ],
       },
       {
@@ -1607,4 +1599,118 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       'look-alike conditions bacterial vaginosis BV candidiasis yeast thrush urinary tract infection UTI burning urine itching discharge',
   },
   { ...oralSectionEn, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Not a sexually transmitted infection",
+    title: "Anal fissure and haemorrhoids",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissure & piles",
+    icon: "stethoscope",
+    summary: "An anal fissure is a small tear in the lining of the anus, and haemorrhoids (piles) are swollen veins around or inside the anus. Both are common and are not sexually transmitted infections, but their symptoms can be confused with STIs, and a doctor’s examination is what tells them apart.",
+    subsections: [
+      {
+        title: "What it looks and feels like",
+        bullets: [
+          "Fissure — look: a small cut or split in the skin of the anus, sometimes with a small skin tag beside it. You may see bright red blood on the paper or on the stool.",
+          "Fissure — feel: sharp pain or burning during and after passing stool, sometimes lasting hours, with itching and fear of going to the toilet because of the pain.",
+          "Haemorrhoids — look: swelling or a soft lump around or coming out of the anus; they may bleed bright red blood without pain, or hurt a lot if a clot forms and the lump becomes hard and painful.",
+          "Haemorrhoids can sometimes look similar to HPV and be confused with genital warts, because both can appear as growths or lumps around the anus; a doctor’s examination is what tells them apart.",
+          "Appearance alone is not enough for diagnosis — fissures, haemorrhoids, warts, herpes and syphilis can look alike, and examination confirms it."
+        ]
+      },
+      {
+        title: "Causes and risk",
+        bullets: [
+          "A fissure usually comes from hard, large stools with constipation and straining, repeated diarrhoea, or friction and irritation. Anal sex without enough lubricant or too roughly can injure the area and make it worse.",
+          "Haemorrhoids are made worse by constipation, straining, sitting long on the toilet, pregnancy and excess weight.",
+          "An anal fissure can increase the risk of acquiring HIV: broken skin and blood make it easier for the virus to enter the body if exposure happens, especially during anal sex without a condom. Treating the fissure and using condoms and lubricant matter.",
+          "Fissures and haemorrhoids themselves do not pass from person to person, but an open wound makes infection easier, so it is best to postpone anal sex until it heals."
+        ]
+      },
+      {
+        title: "Treatment and care",
+        bullets: [
+          "The key step: soft stools without straining — enough fibre and water, movement, not delaying the toilet and not sitting long on it.",
+          "Warm water baths (sitting in warm water) and gentle cleaning with water, without perfumed soap or irritating wipes, help healing and ease pain.",
+          "Do not use creams, suppositories or laxatives on your own for long periods; the doctor chooses the right treatment for your case, and some chronic or severe cases may need a small procedure or surgery.",
+          "We recommend seeing a dermatology and venereology (skin and sexual health) doctor to confirm the diagnosis and rule out warts, herpes, syphilis or other infections, especially with sores, discharge or new lumps."
+        ]
+      },
+      {
+        title: "Afterwards, and when to seek care quickly",
+        bullets: [
+          "With the right care a small fissure usually heals within weeks; haemorrhoids may settle and return if constipation recurs, so preventing constipation is part of treatment.",
+          "Seek care quickly for heavy or ongoing bleeding, severe pain, fever with swelling and redness (possible abscess), a lump that will not go back in, black stools, weight loss, or a fissure not improving after weeks.",
+          "If a possible HIV exposure happened while a fissure was present or sex was without a condom, ask about PEP immediately — every hour counts and the limit is 72 hours."
+        ]
+      },
+      {
+        title: "Visiting our doctor",
+        bullets: [
+          "We recommend a dermatology and venereology visit; our dermatology clinic is on Sunday — ask for Dr Ali there.",
+          "We are in Faisal, El Eshreen Street, Borg El Nour, first upper floor, next to Al Taym jewellery, opposite El Wakeel pharmacy. Details and map are on the “Find your nearest testing place” page (/testing).",
+          "At the visit: the doctor listens to your complaint and asks about symptoms, constipation and bleeding, then a simple external examination, and may request tests if needed to rule out STIs. All confidential and without judgment.",
+          "We offer HIV and syphilis testing every day, so you can test at the same visit if you want reassurance."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "anal fissure hemorrhoids haemorrhoids piles rectal bleeding pain passing stool blood stool warts HPV dermatology"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Living with HIV",
+    title: "After infection and U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "After infection & U=U",
+    icon: "ribbon",
+    summary: "Everything about viral load (the number of virus copies in the blood), the U=U principle — undetectable means untransmittable sexually — and healthy life after HIV infection, in one place.",
+    subsections: [
+      {
+        title: "Viral load: what the number of copies in the blood means",
+        bullets: [
+          "Viral load is the amount of HIV in the blood, measured as the number of virus copies per millilitre of blood (copies/ml). The number shows how actively the virus is multiplying in your body right now.",
+          "A high viral load (thousands, hundreds of thousands of copies or more) means the virus is multiplying actively, which weakens immunity over time and increases the chance of passing HIV on.",
+          "A low viral load means treatment is working and controlling the virus. With regular treatment the viral load falls until it is “undetectable” — below the test’s measurement limit, usually under 200 copies/ml.",
+          "“Undetectable” does not mean the virus has left the body or that you are cured; it means the amount in blood is too small for the test to measure, and treatment must continue to keep it that way.",
+          "Viral load testing is the main way to monitor treatment success: the doctor orders it regularly, and if the number rises after being suppressed, adherence and possible drug resistance are reviewed.",
+          "The CD4 count is something else: it measures the strength of the immune system itself, and while viral load stays suppressed, CD4 cells improve or remain stable."
+        ]
+      },
+      {
+        title: "U=U: undetectable = untransmittable",
+        bullets: [
+          "U=U stands for Undetectable = Untransmittable: a person living with HIV whose viral load is undetectable and who stays on treatment does not pass HIV on sexually to their partner. Large studies of thousands of couples recorded not a single transmission from a partner with a suppressed viral load.",
+          "The key condition: a sustained suppressed viral load — usually under 200 copies/ml for at least 6 months — with daily treatment adherence and regular monitoring tests.",
+          "U=U concerns sexual transmission only; it does not apply to sharing needles and injecting equipment, or to pregnancy, birth and breastfeeding, which have their own precautions with the doctor.",
+          "U=U does not protect against other sexually transmitted infections such as syphilis, gonorrhoea and chlamydia, or against pregnancy; condoms still matter for those.",
+          "If treatment stops or many doses are missed, viral load can rise again and transmission becomes possible again, so adherence is the secret of U=U."
+        ]
+      },
+      {
+        title: "After infection: living well",
+        bullets: [
+          "With regular treatment and follow-up, most people living with HIV live long, healthy lives with near-normal lifespan. A diagnosis is not a judgment on a person or their worth, and psychological and social support is an essential part of care.",
+          "Keep regular follow-up visits including viral load and CD4, liver, kidney and heart health checks as the doctor advises, and STI and hepatitis testing when needed.",
+          "Ask the doctor about vaccines suitable for you — the hepatitis B vaccine is available free of charge at fever hospitals for people living with HIV.",
+          "Ask the doctor about pregnancy planning if relevant; modern care makes pregnancy and birth much safer.",
+          "Telling partners is a personal, sensitive decision; you can ask your care provider for support on how to tell safely and choose the right time and way for you.",
+          "Anxiety or depression after diagnosis are common and not a sign of weakness; seek psychological support or trusted support groups if you need.",
+          "See a doctor urgently for persistent fever, clear weight loss, cough or diarrhoea that does not improve, breathlessness, or any severe or unusual infection."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "viral load copies ml undetectable untransmittable u=u after infection living with hiv cd4"
+  },
 ];

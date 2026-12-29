@@ -1033,4 +1033,88 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       'benzer durumlar bakteriyel vajinoz BV kandidiyaz mantar idrar yolu enfeksiyonu İYE idrar yaparken yanma kaşıntı akıntı',
   },
   { ...oralSectionTr, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Cinsel yolla bulaşan bir enfeksiyon değil",
+    title: "Anal fissür ve hemoroid",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissür ve hemoroid",
+    icon: "stethoscope",
+    summary: "Anal fissür, anüs iç yüzeyinde küçük bir yırtık; hemoroid, anüs çevresinde veya içinde şişmiş damarlardır. İkisi de yaygındır ve cinsel yolla bulaşan enfeksiyon değildir, ancak onlarla karıştırılabilir; ayırt eden doktor muayenesidir.",
+    subsections: [
+      {
+        title: "Görünümü ve hissi",
+        bullets: [
+          "Fissür: küçük kesik, kâğıtta parlak kırmızı kan, dışkılama sırasında ve sonrasında keskin ağrı veya yanma. Hemoroid: şişlik veya yumuşak kitle, bazen ağrısız kanama, pıhtı oluşursa çok ağrılı olabilir. Hemoroid bazen HPV’ye benzer ve genital siğillerle karıştırılabilir; ayırt eden doktor muayenesidir. Görünüm tek başına tanı için yetmez."
+        ]
+      },
+      {
+        title: "Nedenleri ve risk",
+        bullets: [
+          "Fissür çoğunlukla sert dışkı, kabızlık ve ıkınma, tekrarlayan ishal veya sürtünmeden olur; yeterli kayganlaştırıcı olmadan anal seks yaralayabilir. Hemoroid kabızlık, ıkınma, tuvalette uzun oturma, gebelik ve fazla kiloyla kötüleşir. Anal fissür HIV edinme riskini artırabilir: açık deri ve kan virüsün girişini kolaylaştırır, özellikle kondomsuz anal sekste. İyileşene kadar anal seksi erteleyin."
+        ]
+      },
+      {
+        title: "Tedavi ve bakım",
+        bullets: [
+          "Ikınmadan yumuşak dışkı: lif, su, hareket. Ilık su banyoları ve suyla nazik temizlik yardımcı olur. Kremleri, fitilleri veya müshilleri uzun süre kendi kendinize kullanmayın; tedaviyi doktor seçer, bazı vakalarda küçük işlem veya ameliyat gerekebilir. Tanıyı doğrulamak ve siğil, herpes, sifiliz veya başka enfeksiyonu dışlamak için dermatoloji-venereoloji doktorunu öneririz."
+        ]
+      },
+      {
+        title: "Sonrası ve ne zaman hızla başvurmalı",
+        bullets: [
+          "Küçük fissür genellikle haftalar içinde iyileşir; kabızlık dönerse hemoroid dönebilir. Yoğun veya süren kanama, şiddetli ağrı, şişlikle ateş (olası apse), içeri girmeyen kitle, siyah dışkı, kilo kaybı veya haftalarca iyileşmeyen fissürde hızla başvurun. Olası HIV maruziyeti: hemen PEP sorun, sınır 72 saat."
+        ]
+      },
+      {
+        title: "Doktorumuza ziyaret",
+        bullets: [
+          "Dermatoloji-venereoloji öneririz; dermatoloji kliniğimiz pazar günü — Dr. Ali’yi sorun. Adres: Faisal, El Eshreen Caddesi, Borg El Nour, birinci üst kat, Al Taym kuyumcusunun yanı, El Wakeel eczanesinin karşısı; ayrıntılar ve harita test yerleri sayfasında (/testing). Dinleme, sorular, basit dış muayene, gerekirse testler; gizli ve yargısız. Her gün HIV ve sifiliz testi."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "anal fissür hemoroid rektal kanama dışkılama ağrısı siğil HPV dermatoloji anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "HIV ile yaşamak",
+    title: "Enfeksiyon sonrası ve U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Enfeksiyon sonrası ve U=U",
+    icon: "ribbon",
+    summary: "Viral yük, U=U ilkesi — belirlenemeyen cinsel yolla bulaştırmaz demektir — ve HIV sonrası sağlıklı yaşam, tek yerde.",
+    subsections: [
+      {
+        title: "Viral yük: kandaki kopya sayısı ne anlama gelir",
+        bullets: [
+          "Viral yük kandaki HIV miktarıdır, mililitre başına kopya (copies/ml) ile ölçülür. Yüksekse virüs aktif çoğalır, bağışıklığı zayıflatır ve bulaşma riskini artırır. Düşükse tedavi virüsü kontrol eder; düzenli tedaviyle «belirlenemeyen» olur, genellikle 200 kopya/ml altında. Belirlenemeyen iyileşmek demek değildir: tedavi sürmelidir. Tedavi başarısının ana ölçüsüdür; CD4 bağışıklık gücünü ölçer."
+        ]
+      },
+      {
+        title: "U=U: belirlenemeyen = bulaştırmayan",
+        bullets: [
+          "U=U: viral yükü belirlenemeyen ve tedavide olan HIV’li kişi HIV’i cinsel yolla bulaştırmaz. Koşul: kalıcı baskılanma, genellikle en az 6 ay 200 kopya/ml altında, günlük tedavi ve düzenli takip. U=U yalnızca cinsel bulaşmayı ilgilendirir; şırınga paylaşımı, gebelik ve emzirmeyi değil, diğer CYBE’lerden ve gebelikten korumaz."
+        ]
+      },
+      {
+        title: "Enfeksiyon sonrası: iyi yaşamak",
+        bullets: [
+          "Düzenli tedavi ve takiple HIV’li çoğu kişi uzun ve sağlıklı yaşar. Viral yük ve CD4 takibi, uygun aşılar — hepatit B aşısı HIV’li kişiler için humma hastanelerinde ücretsiz — psikolojik ve sosyal destek. Süren ateş, kilo kaybı, iyileşmeyen öksürük veya ishal, nefes darlığı veya ağır enfeksiyonda hızla doktora gidin."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "viral yük kopya belirlenemeyen bulaştırmayan u=u enfeksiyon sonrası viral load"
+  },
 ];

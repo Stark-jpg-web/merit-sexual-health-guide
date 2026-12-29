@@ -16,6 +16,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
     title: 'Viral enfeksiyonlar',
     items: [
       { id: 'hiv', label: 'HIV', tag: 'HIV', route: '/guide/hiv', anchorId: 'hiv', keywords: 'HIV AIDS CD4 PrEP PEP pencere I=I' },
+      { id: 'living-with-hiv-uu', label: 'Enfeksiyon sonrası ve U=U', route: '/guide/living-with-hiv-uu', anchorId: 'living-with-hiv-uu', keywords: 'viral yük kopya u=u belirlenemeyen' },
       { id: 'hav', label: 'Hepatit A', tag: 'HAV', route: '/guide/hav', anchorId: 'hav', keywords: 'HAV karaciğer dışkı-ağız aşı' },
       { id: 'hbv', label: 'Hepatit B', tag: 'HBV', route: '/guide/hbv', anchorId: 'hbv', keywords: 'HBV sarılık aşı HBsAg' },
       { id: 'hcv', label: 'Hepatit C', tag: 'HCV', route: '/guide/hcv', anchorId: 'hcv', keywords: 'HCV kan Anti-HCV RNA' },
@@ -44,6 +45,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'trich', label: 'Trikomoniyaz', tag: 'Trich', route: '/guide/trich', anchorId: 'trich', keywords: 'trichomonas parazit akıntı kaşıntı' },
       { id: 'other', label: 'Kasık biti, uyuz ve molluskum', route: '/guide/other', anchorId: 'other', keywords: 'kasık biti uyuz molluskum' },
       { id: 'lookalikes', label: 'Enfeksiyona benzeyen durumlar', tag: 'BV/İYE', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV mantar İYE idrar' },
+      { id: 'anal-fissure-hemorrhoids', label: 'Anal fissür ve hemoroid', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissür hemoroid kanama' },
     ],
   },
   {
@@ -73,6 +75,7 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'intro', label: 'Giriş' },
   { id: 'conscription-exemption', label: 'Askerlik' },
   { id: 'hiv', label: 'HIV' },
+  { id: 'living-with-hiv-uu', label: 'Enfeksiyon sonrası ve U=U' },
   { id: 'hav', label: 'Hep. A' },
   { id: 'hbv', label: 'Hep. B' },
   { id: 'hcv', label: 'Hep. C' },
@@ -89,4 +92,5 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'trich', label: 'Trich' },
   { id: 'other', label: 'Diğer' },
   { id: 'lookalikes', label: 'Benzer' },
+  { id: 'anal-fissure-hemorrhoids', label: 'Fissür ve hemoroid' },
 ];
