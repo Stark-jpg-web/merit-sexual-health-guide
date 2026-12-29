@@ -121,7 +121,7 @@ export default function SourcesPage() {
         <p className="text-[14px] text-text-muted m-0">
           {t(
             'sources.imageCreditsNote',
-            'الصور الطبية في مقالات الدليل اختيارية ولا تظهر إلا باختيارك. كل صورة من مصدر عام (CDC PHIL أو Wikimedia Commons) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
+            'الصور الطبية في مقالات الدليل تظهر مباشرة، ما عدا صور الأشخاص الظاهرة عليهم أعراض فتبقى مشوّشة حتى تختار إظهارها. كل صورة من مصدر عام (CDC PHIL أو Wikimedia Commons) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
           )}
         </p>
         <ul className="divide-y divide-border/80 m-0 p-0 list-none">
