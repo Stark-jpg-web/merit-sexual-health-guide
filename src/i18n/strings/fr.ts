@@ -632,10 +632,6 @@ export const fr: StringDict = {
   'guide.images.note': 'Contenu sensible',
   'guide.images.credit': 'Image :',
   'guide.hivTreatmentPhotoCaption': 'Forme illustrative des comprimés du traitement du VIH — l’aspect du comprimé et de l’emballage varie selon le médicament et le fabricant.',
-  'guide.conscriptionPosterCaption': 'Affiche de sensibilisation résumant les démarches d’exemption du service militaire pour les personnes vivant avec le VIH, telles qu’elles sont présentées dans cet article.',
-  'guide.conscriptionPosterAlt': 'Affiche de sensibilisation intitulée « Démarches d’exemption du service militaire pour les personnes vivant avec le VIH », résumant les étapes de l’exemption et les conseils de confidentialité, avec des dessins de soldats et d’avions',
-  'guide.hivPensionPosterAlt': 'Affiche de sensibilisation intitulée « Procédures de pension d’invalidité pour les personnes vivant avec le VIH », résumant les deux voies de soutien financier : la commission de cinq membres pour les personnes ayant un dossier d’assurance, et la pension Takaful wa Karama pour celles qui n’en ont pas',
-  'guide.hivPensionPosterCaption': 'Affiche de sensibilisation communautaire résumant les procédures de pension d’invalidité pour les personnes vivant avec le VIH, telles qu’elles sont présentées ci-dessus.',
   'guide.hivTreatmentPhotoAlt': 'Gros comprimés blancs dans un blister argenté',
   // ---- site assistant ------------------------------------------------------
   'assistant.button': 'Demander à Merit',

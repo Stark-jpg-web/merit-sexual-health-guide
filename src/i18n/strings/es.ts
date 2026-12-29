@@ -632,10 +632,6 @@ export const es: StringDict = {
   'guide.images.note': 'Contenido sensible',
   'guide.images.credit': 'Imagen:',
   'guide.hivTreatmentPhotoCaption': 'Forma ilustrativa de los comprimidos del tratamiento del VIH: el aspecto del comprimido y del envase varía según el medicamento y el fabricante.',
-  'guide.conscriptionPosterCaption': 'Cartel de sensibilización que resume los trámites de exención del servicio militar para las personas que viven con el VIH, tal como se exponen en este artículo.',
-  'guide.conscriptionPosterAlt': 'Cartel de sensibilización titulado «Trámites de exención del servicio militar para las personas que viven con el VIH», que resume los pasos de la exención y los consejos de privacidad, con dibujos de soldados y aviones',
-  'guide.hivPensionPosterAlt': 'Cartel de sensibilización titulado «Trámites de la pensión por discapacidad para las personas que viven con el VIH», que resume las dos vías de apoyo económico: la comisión de cinco miembros para quienes tienen expediente de seguro, y la pensión Takaful wa Karama para quienes no lo tienen',
-  'guide.hivPensionPosterCaption': 'Cartel comunitario de sensibilización que resume los trámites de la pensión por discapacidad para las personas que viven con el VIH, tal como se exponen arriba.',
   'guide.hivTreatmentPhotoAlt': 'Comprimidos blancos grandes en un blíster plateado',
   // ---- site assistant ------------------------------------------------------
   'assistant.button': 'Pregunta a Merit',

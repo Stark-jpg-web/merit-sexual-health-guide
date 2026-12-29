@@ -20,8 +20,6 @@ import { TransmissionGrid } from './TransmissionGrid';
 import { DiseaseImage } from './DiseaseImage';
 import { IllustrativeFigure } from '../ui/IllustrativeFigure';
 import {
-  CONSCRIPTION_POSTER_IMAGE,
-  HIV_DISABILITY_PENSION_POSTER_IMAGE,
   HIV_TREATMENT_FORM_IMAGE,
 } from '../../data/illustrativeImages';
 
@@ -318,21 +316,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         ))}
       </div>
 
-      {/* Community conscription-exemption poster (article page only) */}
-      {standalone && section.slug === 'conscription-exemption' && (
-        <IllustrativeFigure
-          image={CONSCRIPTION_POSTER_IMAGE}
-          alt={t(
-            'guide.conscriptionPosterAlt',
-            'ملصق توعوي بعنوان «إجراءات الإعفاء من التجنيد للمتعايشين» يلخص خطوات الإعفاء ونصائح الخصوصية، مع رسوم جنود وطائرات',
-          )}
-          caption={t(
-            'guide.conscriptionPosterCaption',
-            'ملصق توعوي يلخص إجراءات الإعفاء من التجنيد للمتعايشين كما وردت في هذا المقال.',
-          )}
-          maxWidthClass="max-w-[520px]"
-        />
-      )}
 
       {/* Transmission comparison (HIV, etc.) */}
       {section.transmitYes && section.transmitNo && (
@@ -473,23 +456,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               {sub.note.text}
             </Callout>
           )}
-          {/* Community disability-pension poster, in the final HIV subsection */}
-          {standalone &&
-            section.slug === 'hiv' &&
-            i === (section.subsections?.length ?? 0) - 1 && (
-              <IllustrativeFigure
-                image={HIV_DISABILITY_PENSION_POSTER_IMAGE}
-                alt={t(
-                  'guide.hivPensionPosterAlt',
-                  'ملصق توعوي بعنوان «إجراءات معاش العجز للمتعايشين» يلخص مساري الدعم المالي: اللجنة الخماسية لمن لديه ملف تأميني، ومعاش تكافل وكرامة لمن ليس لديه ملف تأميني',
-                )}
-                caption={t(
-                  'guide.hivPensionPosterCaption',
-                  'ملصق توعوي مجتمعي يلخص إجراءات معاش العجز للمتعايشين كما وردت أعلاه.',
-                )}
-                maxWidthClass="max-w-[620px]"
-              />
-            )}
         </div>
       ))}
 
