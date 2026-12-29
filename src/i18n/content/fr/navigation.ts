@@ -16,6 +16,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
     title: 'Infections virales',
     items: [
       { id: 'hiv', label: 'VIH', tag: 'VIH', route: '/guide/hiv', anchorId: 'hiv', keywords: 'VIH sida CD4 PrEP PEP fenêtre I=I' },
+      { id: 'living-with-hiv-uu', label: 'Après l’infection et U=U', route: '/guide/living-with-hiv-uu', anchorId: 'living-with-hiv-uu', keywords: 'charge virale copies u=u indétectable' },
       { id: 'hav', label: 'Hépatite A', tag: 'VHA', route: '/guide/hav', anchorId: 'hav', keywords: 'VHA foie féco-oral vaccin' },
       { id: 'hbv', label: 'Hépatite B', tag: 'VHB', route: '/guide/hbv', anchorId: 'hbv', keywords: 'VHB jaunisse vaccin HBsAg' },
       { id: 'hcv', label: 'Hépatite C', tag: 'VHC', route: '/guide/hcv', anchorId: 'hcv', keywords: 'VHC sang Anti-VHC ARN' },
@@ -44,6 +45,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
       { id: 'trich', label: 'Trichomonase', tag: 'Trich', route: '/guide/trich', anchorId: 'trich', keywords: 'trichomonas parasite écoulements démangeaisons' },
       { id: 'other', label: 'Poux du pubis, gale et molluscum', route: '/guide/other', anchorId: 'other', keywords: 'poux du pubis gale molluscum' },
       { id: 'lookalikes', label: 'Affections ressemblant à des infections', tag: 'VB/IU', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'VB mycose IU urinaire' },
+      { id: 'anal-fissure-hemorrhoids', label: 'Fissure anale et hémorroïdes', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'fissure anale hémorroïdes saignement' },
     ],
   },
   {
@@ -73,6 +75,7 @@ export const MOBILE_GUIDE_CHIPS_FR = [
   { id: 'intro', label: 'Intro' },
   { id: 'conscription-exemption', label: 'Conscription' },
   { id: 'hiv', label: 'VIH' },
+  { id: 'living-with-hiv-uu', label: 'Après l’infection et U=U' },
   { id: 'hav', label: 'Hép. A' },
   { id: 'hbv', label: 'Hép. B' },
   { id: 'hcv', label: 'Hép. C' },
@@ -89,4 +92,5 @@ export const MOBILE_GUIDE_CHIPS_FR = [
   { id: 'trich', label: 'Trich' },
   { id: 'other', label: 'Autres' },
   { id: 'lookalikes', label: 'Similaires' },
+  { id: 'anal-fissure-hemorrhoids', label: 'Fissure et hémorroïdes' },
 ];

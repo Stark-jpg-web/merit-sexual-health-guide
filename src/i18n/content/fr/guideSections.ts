@@ -1034,4 +1034,88 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       'affections similaires vaginose bactérienne VB candidose mycose infection urinaire IU brûlures urinaires démangeaisons écoulements',
   },
   { ...oralSectionFr, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Pas une infection sexuellement transmissible",
+    title: "Fissure anale et hémorroïdes",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissure et hémorroïdes",
+    icon: "stethoscope",
+    summary: "La fissure anale est une petite déchirure de la muqueuse de l’anus et les hémorroïdes sont des veines gonflées autour ou dans l’anus. Fréquentes et non sexuellement transmissibles, elles peuvent être confondues avec des IST ; l’examen médical fait la différence.",
+    subsections: [
+      {
+        title: "Aspect et sensations",
+        bullets: [
+          "Fissure : petite coupure, sang rouge vif sur le papier, douleur vive ou brûlure pendant et après les selles. Hémorroïdes : gonflement ou boule molle, saignement parfois sans douleur, ou très douloureuse si un caillot se forme. Les hémorroïdes ressemblent parfois au HPV et peuvent être confondues avec les verrues génitales ; l’examen du médecin les distingue. L’aspect seul ne suffit pas au diagnostic."
+        ]
+      },
+      {
+        title: "Causes et risque",
+        bullets: [
+          "La fissure vient surtout de selles dures, constipation et efforts, diarrhées répétées ou frottements ; le sexe anal sans assez de lubrifiant peut blesser. Les hémorroïdes s’aggravent avec constipation, efforts, longues stations aux toilettes, grossesse et surpoids. Une fissure anale peut augmenter le risque d’infection par le VIH : peau ouverte et sang facilitent l’entrée du virus, surtout lors de sexe anal sans préservatif. Reportez le sexe anal jusqu’à guérison."
+        ]
+      },
+      {
+        title: "Traitement et soins",
+        bullets: [
+          "Selles molles sans forcer : fibres, eau, mouvement. Bains d’eau tiède et nettoyage doux à l’eau aident. N’utilisez pas crèmes, suppositoires ou laxatifs longtemps sans avis ; le médecin choisit le traitement, parfois un geste ou une chirurgie. Nous recommandons un médecin dermatologue-vénéréologue pour confirmer et écarter verrues, herpès, syphilis ou autre infection."
+        ]
+      },
+      {
+        title: "Après, et quand consulter vite",
+        bullets: [
+          "Une petite fissure guérit souvent en quelques semaines ; les hémorroïdes peuvent revenir si la constipation revient. Consultez vite si saignement important ou persistant, douleur forte, fièvre avec gonflement (abcès possible), boule irréductible, selles noires, perte de poids, ou fissure sans amélioration après des semaines. Exposition possible au VIH : demandez la PEP immédiatement, limite 72 heures."
+        ]
+      },
+      {
+        title: "Visite chez notre médecin",
+        bullets: [
+          "Nous recommandons le dermatologue-vénéréologue ; notre clinique de dermatologie est le dimanche — demandez le Dr Ali. Adresse : Faisal, rue El Eshreen, Borg El Nour, premier étage supérieur, près de la bijouterie Al Taym, face à la pharmacie El Wakeel ; détails et carte sur la page des lieux de dépistage (/testing). Écoute, questions, examen externe simple, tests si besoin, en confidentialité et sans jugement. Dépistage VIH et syphilis tous les jours."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "fissure anale hémorroïdes saignement rectal douleur selles verrues HPV dermatologie anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Vivre avec le VIH",
+    title: "Après l’infection et U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Après l’infection et U=U",
+    icon: "ribbon",
+    summary: "Charge virale, principe U=U — indétectable signifie intransmissible sexuellement — et vie en bonne santé après le VIH, au même endroit.",
+    subsections: [
+      {
+        title: "Charge virale : ce que signifie le nombre de copies dans le sang",
+        bullets: [
+          "La charge virale est la quantité de VIH dans le sang, en copies par millilitre (copies/ml). Élevée, le virus se multiplie activement, affaiblit l’immunité et augmente le risque de transmission. Basse, le traitement contrôle le virus ; avec un traitement régulier elle devient « indétectable », en général moins de 200 copies/ml. Indétectable ne veut pas dire guéri : le traitement doit continuer. C’est la mesure principale du succès du traitement ; les CD4 mesurent la force immunitaire."
+        ]
+      },
+      {
+        title: "U=U : indétectable = intransmissible",
+        bullets: [
+          "U=U : une personne vivant avec le VIH, charge virale indétectable et sous traitement, ne transmet pas le VIH sexuellement. Condition : suppression durable, en général moins de 200 copies/ml depuis au moins 6 mois, traitement quotidien et suivi régulier. U=U concerne la transmission sexuelle seulement, pas le partage de seringues ni la grossesse et l’allaitement, et ne protège pas des autres IST ni d’une grossesse."
+        ]
+      },
+      {
+        title: "Après l’infection : bien vivre",
+        bullets: [
+          "Avec traitement régulier et suivi, la plupart des personnes vivant avec le VIH vivent longtemps et en bonne santé. Suivi de la charge virale et des CD4, vaccins adaptés — vaccin hépatite B gratuit dans les hôpitaux des fièvres pour les personnes vivant avec le VIH — soutien psychologique et social. Consultez vite en cas de fièvre persistante, perte de poids, toux ou diarrhée qui ne s’améliore pas, essoufflement ou infection grave."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "charge virale copies indétectable intransmissible u=u après infection viral load"
+  },
 ];

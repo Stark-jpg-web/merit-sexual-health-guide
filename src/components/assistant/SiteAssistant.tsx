@@ -7,7 +7,11 @@ import { useNewsArticles } from '../../pages/NewsPage';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
-import { askSiteAssistant, type AssistantAnswer } from '../../utils/siteAssistant';
+import {
+  askSiteAssistant,
+  isRejectionQuery,
+  type AssistantAnswer,
+} from '../../utils/siteAssistant';
 import { logAssistantQuestion } from '../../utils/assistantLog';
 import { buildAssistantDocs } from './buildAssistantDocs';
 import { WhatsAppIcon } from '../ui/BrandIcons';
@@ -19,6 +23,20 @@ type Message =
   | { role: 'assistant'; answer: AssistantAnswer };
 
 const ANSWER_DELAY_MS = 900;
+
+const DISEASE_IDS = new Set([
+  'hiv', 'hav', 'hbv', 'hcv', 'mpox', 'syphilis', 'hpv', 'herpes',
+  'genital-herpes', 'chlamydia', 'gonorrhea', 'mgen', 'chancroid',
+  'lgv', 'trich', 'other', 'lookalikes', 'anal-fissure-hemorrhoids',
+]);
+
+function possibilitiesOf(answer: AssistantAnswer) {
+  const [best] = answer.hits;
+  if (!answer.confident || !best) return [];
+  return answer.hits
+    .filter((h) => DISEASE_IDS.has(h.doc.id) && h.score >= best.score * 0.35)
+    .slice(0, 3);
+}
 
 const SUGGESTION_FALLBACKS = [
   'مارست جنس بدون واقي امبارح، أعمل إيه بخصوص PEP؟',
@@ -49,6 +67,11 @@ export default function SiteAssistant({ open, setOpen }: {
   const scrollRef = useRef<HTMLDivElement>(null);
   const answerTimerRef = useRef<number | null>(null);
   const pendingAnswerRef = useRef<AssistantAnswer | null>(null);
+  // Conversational narrowing, session-only: symptom context from the last
+  // possibilities answer, plus conditions the user rejected («لا») so the
+  // next ranking excludes them and suggests the next possibility.
+  const symptomContextRef = useRef<{ query: string; topId: string } | null>(null);
+  const excludedIdsRef = useRef<Set<string>>(new Set());
   const loading = messages.some((message) => message.role === 'loading');
 
   const finishLoading = () => {
@@ -69,6 +92,8 @@ export default function SiteAssistant({ open, setOpen }: {
 
   const closePanel = () => {
     finishLoading();
+    symptomContextRef.current = null;
+    excludedIdsRef.current = new Set();
     setOpen(false);
   };
 
@@ -106,7 +131,33 @@ export default function SiteAssistant({ open, setOpen }: {
   const ask = (raw: string) => {
     const question = raw.trim();
     if (!question || loading) return;
-    const answer = askSiteAssistant(docs, question);
+    const context = symptomContextRef.current;
+    const rejection = Boolean(context) && isRejectionQuery(question);
+    if (rejection && context) excludedIdsRef.current.add(context.topId);
+    let effectiveQuery = question;
+    let answer = askSiteAssistant(docs, effectiveQuery, {
+      excludeDocIds: excludedIdsRef.current,
+    });
+    if (context && (rejection || possibilitiesOf(answer).length > 0 || !answer.confident)) {
+      // Follow-up with more details (or a rejection): re-rank the original
+      // symptoms plus the new details, excluding rejected conditions, so
+      // e.g. «حرقان في البول» / «ألم في الخصية» narrow the possibilities
+      // and «لا» after chlamydia moves on to «ممكن تكون سيلان».
+      effectiveQuery = `${context.query} ${question}`;
+      answer = askSiteAssistant(docs, effectiveQuery, {
+        excludeDocIds: excludedIdsRef.current,
+      });
+    }
+    const possibilities = possibilitiesOf(answer);
+    if (possibilities.length > 0) {
+      symptomContextRef.current = {
+        query: effectiveQuery,
+        topId: possibilities[0].doc.id,
+      };
+    } else if (answer.confident) {
+      symptomContextRef.current = null;
+      excludedIdsRef.current = new Set();
+    }
     const best = answer.confident ? answer.hits[0] : undefined;
     logAssistantQuestion({
       question,
@@ -200,11 +251,17 @@ export default function SiteAssistant({ open, setOpen }: {
                     key={i}
                     role="status"
                     aria-label={t(
-                      'assistant.loading',
-                      'جاري البحث في محتوى الموقع…',
+                      'assistant.typing',
+                      'ميريت بيكتب…',
                     )}
-                    className="flex w-fit items-center gap-1.5 rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3.5"
+                    className="flex w-fit items-center gap-2.5 rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3"
                   >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-primary">
+                      <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <span className="text-[13px] font-bold text-text-muted">
+                      {t('assistant.typing', 'ميريت بيكتب…')}
+                    </span>
                     {[0, 1, 2].map((dot) => (
                       <span
                         key={dot}
@@ -299,6 +356,7 @@ function AssistantAnswerBubble({
 }) {
   const { t } = useI18n();
   const [best] = answer.hits;
+  const possibilities = possibilitiesOf(answer);
 
   return (
     <div className="max-w-[94%] space-y-3">
@@ -338,14 +396,50 @@ function AssistantAnswerBubble({
           <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">
             {best.excerpt}
           </p>
-          <Link
-            to={best.doc.route}
-            onClick={onNavigate}
-            className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-          >
-            {t('assistant.readMore', 'اقرأ الصفحة كاملة')}: {best.doc.title}
-            <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-          </Link>
+          {possibilities.length > 0 ? (
+            <div className="mt-2.5">
+              <ul className="m-0 list-none space-y-1 p-0">
+                {possibilities.map((h) => (
+                  <li key={h.doc.id}>
+                    <Link
+                      to={h.doc.route}
+                      onClick={onNavigate}
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
+                    >
+                      {t('assistant.maybe', 'قد تكون')} {h.doc.title}
+                      <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
+                {t(
+                  'assistant.possibilitiesNote',
+                  'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.',
+                )}
+              </p>
+            </div>
+          ) : (
+            <Link
+              to={best.doc.route}
+              onClick={onNavigate}
+              className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
+            >
+              {t('assistant.readMore', 'اقرأ الصفحة كاملة')}: {best.doc.title}
+              <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+            </Link>
+          )}
+          <p className="m-0 mt-2 text-[12.5px] font-medium leading-relaxed text-text-muted">
+            {possibilities.length > 0
+              ? t(
+                  'assistant.tellMore',
+                  'قولي أكتر، حاسس بإيه؟ أو اشرح أكتر',
+                )
+              : t(
+                  'assistant.moreDetails',
+                  'اكتب المزيد من التفاصيل للحصول على إجابة أوضح، وتصفح صفحات الدليل في الموقع عشان تعرف أكتر.',
+                )}
+          </p>
         </div>
       ) : (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">

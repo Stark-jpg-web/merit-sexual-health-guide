@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { askSiteAssistant, isUrgentQuery, type AssistantDoc } from './siteAssistant';
+import {
+  askSiteAssistant,
+  isRejectionQuery,
+  isUrgentQuery,
+  type AssistantDoc,
+} from './siteAssistant';
 import { buildAssistantDocs } from '../components/assistant/buildAssistantDocs';
 import { GUIDE_SECTIONS, CATEGORY_META } from '../data/guideSections';
 
@@ -322,5 +327,42 @@ describe('assistant look/feel questions use the real guide content', () => {
     expect(answer.confident, query).toBe(true);
     expect(expected, query).toContain(answer.hits[0]?.doc.id);
     expect(answer.hits[0]?.heading).toBe('شكله إيه وبيتحس إزاي؟');
+  });
+});
+
+describe('assistant conversational narrowing', () => {
+  it('recognises short rejections of the previous suggestion', () => {
+    expect(isRejectionQuery('لا')).toBe(true);
+    expect(isRejectionQuery('مش دي')).toBe(true);
+    expect(isRejectionQuery('لا، عندي حرقان في البول')).toBe(true);
+    expect(isRejectionQuery('not that')).toBe(true);
+    expect(isRejectionQuery('عندي حرقان في البول وألم في الخصية')).toBe(false);
+    expect(isRejectionQuery('إيه خدمات ميريت؟')).toBe(false);
+  });
+
+  it('excludes a rejected doc from re-ranking', () => {
+    const answer = askSiteAssistant(DOCS, 'تحليل HIV فترة النافذة', {
+      excludeDocIds: ['hiv'],
+    });
+    expect(answer.hits.map((h) => h.doc.id)).not.toContain('hiv');
+  });
+
+  it('moves to the next possibility after rejecting the top one', () => {
+    const bundle = {
+      guideSections: GUIDE_SECTIONS,
+      categoryMeta: CATEGORY_META,
+      windowPeriods: [],
+      generationWindows: [],
+      testingMethods: [],
+    } as unknown as Parameters<typeof buildAssistantDocs>[0];
+    const docs = buildAssistantDocs(bundle, [], (_key, fallback) => fallback);
+    const query = 'عندي حرقان في البول وألم في الخصية';
+    const first = askSiteAssistant(docs, query);
+    expect(first.confident).toBe(true);
+    const topId = first.hits[0]?.doc.id;
+    expect(['chlamydia', 'gonorrhea']).toContain(topId);
+    const next = askSiteAssistant(docs, query, { excludeDocIds: [topId] });
+    expect(next.hits.map((h) => h.doc.id)).not.toContain(topId);
+    expect(next.hits[0]?.doc.id).not.toBe(topId);
   });
 });

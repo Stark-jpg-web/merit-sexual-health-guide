@@ -10,6 +10,11 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     treatment:
       'PrEP is a preventive medicine taken before a possible exposure by people who may benefit from it (and long-acting injections exist), while PEP is emergency preventive treatment started after a possible exposure within 72 hours. The difference is timing: PrEP before exposure, PEP after it.',
   },
+  'living-with-hiv-uu': {
+    symptoms: 'Viral load, copies of the virus in the blood, and the U=U principle.',
+    testing: 'Regular viral load testing to monitor treatment.',
+    treatment: 'Staying on treatment makes viral load undetectable.',
+  },
   hav: {
     symptoms:
       'Fatigue, nausea, abdominal pain, fever, jaundice and dark urine; the infection is usually temporary and improves in most cases.',
@@ -135,5 +140,10 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     testing: 'Medical assessment, and a urine test may be needed.',
     treatment:
       'The doctor determines it according to the cause (bacterial or fungal).',
+  },
+  'anal-fissure-hemorrhoids': {
+    symptoms: 'Pain or burning when passing stool, bright red blood, swelling or a lump around the anus.',
+    testing: 'Examination by a dermatology and venereology doctor to tell it from warts and infections.',
+    treatment: 'Soft stools and gentle care; the doctor chooses treatment for the case.',
   },
 };

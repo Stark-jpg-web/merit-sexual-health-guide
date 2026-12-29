@@ -1033,4 +1033,88 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       'ähnliche erkrankungen bakterielle vaginose BV candidose pilz harnwegsinfekt HWI brennen beim wasserlassen juckreiz ausfluss',
   },
   { ...oralSectionDe, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Keine sexuell übertragbare Infektion",
+    title: "Analfissur und Hämorrhoiden",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissur & Hämorrhoiden",
+    icon: "stethoscope",
+    summary: "Eine Analfissur ist ein kleiner Riss in der Schleimhaut des Afters, Hämorrhoiden sind geschwollene Venen um oder im After. Beide sind häufig und keine sexuell übertragbaren Infektionen, können aber damit verwechselt werden; die ärztliche Untersuchung unterscheidet sie.",
+    subsections: [
+      {
+        title: "Aussehen und Gefühl",
+        bullets: [
+          "Fissur: kleiner Schnitt, hellrotes Blut auf dem Papier, stechender Schmerz oder Brennen beim und nach dem Stuhlgang. Hämorrhoiden: Schwellung oder weicher Knoten, Blutung manchmal ohne Schmerz, oder sehr schmerzhaft bei einem Blutgerinnsel. Hämorrhoiden sehen manchmal HPV ähnlich und können mit Genitalwarzen verwechselt werden; die Untersuchung unterscheidet sie. Das Aussehen allein reicht nicht zur Diagnose."
+        ]
+      },
+      {
+        title: "Ursachen und Risiko",
+        bullets: [
+          "Eine Fissur entsteht meist durch harten Stuhl, Verstopfung und Pressen, wiederholten Durchfall oder Reibung; Analsex ohne genug Gleitgel kann verletzen. Hämorrhoiden verschlimmern sich durch Verstopfung, Pressen, langes Sitzen auf der Toilette, Schwangerschaft und Übergewicht. Eine Analfissur kann das HIV-Risiko erhöhen: offene Haut und Blut erleichtern dem Virus den Eintritt, besonders bei Analsex ohne Kondom. Analsex bis zur Heilung aufschieben."
+        ]
+      },
+      {
+        title: "Behandlung und Pflege",
+        bullets: [
+          "Weicher Stuhl ohne Pressen: Ballaststoffe, Wasser, Bewegung. Warme Sitzbäder und sanfte Reinigung mit Wasser helfen. Cremes, Zäpfchen oder Abführmittel nicht lange selbst anwenden; der Arzt wählt die Behandlung, manche Fälle brauchen einen Eingriff oder Operation. Wir empfehlen einen Haut- und Geschlechtsarzt zur Bestätigung und zum Ausschluss von Warzen, Herpes, Syphilis oder anderen Infektionen."
+        ]
+      },
+      {
+        title: "Danach, und wann schnell zum Arzt",
+        bullets: [
+          "Eine kleine Fissur heilt meist in Wochen; Hämorrhoiden können bei erneuter Verstopfung wiederkommen. Schnell zum Arzt bei starker oder anhaltender Blutung, starkem Schmerz, Fieber mit Schwellung (möglicher Abszess), nicht zurückschiebbarem Knoten, schwarzem Stuhl, Gewichtsverlust oder Fissur ohne Besserung nach Wochen. Mögliche HIV-Exposition: sofort nach PEP fragen, Grenze 72 Stunden."
+        ]
+      },
+      {
+        title: "Besuch bei unserem Arzt",
+        bullets: [
+          "Wir empfehlen Dermatologie/Venerologie; unsere Hautklinik ist sonntags — fragen Sie nach Dr. Ali. Adresse: Faisal, El-Eshreen-Straße, Borg El Nour, erstes Obergeschoss, neben Al-Taym-Schmuck, gegenüber El-Wakeel-Apotheke; Details und Karte auf der Teststellen-Seite (/testing). Zuhören, Fragen, einfache äußere Untersuchung, Tests bei Bedarf, vertraulich und ohne Urteil. HIV- und Syphilis-Tests jeden Tag."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "Analfissur Hämorrhoiden rektale Blutung Schmerz Stuhlgang Warzen HPV Dermatologie anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Leben mit HIV",
+    title: "Nach der Infektion und U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Nach der Infektion & U=U",
+    icon: "ribbon",
+    summary: "Viruslast, U=U-Prinzip — nicht nachweisbar bedeutet sexuell nicht übertragbar — und gesundes Leben nach HIV, an einem Ort.",
+    subsections: [
+      {
+        title: "Viruslast: was die Kopienzahl im Blut bedeutet",
+        bullets: [
+          "Die Viruslast ist die HIV-Menge im Blut, in Kopien pro Milliliter (copies/ml). Hoch bedeutet aktive Vermehrung, Schwächung der Immunität und höheres Übertragungsrisiko. Niedrig bedeutet, die Behandlung kontrolliert das Virus; mit regelmäßiger Behandlung wird sie „nicht nachweisbar“, meist unter 200 Kopien/ml. Nicht nachweisbar heißt nicht geheilt: die Behandlung muss weitergehen. Sie ist das Hauptmaß für Behandlungserfolg; CD4 misst die Immunstärke."
+        ]
+      },
+      {
+        title: "U=U: nicht nachweisbar = nicht übertragbar",
+        bullets: [
+          "U=U: Eine Person mit HIV, nicht nachweisbarer Viruslast und unter Behandlung überträgt HIV sexuell nicht. Bedingung: anhaltende Unterdrückung, meist unter 200 Kopien/ml seit mindestens 6 Monaten, tägliche Behandlung und regelmäßige Kontrollen. U=U betrifft nur sexuelle Übertragung, nicht Spritzentausch oder Schwangerschaft und Stillen, und schützt nicht vor anderen STI oder Schwangerschaft."
+        ]
+      },
+      {
+        title: "Nach der Infektion: gut leben",
+        bullets: [
+          "Mit regelmäßiger Behandlung und Nachsorge leben die meisten Menschen mit HIV lang und gesund. Kontrollen von Viruslast und CD4, passende Impfungen — Hepatitis-B-Impfung kostenlos in Fieberkrankenhäusern für Menschen mit HIV — psychologische und soziale Unterstützung. Schnell zum Arzt bei anhaltendem Fieber, Gewichtsverlust, nicht besserndem Husten oder Durchfall, Atemnot oder schwerer Infektion."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "Viruslast Kopien nicht nachweisbar nicht übertragbar u=u nach Infektion viral load"
+  },
 ];

@@ -36,6 +36,11 @@ export interface AssistantAnswer {
   confident: boolean;
 }
 
+export interface AssistantOptions {
+  /** Doc ids to leave out of ranking (e.g. a possibility the user rejected). */
+  excludeDocIds?: Iterable<string>;
+}
+
 /* ------------------------------------------------------------------ */
 /* Normalization + tokenization                                        */
 /* ------------------------------------------------------------------ */
@@ -527,10 +532,46 @@ interface ScoredDoc {
   index: number;
 }
 
-export function askSiteAssistant(docs: AssistantDoc[], query: string): AssistantAnswer {
+const REJECTION_PHRASES = [
+  'مش دي', 'مش ده', 'مش ديه', 'لا مش', 'لأ مش', 'مش هي', 'مش هو',
+  'not that', 'not this', 'nope', 'pas ça', 'no es eso', 'das nicht',
+  'o değil', 'si hiyo',
+].map(normalizeForSearch);
+const REJECTION_EXACT = new Set(
+  ['لا', 'لأ', 'no', 'non', 'nein', 'hayır', 'hayir', 'hapana', 'نہیں', 'नहीं']
+    .map(normalizeForSearch),
+);
+
+/**
+ * True when a short follow-up rejects the previous suggestion («لا»,
+ * «مش دي», "not that"). Longer messages that merely contain «لا» as part
+ * of a sentence are not rejections.
+ */
+export function isRejectionQuery(query: string): boolean {
+  const normalized = normalizeForSearch(query).trim();
+  if (!normalized) return false;
+  if (REJECTION_EXACT.has(normalized)) return true;
+  // «لا، عندي حرقان في البول» — rejection followed by more details.
+  if (/^(لا|مش دي|مش ده|not that|nope)(?:[\s،,.!؟?]|$)/.test(normalized)) return true;
+  const tokens = tokenize(normalized);
+  return (
+    tokens.length <= 4 &&
+    REJECTION_PHRASES.some((phrase) => normalized.includes(phrase))
+  );
+}
+
+export function askSiteAssistant(
+  docs: AssistantDoc[],
+  query: string,
+  options?: AssistantOptions,
+): AssistantAnswer {
   const urgent = isUrgentQuery(query);
   const tokens = [...new Set(queryTokens(query))];
-  if (tokens.length === 0 || docs.length === 0) {
+  const excluded = new Set(options?.excludeDocIds ?? []);
+  const availableDocs = excluded.size
+    ? docs.filter((doc) => !excluded.has(doc.id))
+    : docs;
+  if (tokens.length === 0 || availableDocs.length === 0) {
     return { urgent, hits: [], confident: false };
   }
   const contentPhrase = tokens.length >= 2 ? tokens.join(' ') : '';
@@ -538,7 +579,7 @@ export function askSiteAssistant(docs: AssistantDoc[], query: string): Assistant
 
   const scored: ScoredDoc[] = [];
 
-  docs.forEach((doc, index) => {
+  availableDocs.forEach((doc, index) => {
     const titleField = indexField(doc.title);
     const keywordsField = indexField(doc.keywords);
     const categoryField = indexField(doc.category);

@@ -5,6 +5,7 @@ import { stiStdSection } from './sti-std';
 import { oralSection } from './oral';
 import { conscriptionExemptionSection } from './conscription-exemption';
 import { hivSection } from './hiv';
+import { livingWithHivUuSection } from './living-with-hiv-uu';
 import { havSection } from './hav';
 import { hbvSection } from './hbv';
 import { hcvSection } from './hcv';
@@ -21,6 +22,7 @@ import { lgvSection } from './lgv';
 import { trichSection } from './trich';
 import { otherSection } from './other';
 import { lookalikesSection } from './lookalikes';
+import { analFissureHemorrhoidsSection } from './anal-fissure-hemorrhoids';
 
 export { CATEGORY_META, SYMPTOM_FILTER_CHIPS } from './meta';
 
@@ -31,6 +33,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   oralSection,
   conscriptionExemptionSection,
   hivSection,
+  livingWithHivUuSection,
   havSection,
   hbvSection,
   hcvSection,
@@ -47,6 +50,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   trichSection,
   otherSection,
   lookalikesSection,
+  analFissureHemorrhoidsSection,
 ];
 
 export const GUIDE_MAP: Record<string, GuideSection> = Object.fromEntries(

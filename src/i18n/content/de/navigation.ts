@@ -16,6 +16,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
     title: 'Virale Infektionen',
     items: [
       { id: 'hiv', label: 'HIV', tag: 'HIV', route: '/guide/hiv', anchorId: 'hiv', keywords: 'HIV AIDS CD4 PrEP PEP fenster I=I' },
+      { id: 'living-with-hiv-uu', label: 'Nach der Infektion und U=U', route: '/guide/living-with-hiv-uu', anchorId: 'living-with-hiv-uu', keywords: 'Viruslast Kopien u=u nicht nachweisbar' },
       { id: 'hav', label: 'Hepatitis A', tag: 'HAV', route: '/guide/hav', anchorId: 'hav', keywords: 'HAV leber fäkal-oral impfung' },
       { id: 'hbv', label: 'Hepatitis B', tag: 'HBV', route: '/guide/hbv', anchorId: 'hbv', keywords: 'HBV gelbsucht impfung HBsAg' },
       { id: 'hcv', label: 'Hepatitis C', tag: 'HCV', route: '/guide/hcv', anchorId: 'hcv', keywords: 'HCV blut Anti-HCV RNA' },
@@ -44,6 +45,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
       { id: 'trich', label: 'Trichomoniasis', tag: 'Trich', route: '/guide/trich', anchorId: 'trich', keywords: 'trichomonas parasit ausfluss juckreiz' },
       { id: 'other', label: 'Filzläuse, Krätze und Molluscum', route: '/guide/other', anchorId: 'other', keywords: 'filzläuse krätze molluscum' },
       { id: 'lookalikes', label: 'Erkrankungen, die Infektionen ähneln', tag: 'BV/HWI', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV pilz HWI harnweg' },
+      { id: 'anal-fissure-hemorrhoids', label: 'Analfissur und Hämorrhoiden', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'Analfissur Hämorrhoiden Blutung' },
     ],
   },
   {
@@ -73,6 +75,7 @@ export const MOBILE_GUIDE_CHIPS_DE = [
   { id: 'intro', label: 'Intro' },
   { id: 'conscription-exemption', label: 'Wehrpflicht' },
   { id: 'hiv', label: 'HIV' },
+  { id: 'living-with-hiv-uu', label: 'Nach der Infektion & U=U' },
   { id: 'hav', label: 'Hep. A' },
   { id: 'hbv', label: 'Hep. B' },
   { id: 'hcv', label: 'Hep. C' },
@@ -89,4 +92,5 @@ export const MOBILE_GUIDE_CHIPS_DE = [
   { id: 'trich', label: 'Trich' },
   { id: 'other', label: 'Weitere' },
   { id: 'lookalikes', label: 'Ähnliche' },
+  { id: 'anal-fissure-hemorrhoids', label: 'Fissur & Hämorrhoiden' },
 ];

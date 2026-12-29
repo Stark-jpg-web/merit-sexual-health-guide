@@ -5,6 +5,18 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['الحمل الفيروسي', 'عدد النسخ', 'عدد نسخ الفيروس', 'copies', 'viral load', 'u=u', 'غير قابل للكشف', 'غير قابل للانتقال', 'undetectable', 'untransmittable', 'ما بعد الإصابة'],
+    targetIds: ['living-with-hiv-uu', 'hiv'],
+  },
+  {
+    terms: ['شرخ شرجي', 'الشرخ', 'بواسير', 'البواسير', 'نزيف من الشرج', 'دم من الشرج', 'ألم عند التبرز', 'وجع عند التبرز', 'anal fissure', 'hemorrhoids', 'haemorrhoids', 'piles', 'rectal bleeding'],
+    targetIds: ['anal-fissure-hemorrhoids', 'hpv', 'lookalikes'],
+  },
+  {
+    terms: ['الايدز بيظهر امتى', 'الإيدز بيظهر إمتى', 'مسبب الايدز', 'مسبب الإيدز', 'الفرق بين hiv والايدز', 'الفرق بين HIV والإيدز', 'when does aids develop', 'hiv vs aids'],
+    targetIds: ['hiv'],
+  },
+  {
     terms: ['ايدز', 'aids', 'cd4', 'prep', 'pep', 'بريب', 'بيب', '72 ساعة', 'u=u', '2-1-1', 'ناقص المناعة', 'نقص المناعة'],
     targetIds: ['hiv', 'testing', 'prevention', 'urgent'],
   },
