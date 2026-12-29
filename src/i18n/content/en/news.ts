@@ -150,13 +150,13 @@ export const NEWS_ARTICLES_EN: NewsArticle[] = [
       'WHO now conditionally recommends that doxy-PEP may be offered to some people at higher risk of bacterial sexually transmitted infections, as part of comprehensive sexual health care.',
     body: [
       'In 2026, the World Health Organization issued its first recommendation and guideline on doxy-PEP — taking the antibiotic doxycycline after sex to reduce the risk of some bacterial sexually transmitted infections. WHO conditionally recommends that it may be offered to men who have sex with men and to transgender women, prioritising people with recent or recurrent bacterial STIs.',
-      'The recommendation comes with conditions: doxy-PEP should sit within comprehensive sexual health services, with regular testing and monitoring for antimicrobial resistance. In trials it produced large reductions in syphilis and chlamydia, while results for gonorrhoea were smaller and more variable.',
+      'The recommendation comes with conditions: doxy-PEP should sit within comprehensive sexual health services, with regular testing and monitoring for antimicrobial resistance. In trials it produced large reductions in syphilis and chlamydia; its effect on gonorrhoea was smaller and more variable, depending on local antibiotic resistance, so it should not be relied on to prevent gonorrhoea.',
       'Doxy-PEP does not prevent HIV or other viral infections, and it is not a substitute for condoms or testing. It should only be used with a clinician’s guidance — never as self-medication bought or shared informally.',
     ],
     bullets: [
       'Conditionally recommended for some men who have sex with men and transgender women.',
       'Priority is people with recent or recurrent bacterial STIs.',
-      'Strongest trial results were for syphilis and chlamydia; gonorrhoea results varied.',
+      'Large reductions in syphilis and chlamydia; a smaller, variable effect on gonorrhoea — not to be relied on to prevent it.',
       'It does not prevent HIV or other viral infections.',
     ],
     egyptBox:

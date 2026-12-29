@@ -477,7 +477,7 @@ export const en: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Medical image sources',
-  'sources.imageCreditsNote': 'The guide article images are medical photos of people, shown blurred until you choose to reveal them; the illustrative vaccine and treatment-form photos are shown directly. Each image is from a public source (CDC PHIL or Pexels) with its source and licence credited; this does not imply endorsement of this site by the source organisation.',
+  'sources.imageCreditsNote': 'The guide article images are medical photos of people, shown blurred until you choose to reveal them; the illustrative vaccine and treatment-form photos are shown directly. Each image is from a public source (CDC PHIL, Pexels, or a CC-licensed open-access source) with its source and licence credited; this does not imply endorsement of this site by the source organisation.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page not found',
@@ -528,7 +528,7 @@ export const en: StringDict = {
   'testing.nonHivCalloutTitle': 'An early negative does not mean you are clear',
   'testing.nonHivCalloutBody': 'If the exposure was recent, an early test may miss the infection. Ask your provider when to retest for your situation.',
   'prevention.doxyTitle': 'Doxy-PEP: prevention after exposure to bacterial infections',
-  'prevention.doxyBody': 'A single 200 mg dose of doxycycline within 72 hours after condomless sex clearly reduces syphilis and chlamydia. It is discussed with a doctor for people at repeated risk (such as men who have sex with men, or anyone who had a bacterial STI in the past 12 months). It does not protect against HIV or gonorrhoea, and does not replace condoms.',
+  'prevention.doxyBody': 'A single 200 mg dose of doxycycline within 72 hours after condomless sex produces large reductions in syphilis and chlamydia; its effect on gonorrhoea is smaller and more variable, depending on local antibiotic resistance, so it should not be relied on to prevent gonorrhoea. It is discussed with a doctor for people at repeated risk (such as men who have sex with men, or anyone who had a bacterial STI in the past 12 months). It does not protect against HIV and does not replace condoms.',
   'prevention.doxyCalloutTitle': 'Before you use it',
   'prevention.doxyCalloutBody': 'Do not take it repeatedly without follow-up, and do not use it instead of regular testing. Ask your provider whether it suits your situation.',
   'prevention.vaxTitle': 'A quick schedule of adult vaccines',

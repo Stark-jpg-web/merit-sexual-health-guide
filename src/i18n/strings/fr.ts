@@ -477,7 +477,7 @@ export const fr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Sources des images médicales',
-  'sources.imageCreditsNote': 'Les images des articles du guide sont des photos médicales de personnes, floutées jusqu’à ce que vous choisissiez de les voir ; les photos illustratives du vaccin et de la forme du traitement s’affichent directement. Chaque image provient d’une source publique (CDC PHIL ou Pexels), avec mention de la source et de la licence ; cela n’implique aucune approbation de ce site par l’organisme source.',
+  'sources.imageCreditsNote': 'Les images des articles du guide sont des photos médicales de personnes, floutées jusqu’à ce que vous choisissiez de les voir ; les photos illustratives du vaccin et de la forme du traitement s’affichent directement. Chaque image provient d’une source publique (CDC PHIL ou Pexels, CC), avec mention de la source et de la licence ; cela n’implique aucune approbation de ce site par l’organisme source.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page introuvable',
@@ -528,7 +528,7 @@ export const fr: StringDict = {
   'testing.nonHivCalloutTitle': 'Un négatif précoce ne veut pas dire que tout va bien',
   'testing.nonHivCalloutBody': 'Si l\'exposition est récente, un test précoce peut manquer l\'infection. Demandez à votre soignant quand refaire le test dans votre situation.',
   'prevention.doxyTitle': 'Doxy-PEP : prévention après exposition à des infections bactériennes',
-  'prevention.doxyBody': 'Une dose unique de 200 mg de doxycycline dans les 72 heures après un rapport sans préservatif réduit nettement la syphilis et la chlamydia. Elle se discute avec un médecin chez les personnes à risque répété (hommes ayant des rapports avec des hommes, ou toute personne ayant eu une IST bactérienne dans les 12 derniers mois). Elle ne protège ni du VIH ni de la gonorrhée et ne remplace pas le préservatif.',
+  'prevention.doxyBody': 'Une dose unique de 200 mg de doxycycline dans les 72 heures après un rapport sans préservatif réduit fortement la syphilis et la chlamydia ; son effet sur la gonorrhée est plus faible et plus variable selon la résistance locale aux antibiotiques, on ne doit donc pas compter sur elle pour prévenir la gonorrhée. Elle se discute avec un médecin chez les personnes à risque répété (hommes ayant des rapports avec des hommes, ou toute personne ayant eu une IST bactérienne dans les 12 derniers mois). Elle ne protège pas du VIH et ne remplace pas le préservatif.',
   'prevention.doxyCalloutTitle': 'Avant de l\'utiliser',
   'prevention.doxyCalloutBody': 'Ne le prenez pas de façon répétée sans suivi et ne l\'utilisez pas à la place de tests réguliers. Demandez à votre soignant si cela convient à votre situation.',
   'prevention.vaxTitle': 'Calendrier rapide des vaccins pour adultes',
