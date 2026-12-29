@@ -21,6 +21,7 @@ import { DiseaseImage } from './DiseaseImage';
 import { IllustrativeFigure } from '../ui/IllustrativeFigure';
 import {
   CONSCRIPTION_POSTER_IMAGE,
+  HIV_DISABILITY_PENSION_POSTER_IMAGE,
   HIV_TREATMENT_FORM_IMAGE,
 } from '../../data/illustrativeImages';
 
@@ -466,6 +467,23 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               {sub.note.text}
             </Callout>
           )}
+          {/* Community disability-pension poster, in the final HIV subsection */}
+          {standalone &&
+            section.slug === 'hiv' &&
+            i === (section.subsections?.length ?? 0) - 1 && (
+              <IllustrativeFigure
+                image={HIV_DISABILITY_PENSION_POSTER_IMAGE}
+                alt={t(
+                  'guide.hivPensionPosterAlt',
+                  'ملصق توعوي بعنوان «إجراءات معاش العجز للمتعايشين» يلخص مساري الدعم المالي: اللجنة الخماسية لمن لديه ملف تأميني، ومعاش تكافل وكرامة لمن ليس لديه ملف تأميني',
+                )}
+                caption={t(
+                  'guide.hivPensionPosterCaption',
+                  'ملصق توعوي مجتمعي يلخص إجراءات معاش العجز للمتعايشين كما وردت أعلاه.',
+                )}
+                maxWidthClass="max-w-[620px]"
+              />
+            )}
         </div>
       ))}
 
