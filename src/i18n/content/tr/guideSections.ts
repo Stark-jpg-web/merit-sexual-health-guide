@@ -1,4 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
+import { oralSectionTr } from './oral';
 
 export const CATEGORY_META_TR: Record<
   GuideCategory,
@@ -181,7 +182,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Maruz kalma tarihine ve test türüne göre sağlık uzmanınızın belirlediği tekrar test takvimini izleyin.',
+          text: 'Pencere test türüne ve örneğe göre değişir; pencere tamamlanmadan alınan negatif sonuç kesin değildir, o testin uygun süresi dolduktan sonra tekrar test yapın ve maruz kalma tarihine ve test türüne göre sağlık uzmanınızın belirlediği tekrar test takvimini izleyin.',
         },
       },
       {
@@ -213,7 +214,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       { label: 'Nükleik asit testi', value: 'HIV NAT' },
       { label: 'Laboratuvar antijen/antikor testi', value: 'HIV Ag/Ab (4. nesil)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -253,6 +254,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         bullets: [
           'Anti-HAV IgM: kandaki varlığı yeni veya süregelen bir enfeksiyona işaret eder.',
           'Toplam anti-HAV: IgM olmadan varlığı, geçirilmiş enfeksiyon veya aşıya bağlı bağışıklığa işaret eder, süregelen enfeksiyona değil.',
+          'Aşı daha yüksek risk altındakilere önerilir: erkeklerle seks yapan erkekler, uyuşturucu kullananlar, kronik karaciğer hastalığı veya HIV olanlar, virüsün yaygın olduğu bölgelere seyahat edenler ve enfekte kişinin ev arkadaşları. 6 ay boyunca iki doz.',
         ],
         note: {
           tone: 'note',
@@ -265,7 +267,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Hepatit A’nın özgül antiviral tedavisi yoktur; tedavi belirtilere yöneliktir: dinlenme, yeterli sıvı alımı ve dengeli beslenme.',
         ],
         bullets: [
-          'Karaciğeri etkileyebilecek gereksiz ilaçlardan, parasetamol (asetaminofen) dahil, kaçının.',
+          'Karaciğeri etkileyebilecek gereksiz ilaçlardan, parasetamol (asetaminofen) dahil, kaçının; iltihaplı karaciğer bunu farklı işler, bu yüzden yalnızca hekim önerisiyle kullanılmalıdır.',
           'İyileşme haftalar veya aylar sürebilir; çoğu kişi tamamen iyileşir ve ömür boyu bağışıklık kazanır.',
           'Hastaneye yatış yalnızca ağır hastalık veya akut karaciğer yetmezliğinde gerekir.',
         ],
@@ -320,6 +322,12 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         paragraphs: [
           'Tanı uygun bir kan testine dayanır; hekim enfeksiyonun ve bağışıklığın durumunu belirlemek için HBsAg, anti-HBc ve anti-HBs gibi belirteçleri isteyebilir.',
           'Belirti olmaması virüsün bulaşmasını engellemez; bu yüzden testler ve aşılanma önemlidir.',
+        ],
+        bullets: [
+          'Aşı yetişkinler için mevcuttur: çoğu aşıda 6 ay boyunca 3 doz (0, 1 ve 6), bazı aşılarda yalnızca iki doz gerekir; hekiminizin şemasını izleyin.',
+          'Gebe bir kadın HBsAg testi yaptırmalıdır; virüs taşıyıcısı annenin bebeğine doğumdan sonraki ilk saatlerde aşı ile birlikte immünglobulin verilir.',
+          'Enfekte bir kişiyle cinsel teması olan aşısız partner, hekim değerlendirmesine göre hızlı aşılamaya ve bazen immünglobuline ihtiyaç duyar.',
+          'Kuluçka ortalama 90 gündür (60 ila 150), bu yüzden çok erken bir test enfeksiyonu göstermeyebilir; tekrar test zamanını hekim belirler.',
         ],
       },
       {
@@ -383,6 +391,10 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Testler genellikle anti-HCV antikorlarıyla başlar; pozitifse, aktif enfeksiyon olup olmadığını göstermek için HCV RNA testi yapılır.',
           'Modern ağızdan tedaviler birçok ortamda vakaların %95’inden fazlasını iyileştirir. Hepatit C’ye karşı onaylanmış bir aşı henüz yoktur; korunma, enjeksiyon malzemesini ve kanla bulaşmış aletleri paylaşmamaktır.',
         ],
+        bullets: [
+          'Pencere dönemi: HCV RNA maruziyetten yaklaşık 1–2 hafta sonra görünür, anti-HCV antikorları ise 8–11 hafta sürebilir; erken negatif sonuç enfeksiyonu dışlamaz.',
+          'Mısır\'da "100 Milyon Seha" kampanyası hepatit C için ücretsiz test ve tedaviyi genişletti ve Dünya Sağlık Örgütü Mısır\'ı virüsün eliminasyonu yolunda "altın seviyeye" ulaşan ilk ülke olarak onayladı (2023).',
+        ],
       },
     ],
     callout: {
@@ -434,7 +446,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Mpox’a karşı etkinliği kanıtlanmış bir antiviral tedavi henüz yoktur; esas tedavi belirtilere yöneliktir: ağrıyı ve ateşi kontrol etmek, yeterli beslenme ve sıvı alımını sağlamak, deriyi bakım altında tutmak, ikincil bakteriyel enfeksiyonu önlemek ve eşlik eden enfeksiyonu tedavi etmek.',
         ],
         bullets: [
-          'Gerektiğinde parasetamol veya ibuprofen gibi ağrı ve ateş düşürücüler kullanılabilir.',
+          'Gerektiğinde parasetamol veya ibuprofen gibi ağrı ve ateş düşürücüler kullanılabilir; ancak hepatit veya karaciğer hastalığı varsa hekimin önerisine uyulmalıdır.',
           'Bazı antiviraller kimi ülkelerde acil kullanım izni aldı ve çalışmalarda değerlendiriliyor; ağır veya yüksek riskli vakalarda tıbbi gözetim altında kullanılır.',
           'Göz, beyin veya kalp tutulumu ya da yaygın veya büyüyen döküntü, ya da çok zayıflamış bağışıklık veya ileri HIV gibi ağır vakalar hastanede tedavi gerektirir.',
           'Aşılanma maruz kalmadan önce enfeksiyon riskini azaltır ve maruz kalmadan sonraki ilk günlerde temaslı kişilere uygulanabilir (belirti yoksa 14 güne kadar).',
@@ -482,6 +494,10 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Tanı genellikle RPR veya VDRL gibi kan testlerine ve uygun bir doğrulama testine dayanır; evreyi ve tedaviyi hekim belirler. Pensilin esas tedavidir ve şema evreye, gebeliğe ve sağlık durumuna göre değişir. Enfeksiyon iyileştirilebilir, ancak tedaviden önce oluşan hasar her zaman tam gerilemeyebilir.',
           'Tedavi ve takip, pensilin alerjisi olasılığı nedeniyle tercihen bir uzman hekimle yapılır; bu durumda hekim uygun bir alternatif yazar.',
         ],
+        bullets: [
+          'Gebelikte penisilin, etkinliği kanıtlanmış tek tedavidir; penisilin alerjisi varsa hastanede duyarsızlaştırma yapılır ve ardından penisilin verilir. Gebelikte başka bir ilaçla değiştirilmez.',
+          'Primer sifilizde kan testi yaranın ilk günlerinde negatif olabilir; yara şüpheli ve test negatifse hekim testi tekrarlar veya klinik muayeneye dayanır.',
+        ],
       },
     ],
     callout: {
@@ -527,9 +543,13 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         paragraphs: [
           'Hiçbir ilaç virüsü doğrudan ortadan kaldırmaz. Siğiller kriyoterapi, koterizasyon veya hekimin yazdığı yerel ilaçlarla tedavi edilebilir ve tedaviden sonra yeniden çıkabilir. Gardasil gibi aşı önemli HPV tiplerine karşı korur ama var olan enfeksiyonu tedavi etmez. Herkeste tüm HPV tiplerini saptayan tek bir onaylı test yoktur; rahim ağzı taraması yaşa ve yerel önerilere göre yapılır.',
         ],
+        bullets: [
+          'Düzenli rahim ağzı taraması 21-65 yaş arası önerilir: 3 yılda bir smear veya 5 yılda bir HPV testi, yerel öneriye göre.',
+          'Aşı kız ve erkek çocuklara 11-12 yaşta önerilir, 9 yaşında başlayabilir ve daha önce yaptırmayanlar için 26 yaşına kadar mevcuttur; 26 yaşından sonra hekimle birlikte karar verilir.',
+        ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -572,7 +592,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Etkin ülserden herpes sürüntüsü', value: 'HSV PCR (sürüntü)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -610,10 +630,15 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
           'Genellikle nükleik asit amplifikasyon testi (NAAT) kullanılır. Örnek, maruz kalınan bölgeden (genital bölge, makat veya boğaz) alınmalıdır; çünkü oral veya anal maruz kalmada tek başına idrar testi her zaman yeterli olmaz.',
           'Klamidya hekimin seçtiği antibiyotiklerle tedavi edilir. Partnerler değerlendirilmeli ve gerekirse tedavi edilmeli; hekimin önerisine göre tedavi bitene kadar cinsel ilişkiden kaçınılmalıdır.',
         ],
+        bullets: [
+          'Partner tedavi edilmiş olsa bile tedaviden yaklaşık 3 ay sonra testi tekrarlayın.',
+          'Son 60 gün içindeki partnerler test ve koruyucu tedaviye ihtiyaç duyar ve tedavileri tamamlanana kadar cinsel ilişkiden kaçınmalıdır.',
+          'Tanı sırasında HIV, gonore ve sifiliz de test edilir.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Klamidya testi', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -650,10 +675,15 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         paragraphs: [
           'Tanı genellikle maruz kalınan bölgede (genital bölge, boğaz veya makat) yapılan NAAT ile konur; tek başına idrar testi her zaman yeterli olmaz. Tedaviyi hekim en yeni önerilere ve dirence göre belirler; ayrıca klamidya testi de gerekebilir.',
         ],
+        bullets: [
+          'Partner tedavi edilmiş olsa bile tedaviden yaklaşık 3 ay sonra testi tekrarlayın.',
+          'Son 60 gün içindeki partnerler test ve koruyucu tedaviye ihtiyaç duyar ve tedavileri tamamlanana kadar cinsel ilişkiden kaçınmalıdır.',
+          'Tanı sırasında HIV, klamidya ve sifiliz de test edilir.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Gonore testi', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -732,7 +762,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       tone: 'info',
       text: 'Sürekli makat ağrısı veya lenf düğümü şişliği tıbbi değerlendirme ve özel testler gerektirir; çünkü görünüm ve belirtiler tek başına nedeni tanımlamaz.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lenfogranüloma venereum klamidya proktit makat ağrısı lenf düğümü',
@@ -761,6 +791,11 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         title: 'Testler',
         paragraphs: [
           'Tanı, bir örneğin veya sürüntünün (NAAT gibi) laboratuvarda incelenmesine dayanır; aynı zamanda diğer cinsel yolla bulaşan enfeksiyonlar için de test yapılabilir.',
+        ],
+        bullets: [
+          'Kadınlarda test, tedaviden yaklaşık 3 ay sonra tekrarlanır.',
+          'Kadınlarda çok dozlu rejim (metronidazol 500 mg günde iki kez, 7 gün) tek dozdan daha iyidir.',
+          'Trikomoniyaz HIV riskini yaklaşık 1,5 kat artırır.',
         ],
       },
       {
@@ -855,4 +890,5 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     searchKeywords:
       'benzer durumlar bakteriyel vajinoz BV kandidiyaz mantar idrar yolu enfeksiyonu İYE idrar yaparken yanma kaşıntı akıntı',
   },
+  { ...oralSectionTr, slug: 'oral' },
 ];

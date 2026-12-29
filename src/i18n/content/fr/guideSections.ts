@@ -1,4 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
+import { oralSectionFr } from './oral';
 
 export const CATEGORY_META_FR: Record<
   GuideCategory,
@@ -181,7 +182,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Suivez le calendrier de recontrôle fixé par votre soignant, selon la date de l\u2019exposition et le type de test.',
+          text: 'La fenêtre dépend du type de test et du prélèvement, et un résultat négatif avant la fin de la fenêtre n\u2019est pas définitif ; refaites le test une fois la période adaptée à ce test passée, et suivez le calendrier de recontrôle fixé par votre soignant, selon la date de l\u2019exposition et le type de test.',
         },
       },
       {
@@ -213,7 +214,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       { label: 'Test d\u2019acide nucléique', value: 'VIH NAT' },
       { label: 'Test antigène/anticorps en laboratoire', value: 'VIH Ag/Ab (4e gén.)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -253,6 +254,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         bullets: [
           'IgM anti-VHA : leur présence dans le sang indique une infection récente ou en cours.',
           'Total anti-VHA : leur présence sans IgM anti-VHA indique une immunité due à une infection ancienne ou à la vaccination, et non une infection en cours.',
+          'Le vaccin est recommandé aux personnes à risque élevé : hommes ayant des rapports avec des hommes, personnes usant de drogues, personnes atteintes de maladie hépatique chronique ou de VIH, voyageurs vers des zones de circulation du virus et proches d\'une personne infectée. Deux doses sur 6 mois.',
         ],
         note: {
           tone: 'note',
@@ -265,7 +267,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'Il n\u2019existe pas de traitement antiviral spécifique de l\u2019hépatite A ; le traitement est symptomatique : repos, apports hydriques suffisants et alimentation équilibrée.',
         ],
         bullets: [
-          'Éviter les médicaments inutiles pouvant affecter le foie, dont le paracétamol (acétaminophène).',
+          'Éviter les médicaments inutiles pouvant affecter le foie, dont le paracétamol (acétaminophène) ; un foie enflammé le transforme différemment, il ne doit donc être pris que sur avis médical.',
           'La guérison peut prendre des semaines ou des mois ; la plupart des personnes guérissent complètement et acquièrent une immunité à vie.',
           'Une hospitalisation n\u2019est nécessaire qu\u2019en cas de maladie sévère ou d\u2019insuffisance hépatique aiguë.',
         ],
@@ -321,6 +323,12 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         paragraphs: [
           'Le diagnostic repose sur une prise de sang adaptée, et le médecin peut demander des marqueurs comme HBsAg, anti-HBc et anti-HBs pour déterminer l\u2019état de l\u2019infection et de l\u2019immunité.',
           'L\u2019absence de symptômes n\u2019empêche pas la transmission du virus ; c\u2019est pourquoi le dépistage et la vaccination sont importants.',
+        ],
+        bullets: [
+          'Le vaccin est disponible pour les adultes : 3 doses sur 6 mois (0, 1 et 6) avec la plupart des vaccins, certains n\'en nécessitent que deux ; suivez le schéma de votre médecin.',
+          'Une femme enceinte doit faire un test AgHBs, et le bébé d\'une mère porteuse du virus reçoit le vaccin avec des immunoglobulines dans les premières heures après la naissance.',
+          'Un partenaire non vacciné exposé sexuellement à une personne infectée a besoin d\'une vaccination rapide et parfois d\'immunoglobulines, selon l\'évaluation médicale.',
+          'L\'incubation dure en moyenne 90 jours (60 à 150), donc un test très précoce peut ne pas montrer l\'infection ; le médecin fixe quand refaire le test.',
         ],
       },
       {
@@ -384,6 +392,10 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'Le dépistage commence généralement par les anticorps anti-VHC ; s\u2019ils sont positifs, un test ARN du VHC est utilisé pour savoir s\u2019il existe une infection active.',
           'Des traitements oraux modernes guérissent plus de 95 % des cas dans de nombreux contextes. Il n\u2019existe pas encore de vaccin approuvé contre l\u2019hépatite C ; la prévention consiste à éviter le partage de matériel d\u2019injection et d\u2019instruments contaminés par du sang.',
         ],
+        bullets: [
+          'Période fenêtre : l\'ARN du VHC apparaît environ 1 à 2 semaines après l\'exposition, tandis que les anticorps anti-VHC peuvent demander 8 à 11 semaines ; un négatif précoce n\'exclut pas l\'infection.',
+          'En Égypte, la campagne « 100 millions de Seha » a élargi le dépistage et le traitement gratuits de l\'hépatite C, et l\'Organisation mondiale de la santé a validé l\'Égypte comme premier pays à atteindre le « niveau or » sur la voie de l\'élimination du virus (2023).',
+        ],
       },
     ],
     callout: {
@@ -435,7 +447,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'Il n\u2019existe pas encore de traitement antiviral d\u2019efficacité prouvée contre le mpox ; le traitement essentiel est symptomatique : contrôler la douleur et la fièvre, assurer une alimentation et des apports hydriques suffisants, soigner la peau, prévenir une infection bactérienne secondaire et traiter toute infection associée.',
         ],
         bullets: [
-          'Des antalgiques et antipyrétiques comme le paracétamol ou l\u2019ibuprofène peuvent être utilisés si nécessaire.',
+          'Des antalgiques et antipyrétiques comme le paracétamol ou l\u2019ibuprofène peuvent être utilisés si nécessaire, sauf en cas d\u2019hépatite ou de maladie du foie, où il faut suivre l\u2019avis du médecin.',
           'Certains antiviraux ont obtenu des autorisations d\u2019usage d\u2019urgence dans certains pays et sont évalués dans des études ; ils sont utilisés dans les cas sévères ou à haut risque sous supervision médicale.',
           'Les cas sévères, comme une atteinte de l\u2019œil, du cerveau ou du cœur, ou une éruption étendue ou croissante, ou une immunité fortement affaiblie ou un VIH avancé, nécessitent des soins hospitaliers.',
           'La vaccination réduit le risque d\u2019infection avant l\u2019exposition, et peut être administrée aux personnes contacts après exposition dans les premiers jours (jusqu\u2019à 14 jours en l\u2019absence de symptômes).',
@@ -483,6 +495,10 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'Le diagnostic repose généralement sur des analyses de sang comme RPR ou VDRL, associées à un test de confirmation adapté ; le médecin détermine le stade et le traitement. La pénicilline est le traitement principal, et le schéma varie selon le stade, la grossesse et l\u2019état de santé. L\u2019infection est curable, mais les dommages survenus avant le traitement peuvent ne pas régresser complètement.',
           'Le traitement et le suivi se font de préférence avec un médecin spécialiste, car une allergie à la pénicilline est possible ; dans ce cas, le médecin prescrit une alternative adaptée.',
         ],
+        bullets: [
+          'Pendant la grossesse, la pénicilline est le seul traitement d\'efficacité démontrée ; en cas d\'allergie, une désensibilisation est réalisée à l\'hôpital puis la pénicilline est administrée. Elle n\'est pas remplacée par un autre médicament pendant la grossesse.',
+          'Dans la syphilis primaire, le test sanguin peut être négatif les premiers jours du chancre ; si le chancre est suspect et le test négatif, le médecin refait le test ou s\'appuie sur l\'examen clinique.',
+        ],
       },
     ],
     callout: {
@@ -528,9 +544,13 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         paragraphs: [
           'Aucun médicament n\u2019élimine directement le virus. Les verrues peuvent être traitées par cryothérapie, cautérisation ou médicaments locaux prescrits par un médecin, et elles peuvent réapparaître après le traitement. Le vaccin, comme Gardasil, protège contre des types importants du HPV mais ne traite pas une infection existante. Il n\u2019existe pas de test unique approuvé détectant tous les types de HPV chez tout le monde ; le dépistage du col de l\u2019utérus se fait selon l\u2019âge et les recommandations locales.',
         ],
+        bullets: [
+          'Un dépistage régulier du col est recommandé de 21 à 65 ans : frottis tous les 3 ans, ou test HPV tous les 5 ans, selon les recommandations locales.',
+          'Le vaccin est recommandé pour les filles et les garçons à 11-12 ans, peut commencer à 9 ans et reste disponible jusqu\'à 26 ans pour ceux qui ne l\'ont pas eu plus tôt ; après 26 ans, la décision se prend avec le médecin.',
+        ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -573,7 +593,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Écouvillonnage d\u2019herpès sur un ulcère actif', value: 'PCR HSV (écouvillon)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -611,10 +631,15 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
           'On utilise généralement un test d\u2019amplification des acides nucléiques (NAAT). Le prélèvement doit être fait au site de l\u2019exposition (organes génitaux, rectum ou gorge), car un simple test urinaire ne suffit pas toujours en cas d\u2019exposition buccale ou anale.',
           'La chlamydia se traite par des antibiotiques choisis par le médecin. Les partenaires doivent être évalués et traités si nécessaire, et les rapports sexuels doivent être évités jusqu\u2019à la fin du traitement selon les consignes du médecin.',
         ],
+        bullets: [
+          'Refaire le test environ 3 mois après le traitement, même si le partenaire a été traité.',
+          'Les partenaires des 60 derniers jours ont besoin d\'un test et d\'un traitement préventif, et doivent éviter les rapports jusqu\'à la fin de leur traitement.',
+          'Au moment du diagnostic, le VIH, la gonorrhée et la syphilis sont aussi testés.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Test de la chlamydia', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -651,10 +676,15 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         paragraphs: [
           'Le diagnostic repose généralement sur un NAAT au site de l\u2019exposition (organes génitaux, gorge ou rectum) ; un simple test urinaire ne suffit pas toujours. Le médecin détermine le traitement selon les recommandations les plus récentes et la résistance, et un dépistage de la chlamydia peut aussi être nécessaire.',
         ],
+        bullets: [
+          'Refaire le test environ 3 mois après le traitement, même si le partenaire a été traité.',
+          'Les partenaires des 60 derniers jours ont besoin d\'un test et d\'un traitement préventif, et doivent éviter les rapports jusqu\'à la fin de leur traitement.',
+          'Au moment du diagnostic, le VIH, la chlamydia et la syphilis sont aussi testés.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Test de la gonorrhée', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -733,7 +763,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
       tone: 'info',
       text: 'Toute douleur anale persistante ou tout gonflement des ganglions nécessite une évaluation médicale et des tests spécialisés, car l\u2019aspect et les symptômes seuls n\u2019identifient pas la cause.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lymphogranulome vénérien chlamydia rectite douleur anale ganglions',
@@ -762,6 +792,11 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
         title: 'Dépistage',
         paragraphs: [
           'Le diagnostic repose sur un examen de laboratoire d\u2019un prélèvement ou d\u2019un écouvillonnage (comme un NAAT), et un dépistage simultané d\u2019autres infections sexuellement transmissibles peut aussi être réalisé.',
+        ],
+        bullets: [
+          'Chez les femmes, le test est refait environ 3 mois après le traitement.',
+          'Chez les femmes, la dose multiple (métronidazole 500 mg deux fois par jour pendant 7 jours) est meilleure qu\'une dose unique.',
+          'La trichomonase multiplie le risque de VIH d\'environ 1,5.',
         ],
       },
       {
@@ -856,4 +891,5 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     searchKeywords:
       'affections similaires vaginose bactérienne VB candidose mycose infection urinaire IU brûlures urinaires démangeaisons écoulements',
   },
+  { ...oralSectionFr, slug: 'oral' },
 ];

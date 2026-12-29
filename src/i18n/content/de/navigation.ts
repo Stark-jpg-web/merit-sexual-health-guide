@@ -45,6 +45,13 @@ export const TOC_GROUPS_DE: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Übertragungswege und Vorbeugung',
+    items: [
+      { id: 'oral', label: 'Oralsex', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oralverkehr mund übertragung rachen infektion' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Tests, Vorbeugung und Hilfe',
     items: [
@@ -53,7 +60,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
       { id: 'urgent', label: 'Wann zum Arzt?', route: '/urgent', isPage: true, keywords: 'notfall 72 stunden gewalt hodenschmerz' },
       { id: 'contact', label: 'Kontakt', route: '/contact', isPage: true, keywords: 'whatsapp anruf kostenlos beratung X' },
       { id: 'privacy', label: 'Datenschutzerklärung', route: '/privacy', isPage: true, keywords: 'vertraulichkeit privatsphäre daten' },
-      { id: 'sources', label: 'Medizinische Quellen', route: '/sources', isPage: true, keywords: 'WHO CDC quellen' },
+      { id: 'sources', label: 'Medizinische Quellen', route: '/sources', isPage: true, keywords: 'WHO CDC aidsmap quellen' },
     ],
   },
 ];

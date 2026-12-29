@@ -1,4 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
+import { oralSectionDe } from './oral';
 
 export const CATEGORY_META_DE: Record<
   GuideCategory,
@@ -181,7 +182,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Folgen Sie dem Nachtest-Zeitplan Ihrer Ärztin oder Ihres Arztes, abhängig vom Datum der Exposition und der Testart.',
+          text: 'Das Zeitfenster hängt von Testart und Probe ab, und ein negatives Ergebnis vor Ablauf des Fensters ist nicht endgültig; testen Sie erneut, sobald der passende Zeitraum für diesen Test vorbei ist, und folgen Sie dem Nachtest-Zeitplan Ihrer Ärztin oder Ihres Arztes, abhängig vom Datum der Exposition und der Testart.',
         },
       },
       {
@@ -213,7 +214,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       { label: 'Nukleinsäuretest', value: 'HIV NAT' },
       { label: 'Labor-Antigen-/Antikörpertest', value: 'HIV Ag/Ab (4. Gen.)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -253,6 +254,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         bullets: [
           'Anti-HAV-IgM: Ihr Vorhandensein im Blut weist auf eine frische oder bestehende Infektion hin.',
           'Anti-HAV gesamt: Ihr Vorhandensein ohne Anti-HAV-IgM weist auf Immunität durch eine frühere Infektion oder eine Impfung hin und nicht auf eine bestehende Infektion.',
+          'Die Impfung wird für Menschen mit höherem Risiko empfohlen: Männer, die Sex mit Männern haben, Menschen, die Drogen injizieren, Menschen mit chronischer Lebererkrankung oder HIV, Reisende in Gebiete mit Verbreitung des Virus und Haushaltskontakte einer infizierten Person. Zwei Dosen über 6 Monate.',
         ],
         note: {
           tone: 'note',
@@ -265,7 +267,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Es gibt keine spezifische antivirale Behandlung der Hepatitis A; die Behandlung ist symptomatisch: Ruhe, ausreichende Flüssigkeitszufuhr und ausgewogene Ernährung.',
         ],
         bullets: [
-          'Vermeiden Sie unnötige Medikamente, die die Leber belasten können, darunter Paracetamol (Acetaminophen).',
+          'Vermeiden Sie unnötige Medikamente, die die Leber belasten können, darunter Paracetamol (Acetaminophen); eine entzündete Leber verarbeitet es anders, daher nur nach ärztlichem Rat einnehmen.',
           'Die Genesung kann Wochen oder Monate dauern; die meisten Menschen genesen vollständig und erwerben lebenslange Immunität.',
           'Ein Krankenhausaufenthalt ist nur bei schwerer Erkrankung oder akutem Leberversagen nötig.',
         ],
@@ -320,6 +322,12 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         paragraphs: [
           'Die Diagnose stützt sich auf eine geeignete Blutuntersuchung, und die Ärztin oder der Arzt kann Marker wie HBsAg, Anti-HBc und Anti-HBs bestimmen, um den Stand der Infektion und der Immunität zu klären.',
           'Das Fehlen von Symptomen verhindert die Übertragung des Virus nicht; deshalb sind Tests und Impfung wichtig.',
+        ],
+        bullets: [
+          'Die Impfung ist für Erwachsene verfügbar: 3 Dosen über 6 Monate (0, 1 und 6) bei den meisten Impfstoffen, manche brauchen nur zwei Dosen; folgen Sie dem Schema Ihrer Ärztin oder Ihres Arztes.',
+          'Eine Schwangere braucht einen HBsAg-Test, und ein Baby einer Virusträgerin erhält die Impfung zusammen mit Immunglobulin in den ersten Stunden nach der Geburt.',
+          'Ein ungeimpfter Partner, der sexuell einer infizierten Person ausgesetzt war, braucht eine rasche Impfung und manchmal Immunglobulin, je nach ärztlicher Einschätzung.',
+          'Die Inkubation dauert im Mittel 90 Tage (60 bis 150), daher kann ein sehr früher Test die Infektion nicht zeigen; wann erneut getestet wird, legt die Ärztin oder der Arzt fest.',
         ],
       },
       {
@@ -383,6 +391,10 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Tests beginnen in der Regel mit Antikörpern gegen HCV; sind sie positiv, zeigt ein HCV-RNA-Test, ob eine aktive Infektion vorliegt.',
           'Moderne orale Behandlungen heilen in vielen Settings mehr als 95 % der Fälle. Eine zugelassene Impfung gegen Hepatitis C gibt es noch nicht; die Vorbeugung besteht darin, kein Injektionsmaterial und keine mit Blut verunreinigten Gegenstände zu teilen.',
         ],
+        bullets: [
+          'Fensterperiode: HCV-RNA ist etwa 1 bis 2 Wochen nach der Exposition nachweisbar, Antikörper gegen HCV können 8 bis 11 Wochen brauchen; ein frühes negatives Ergebnis schließt eine Infektion nicht aus.',
+          'In Ägypten hat die Kampagne "100 Millionen Seha" kostenlose Tests und Behandlung von Hepatitis C ausgeweitet, und die Weltgesundheitsorganisation hat Ägypten als erstes Land in der "Gold-Stufe" auf dem Weg zur Eliminierung des Virus anerkannt (2023).',
+        ],
       },
     ],
     callout: {
@@ -434,7 +446,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Es gibt noch keine antivirale Behandlung mit nachgewiesener Wirksamkeit gegen Mpox; die wesentliche Behandlung ist symptomatisch: Schmerzen und Fieber lindern, ausreichende Ernährung und Flüssigkeitszufuhr sichern, die Haut pflegen, einer sekundären bakteriellen Infektion vorbeugen und eine begleitende Infektion behandeln.',
         ],
         bullets: [
-          'Schmerz- und fiebersenkende Mittel wie Paracetamol oder Ibuprofen können bei Bedarf verwendet werden.',
+          'Schmerz- und fiebersenkende Mittel wie Paracetamol oder Ibuprofen können bei Bedarf verwendet werden, außer bei Hepatitis oder einer Lebererkrankung; dann gelten die Anweisungen der Ärztin oder des Arztes.',
           'Einige Virostatika haben in bestimmten Ländern Notfallzulassungen erhalten und werden in Studien geprüft; sie werden bei schweren oder Hochrisikofällen unter medizinischer Aufsicht eingesetzt.',
           'Schwere Fälle, etwa eine Beteiligung von Auge, Gehirn oder Herz, ein ausgedehnter oder zunehmender Ausschlag, eine stark geschwächte Immunabwehr oder fortgeschrittenes HIV, erfordern eine stationäre Behandlung.',
           'Eine Impfung senkt das Infektionsrisiko vor der Exposition und kann Kontaktpersonen in den ersten Tagen nach der Exposition verabreicht werden (bis zu 14 Tage, wenn keine Symptome bestehen).',
@@ -482,6 +494,10 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Die Diagnose stützt sich in der Regel auf Blutuntersuchungen wie RPR oder VDRL zusammen mit einem geeigneten Bestätigungstest; die Ärztin oder der Arzt bestimmt Stadium und Behandlung. Penicillin ist die Hauptbehandlung, und das Schema hängt von Stadium, Schwangerschaft und Gesundheitszustand ab. Die Infektion ist heilbar, aber Schäden, die vor der Behandlung entstanden sind, können sich nicht immer vollständig zurückbilden.',
           'Behandlung und Nachsorge erfolgen am besten bei einer Fachärztin oder einem Facharzt, weil eine Penicillin-Allergie möglich ist; in diesem Fall wird eine geeignete Alternative verordnet.',
         ],
+        bullets: [
+          'In der Schwangerschaft ist Penicillin die einzige Therapie mit belegter Wirksamkeit; bei einer Penicillinallergie wird im Krankenhaus eine Desensibilisierung durchgeführt und dann Penicillin gegeben. Es wird in der Schwangerschaft nicht durch ein anderes Medikament ersetzt.',
+          'Bei primärer Syphilis kann der Bluttest in den ersten Tagen des Geschwürs negativ sein; ist das Geschwür verdächtig und der Test negativ, wiederholt die Ärztin oder der Arzt den Test oder stützt sich auf die klinische Untersuchung.',
+        ],
       },
     ],
     callout: {
@@ -527,9 +543,13 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         paragraphs: [
           'Kein Medikament beseitigt das Virus direkt. Warzen können mit Kryotherapie, Kauterisation oder von einer Ärztin oder einem Arzt verordneten lokalen Medikamenten behandelt werden und können nach der Behandlung wieder auftreten. Die Impfung, etwa Gardasil, schützt vor wichtigen HPV-Typen, behandelt aber keine bestehende Infektion. Es gibt keinen einzelnen zugelassenen Test, der alle HPV-Typen bei allen Menschen erkennt; die Untersuchung des Gebärmutterhalses richtet sich nach Alter und lokalen Empfehlungen.',
         ],
+        bullets: [
+          'Eine regelmäßige Vorsorge am Gebärmutterhals wird von 21 bis 65 Jahren empfohlen: Abstrich alle 3 Jahre oder HPV-Test alle 5 Jahre, je nach lokaler Empfehlung.',
+          'Die Impfung wird für Mädchen und Jungen mit 11-12 Jahren empfohlen, kann ab 9 beginnen und ist bis 26 verfügbar für alle, die sie früher nicht hatten; ab 26 entscheidet man gemeinsam mit der Ärztin oder dem Arzt.',
+        ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -572,7 +592,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Herpes-Abstrich von einem aktiven Geschwür', value: 'HSV-PCR (Abstrich)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -610,10 +630,15 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'Meist wird ein Nukleinsäure-Amplifikationstest (NAAT) verwendet. Die Probe sollte an der Stelle der Exposition genommen werden (Genitalbereich, Enddarm oder Rachen), weil ein einfacher Urintest bei oraler oder analer Exposition nicht immer ausreicht.',
           'Chlamydien werden mit Antibiotika behandelt, die die Ärztin oder der Arzt auswählt. Partnerinnen und Partner sollten untersucht und bei Bedarf behandelt werden, und Geschlechtsverkehr sollte bis zum Ende der Behandlung nach ärztlicher Anweisung vermieden werden.',
         ],
+        bullets: [
+          'Etwa 3 Monate nach der Behandlung erneut testen, auch wenn der Partner behandelt wurde.',
+          'Partner der letzten 60 Tage brauchen Test und vorbeugende Behandlung und sollten bis zum Abschluss der Behandlung keinen Sex haben.',
+          'Bei der Diagnose werden auch HIV, Gonorrhoe und Syphilis getestet.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Chlamydien-Test', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -650,10 +675,15 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         paragraphs: [
           'Die Diagnose stützt sich in der Regel auf einen NAAT an der Stelle der Exposition (Genitalbereich, Rachen oder Enddarm); ein einfacher Urintest reicht nicht immer. Die Ärztin oder der Arzt bestimmt die Behandlung nach den neuesten Empfehlungen und der Resistenzlage, und auch ein Chlamydien-Test kann nötig sein.',
         ],
+        bullets: [
+          'Etwa 3 Monate nach der Behandlung erneut testen, auch wenn der Partner behandelt wurde.',
+          'Partner der letzten 60 Tage brauchen Test und vorbeugende Behandlung und sollten bis zum Abschluss der Behandlung keinen Sex haben.',
+          'Bei der Diagnose werden auch HIV, Chlamydien und Syphilis getestet.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Gonorrhoe-Test', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -732,7 +762,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       tone: 'info',
       text: 'Jeder anhaltende Analschmerz oder jede Lymphknotenschwellung erfordert eine medizinische Abklärung und spezielle Tests, weil Aussehen und Symptome allein die Ursache nicht erkennen lassen.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lymphogranuloma venereum chlamydien proktitis analschmerz lymphknoten',
@@ -761,6 +791,11 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         title: 'Tests',
         paragraphs: [
           'Die Diagnose stützt sich auf eine Laboruntersuchung einer Probe oder eines Abstrichs (etwa NAAT), und es kann auch gleichzeitig auf andere sexuell übertragbare Infektionen getestet werden.',
+        ],
+        bullets: [
+          'Bei Frauen wird der Test etwa 3 Monate nach der Behandlung wiederholt.',
+          'Bei Frauen ist die Mehrfachdosis (Metronidazol 500 mg zweimal täglich über 7 Tage) besser als eine Einzeldosis.',
+          'Trichomoniasis erhöht das HIV-Risiko etwa um das 1,5-Fache.',
         ],
       },
       {
@@ -855,4 +890,5 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     searchKeywords:
       'ähnliche erkrankungen bakterielle vaginose BV candidose pilz harnwegsinfekt HWI brennen beim wasserlassen juckreiz ausfluss',
   },
+  { ...oralSectionDe, slug: 'oral' },
 ];

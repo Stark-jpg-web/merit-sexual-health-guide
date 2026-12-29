@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
+  ChevronDown,
   Clock,
   HeartHandshake,
   ShieldCheck,
@@ -21,42 +22,113 @@ const PILLARS = [
     icon: ShieldCheck,
     title: 'الواقي الذكري والحواجز الفموية',
     text: 'استخدامها بصورة صحيحة في كل مرة يقلل كثيراً من انتقال العدوى، مع العلم أنها لا تمنع كل عدوى تنتقل من الجلد غير المغطى (مثل الهربس وHPV والزهري وMpox).',
+    more: [
+      'تحقق من تاريخ الصلاحية، واحفظ الواقي بعيداً عن الحرارة والأدوات الحادة، واستخدم واقياً جديداً في كل مرة ولا تعيد استخدامه.',
+      'مع الواقي اللاتكس استخدم مزلقاً مائياً أو سيليكونياً؛ الزيوت قد تضعف اللاتكس. وللجنس الفموي يمكن استخدام الواقي أو الحاجز الفموي (Dental Dam).',
+    ],
   },
   {
     id: 'vaccines',
     icon: Syringe,
     title: 'اللقاحات والتطعيمات (HBV / HAV / HPV / Mpox)',
     text: 'التطعيم ضد التهاب الكبد B يُعد وسيلة الوقاية الأساسية منه، كما تتوفر لقاحات لـ HPV (مثل Gardasil — يقي ولا يعالج عدوى قائمة)، والتهاب الكبد A، وجدري القرود Mpox لبعض الفئات وفق التوصيات الطبية.',
+    more: [
+      'اللقاحات تقي من العدوى ولا تعالج عدوى قائمة؛ أكمل سلسلة الجرعات واحتفظ بسجل تطعيماتك.',
+      'اسأل الطبيب عن اللقاح المناسب لك، خاصة مع الحمل أو ضعف المناعة أو حساسية سابقة للقاح.',
+    ],
   },
   {
     id: 'prep',
     icon: ShieldPlus,
     title: 'الوقاية قبل التعرض (PrEP)',
     text: 'أدوية وقائية تُستخدم قبل التعرض المحتمل لـ HIV لدى الأشخاص الذين قد يستفيدون منها. توجد نظم يومية ونظم محددة حسب الدواء والإرشادات. نظام 2-1-1 ليس مناسباً لكل الأشخاص أو كل أنواع التعرض، ولا ينبغي تطبيقه دون مشورة مختص.',
+    more: [
+      'قبل البدء يلزم فحص HIV، ومع الاستمرار يلزم متابعة دورية وفحوصات حسب إرشاد مقدم الرعاية.',
+      'PrEP يقي من HIV فقط؛ لا يحمي من بقية العدوى المنقولة جنسياً ولا من الحمل، لذلك يبقى الواقي مفيداً.',
+    ],
   },
   {
     id: 'pep',
     icon: Clock,
     title: 'الوقاية الطارئة بعد التعرض (PEP)',
     text: 'يجب طلب الرعاية فوراً وبدء العلاج بأسرع ما يمكن بعد تعرض محتمل لـ HIV، ولا يتجاوز البدء 72 ساعة وفق الإرشادات، وتستمر الدورة عادة 28 يوماً.',
+    more: [
+      'كلما بدأت أسرع كان أفضل؛ لا تنتظر ظهور أعراض أو نتيجة فحص قبل طلب الرعاية.',
+      'أكمل الدورة كاملة (عادة 28 يوماً) واتبع مواعيد فحوصات المتابعة التي يحددها مقدم الرعاية.',
+    ],
   },
   {
     id: 'needles',
     icon: ShieldCheck,
     title: 'عدم مشاركة الإبر والأدوات الحادة',
     text: 'تجنّب مشاركة الإبر أو أدوات الحقن أو الأدوات الحادة، والتأكد من التعقيم وسلامة أدوات الوشم والثقب يقي من HIV والتهاب الكبد B وC.',
+    more: [
+      'استخدم أدوات معقمة لمرة واحدة، ولا تشارك شفرات الحلاقة أو فرش الأسنان التي قد تحمل دماً.',
+      'في الوشم والثقب تأكد من إبر معقمة تُفتح أمامك وتُستخدم مرة واحدة، ومن مكان مرخص.',
+    ],
   },
   {
     id: 'partner',
     icon: HeartHandshake,
     title: 'الفحص والحوار مع الشريك بلا وصم',
     text: 'إجراء الفحوصات المناسبة، ومناقشة الفحص مع الشريك دون لوم أو وصم. وعند تشخيص عدوى، يجب اتباع تعليمات الطبيب بشأن العلاج وإبلاغ الشركاء المعنيين بطريقة آمنة.',
+    more: [
+      'افحص بعد شريك جديد وبانتظام عند استمرار احتمالات التعرض، مع مراعاة فترات النافذة لكل فحص.',
+      'عند تشخيص عدوى، أخبر الشركاء المعنيين بطريقة آمنة ليحصلوا على الفحص والعلاج، وتوقف عن الجنس حتى يسمح الطبيب.',
+    ],
   },
 ];
+
+function ExpandableArticle({
+  id,
+  icon: Icon,
+  title,
+  open,
+  onToggle,
+  children,
+}: {
+  id: string;
+  icon: typeof ShieldCheck;
+  title: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className="merit-card scroll-anchor p-5 sm:p-6">
+      <h2 className="m-0">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={`${id}-body`}
+          onClick={onToggle}
+          className="flex w-full items-center gap-2.5 text-start text-primary"
+        >
+          <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
+            <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          </span>
+          <span className="flex-1 text-[16.5px] font-bold text-text">{title}</span>
+          <ChevronDown
+            className={`w-5 h-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+            strokeWidth={2}
+            aria-hidden="true"
+          />
+        </button>
+      </h2>
+      {open && (
+        <div id={`${id}-body`} className="mt-3 space-y-3">
+          {children}
+        </div>
+      )}
+    </section>
+  );
+}
 
 export default function PreventionPage() {
   const { t } = useI18n();
   const { hash } = useLocation();
+  const [openId, setOpenId] = useState<string | null>('barriers');
+  const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
 
   usePageMeta({
     title: t('prevention.title', 'الوقاية واللقاحات وPrEP/PEP'),
@@ -69,7 +141,9 @@ export default function PreventionPage() {
 
   useEffect(() => {
     if (!hash) return;
-    const el = document.getElementById(hash.slice(1));
+    const id = hash.slice(1);
+    setOpenId(id);
+    const el = document.getElementById(id);
     if (el) window.setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }, [hash]);
 
@@ -104,27 +178,141 @@ export default function PreventionPage() {
         )}
       </Callout>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {PILLARS.map(({ id, icon: Icon, title, text }, i) => (
-          <section
+      <div className="space-y-4">
+        {PILLARS.map(({ id, icon, title, text, more }, i) => (
+          <ExpandableArticle
             key={id}
             id={id}
-            className="merit-card scroll-anchor p-5 sm:p-6 space-y-2.5"
+            icon={icon}
+            title={t(`prevention.pillar.${i}.title`, title)}
+            open={openId === id}
+            onToggle={() => toggle(id)}
           >
-            <div className="flex items-center gap-2.5 text-primary">
-              <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
-                <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-              </span>
-              <h2 className="text-[16.5px] font-bold text-text m-0">
-                {t(`prevention.pillar.${i}.title`, title)}
-              </h2>
-            </div>
             <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
               {t(`prevention.pillar.${i}.text`, text)}
             </p>
-          </section>
+            <ul className="m-0 ps-5 list-disc space-y-1.5 text-[14.5px] text-text-muted leading-relaxed">
+              {more.map((item, j) => (
+                <li key={j}>{t(`prevention.pillar.${i}.more.${j}`, item)}</li>
+              ))}
+            </ul>
+            {id === 'vaccines' && (
+              <div className="space-y-2">
+                <h3 className="m-0 text-[14.5px] font-bold text-text">
+                  {t('prevention.vaxWhereTitle', 'أين يمكن الحصول على كل لقاح؟')}
+                </h3>
+                <ul className="m-0 p-0 list-none grid gap-2">
+                  {[
+                    { key: 'hbv', label: t('prevention.vaxHbvLabel', 'التهاب الكبد B') },
+                    { key: 'hav', label: t('prevention.vaxHavLabel', 'التهاب الكبد A') },
+                    { key: 'hpv', label: t('prevention.vaxHpvLabel', 'فيروس الورم الحلمي HPV') },
+                    { key: 'mpox', label: t('prevention.vaxMpoxLabel', 'جدري القرود Mpox') },
+                  ].map((row) => (
+                    <li
+                      key={row.key}
+                      className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
+                    >
+                      <span className="text-[14.5px] font-bold text-text">{row.label}</span>
+                      <span className="text-[13.5px] text-text-muted">
+                        {t(
+                          'prevention.vaxWhereWip',
+                          'مكان الحصول عليه: سيُضاف لاحقاً (قيد العمل)',
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </ExpandableArticle>
         ))}
       </div>
+
+      <ExpandableArticle
+        id="doxy-pep"
+        icon={ShieldCheck}
+        title={t('prevention.doxyTitle', 'Doxy-PEP: وقاية بعد التعرض لعدوى بكتيرية')}
+        open={openId === 'doxy-pep'}
+        onToggle={() => toggle('doxy-pep')}
+      >
+        <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
+          {t(
+            'prevention.doxyBody',
+            'جرعة واحدة من الدوكسيسيكلين 200 مجم خلال 72 ساعة بعد جنس بدون واقي تقلل بشكل واضح من الزهري والكلاميديا. تُناقش مع الطبيب لمن لديه خطر متكرر (مثل الرجال الذين يمارسون الجنس مع رجال، أو من أُصيب بعدوى بكتيرية خلال آخر 12 شهراً)، وهي لا تحمي من HIV ولا من السيلان، ولا تُغني عن الواقي.',
+          )}
+        </p>
+        <ul className="m-0 ps-5 list-disc space-y-1.5 text-[14.5px] text-text-muted leading-relaxed">
+          <li>
+            {t(
+              'prevention.doxyMore.0',
+              'تُستخدم فقط بمشورة طبية؛ أخبر الطبيب عن حساسية المضادات الحيوية أو الحمل أو أدوية أخرى تتناولها.',
+            )}
+          </li>
+          <li>
+            {t(
+              'prevention.doxyMore.1',
+              'حتى مع استخدامها يبقى الفحص الدوري مهماً، لأنها لا تمنع كل العدوى وقد تزيد مقاومة البكتيريا للمضادات عند الإفراط.',
+            )}
+          </li>
+        </ul>
+        <Callout tone="note" title={t('prevention.doxyCalloutTitle', 'قبل ما تستخدمها')}>
+          {t(
+            'prevention.doxyCalloutBody',
+            'لا تُؤخذ بشكل متكرر بدون متابعة، ولا تُستخدم بديلاً عن الفحص الدوري. اسأل مقدم الرعاية هل هي مناسبة لحالتك.',
+          )}
+        </Callout>
+      </ExpandableArticle>
+
+      <ExpandableArticle
+        id="adult-vaccines"
+        icon={Syringe}
+        title={t('prevention.vaxTitle', 'جدول سريع لتطعيمات البالغين')}
+        open={openId === 'adult-vaccines'}
+        onToggle={() => toggle('adult-vaccines')}
+      >
+        <ul className="m-0 p-0 list-none grid gap-2">
+          {[
+            {
+              key: 'hbv',
+              label: t('prevention.vaxHbvLabel', 'التهاب الكبد B'),
+              value: t(
+                'prevention.vaxHbvValue',
+                '3 جرعات على مدى 6 شهور (0 و1 و6) لمعظم البالغين، ومن لم يكمل السلسلة يكملها',
+              ),
+            },
+            {
+              key: 'hav',
+              label: t('prevention.vaxHavLabel', 'التهاب الكبد A'),
+              value: t(
+                'prevention.vaxHavValue',
+                'جرعتان خلال 6 شهور لمن هم أكثر عرضة، ومنهم الرجال الذين يمارسون الجنس مع رجال',
+              ),
+            },
+            {
+              key: 'hpv',
+              label: t('prevention.vaxHpvLabel', 'فيروس الورم الحلمي HPV'),
+              value: t(
+                'prevention.vaxHpvValue',
+                '3 جرعات على مدى 6 شهور؛ من سن 9 وحتى 26 سنة، والأفضل قبل بداية النشاط الجنسي؛ وفوق 26 يُتخذ القرار مع الطبيب',
+              ),
+            },
+          ].map((row) => (
+            <li
+              key={row.key}
+              className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
+            >
+              <span className="text-[14.5px] font-bold text-text">{row.label}</span>
+              <span className="text-[13.5px] text-text-muted">{row.value}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
+          {t(
+            'prevention.vaxNote',
+            'قد يختلف الجدول حسب العمر والحالة الصحية والتطعيمات السابقة؛ الطبيب يؤكد الجرعات والمواعيد المناسبة لك، ومن لم يكمل سلسلة بدأها يكملها عادة دون البدء من جديد.',
+          )}
+        </p>
+      </ExpandableArticle>
 
       <div className="merit-card bg-band p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

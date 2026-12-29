@@ -25,6 +25,7 @@ export interface GuideSubsection {
   paragraphs?: string[];
   bullets?: string[];
   note?: { tone: CalloutTone; title?: string; text: string };
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface GuideSection {
@@ -54,7 +55,7 @@ export interface GuideSection {
 
 export interface SourceItem {
   id: string;
-  org: 'WHO' | 'CDC';
+  org: 'WHO' | 'CDC' | 'aidsmap';
   title: string;
   url: string;
   note?: string;

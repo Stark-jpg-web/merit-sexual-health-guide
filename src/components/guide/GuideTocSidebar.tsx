@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, PanelRightClose, Search } from 'lucide-react';
 import { ForwardChevron } from '../ui/DirIcon';
 import { useContent } from '../../i18n/useContent';
@@ -10,20 +10,14 @@ import { ReadingProgress } from './ReadingProgress';
 
 interface GuideTocSidebarProps {
   activeId?: string;
-  onSelectAnchor?: (id: string) => void;
   onCollapse?: () => void;
 }
 
-export function GuideTocSidebar({
-  activeId,
-  onSelectAnchor,
-  onCollapse,
-}: GuideTocSidebarProps) {
+export function GuideTocSidebar({ activeId, onCollapse }: GuideTocSidebarProps) {
   const { t } = useI18n();
   const { tocGroups: TOC_GROUPS } = useContent();
   const [filter, setFilter] = useState('');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
-  const navigate = useNavigate();
   const { pathname } = useLocation();
 
   const toggleGroup = (id: string) => {
@@ -35,7 +29,7 @@ export function GuideTocSidebar({
   return (
     <aside
       aria-label={t('toc.label', 'فهرس الدليل')}
-      className="hidden lg:flex flex-col sticky top-[84px] self-start max-h-[calc(100vh-104px)] rounded-2xl border border-border bg-surface shadow-soft overflow-hidden"
+      className="hidden lg:flex flex-col sticky top-[84px] self-start max-h-[calc(100vh-104px)] rounded-md border border-border bg-surface overflow-hidden"
     >
       <div className="p-4 border-b border-border space-y-3">
         <div className="flex items-center justify-between gap-2">
@@ -112,20 +106,11 @@ export function GuideTocSidebar({
                     const isActive =
                       activeId === item.id || pathname === item.route;
 
-                    const handleClick = () => {
-                      if (pathname === '/guide' && item.anchorId && onSelectAnchor) {
-                        onSelectAnchor(item.anchorId);
-                      } else {
-                        navigate(item.route);
-                      }
-                    };
-
                     return (
-                      <button
+                      <Link
                         key={item.id}
-                        type="button"
-                        onClick={handleClick}
-                        aria-current={isActive ? 'true' : undefined}
+                        to={item.route}
+                        aria-current={isActive ? 'page' : undefined}
                         className={`w-full text-start px-3 py-1.5 rounded-xl border-s-[3px] text-[13px] flex items-center justify-between gap-2 transition ${
                           isActive
                             ? 'border-s-primary bg-accent-soft text-primary font-bold'
@@ -141,7 +126,7 @@ export function GuideTocSidebar({
                             {item.tag}
                           </span>
                         )}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
@@ -167,13 +152,12 @@ export function GuideTocSidebar({
         <p className="m-0 text-text-muted leading-relaxed">
           {t('site.statusBadge', SITE_CONFIG.statusBadge)} · {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
         </p>
-        <button
-          type="button"
-          onClick={() => navigate('/contact')}
+        <Link
+          to="/contact"
           className="text-primary font-bold hover:underline underline-offset-4 block"
         >
           {t('toc.needHelp', 'تحتاج استشارة أو تحليلاً مجانياً؟')}
-        </button>
+        </Link>
       </div>
     </aside>
   );

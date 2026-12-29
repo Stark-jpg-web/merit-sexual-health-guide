@@ -45,6 +45,13 @@ export const TOC_GROUPS_FR: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Modes de transmission et prévention',
+    items: [
+      { id: 'oral', label: 'Sexe oral', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'sexe oral bouche transmission gorge infection' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Dépistage, prévention et aide',
     items: [
@@ -53,7 +60,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
       { id: 'urgent', label: 'Quand consulter ?', route: '/urgent', isPage: true, keywords: 'urgence 72 heures agression douleur testiculaire' },
       { id: 'contact', label: 'Nous contacter', route: '/contact', isPage: true, keywords: 'whatsapp appel gratuit consultation X' },
       { id: 'privacy', label: 'Politique de confidentialité', route: '/privacy', isPage: true, keywords: 'confidentialité vie privée données' },
-      { id: 'sources', label: 'Références médicales', route: '/sources', isPage: true, keywords: 'OMS CDC références' },
+      { id: 'sources', label: 'Références médicales', route: '/sources', isPage: true, keywords: 'OMS CDC aidsmap références' },
     ],
   },
 ];

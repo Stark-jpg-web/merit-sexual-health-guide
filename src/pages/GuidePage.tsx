@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ListTree, SlidersHorizontal } from 'lucide-react';
 import { useContent, useFallbackSlugs } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
 import { GuideCategory } from '../data/types';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useScrollSpy } from '../hooks/useScrollSpy';
-import { GuideCard } from '../components/guide/GuideCard';
-import { PageReferences } from '../components/guide/PageReferences';
+import { GuideIcon } from '../components/ui/GuideIcon';
 import { GuideTocSidebar } from '../components/guide/GuideTocSidebar';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 
@@ -20,20 +18,18 @@ const CATEGORY_TABS: { key: 'all' | GuideCategory; label: string }[] = [
   { key: 'lookalikes', label: 'حالات مشابهة' },
 ];
 
-export default function GuidePage({
-  onActiveAnchorChange,
-}: {
-  onActiveAnchorChange?: (id: string) => void;
-}) {
+export default function GuidePage() {
   const { t, lang } = useI18n();
   const fallbackSlugs = useFallbackSlugs();
   const {
     categoryMeta: CATEGORY_META,
     guideSections: GUIDE_SECTIONS,
     symptomChips: SYMPTOM_FILTER_CHIPS,
+    tocGroups: TOC_GROUPS,
   } = useContent();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const initialCat = (searchParams.get('category') as 'all' | GuideCategory) || 'all';
 
   const [category, setCategory] = useState<'all' | GuideCategory>(
@@ -59,6 +55,32 @@ export default function GuidePage({
     }
   }, [searchParams]);
 
+  // Old anchor links (/guide#hiv) open the topic page instead of a section of this list.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+
+    const sectionBySlug = GUIDE_SECTIONS.find((s) => s.slug === id);
+    if (sectionBySlug) {
+      navigate(`/guide/${sectionBySlug.slug}`, { replace: true });
+      return;
+    }
+
+    const sectionById = GUIDE_SECTIONS.find((s) => s.id === id);
+    if (sectionById) {
+      navigate(`/guide/${sectionById.slug}`, { replace: true });
+      return;
+    }
+
+    for (const group of TOC_GROUPS) {
+      const item = group.items.find((it) => it.id === id || it.anchorId === id);
+      if (item) {
+        navigate(item.route, { replace: true });
+        return;
+      }
+    }
+  }, [location.hash, GUIDE_SECTIONS, TOC_GROUPS, navigate]);
+
   const filteredSections = useMemo(() => {
     return GUIDE_SECTIONS.filter((sec) => {
       const catOk = category === 'all' || sec.category === category;
@@ -66,41 +88,7 @@ export default function GuidePage({
         !selectedSymptom || (sec.symptomTags || []).includes(selectedSymptom);
       return catOk && symOk;
     });
-  }, [category, selectedSymptom]);
-
-  const sectionIds = useMemo(
-    () => filteredSections.map((s) => s.id),
-    [filteredSections],
-  );
-  const activeId = useScrollSpy(sectionIds);
-
-  useEffect(() => {
-    if (activeId) onActiveAnchorChange?.(activeId);
-  }, [activeId, onActiveAnchorChange]);
-
-  // Handle initial hash scrolling
-  useEffect(() => {
-    if (!location.hash) return;
-    const id = location.hash.slice(1);
-    const timer = window.setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, [location.hash]);
-
-  const handleSelectAnchor = (id: string) => {
-    if (category !== 'all' || selectedSymptom) {
-      setCategory('all');
-      setSelectedSymptom(null);
-      setSearchParams({});
-      window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  }, [GUIDE_SECTIONS, category, selectedSymptom]);
 
   const handleCategoryChange = (key: 'all' | GuideCategory) => {
     setCategory(key);
@@ -113,7 +101,7 @@ export default function GuidePage({
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 py-6 sm:py-8">
+    <div className="max-w-[1120px] mx-auto px-4 py-6 sm:py-8">
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
@@ -160,13 +148,7 @@ export default function GuidePage({
           tocCollapsed ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)]'
         }`}
       >
-        {!tocCollapsed && (
-          <GuideTocSidebar
-            activeId={activeId}
-            onSelectAnchor={handleSelectAnchor}
-            onCollapse={() => setTocCollapsed(true)}
-          />
-        )}
+        {!tocCollapsed && <GuideTocSidebar onCollapse={() => setTocCollapsed(true)} />}
 
         <div className="min-w-0 space-y-5">
           {/* Category Filter Chips + Symptom Filter toggle */}
@@ -256,7 +238,7 @@ export default function GuidePage({
             )}
           </div>
 
-          {/* Cards */}
+          {/* Compact cards: icon, title and summary; the full section lives on /guide/<slug> */}
           {filteredSections.length === 0 ? (
             <div className="merit-card p-8 text-center space-y-3">
               <p className="m-0 text-base font-bold text-text">
@@ -275,17 +257,32 @@ export default function GuidePage({
               </button>
             </div>
           ) : (
-            <div className="space-y-5">
+            <ul className="list-none p-0 m-0 grid grid-cols-1 gap-3.5">
               {filteredSections.map((sec) => (
-                <GuideCard key={sec.id} section={sec} />
+                <li key={sec.id}>
+                  <Link
+                    to={`/guide/${sec.slug}`}
+                    className="merit-card p-4 flex items-start gap-3 hover:border-primary transition"
+                  >
+                    <span
+                      className="shrink-0 w-10 h-10 rounded-xl inline-flex items-center justify-center bg-accent-soft text-primary"
+                      aria-hidden="true"
+                    >
+                      <GuideIcon name={sec.icon} className="w-5 h-5" strokeWidth={2} />
+                    </span>
+                    <span className="min-w-0">
+                      <strong className="block text-[15.5px] font-bold text-text">
+                        {sec.title}
+                      </strong>
+                      <span className="block text-[13.5px] leading-relaxed text-text-muted mt-1">
+                        {sec.summary}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-
-          {/* Every citation for the sections above, collected once at the bottom */}
-          <div className="mt-6">
-            <PageReferences sections={filteredSections} />
-          </div>
         </div>
       </div>
     </div>

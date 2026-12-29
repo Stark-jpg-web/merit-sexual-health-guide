@@ -1,4 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
+import { oralSectionEn } from './oral';
 
 export const CATEGORY_META_EN: Record<
   GuideCategory,
@@ -137,12 +138,26 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       'Transfusion of contaminated blood, which is very rare in systems that screen blood.',
     ],
     transmitNo: [
+      'Sex with a person living with HIV who is on effective treatment and has had an undetectable viral load for at least six months, while taking treatment as prescribed.',
       'Shaking hands or hugging.',
       'Sharing food, drink or toilets.',
       'Insect bites.',
       'Ordinary saliva.',
     ],
     subsections: [
+      {
+        title: 'U=U: undetectable = untransmittable',
+        paragraphs: [
+          'U=U stands for Undetectable = Untransmittable. The idea is that a person living with HIV who is on effective treatment and has an undetectable viral load does not pass the virus on sexually.',
+          'Effective treatment lowers the amount of virus in the blood, the viral load. When it falls very low, below 200 copies/ml, the viral load is called undetectable, also known medically as virally suppressed. At that stage, HIV cannot be passed on sexually.',
+        ],
+        bullets: [
+          'The condition: the viral load has been undetectable for at least six months, and the person continues to take treatment as prescribed.',
+          'The studies behind this included thousands of heterosexual and gay couples where one partner had HIV and the other did not, and there was not a single transmission from a partner with an undetectable viral load.',
+          'When the viral load is undetectable, condoms are not required to prevent HIV transmission, but being undetectable does not protect against other sexually transmitted infections.',
+          'U=U applies to transmission through sex only, so it does not cover other routes such as pregnancy, breastfeeding or sharing needles.',
+        ],
+      },
       {
         title: 'A short history',
         paragraphs: [
@@ -181,13 +196,14 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Follow the retesting timing your service provider sets, based on the date of exposure and the type of test.',
+          text: 'The window differs by test type and sample, and a negative result before the window ends is not final; retest once the right period for that test has passed, and follow the retesting timing your service provider sets, based on the date of exposure and the type of test.',
         },
       },
       {
         title: 'Treatment',
         paragraphs: [
           'This guide does not set out HIV drug treatment details; it notes that consistent treatment can lower the viral load to an undetectable level (U=U).',
+          'After diagnosis: if a person stays on treatment, reaches an undetectable viral load and keeps it there for at least six months, the virus is not passed on sexually. See the U=U section at the top of this page.',
         ],
         note: {
           tone: 'note',
@@ -213,11 +229,11 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       { label: 'Nucleic acid test', value: 'HIV NAT' },
       { label: 'Laboratory antigen/antibody test', value: 'HIV Ag/Ab (4th Gen)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
-    readingMinutes: 4,
+    readingMinutes: 5,
     searchKeywords:
-      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U window 10 33 14 28 56 NAT PCR rapid home test',
+      'HIV human immunodeficiency virus AIDS immunity CD4 fever rash swollen glands night sweats weight loss PrEP PEP 2-1-1 U=U undetectable untransmittable window 10 33 14 28 56 NAT PCR rapid home test',
   },
   {
     id: 'hav',
@@ -253,6 +269,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         bullets: [
           'IgM anti-HAV: its presence in the blood means a recent or current infection.',
           'Total anti-HAV: its presence with no IgM anti-HAV means immunity from a past infection or from vaccination, not a current infection.',
+          'The vaccine is recommended for those at higher risk: men who have sex with men, people who use drugs, people with chronic liver disease or HIV, travellers to areas where the virus spreads, and household contacts of an infected person. Two doses over 6 months.',
         ],
         note: {
           tone: 'note',
@@ -265,7 +282,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'There is no specific antiviral treatment for hepatitis A; treatment is supportive: rest, enough fluids and balanced nutrition.',
         ],
         bullets: [
-          'Avoid unnecessary medicines that can affect the liver, including paracetamol (acetaminophen).',
+          'Avoid unnecessary medicines that can affect the liver, including paracetamol (acetaminophen); an inflamed liver handles it differently, so it should only be used under medical advice.',
           'Recovery may take weeks or months; most people recover fully and gain lifelong immunity.',
           'Hospital care is needed only in severe illness or acute liver failure.',
         ],
@@ -321,6 +338,12 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         paragraphs: [
           'It is diagnosed with an appropriate blood test, and the doctor may request markers such as HBsAg, anti-HBc and anti-HBs to determine the state of the infection and of immunity.',
           'Having no symptoms does not prevent transmission of the virus, which is why testing and vaccination matter.',
+        ],
+        bullets: [
+          'Vaccination is available for adults: 3 doses over 6 months (0, 1 and 6) with most vaccines, and some vaccines need only two doses; follow your doctor\'s schedule.',
+          'A pregnant woman needs an HBsAg test, and a baby born to a mother carrying the virus receives the vaccine with immunoglobulin in the first hours after birth.',
+          'An unvaccinated partner exposed sexually to someone with the infection needs prompt vaccination, and sometimes immunoglobulin, as the doctor assesses.',
+          'Incubation averages 90 days (60 to 150), so a very early test may not show the infection; the doctor sets when to retest.',
         ],
       },
       {
@@ -384,6 +407,10 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'Testing usually starts with anti-HCV antibodies, and if positive an HCV RNA test is used to show whether there is an active infection.',
           'Modern oral treatments cure more than 95% of cases in many settings. There is no approved vaccine for hepatitis C yet; prevention means avoiding shared injecting equipment and blood-contaminated instruments.',
         ],
+        bullets: [
+          'Window period: HCV RNA shows up about 1 to 2 weeks after exposure, while anti-HCV antibodies can take 8 to 11 weeks; an early negative does not rule out infection.',
+          'In Egypt the "100 Million Seha" campaign expanded free hepatitis C testing and treatment, and the World Health Organization validated Egypt as the first country to reach the "gold tier" on the path to eliminating the virus (2023).',
+        ],
       },
     ],
     callout: {
@@ -435,7 +462,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'There is as yet no antiviral treatment proven effective for mpox; the main treatment is supportive: controlling pain and fever, adequate nutrition and fluids, skin care, preventing secondary bacterial infection and treating any accompanying infection.',
         ],
         bullets: [
-          'Painkillers and fever reducers such as paracetamol or ibuprofen can be used as needed.',
+          'Painkillers and fever reducers such as paracetamol or ibuprofen can be used as needed, unless there is hepatitis or liver disease, in which case follow the doctor’s advice.',
           'Some antivirals have received emergency use authorisations in some countries and are being assessed in studies; they are used in severe or high-risk cases under medical supervision.',
           'Severe cases, such as eye, brain or heart involvement, or widespread or growing rash, or severely weakened immunity or advanced HIV, need hospital care.',
           'Vaccination lowers the risk of infection before exposure, and can be given to contacts after exposure in the first days (up to 14 days if no symptoms have appeared).',
@@ -483,6 +510,10 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'Diagnosis usually relies on blood tests such as RPR or VDRL together with a suitable confirmatory test, and the doctor determines the stage and the treatment. Penicillin is the main treatment, and the plan differs by stage, pregnancy and health status. The infection is curable, but damage that occurred before treatment may not fully reverse.',
           'Treatment and follow-up are best done with a specialist doctor, because penicillin allergy is possible; in that case the doctor prescribes a suitable alternative.',
         ],
+        bullets: [
+          'In pregnancy, penicillin is the only treatment with proven efficacy, and if there is a penicillin allergy, desensitisation is done in hospital and then penicillin is given; it is not replaced with another drug in pregnancy.',
+          'In primary syphilis the blood test can be negative in the first days of the sore; if the sore is suspicious and the test negative, the doctor repeats the test or relies on the clinical exam.',
+        ],
       },
     ],
     callout: {
@@ -528,9 +559,13 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         paragraphs: [
           'No medicine removes the virus directly. Warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection. There is no single approved test that detects all HPV types in everyone; cervical screening is used according to age and local guidelines.',
         ],
+        bullets: [
+          'Regular cervical screening is recommended from age 21 to 65: a smear every 3 years, or an HPV test every 5 years, according to local guidance.',
+          'Vaccination is recommended for girls and boys at 11-12, can start from age 9, and is available up to 26 for those who did not have it younger; above 26 the decision is made with the doctor.',
+        ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -573,7 +608,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Herpes swab from an active ulcer', value: 'HSV PCR Swab' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -611,10 +646,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'A nucleic acid amplification test (NAAT) is usually used. The sample should be taken from the site of exposure (genitals, rectum or throat), because a urine test alone is not always enough if there was oral or anal exposure.',
           'Chlamydia is treatable with antibiotics chosen by the doctor. Partners should be assessed and treated when needed, and sex should be avoided until treatment is completed as the doctor instructs.',
         ],
+        bullets: [
+          'Retest about 3 months after treatment, even if the partner was treated.',
+          'Partners from the last 60 days need testing and preventive treatment, and should avoid sex until their treatment is complete.',
+          'At diagnosis, HIV, gonorrhoea and syphilis are tested too.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Chlamydia test', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -651,10 +691,15 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         paragraphs: [
           'It is usually diagnosed with a NAAT from the site of exposure (genitals, throat or rectum); a urine test alone is not always enough. The doctor determines treatment according to the latest guidelines and resistance patterns, and testing for chlamydia may also be needed.',
         ],
+        bullets: [
+          'Retest about 3 months after treatment, even if the partner was treated.',
+          'Partners from the last 60 days need testing and preventive treatment, and should avoid sex until their treatment is complete.',
+          'At diagnosis, HIV, chlamydia and syphilis are tested too.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Gonorrhoea test', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -733,7 +778,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       tone: 'info',
       text: 'Any persistent anal pain or swelling of the lymph nodes needs medical assessment and specialist tests, because the appearance and symptoms alone do not identify the cause.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lymphogranuloma venereum chlamydia proctitis anal pain swollen glands',
@@ -762,6 +807,11 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Testing',
         paragraphs: [
           'Trichomoniasis is diagnosed with a laboratory test on a sample or swab (such as NAAT), and testing for other sexually transmitted infections at the same time may also be done.',
+        ],
+        bullets: [
+          'In women, the test is repeated about 3 months after treatment.',
+          'In women the multi-dose regimen (metronidazole 500 mg twice daily for 7 days) is better than a single dose.',
+          'Trichomoniasis raises the risk of HIV infection about 1.5-fold.',
         ],
       },
       {
@@ -856,4 +906,5 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     searchKeywords:
       'look-alike conditions bacterial vaginosis BV candidiasis yeast thrush urinary tract infection UTI burning urine itching discharge',
   },
+  { ...oralSectionEn, slug: 'oral' },
 ];

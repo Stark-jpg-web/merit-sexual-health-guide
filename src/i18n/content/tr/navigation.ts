@@ -45,6 +45,13 @@ export const TOC_GROUPS_TR: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Bulaşma yolları ve korunma',
+    items: [
+      { id: 'oral', label: 'Oral seks', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oral seks ağız bulaşma boğaz enfeksiyon' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Testler, korunma ve yardım',
     items: [
@@ -53,7 +60,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'urgent', label: 'Ne zaman hekime gitmeli?', route: '/urgent', isPage: true, keywords: 'acil 72 saat saldırı testis ağrısı' },
       { id: 'contact', label: 'İletişim', route: '/contact', isPage: true, keywords: 'whatsapp telefon ücretsiz danışmanlık X' },
       { id: 'privacy', label: 'Gizlilik politikası', route: '/privacy', isPage: true, keywords: 'gizlilik özel hayat veriler' },
-      { id: 'sources', label: 'Tıbbi kaynaklar', route: '/sources', isPage: true, keywords: 'DSÖ WHO CDC kaynaklar' },
+      { id: 'sources', label: 'Tıbbi kaynaklar', route: '/sources', isPage: true, keywords: 'DSÖ WHO CDC aidsmap kaynaklar' },
     ],
   },
 ];

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Copy, Link2, Share2 } from 'lucide-react';
 import { ForwardArrow } from '../ui/DirIcon';
 import { GuideSection } from '../../data/types';
@@ -48,12 +48,27 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     title: string;
   } | null>(null);
 
+  const location = useLocation();
+
   useEffect(() => {
     const url = fallbackImage?.url;
     return () => {
       if (url) URL.revokeObjectURL(url);
     };
   }, [fallbackImage]);
+
+  useEffect(() => {
+    const target = (location.state as { scrollTo?: string } | null)?.scrollTo;
+    if (!target) return;
+    const el = document.getElementById(target);
+    if (el) {
+      const timer = window.setTimeout(
+        () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        80,
+      );
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.state]);
 
   const handleShareAnswer = async (opts: {
     key: string;
@@ -137,7 +152,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <span
-            className="w-11 h-11 rounded-2xl bg-surface-muted flex items-center justify-center shrink-0 mt-0.5"
+            className="w-10 h-10 rounded-md border border-border bg-surface-muted flex items-center justify-center shrink-0 mt-0.5"
             style={{ color: cat.colorVar }}
           >
             <GuideIcon name={section.icon} className="w-6 h-6" strokeWidth={2} />
@@ -169,7 +184,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 {section.englishTag && (
                   <span
                     dir="ltr"
-                    className="text-xs sm:text-sm font-bold font-latin px-3 py-0.5 rounded-full bg-accent-soft text-primary"
+                    className="text-xs sm:text-sm font-bold font-latin px-3 py-0.5 rounded bg-accent-soft text-primary"
                   >
                     {section.englishTag}
                   </span>
@@ -181,7 +196,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 {section.englishTag && (
                   <span
                     dir="ltr"
-                    className="text-xs font-bold font-latin px-2.5 py-0.5 rounded-full bg-accent-soft text-primary"
+                    className="text-xs font-bold font-latin px-2.5 py-0.5 rounded bg-accent-soft text-primary"
                   >
                     {section.englishTag}
                   </span>
@@ -190,7 +205,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
             )}
 
             {freeBadge && (
-              <span className="inline-flex mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent-soft text-primary">
+              <span className="inline-flex mt-1.5 text-xs font-bold px-2.5 py-0.5 rounded bg-accent-soft text-primary">
                 {t(freeBadge.key, freeBadge.fallback)}
               </span>
             )}
@@ -240,7 +255,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
 
       {/* Quick summary: الأعراض / الفحص / العلاج / اللقاح */}
       {QUICK_SUMMARIES[section.slug] && (
-        <div className="rounded-2xl bg-surface-muted border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
+        <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
           {(
             [
               [t('quick.symptoms', 'الأعراض'), QUICK_SUMMARIES[section.slug].symptoms],
@@ -283,7 +298,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
 
       {/* Subsections */}
       {section.subsections?.map((sub, i) => (
-        <div key={i} className="space-y-2.5 max-w-[70ch] pt-1">
+        <div key={i} id={`sub-${i}`} className="space-y-2.5 max-w-[70ch] pt-1 scroll-anchor">
           <div className="flex items-start justify-between gap-2">
             <h3 className="text-[17px] font-bold text-primary m-0 min-w-0">
               {sub.title}
@@ -325,17 +340,73 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
               <span>{t('card.shareImage', 'مشاركة كصورة')}</span>
             </button>
           </div>
-          {sub.paragraphs?.map((p, idx) => (
-            <p key={idx} className="m-0 text-[15px] leading-[1.9] text-text">
-              {p}
-            </p>
-          ))}
+          {sub.paragraphs?.map((p, idx) =>
+            /^\d+\.\s/.test(p) ? (
+              <strong key={idx} className="block text-[15.5px] font-bold text-text mt-1">
+                {p}
+              </strong>
+            ) : (
+              <p key={idx} className="m-0 text-[15px] leading-[1.9] text-text">
+                {p}
+              </p>
+            ),
+          )}
           {sub.bullets && (
             <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] leading-[1.85] text-text">
               {sub.bullets.map((b, idx) => (
                 <li key={idx}>{b}</li>
               ))}
             </ul>
+          )}
+          {sub.table && (
+            <div className="pt-1">
+              {/* Mobile: one labelled block per row so nothing scrolls sideways */}
+              <ul className="sm:hidden list-none p-0 m-0 space-y-2">
+                {sub.table.rows.map((row, r) => (
+                  <li key={r} className="rounded-md border border-border bg-surface p-3">
+                    <strong className="block text-[14px] font-bold text-text mb-1">
+                      {row[0]}
+                    </strong>
+                    <span className="block text-[13.5px] leading-relaxed text-text-muted">
+                      {row[1]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="hidden sm:block overflow-x-auto rounded-md border border-border">
+                <table className="w-full border-collapse text-[14px]">
+                  <thead>
+                    <tr className="bg-surface-muted">
+                      {sub.table.headers.map((h, i) => (
+                        <th
+                          key={i}
+                          scope="col"
+                          className="text-start font-bold text-text px-3 py-2 border-b border-border"
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sub.table.rows.map((row, r) => (
+                      <tr key={r} className="border-b border-border last:border-0">
+                        {row.map((cell, c) => (
+                          <td
+                            key={c}
+                            className={`px-3 py-2 align-top leading-relaxed ${
+                              c === 0 ? 'font-bold text-text whitespace-nowrap' : 'text-text-muted'
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           )}
           {sub.note && (
             <Callout tone={sub.note.tone} title={sub.note.title} className="mt-2">

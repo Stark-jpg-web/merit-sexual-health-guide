@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useRef } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './hooks/useToast';
@@ -38,13 +38,7 @@ function PageLoader() {
   );
 }
 
-function AppRoutes({
-  onOpenSearch,
-  onActiveAnchorChange,
-}: {
-  onOpenSearch: (q?: string) => void;
-  onActiveAnchorChange: (id: string) => void;
-}) {
+function AppRoutes({ onOpenSearch }: { onOpenSearch: (q?: string) => void }) {
   const { pathname } = useLocation();
 
   return (
@@ -55,12 +49,7 @@ function AppRoutes({
             path="/"
             element={<HomePage onOpenSearch={onOpenSearch} />}
           />
-          <Route
-            path="/guide"
-            element={
-              <GuidePage onActiveAnchorChange={onActiveAnchorChange} />
-            }
-          />
+          <Route path="/guide" element={<GuidePage />} />
           <Route path="/guide/:slug" element={<TopicDetailPage />} />
           <Route path="/testing" element={<TestingPage />} />
           <Route path="/prevention" element={<PreventionPage />} />
@@ -81,7 +70,6 @@ function AppRoutes({
 }
 
 export default function App() {
-  const [activeGuideAnchor, setActiveGuideAnchor] = useState('intro');
   const openSearchRef = useRef<(q?: string) => void>(() => {});
 
   const handleSetOpenSearch = useCallback((fn: (q?: string) => void) => {
@@ -92,28 +80,13 @@ export default function App() {
     openSearchRef.current(q);
   }, []);
 
-  const handleSelectGuideAnchor = useCallback((id: string) => {
-    setActiveGuideAnchor(id);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
-
   return (
     <I18nProvider>
       <ThemeProvider>
         <ToastProvider>
         <HashRouter>
-          <RootLayout
-            activeGuideAnchor={activeGuideAnchor}
-            onSelectGuideAnchor={handleSelectGuideAnchor}
-            onOpenSearchRef={handleSetOpenSearch}
-          >
-            <AppRoutes
-              onOpenSearch={handleOpenSearch}
-              onActiveAnchorChange={setActiveGuideAnchor}
-            />
+          <RootLayout onOpenSearchRef={handleSetOpenSearch}>
+            <AppRoutes onOpenSearch={handleOpenSearch} />
           </RootLayout>
         </HashRouter>
         </ToastProvider>

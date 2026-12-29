@@ -1,4 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
+import { oralSectionEs } from './oral';
 
 export const CATEGORY_META_ES: Record<
   GuideCategory,
@@ -181,7 +182,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         ],
         note: {
           tone: 'note',
-          text: 'Sigue el calendario de repetición que indique tu profesional sanitario, según la fecha de la exposición y el tipo de prueba.',
+          text: 'La ventana varía según el tipo de prueba y la muestra, y un resultado negativo antes de que termine la ventana no es definitivo; repite la prueba cuando haya pasado el periodo adecuado para ese test, y sigue el calendario de repetición que indique tu profesional sanitario, según la fecha de la exposición y el tipo de prueba.',
         },
       },
       {
@@ -213,7 +214,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       { label: 'Prueba de ácido nucleico', value: 'VIH NAT' },
       { label: 'Prueba de antígeno/anticuerpo de laboratorio', value: 'VIH Ag/Ab (4.ª gen.)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -253,6 +254,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         bullets: [
           'IgM anti-VHA: su presencia en la sangre indica una infección reciente o en curso.',
           'Anti-VHA total: su presencia sin IgM anti-VHA indica inmunidad por una infección antigua o por la vacunación, y no una infección en curso.',
+          'La vacuna se recomienda a las personas con mayor riesgo: hombres que tienen sexo con hombres, personas que usan drogas, personas con enfermedad hepática crónica o VIH, viajeros a zonas donde circula el virus y convivientes de una persona infectada. Dos dosis en 6 meses.',
         ],
         note: {
           tone: 'note',
@@ -265,7 +267,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'No existe un tratamiento antiviral específico para la hepatitis A; el tratamiento es sintomático: reposo, aporte suficiente de líquidos y alimentación equilibrada.',
         ],
         bullets: [
-          'Evitar medicamentos innecesarios que puedan afectar al hígado, incluido el paracetamol (acetaminofén).',
+          'Evitar medicamentos innecesarios que puedan afectar al hígado, incluido el paracetamol (acetaminofén); un hígado inflamado lo procesa de otra manera, así que solo debe usarse con indicación médica.',
           'La curación puede tardar semanas o meses; la mayoría de las personas se curan por completo y adquieren inmunidad de por vida.',
           'La hospitalización solo es necesaria en caso de enfermedad grave o de insuficiencia hepática aguda.',
         ],
@@ -321,6 +323,12 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         paragraphs: [
           'El diagnóstico se basa en un análisis de sangre adecuado, y el médico puede pedir marcadores como HBsAg, anti-HBc y anti-HBs para determinar el estado de la infección y de la inmunidad.',
           'La ausencia de síntomas no impide la transmisión del virus; por eso son importantes las pruebas y la vacunación.',
+        ],
+        bullets: [
+          'La vacuna está disponible para adultos: 3 dosis en 6 meses (0, 1 y 6) con la mayoría de las vacunas, y algunas solo necesitan dos dosis; sigue el esquema de tu médico.',
+          'Una embarazada necesita una prueba de HBsAg, y el bebé de una madre portadora del virus recibe la vacuna junto con inmunoglobulina en las primeras horas tras el nacimiento.',
+          'Una pareja no vacunada expuesta sexualmente a una persona infectada necesita vacunación rápida y, a veces, inmunoglobulina, según la valoración médica.',
+          'La incubación dura de media 90 días (60 a 150), así que una prueba muy temprana puede no mostrar la infección; el médico decide cuándo repetirla.',
         ],
       },
       {
@@ -384,6 +392,10 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'Las pruebas suelen empezar con los anticuerpos anti-VHC; si son positivos, se usa una prueba de ARN del VHC para saber si hay una infección activa.',
           'Los tratamientos orales modernos curan más del 95 % de los casos en muchos contextos. Todavía no existe una vacuna aprobada contra la hepatitis C; la prevención consiste en evitar compartir material de inyección e instrumentos contaminados con sangre.',
         ],
+        bullets: [
+          'Periodo ventana: el ARN del VHC aparece alrededor de 1 a 2 semanas después de la exposición, mientras que los anticuerpos anti-VHC pueden tardar de 8 a 11 semanas; un negativo temprano no descarta la infección.',
+          'En Egipto, la campaña "100 millones de Seha" amplió las pruebas y el tratamiento gratuitos de la hepatitis C, y la Organización Mundial de la Salud validó a Egipto como el primer país en alcanzar el "nivel oro" en el camino hacia la eliminación del virus (2023).',
+        ],
       },
     ],
     callout: {
@@ -435,7 +447,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'Todavía no existe un tratamiento antiviral de eficacia probada contra el mpox; el tratamiento esencial es sintomático: controlar el dolor y la fiebre, asegurar una alimentación y un aporte de líquidos suficientes, cuidar la piel, prevenir una infección bacteriana secundaria y tratar cualquier infección asociada.',
         ],
         bullets: [
-          'Se pueden usar analgésicos y antipiréticos como el paracetamol o el ibuprofeno si es necesario.',
+          'Se pueden usar analgésicos y antipiréticos como el paracetamol o el ibuprofeno si es necesario, salvo que haya hepatitis o una enfermedad hepática, en cuyo caso hay que seguir las indicaciones del médico.',
           'Algunos antivirales han obtenido autorizaciones de uso de emergencia en algunos países y se evalúan en estudios; se usan en los casos graves o de alto riesgo bajo supervisión médica.',
           'Los casos graves, como una afectación del ojo, del cerebro o del corazón, o una erupción extensa o creciente, o una inmunidad muy debilitada o un VIH avanzado, requieren atención hospitalaria.',
           'La vacunación reduce el riesgo de infección antes de la exposición, y puede administrarse a los contactos tras la exposición en los primeros días (hasta 14 días si no hay síntomas).',
@@ -483,6 +495,10 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'El diagnóstico se basa generalmente en análisis de sangre como RPR o VDRL, junto con una prueba de confirmación adecuada; el médico determina la fase y el tratamiento. La penicilina es el tratamiento principal, y la pauta varía según la fase, el embarazo y el estado de salud. La infección es curable, pero el daño ocurrido antes del tratamiento puede no revertir del todo.',
           'El tratamiento y el seguimiento se hacen preferiblemente con un médico especialista, porque es posible una alergia a la penicilina; en ese caso, el médico prescribe una alternativa adecuada.',
         ],
+        bullets: [
+          'En el embarazo, la penicilina es el único tratamiento con eficacia demostrada; si hay alergia a la penicilina se realiza desensibilización en el hospital y después se administra penicilina. No se sustituye por otro fármaco en el embarazo.',
+          'En la sífilis primaria, la prueba de sangre puede ser negativa en los primeros días de la úlcera; si la úlcera es sospechosa y la prueba negativa, el médico repite la prueba o se apoya en la exploración clínica.',
+        ],
       },
     ],
     callout: {
@@ -528,9 +544,13 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         paragraphs: [
           'Ningún medicamento elimina directamente el virus. Las verrugas pueden tratarse con crioterapia, cauterización o medicamentos locales recetados por un médico, y pueden reaparecer después del tratamiento. La vacuna, como Gardasil, protege contra tipos importantes del VPH (HPV) pero no trata una infección existente. No existe una prueba única aprobada que detecte todos los tipos de VPH (HPV) en todas las personas; las pruebas del cuello uterino se hacen según la edad y las recomendaciones locales.',
         ],
+        bullets: [
+          'Se recomienda el cribado cervical regular de los 21 a los 65 años: citología cada 3 años o prueba de VPH cada 5 años, según la recomendación local.',
+          'La vacuna se recomienda para niñas y niños a los 11-12 años, puede empezar a los 9 y está disponible hasta los 26 para quienes no la recibieron antes; a partir de 26 se decide con el médico.',
+        ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -573,7 +593,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Hisopado de herpes en una úlcera activa', value: 'PCR VHS (hisopo)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -611,10 +631,15 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
           'Generalmente se usa una prueba de amplificación de ácidos nucleicos (NAAT). La muestra debe tomarse en el lugar de la exposición (genitales, recto o garganta), porque una simple prueba de orina no siempre basta en caso de exposición bucal o anal.',
           'La clamidia se trata con antibióticos elegidos por el médico. Las parejas deben ser evaluadas y tratadas si es necesario, y hay que evitar las relaciones sexuales hasta terminar el tratamiento según las indicaciones del médico.',
         ],
+        bullets: [
+          'Repetir la prueba unos 3 meses después del tratamiento, aunque la pareja se haya tratado.',
+          'Las parejas de los últimos 60 días necesitan prueba y tratamiento preventivo, y deben evitar el sexo hasta completar su tratamiento.',
+          'En el diagnóstico también se prueba el VIH, la gonorrea y la sífilis.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Prueba de la clamidia', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -651,10 +676,15 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         paragraphs: [
           'El diagnóstico se basa generalmente en un NAAT en el lugar de la exposición (genitales, garganta o recto); una simple prueba de orina no siempre basta. El médico determina el tratamiento según las recomendaciones más recientes y la resistencia, y también puede ser necesaria una prueba de clamidia.',
         ],
+        bullets: [
+          'Repetir la prueba unos 3 meses después del tratamiento, aunque la pareja se haya tratado.',
+          'Las parejas de los últimos 60 días necesitan prueba y tratamiento preventivo, y deben evitar el sexo hasta completar su tratamiento.',
+          'En el diagnóstico también se prueba el VIH, la clamidia y la sífilis.',
+        ],
       },
     ],
     testNameCopy: [{ label: 'Prueba de la gonorrea', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -733,7 +763,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       tone: 'info',
       text: 'Todo dolor anal persistente o toda inflamación de los ganglios requiere una evaluación médica y pruebas especializadas, porque el aspecto y los síntomas por sí solos no identifican la causa.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV linfogranuloma venéreo clamidia proctitis dolor anal ganglios',
@@ -762,6 +792,11 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         title: 'Pruebas',
         paragraphs: [
           'El diagnóstico se basa en un examen de laboratorio de una muestra o de un hisopado (como un NAAT), y también puede hacerse una prueba simultánea de otras infecciones de transmisión sexual.',
+        ],
+        bullets: [
+          'En las mujeres, la prueba se repite unos 3 meses después del tratamiento.',
+          'En las mujeres, la pauta de varias dosis (metronidazol 500 mg dos veces al día durante 7 días) es mejor que una dosis única.',
+          'La tricomoniasis aumenta el riesgo de VIH aproximadamente 1,5 veces.',
         ],
       },
       {
@@ -856,4 +891,5 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     searchKeywords:
       'afecciones similares vaginosis bacteriana VB candidiasis hongos infección urinaria IU ardor urinario picor flujo',
   },
+  { ...oralSectionEs, slug: 'oral' },
 ];

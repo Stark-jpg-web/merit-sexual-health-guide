@@ -44,8 +44,8 @@ export const STATIC_PAGES_ES = [
     title: 'Referencias médicas',
     subtitle: 'Página propia',
     route: '/sources',
-    text: 'Referencias de la Organización Mundial de la Salud (OMS) y de los Centers for Disease Control and Prevention (CDC) sobre las infecciones de transmisión sexual.',
-    keywords: 'referencias OMS CDC organización mundial de la salud',
+    text: 'Referencias de la Organización Mundial de la Salud (OMS) y de los Centers for Disease Control and Prevention (CDC) y aidsmap sobre las infecciones de transmisión sexual.',
+    keywords: 'referencias OMS CDC aidsmap organización mundial de la salud',
   },
   {
     id: 'about',

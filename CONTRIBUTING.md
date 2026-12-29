@@ -32,7 +32,7 @@ Arabic (`src/data/`) is the canonical source of truth.
 
 1. Add or edit the `SourceItem` entry in `src/data/sources.ts` with:
    - A unique `id` (e.g., `who-syphilis`, `cdc-pep-2025`).
-   - `org`: `'WHO'` or `'CDC'`.
+   - `org`: `'WHO'`, `'CDC'` or `'aidsmap'`.
    - `title`: clear Arabic label.
    - `url`: verified HTTPS link to the official guidance page.
    - `lastReviewed` (optional): ISO date (`YYYY-MM-DD`) once the source and citing text have been reviewed. Leave unset until verified.
@@ -48,7 +48,7 @@ Arabic (`src/data/`) is the canonical source of truth.
 
 Before approving a translation PR, reviewers check:
 
-1. **Clinical fidelity:** meaning matches the Arabic source and cited WHO/CDC guidance (especially window periods, emergency PEP timing, testing, and treatment details).
+1. **Clinical fidelity:** meaning matches the Arabic source and cited WHO/CDC/aidsmap guidance (especially window periods, emergency PEP timing, testing, and treatment details).
 2. **Respectful tone:** neutral, supportive, stigma-free wording (e.g., "sexually transmitted infection" instead of stigmatising phrasing).
 3. **Consistency:** standard abbreviations (`HIV`, `PEP`, `PrEP`, `U=U`, `STI`), matching slugs/IDs/URLs, and proper RTL/LTR handling (wrap Latin terms in `<bdi dir="ltr">` inside RTL text).
 4. **Transparency:** state clearly in the PR whether a fluent speaker and/or clinician reviewed the translation.

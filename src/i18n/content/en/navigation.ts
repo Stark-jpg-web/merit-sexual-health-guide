@@ -45,6 +45,13 @@ export const TOC_GROUPS_EN: TocGroup[] = [
     ],
   },
   {
+    id: 'transmission',
+    title: 'Routes of transmission and prevention',
+    items: [
+      { id: 'oral', label: 'Oral sex', tag: 'Oral', route: '/guide/oral', anchorId: 'oral', keywords: 'oral sex mouth transmission throat infection' },
+    ],
+  },
+  {
     id: 'help',
     title: 'Testing, prevention and help',
     items: [
@@ -53,7 +60,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'urgent', label: 'When should I get help?', route: '/urgent', isPage: true, keywords: 'urgent 72 hours assault testicular pain' },
       { id: 'contact', label: 'Contact us', route: '/contact', isPage: true, keywords: 'whatsapp call free consultation X' },
       { id: 'privacy', label: 'Privacy policy', route: '/privacy', isPage: true, keywords: 'privacy confidentiality data' },
-      { id: 'sources', label: 'Medical references', route: '/sources', isPage: true, keywords: 'WHO CDC references' },
+      { id: 'sources', label: 'Medical references', route: '/sources', isPage: true, keywords: 'WHO CDC aidsmap references' },
     ],
   },
 ];
