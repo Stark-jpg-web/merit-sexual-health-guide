@@ -289,13 +289,19 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
                       <span className="text-sm font-bold text-text">{row.label}</span>
                       <span className="text-sm text-text-muted">
                         {t(
-                          'prevention.vaxWhereWip',
-                          'مكان الحصول عليه: سيُضاف لاحقاً (قيد العمل)',
+                          'prevention.vaxWherePlaces',
+                          'فاكسيرا، المصل واللقاح، صيدلية العزبي، صيدلية الإسعاف',
                         )}
                       </span>
                     </li>
                   ))}
                 </ul>
+                <p className="m-0 text-sm text-text-muted">
+                  {t(
+                    'prevention.vaxWhereNote',
+                    'التوفر بيختلف حسب اللقاح والفرع، فاتأكد قبل ما تروح.',
+                  )}
+                </p>
               </div>
             )}
           </ExpandableArticle>
