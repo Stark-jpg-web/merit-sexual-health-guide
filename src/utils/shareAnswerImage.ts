@@ -33,12 +33,12 @@ export const FONT_STACKS: Record<LangCode, string> = {
   ur: '"Noto Naskh Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
   hi: '"Noto Sans Devanagari", "IBM Plex Sans", "Segoe UI", sans-serif',
   zh: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
-  en: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
-  fr: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
-  es: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
-  de: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
-  tr: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
-  sw: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
+  en: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  fr: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  es: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  de: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  tr: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  sw: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
 };
 
 const CALLOUT_PALETTE: Record<

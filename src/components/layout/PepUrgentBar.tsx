@@ -22,7 +22,7 @@ export function PepUrgentBar() {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/urgent"
-            className="bg-white text-urgent-bg hover:bg-[#ffeaea] font-bold text-[12.5px] px-3 py-1.5 rounded-md whitespace-nowrap transition"
+            className="bg-[#fdf6f2] text-urgent-bg hover:bg-[#fae8e2] font-bold text-[12.5px] px-3 py-1.5 rounded-md whitespace-nowrap transition"
           >
             {t('pep.cta', 'ماذا أفعل الآن؟')}
           </Link>

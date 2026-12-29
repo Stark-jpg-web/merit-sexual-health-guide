@@ -126,7 +126,7 @@ export function Footer() {
             )}
             {(offlineReady || !isOnline) && (
               <p
-                className="m-0 inline-flex items-center gap-1.5 text-[12px] font-semibold text-white bg-white/10 px-2.5 py-1 rounded-full w-fit"
+                className="m-0 inline-flex items-center gap-1.5 text-[12px] font-semibold text-footer-text bg-white/10 px-2.5 py-1 rounded-full w-fit"
                 role="status"
                 data-testid="offline-status"
               >
