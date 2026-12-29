@@ -213,7 +213,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 )}
               </h1>
             ) : (
-              <h2 className="text-xl sm:text-[22px] font-bold text-text m-0 flex flex-wrap items-center gap-2.5">
+              <h2 className="text-xl sm:text-[23px] font-bold text-text m-0 flex flex-wrap items-center gap-2.5">
                 <span>{section.title}</span>
                 {section.englishTag && (
                   <span

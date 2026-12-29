@@ -29,8 +29,8 @@ export interface ShareImageOutcome {
 }
 
 export const FONT_STACKS: Record<LangCode, string> = {
-  ar: '"Tajawal", "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
-  ur: '"Noto Naskh Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif',
+  ar: '"IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
+  ur: '"Noto Naskh Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
   hi: '"Noto Sans Devanagari", "IBM Plex Sans", "Segoe UI", sans-serif',
   zh: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
   en: '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
