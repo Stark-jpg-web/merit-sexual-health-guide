@@ -112,7 +112,7 @@ export function GuideTocSheet({ open, onClose, activeId }: GuideTocSheetProps) {
                         className={`w-full text-start py-3 px-2.5 rounded-lg flex items-center justify-between gap-2 text-[14.5px] transition ${
                           isActive
                             ? 'bg-accent-soft text-primary font-bold'
-                            : 'text-text font-medium hover:bg-surface-muted'
+                            : 'text-text font-semibold hover:bg-surface-muted'
                         }`}
                       >
                         <span>{item.label}</span>

@@ -16,9 +16,9 @@
   --band: #e9f3f2;
   --surface: #ffffff;
   --surface-muted: #edf5f4;
-  --text: #0d252d;
-  --text-muted: #334e56;
-  --text-subtle: #425e66;
+  --text: #07191f;
+  --text-muted: #24434c;
+  --text-subtle: #31525c;
   --border: #d8e6e6;
   --border-strong: #b6d2d2;
   --primary: #147a7e;
@@ -30,7 +30,7 @@
   --hero-end: #1a8a8b;
   --hero-bg: #0f5c63;
   --hero-text: #ffffff;
-  --hero-muted: #d4e9ea;
+  --hero-muted: #e2f2f3;
   --chip-bg: #0e3a42;
   --chip-text: #e0f2f1;
   --on-primary: #ffffff;
@@ -47,7 +47,7 @@
   --safe-border: #2f8a57;
   --safe-text: #165b33;
   --footer-bg: #0e3a42;
-  --footer-text: #d4e9ea;
+  --footer-text: #e6f4f5;
   --wa-green: #25d366;
 
   /* Category accents */
@@ -64,9 +64,9 @@
   --band: #11232a;
   --surface: #142a32;
   --surface-muted: #19333c;
-  --text: #f4fbfc;
-  --text-muted: #c6dde3;
-  --text-subtle: #aecdd5;
+  --text: #ffffff;
+  --text-muted: #d8eaf0;
+  --text-subtle: #c2dbe3;
   --border: #24414b;
   --border-strong: #355863;
   --primary: #57c3c8;
@@ -77,10 +77,10 @@
   --hero-start: #113e49;
   --hero-end: #185e64;
   --hero-bg: #113e49;
-  --hero-text: #f4fbfc;
-  --hero-muted: #c6dde3;
+  --hero-text: #ffffff;
+  --hero-muted: #d8eaf0;
   --chip-bg: #09191e;
-  --chip-text: #f4fbfc;
+  --chip-text: #ffffff;
   --on-primary: #0d1a1e;
   --focus-ring: #57c3c8;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
@@ -95,7 +95,7 @@
   --safe-border: #8ce0ac;
   --safe-text: #a8e9c3;
   --footer-bg: #09191e;
-  --footer-text: #d2e6ea;
+  --footer-text: #eef9fa;
   --wa-green: #25d366;
 
   /* Category accents tuned for dark contrast */
@@ -111,9 +111,10 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
-    font-size: 17px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-size: 17.5px;
+    /* Avoid grayscale antialiasing here: it makes Arabic strokes look thin. */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
     text-rendering: optimizeLegibility;
   }
 
@@ -277,13 +278,13 @@ mark.search-mark {
 /* Reading size: three steps around the default, applied to the whole page so
    the same rule serves RTL and LTR. Set from the font size control. */
 html[data-font-scale='sm'] {
-  font-size: 16px;
+  font-size: 16.5px;
 }
 html[data-font-scale='lg'] {
-  font-size: 18.5px;
+  font-size: 19px;
 }
 html[data-font-scale='xl'] {
-  font-size: 20px;
+  font-size: 20.5px;
 }
 
 @media print {
@@ -334,16 +335,30 @@ a:not([class*='rounded']):focus-visible {
 
 /* Arabic needs a little more leading than Latin at the same size */
 html[dir='rtl'] body {
-  line-height: 1.8;
+  line-height: 1.85;
 }
 html[dir='ltr'] body {
   line-height: 1.65;
 }
 html[dir='rtl'] :is(h1, h2, h3, h4) {
   letter-spacing: 0;
+  line-height: 1.5;
 }
 html[lang='ar'] body {
   letter-spacing: 0;
+}
+
+/* Arabic clarity: medium is the reading weight, not regular. Headings and
+   controls step up to semibold unless a component explicitly asks for bold. */
+html[lang='ar'] {
+  font-weight: 500;
+}
+:where(html[lang='ar']) :where(h1, h2, h3, h4, nav a, nav button, button, summary) {
+  font-weight: 600;
+}
+html[lang='ar'] :is(input, select, textarea)::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 /* Page transition: each route fades/slides in on navigation.

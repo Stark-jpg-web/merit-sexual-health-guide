@@ -18,7 +18,7 @@ export function Footer() {
             <strong className="font-brand font-bold text-white text-2xl block">
               {t('site.brandName', SITE_CONFIG.brandName)}
             </strong>
-            <p className="m-0 leading-relaxed opacity-90">
+            <p className="m-0 leading-relaxed font-medium">
               «{t('site.slogan', SITE_CONFIG.slogan)}». {t('site.privacySummary', SITE_CONFIG.privacySummary)}
             </p>
           </div>
@@ -27,7 +27,7 @@ export function Footer() {
             <strong className="text-white text-sm font-bold block">
               {t('footer.sections', 'أقسام الدليل')}
             </strong>
-            <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 opacity-90">
+            <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 font-semibold">
               <Link to="/guide" className="hover:text-white transition">
                 {t('footer.guide', 'دليل العدوى')}
               </Link>
@@ -62,7 +62,7 @@ export function Footer() {
             <strong className="text-white text-sm font-bold block">
               {t('footer.contactConfidential', 'تواصل معنا بسرية')}
             </strong>
-            <div className="space-y-1.5 opacity-95">
+            <div className="space-y-1.5 font-medium">
               <p className="m-0">
                 {t('footer.whatsapp', 'واتساب')}:{' '}
                 <a
@@ -112,21 +112,21 @@ export function Footer() {
             <p className="m-0 text-[12.5px] font-bold text-white">
               {t('footer.allFree', 'كل الخدمات مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والمعالج النفسي.')}
             </p>
-            <p className="m-0 text-[12.5px] opacity-85">
+            <p className="m-0 text-[12.5px] font-semibold">
               {t('footer.labDiscount', 'خصم حتى 60% على أي تحليل في معمل خارجي.')}
             </p>
-            <p className="m-0 text-[12.5px] opacity-75 pt-1">
+            <p className="m-0 text-[12.5px] font-medium pt-1">
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
               {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
             </p>
             {SITE_CONFIG.lastMedicalReview && (
-              <p className="m-0 text-[12.5px] opacity-75">
+              <p className="m-0 text-[12.5px] font-medium">
                 {t('sources.lastReview', 'تاريخ آخر مراجعة طبية:')} {SITE_CONFIG.lastMedicalReview}
               </p>
             )}
             {(offlineReady || !isOnline) && (
               <p
-                className="m-0 inline-flex items-center gap-1.5 text-[12px] text-white/90 bg-white/10 px-2.5 py-1 rounded-full w-fit"
+                className="m-0 inline-flex items-center gap-1.5 text-[12px] font-semibold text-white bg-white/10 px-2.5 py-1 rounded-full w-fit"
                 role="status"
                 data-testid="offline-status"
               >
@@ -150,7 +150,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-5 text-[13px] opacity-80 leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div className="pt-5 text-[13px] font-medium leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <p className="m-0">{t('site.footerDisclaimer', SITE_CONFIG.footerDisclaimer)}</p>
           <span className="shrink-0 text-[12.5px]">
             © {t('site.initiativeName', SITE_CONFIG.initiativeName)}

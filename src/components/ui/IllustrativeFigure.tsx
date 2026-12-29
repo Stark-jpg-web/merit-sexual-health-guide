@@ -29,7 +29,7 @@ export function IllustrativeFigure({
         className={`w-full ${maxWidthClass} h-auto rounded-2xl border border-border object-cover`}
         style={{ aspectRatio: `${image.width} / ${image.height}` }}
       />
-      <figcaption className={`text-[12.5px] leading-relaxed text-text-subtle ${maxWidthClass}`}>
+      <figcaption className={`text-[12.5px] font-semibold leading-relaxed text-text-muted ${maxWidthClass}`}>
         {caption}{' '}
         <span>
           {t('guide.images.credit', 'الصورة:')}{' '}

@@ -193,7 +193,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                   <span className="text-border-strong" aria-hidden="true">
                     ·
                   </span>
-                  <span className="text-[12px] text-text-subtle font-medium">
+                  <span className="text-[12px] text-text-muted font-semibold">
                     {section.kicker}
                   </span>
                 </>

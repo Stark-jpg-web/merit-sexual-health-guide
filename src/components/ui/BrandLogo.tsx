@@ -32,8 +32,8 @@ export function BrandLogo({
         </span>
         {!compact && (
           <span
-            className={`hidden sm:block text-[12px] font-medium ${
-              inverted ? 'text-white/75' : 'text-text-muted'
+            className={`hidden sm:block text-[12px] font-semibold ${
+              inverted ? 'text-white/90' : 'text-text-muted'
             }`}
           >
             {t('site.guideTitle', SITE_CONFIG.guideTitle)}

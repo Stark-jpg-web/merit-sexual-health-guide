@@ -51,10 +51,10 @@ function BlurredPhoto({ image }: { image: DiseaseImageData }) {
           </button>
         )}
       </div>
-      <figcaption className="text-[13px] leading-relaxed text-text-muted max-w-[560px]">
+      <figcaption className="text-[13px] font-semibold leading-relaxed text-text-muted max-w-[560px]">
         {caption}
       </figcaption>
-      <p className="m-0 text-[12px] text-text-subtle max-w-[560px]">
+      <p className="m-0 text-[12px] font-semibold text-text-muted max-w-[560px]">
         {t('guide.images.credit', 'المصدر:')}{' '}
         <a
           href={image.sourceUrl}

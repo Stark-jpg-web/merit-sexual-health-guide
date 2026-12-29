@@ -39,13 +39,13 @@ export function MobileSectionStrip({
           </button>
           <NavLink
             to="/urgent"
-            className="relative mx-0.5 my-1 inline-flex items-center justify-center px-1 rounded-lg text-[12.5px] text-center border-b-2 border-transparent text-urgent-text font-medium"
+            className="relative mx-0.5 my-1 inline-flex items-center justify-center px-1 rounded-lg text-[12.5px] text-center border-b-2 border-transparent text-urgent-text font-semibold"
           >
             {t('nav.urgent', 'الطوارئ')}
           </NavLink>
           <NavLink
             to="/contact"
-            className="relative mx-0.5 my-1 inline-flex items-center justify-center px-1 rounded-lg text-[12.5px] text-center border-b-2 border-transparent text-text-muted hover:text-text font-medium"
+            className="relative mx-0.5 my-1 inline-flex items-center justify-center px-1 rounded-lg text-[12.5px] text-center border-b-2 border-transparent text-text-muted hover:text-text font-semibold"
           >
             {t('nav.contact', 'تواصل معنا')}
           </NavLink>
@@ -70,8 +70,8 @@ export function MobileSectionStrip({
                 isActive
                   ? 'border-primary bg-accent-soft text-primary font-bold'
                   : item.to === '/urgent'
-                    ? 'border-transparent text-urgent-text font-medium'
-                    : 'border-transparent text-text-muted hover:text-text font-medium'
+                    ? 'border-transparent text-urgent-text font-semibold'
+                    : 'border-transparent text-text-muted hover:text-text font-semibold'
               }`
             }
           >

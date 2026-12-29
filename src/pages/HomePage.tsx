@@ -77,7 +77,7 @@ export default function HomePage({
       {/* Calm editorial hero: flat surface, one search, three ways in */}
       <section className="max-w-[1120px] mx-auto px-4 pt-6 sm:pt-8">
         <div className="px-1 sm:px-2 py-3 lg:py-5">
-          <p className="m-0 mb-2 text-[12.5px] font-medium text-text-subtle">
+          <p className="m-0 mb-2 text-[12.5px] font-semibold text-text-muted">
             {t('home.trustLine', 'محتوى طبي مراجَع · سري 100%')}
           </p>
 
@@ -124,7 +124,7 @@ export default function HomePage({
                 key={chip.key}
                 type="button"
                 onClick={() => onOpenSearch(t(chip.key, chip.ar))}
-                className="inline-flex items-center min-h-7 text-[13px] font-medium text-primary underline decoration-border-strong underline-offset-4 transition hover:decoration-primary"
+                className="inline-flex items-center min-h-7 text-[13px] font-semibold text-primary underline decoration-border-strong underline-offset-4 transition hover:decoration-primary"
               >
                 {t(chip.key, chip.ar)}
               </button>

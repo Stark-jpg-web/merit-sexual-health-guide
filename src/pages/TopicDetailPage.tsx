@@ -71,7 +71,7 @@ export default function TopicDetailPage() {
         />
 
         <div className="flex items-center gap-3 mb-4">
-          <span className="inline-flex items-center gap-1.5 text-xs text-text-subtle font-medium">
+          <span className="inline-flex items-center gap-1.5 text-xs text-text-muted font-semibold">
             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
             <span>
               {t('topic.readingTime', 'قراءة')} {section.readingMinutes}{' '}
@@ -118,7 +118,7 @@ export default function TopicDetailPage() {
                   strokeWidth={2}
                 />
                 <div className="min-w-0">
-                  <span className="block text-[12px] text-text-subtle font-medium">
+                  <span className="block text-[12px] text-text-muted font-semibold">
                     {t('topic.prev', 'القسم السابق')}
                   </span>
                   <strong className="block text-[15px] text-text truncate">
@@ -136,7 +136,7 @@ export default function TopicDetailPage() {
                 className="merit-card p-4 flex items-center justify-end gap-3 text-end hover:border-primary transition"
               >
                 <div className="min-w-0">
-                  <span className="block text-[12px] text-text-subtle font-medium">
+                  <span className="block text-[12px] text-text-muted font-semibold">
                     {t('topic.next', 'القسم التالي')}
                   </span>
                   <strong className="block text-[15px] text-text truncate">
