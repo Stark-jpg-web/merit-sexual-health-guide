@@ -15,6 +15,8 @@ import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
+import { IllustrativeFigure } from '../components/ui/IllustrativeFigure';
+import { VACCINE_FORM_IMAGE } from '../data/illustrativeImages';
 
 const PILLARS = [
   {
@@ -218,6 +220,20 @@ export default function PreventionPage() {
                   )}
                 </figcaption>
               </figure>
+            )}
+            {id === 'vaccines' && (
+              <IllustrativeFigure
+                image={VACCINE_FORM_IMAGE}
+                alt={t(
+                  'prevention.vaccinePhotoAlt',
+                  'يدان بقفازين تسحبان اللقاح من قارورة صغيرة إلى سرنجة',
+                )}
+                caption={t(
+                  'prevention.vaccinePhotoCaption',
+                  'شكل توضيحي للقاح (قارورة وسرنجة) — قد تختلف العبوة حسب نوع اللقاح والشركة.',
+                )}
+                maxWidthClass="max-w-[320px]"
+              />
             )}
             {id === 'vaccines' && (
               <div className="space-y-2">

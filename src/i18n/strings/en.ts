@@ -477,7 +477,7 @@ export const en: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Medical image sources',
-  'sources.imageCreditsNote': 'The guide article images are medical photos of people, shown blurred until you choose to reveal them. Each image is from a public source (CDC PHIL) with its source and licence credited; this does not imply endorsement of this site by the source organisation.',
+  'sources.imageCreditsNote': 'The guide article images are medical photos of people, shown blurred until you choose to reveal them; the illustrative vaccine and treatment-form photos are shown directly. Each image is from a public source (CDC PHIL or Pexels) with its source and licence credited; this does not imply endorsement of this site by the source organisation.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page not found',
@@ -607,6 +607,8 @@ export const en: StringDict = {
   'prevention.prepPhotoCaption': 'PrEP tablets available at Merit.',
   'prevention.pepPhotoAlt': 'Bottle of PEP tablets (efavirenz, lamivudine and tenofovir)',
   'prevention.pepPhotoCaption': 'PEP tablets available at Merit — start as soon as possible, within 72 hours.',
+  'prevention.vaccinePhotoCaption': 'Illustrative form of a vaccine (vial and syringe) — packaging varies by vaccine and manufacturer.',
+  'prevention.vaccinePhotoAlt': 'Gloved hands drawing a dose from a glass vaccine vial into a syringe',
   'home.servicesBody': 'Merit is based in Assiut, and all its services are fully confidential. To request a service or ask about one, message us on WhatsApp.',
   'home.servicesGroup.prevention': 'Prevention',
   'home.servicesGroup.tests': 'Testing',
@@ -616,4 +618,6 @@ export const en: StringDict = {
   'guide.images.hide': 'Hide images',
   'guide.images.note': 'Sensitive content',
   'guide.images.credit': 'Image:',
+  'guide.hivTreatmentPhotoCaption': 'Illustrative form of HIV treatment tablets — tablet and packaging appearance varies by medicine and manufacturer.',
+  'guide.hivTreatmentPhotoAlt': 'Large white tablets in a silver blister pack',
 };
