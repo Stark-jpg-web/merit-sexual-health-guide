@@ -1,11 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-/**
- * Reading size for the whole page. Three steps around the default, saved in
- * localStorage under `merit-font-scale`. It scales the page with CSS `zoom`
- * (see globals.css), so it works the same in RTL and LTR without touching
- * any layout rule.
- */
+// Both the header and mobile drawer control the same root text size.
 export const FONT_SCALES = ['sm', 'md', 'lg', 'xl'] as const;
 export type FontScale = (typeof FONT_SCALES)[number];
 
@@ -28,15 +23,24 @@ export function applyFontScale(scale: FontScale) {
   document.documentElement.dataset.fontScale = scale;
 }
 
+let currentScale = read();
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+
 export function useFontScale() {
-  const [scale, setScaleState] = useState<FontScale>(read);
+  const scale = useSyncExternalStore(subscribe, () => currentScale);
 
   useEffect(() => {
     applyFontScale(scale);
   }, [scale]);
 
   const setScale = useCallback((next: FontScale) => {
-    setScaleState(next);
+    currentScale = next;
+    listeners.forEach((listener) => listener());
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

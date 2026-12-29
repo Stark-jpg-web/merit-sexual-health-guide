@@ -13,6 +13,9 @@ export interface LanguageMeta {
   translated: boolean;
 }
 
+// Opt in locally to proofread drafts. Production builds always exclude them.
+const previewDrafts = import.meta.env.DEV && import.meta.env.VITE_PREVIEW_DRAFTS === 'true';
+
 export const LANGUAGES: LanguageMeta[] = [
   { code: 'ar', label: 'العربية', dir: 'rtl', short: 'AR', translated: true },
   { code: 'en', label: 'English', dir: 'ltr', short: 'EN', translated: true },
@@ -23,9 +26,9 @@ export const LANGUAGES: LanguageMeta[] = [
   { code: 'sw', label: 'Kiswahili', dir: 'ltr', short: 'SW', translated: true },
   // Machine-translated drafts, kept in the repo but not offered in the switcher
   // until a fluent clinician reviews them. Flip to true to publish a language.
-  { code: 'ur', label: 'اردو', dir: 'rtl', short: 'UR', translated: false },
-  { code: 'zh', label: '中文', dir: 'ltr', short: 'ZH', translated: false },
-  { code: 'hi', label: 'हिन्दी', dir: 'ltr', short: 'HI', translated: false },
+  { code: 'ur', label: 'اردو', dir: 'rtl', short: 'UR', translated: previewDrafts },
+  { code: 'zh', label: '中文', dir: 'ltr', short: 'ZH', translated: previewDrafts },
+  { code: 'hi', label: 'हिन्दी', dir: 'ltr', short: 'HI', translated: previewDrafts },
 ];
 
 export const DEFAULT_LANG: LangCode = 'ar';

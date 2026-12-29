@@ -20,7 +20,7 @@ export function ThemeToggle({
       <div
         role="group"
         aria-label={t('theme.choose', 'اختيار مظهر الموقع')}
-        className="inline-flex rounded-xl border border-border bg-surface-muted p-0.5 gap-0.5 w-full"
+        className="inline-flex flex-wrap rounded-xl border border-border bg-surface-muted p-0.5 gap-0.5 w-full"
       >
         {options.map(({ value, label, icon: Icon }) => {
           const active = mode === value;
@@ -30,7 +30,7 @@ export function ThemeToggle({
               type="button"
               onClick={() => setMode(value)}
               aria-pressed={active}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-bold transition ${
+              className={`flex-auto inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-bold transition ${
                 active
                   ? 'bg-primary text-primary-ink shadow-sm'
                   : 'text-text-muted hover:text-text'

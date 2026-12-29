@@ -60,9 +60,9 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="w-[300px] max-w-[85vw] h-full bg-surface border-e border-border shadow-modal flex flex-col outline-none"
+        className="w-[300px] max-w-[94vw] h-full bg-surface border-e border-border shadow-modal overflow-y-auto scroll-pt-[68px] overscroll-contain [overflow-wrap:anywhere] outline-none"
       >
-        <div className="h-[60px] px-4 border-b border-border flex items-center justify-between">
+        <div className="sticky top-0 z-10 bg-surface h-[60px] px-4 border-b border-border flex items-center justify-between">
           <strong className="font-brand font-bold text-xl text-text">
             {t('site.brandName', SITE_CONFIG.brandName)}
           </strong>
@@ -78,7 +78,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
 
         <nav
           aria-label={t('nav.drawerLinks', 'روابط القائمة')}
-          className="flex-1 overflow-y-auto thin-scroll py-2 px-2 space-y-0.5"
+          className="py-2 px-2 space-y-0.5"
         >
           {DRAWER_LINKS.map(({ to, label, icon: Icon, end, urgent, key }) => (
             <NavLink

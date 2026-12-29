@@ -16,7 +16,7 @@ export function TransmissionGrid({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-w-[70ch]">
       <div
-        className="rounded-2xl bg-band border-s-4 p-4 sm:p-5 text-[14px] leading-relaxed"
+        className="rounded-2xl bg-band border-s-4 p-4 sm:p-5 text-sm leading-relaxed"
         style={{ borderInlineStartColor: accentColor }}
       >
         <strong className="flex items-center gap-2 font-bold text-text mb-2.5">
@@ -43,7 +43,7 @@ export function TransmissionGrid({
         </ul>
       </div>
 
-      <div className="rounded-2xl bg-safe-soft border-s-4 border-s-safe-border text-safe-text p-4 sm:p-5 text-[14px] leading-relaxed">
+      <div className="rounded-2xl bg-safe-soft border-s-4 border-s-safe-border text-safe-text p-4 sm:p-5 text-sm leading-relaxed">
         <strong className="flex items-center gap-2 font-bold mb-2.5">
           <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>{t('transmit.no', 'لا ينتقل عبر')}</span>

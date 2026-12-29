@@ -16,6 +16,8 @@ import { MOBILE_GUIDE_CHIPS, TOC_GROUPS } from '../../config/navigation';
 import type { LangCode } from '../languages';
 
 export interface ContentBundle {
+  sectionFallbacks?: Record<string, 'ar' | 'en'>;
+  summaryFallbacks?: Record<string, 'ar' | 'en'>;
   guideSections: GuideSection[];
   guideMap: Record<string, GuideSection>;
   categoryMeta: Record<
@@ -80,18 +82,30 @@ function buildTranslated(data: ContentData): ContentBundle {
   );
 }
 
-/**
- * Fill any missing translated piece from the Arabic source. Guide sections,
- * quick summaries and references are matched by slug/id, so a language that has
- * not translated a section yet shows the Arabic one instead of nothing.
- */
-function withArabicFallback(bundle: ContentBundle): ContentBundle {
+// Keep Arabic ordering. Only request English articles if a whole section is missing.
+export async function withFallback(bundle: ContentBundle, lang: LangCode): Promise<ContentBundle> {
   const bySlug = new Map(bundle.guideSections.map((section) => [section.slug, section]));
+  const sectionFallbacks: Record<string, 'ar' | 'en'> = {};
+  const summaryFallbacks: Record<string, 'ar' | 'en'> = {};
+  const missingSections = GUIDE_SECTIONS.some(({ slug }) => !bySlug.has(slug));
+  const missingSummaries = Object.keys(QUICK_SUMMARIES).filter(key => !bundle.quickSummaries[key]);
+  const [english, summaries] = await Promise.all([
+    lang !== 'en' && missingSections ? loadContent('en') : undefined,
+    lang !== 'en' && missingSummaries.length ? import('./en/quickSummaries') : undefined,
+  ]);
   const guideSections = GUIDE_SECTIONS.map((ar) => {
     const translated = bySlug.get(ar.slug);
-    return translated ? { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed } : ar;
+    if (translated) return { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed };
+    const fallback = english?.guideMap[ar.slug] ?? ar;
+    sectionFallbacks[ar.slug] = fallback === ar ? 'ar' : 'en';
+    return fallback;
   });
-  const quickSummaries = { ...QUICK_SUMMARIES, ...bundle.quickSummaries };
+  const quickSummaries = { ...bundle.quickSummaries };
+  for (const key of missingSummaries) {
+    const value = summaries?.QUICK_SUMMARIES_EN[key];
+    summaryFallbacks[key] = value ? 'en' : 'ar';
+    quickSummaries[key] = value ?? QUICK_SUMMARIES[key];
+  }
   const sourceById = new Map(bundle.sources.map((source) => [source.id, source]));
   const sources = SOURCES.map((ar) => {
     const translated = sourceById.get(ar.id);
@@ -99,6 +113,8 @@ function withArabicFallback(bundle: ContentBundle): ContentBundle {
   });
   return {
     ...bundle,
+    sectionFallbacks,
+    summaryFallbacks,
     guideSections,
     guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
     quickSummaries,
@@ -211,13 +227,13 @@ export function loadContent(lang: LangCode): Promise<ContentBundle> {
 
   const curatedLoader = CURATED_LOADERS[lang];
   if (curatedLoader) {
-    contentPromises[lang] = curatedLoader().then(withArabicFallback);
+    contentPromises[lang] = curatedLoader().then(bundle => withFallback(bundle, lang));
     return contentPromises[lang]!;
   }
 
   const translatedLoader = MACHINE_TRANSLATED_LOADERS[lang];
   if (translatedLoader) {
-    contentPromises[lang] = translatedLoader().then(buildTranslated).then(withArabicFallback);
+    contentPromises[lang] = translatedLoader().then(buildTranslated).then(bundle => withFallback(bundle, lang));
     return contentPromises[lang]!;
   }
 

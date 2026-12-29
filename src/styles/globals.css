@@ -424,3 +424,71 @@ html[lang='zh'] body {
 .expand-transition {
   animation: expand-enter 0.25s ease-out both;
 }
+
+main :is(p, li, h1, h2, h3, h4, strong, a, button, td, th) {
+  overflow-wrap: anywhere;
+}
+main :is(h1, h2, h3) { text-wrap: balance; }
+main article p { text-wrap: pretty; }
+main :is(p, li, td, th) { scroll-margin-block-start: 6rem; }
+
+.category-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+}
+.category-controls button:hover { background: var(--accent-soft); }
+.category-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 1rem;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  padding-bottom: .5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .category-track { scroll-behavior: smooth; }
+}
+@media (min-width: 40rem) {
+  .category-track { grid-auto-columns: calc((100% - 1rem) / 2); }
+}
+@media (min-width: 60rem) {
+  .category-track { grid-auto-columns: calc((100% - 2rem) / 3); }
+}
+.category-card {
+  scroll-snap-align: start;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-top: .25rem solid var(--ink);
+  border-radius: 1rem;
+  background: var(--surface);
+  background-image: linear-gradient(color-mix(in srgb, var(--ink) 10%, transparent), transparent 75%);
+}
+.category-card:hover { border-color: var(--ink); }
+.category-track .category-card:focus-visible { outline-offset: -5px; }
+.category-symbol {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 1rem;
+  width: 3rem;
+  height: 3rem;
+}
+@media print {
+  .category-track { display: block; overflow: visible; }
+  .category-card { display: block; break-inside: avoid; }
+}
+
+#main-content { scroll-margin-top: 5rem; }
+footer { overflow-wrap: anywhere; }
+footer :focus-visible, [role='region'].bg-urgent-bg :focus-visible { --focus-ring: white; }

@@ -13,6 +13,7 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ variant = 'compact', className = '' }: LanguageSwitcherProps) {
   const { lang, setLang, t } = useI18n();
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,6 +25,7 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
+        trigger.current?.focus();
         setOpen(false);
       }
     };
@@ -39,17 +41,17 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
   const label = t('switcher.label', 'اللغة');
 
   return (
-    <div ref={wrapRef} className={`relative ${className}`}>
+    <div onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} ref={wrapRef} className={`relative ${className}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={label}
-        aria-haspopup="listbox"
+        ref={trigger}
         aria-expanded={open}
         title={label}
         className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13px] font-semibold transition"
       >
         <Globe className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <span className="sr-only">{label} {variant === "compact" ? current.label : ""} </span>
         {variant === 'full' ? (
           <span className="whitespace-nowrap">{current.label}</span>
         ) : (
@@ -59,28 +61,32 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
 
       {open && (
         <ul
-          role="listbox"
+          role="group"
           aria-label={label}
-          className="absolute end-0 top-[calc(100%+6px)] z-50 w-[190px] rounded-xl border border-border bg-surface shadow-modal p-1.5 space-y-0.5"
+          className={`rounded-xl border border-border bg-surface shadow-modal p-1.5 space-y-0.5 ${
+            variant === 'full'
+              ? 'mt-2 w-full'
+              : 'absolute end-0 top-[calc(100%+6px)] z-50 max-h-[55dvh] overflow-y-auto w-[200px]'
+          }`}
         >
           {LANGUAGES.map((l) => {
             const ready = isReady(l.code);
             const active = l.code === lang;
             return (
-              <li key={l.code}>
+              <li role="none" key={l.code}>
                 <button
                   type="button"
-                  role="option"
-                  aria-selected={active}
+                  aria-pressed={active}
                   disabled={!ready}
                   lang={l.code}
                   dir={l.dir}
                   onClick={() => {
                     if (!ready) return;
+                    trigger.current?.focus();
                     setLang(l.code);
                     setOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[14px] transition text-start ${
+                  className={`w-full flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg text-[14px] transition text-start ${
                     active
                       ? 'bg-accent-soft text-primary font-bold'
                       : ready
@@ -92,12 +98,12 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
                     <span className="font-latin text-[11px] text-text-subtle w-[18px] shrink-0">
                       {l.short}
                     </span>
-                    <span className="truncate">{l.label}</span>
+                    <span>{l.label}</span>
                   </span>
                   {active ? (
                     <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                   ) : !ready ? (
-                    <span className="text-[10.5px] shrink-0">
+                    <span lang={lang} dir={current.dir} className="text-xs">
                       {t('switcher.soon', 'قريباً')}
                     </span>
                   ) : null}

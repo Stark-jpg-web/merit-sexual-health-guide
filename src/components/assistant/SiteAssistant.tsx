@@ -35,11 +35,13 @@ const SUGGESTION_FALLBACKS = [
  * anonymously (no personal data) so the assistant can improve; answered
  * questions are deleted from the log.
  */
-export function SiteAssistant() {
+export default function SiteAssistant({ open, setOpen }: {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
   const { t, dir, lang } = useI18n();
   const content = useContent();
   const { articles } = useNewsArticles();
-  const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -135,21 +137,6 @@ export function SiteAssistant() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="print:hidden fixed end-5 z-30 inline-flex items-center gap-2 rounded-full bg-primary text-primary-ink ps-4 pe-5 h-[52px] sm:h-[56px] text-[15px] font-bold shadow-[0_4px_12px_rgba(14,58,66,0.18)] transition hover:opacity-95"
-        style={{
-          bottom:
-            'calc(env(safe-area-inset-bottom, 0px) + 5.75rem)',
-        }}
-      >
-        <MessageCircle className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
-        <span>{t('assistant.button', 'اسأل ميريت')}</span>
-      </button>
-
       {open && (
         <div
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end bg-black/50 sm:p-5"

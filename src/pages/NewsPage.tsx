@@ -9,8 +9,11 @@ import { ForwardArrow } from '../components/ui/DirIcon';
 
 export function useNewsArticles(): { articles: NewsArticle[]; isFallback: boolean } {
   const { lang } = useI18n();
-  if (lang === 'en') return { articles: NEWS_ARTICLES_EN, isFallback: false };
-  return { articles: NEWS_ARTICLES, isFallback: lang !== 'ar' };
+  return newsForLanguage(lang);
+}
+
+export function newsForLanguage(lang: string) {
+  return { articles: lang === 'ar' ? NEWS_ARTICLES : NEWS_ARTICLES_EN, isFallback: lang !== 'ar' && lang !== 'en' };
 }
 
 export function formatNewsDate(date: string, lang: string): string {
@@ -30,6 +33,7 @@ export function formatNewsDate(date: string, lang: string): string {
 export default function NewsPage() {
   const { t, lang } = useI18n();
   const { articles, isFallback } = useNewsArticles();
+  const story = isFallback ? { lang: 'en', dir: 'ltr' } : {};
   const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 
   usePageMeta({
@@ -57,7 +61,7 @@ export default function NewsPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('news.title', 'الأخبار')}
         </h1>
-        <p className="text-[15px] text-text-muted m-0">
+        <p className="text-base text-text-muted m-0">
           {t(
             'news.intro',
             'ملخصات بكلمات ميريت لأهم المستجدات من منصات عالمية، مع تاريخ كل خبر ومصدره وشرح معناه لينا في مصر.',
@@ -75,16 +79,16 @@ export default function NewsPage() {
           className="w-full max-h-[320px] object-cover rounded-2xl border border-border"
           loading="lazy"
         />
-        <figcaption className="text-[12px] text-text-subtle">
+        <figcaption className="text-xs text-text-subtle">
           {t('news.photoCredit', 'الصورة')}: Anna Shvets / Pexels
         </figcaption>
       </figure>
 
       {isFallback && (
-        <p className="text-[13.5px] text-text-muted bg-surface-muted border border-border rounded-xl px-4 py-3 m-0">
+        <p className="text-sm text-text-muted bg-surface-muted border border-border rounded-xl px-4 py-3 m-0">
           {t(
             'news.fallbackNotice',
-            'المقالات الإخبارية متاحة حالياً بالعربية والإنجليزية، وتُعرض هنا بالعربية.',
+            'المقالات الإخبارية متاحة حالياً بالعربية والإنجليزية، وتُعرض هنا بالإنجليزية.',
           )}
         </p>
       )}
@@ -92,13 +96,13 @@ export default function NewsPage() {
       <div className="grid gap-4">
         {sorted.map((article) => (
           <article key={article.slug} className="merit-card p-5 sm:p-6 space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-text-subtle">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-text-subtle">
               <span className="inline-flex items-center gap-1.5 font-bold text-primary">
                 <CalendarDays className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                 <time dateTime={article.date}>{formatNewsDate(article.date, lang)}</time>
               </span>
               <span aria-hidden="true">·</span>
-              <span>{article.tag}</span>
+              <span {...story}>{article.tag}</span>
               <span aria-hidden="true">·</span>
               <span>
                 {t('news.source', 'المصدر')}: {article.source}
@@ -109,7 +113,7 @@ export default function NewsPage() {
                 </span>
               )}
             </div>
-            <h2 className="text-[17px] font-bold text-text m-0 leading-snug">
+            <h2 {...story} className="text-lg font-bold text-text m-0 leading-snug">
               <Link
                 to={`/news/${article.slug}`}
                 className="hover:text-primary hover:underline underline-offset-4 transition"
@@ -117,10 +121,10 @@ export default function NewsPage() {
                 {article.title}
               </Link>
             </h2>
-            <p className="text-[14.5px] text-text-muted leading-relaxed m-0">{article.summary}</p>
+            <p {...story} className="text-base text-text-muted leading-relaxed m-0">{article.summary}</p>
             <Link
               to={`/news/${article.slug}`}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline underline-offset-4"
             >
               {t('news.readMore', 'اقرأ الخبر كاملاً')}
               <ForwardArrow className="w-4 h-4" strokeWidth={2} />
@@ -129,7 +133,7 @@ export default function NewsPage() {
         ))}
       </div>
 
-      <p className="text-[12.5px] text-text-subtle m-0 inline-flex items-start gap-1.5">
+      <p className="text-xs text-text-subtle m-0 inline-flex items-start gap-1.5">
         <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
         {t(
           'news.disclaimer',

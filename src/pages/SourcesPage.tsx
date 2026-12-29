@@ -35,7 +35,7 @@ export default function SourcesPage() {
               href={src.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+              className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
             >
               <ExternalLink
                 className="w-4 h-4 shrink-0 mt-1 text-primary"
@@ -44,7 +44,7 @@ export default function SourcesPage() {
               />
               <span>{src.title}</span>
             </a>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-subtle mt-0.5 ps-6">
               <span dir="ltr" className="break-all">
                 {src.url}
               </span>
@@ -84,7 +84,7 @@ export default function SourcesPage() {
           {t('sources.title', 'المراجع الطبية')} ({SOURCES.length}{' '}
           {t('sources.countSuffix', 'مرجعاً')})
         </h1>
-        <p className="text-[15px] text-text-muted m-0">
+        <p className="text-base text-text-muted m-0">
           {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
           {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
           {SITE_CONFIG.lastMedicalReview && (
@@ -119,7 +119,7 @@ export default function SourcesPage() {
           {t('sources.imageCreditsTitle', 'مصادر الصور الطبية')} (
           {Object.values(DISEASE_IMAGES).flat().length + ILLUSTRATIVE_IMAGES.length})
         </h2>
-        <p className="text-[14px] text-text-muted m-0">
+        <p className="text-sm text-text-muted m-0">
           {t(
             'sources.imageCreditsNote',
             'صور مقالات الدليل صور طبية لأشخاص، وتظهر مشوّشة حتى يختار القارئ إظهارها؛ أما الصور التوضيحية لشكل اللقاح والعلاج فتظهر مباشرة. كل صورة من مصدر عام (CDC PHIL أو Pexels أو مصدر مفتوح مرخّص CC) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
@@ -133,7 +133,7 @@ export default function SourcesPage() {
                 href={image.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+                className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
               >
                 <ExternalLink
                   className="w-4 h-4 shrink-0 mt-1 text-primary"
@@ -144,7 +144,7 @@ export default function SourcesPage() {
                   <bdi dir="ltr">{slug}</bdi> — <bdi dir="ltr">{image.credit}</bdi>
                 </span>
               </a>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-subtle mt-0.5 ps-6">
                 <span dir="ltr" className="break-all">
                   {image.sourceUrl}
                 </span>
@@ -161,7 +161,7 @@ export default function SourcesPage() {
                   href={image.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+                  className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
                 >
                   <ExternalLink
                     className="w-4 h-4 shrink-0 mt-1 text-primary"
@@ -173,13 +173,13 @@ export default function SourcesPage() {
                   </span>
                 </a>
               ) : (
-                <span className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text break-words">
+                <span className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text break-words">
                   <span>
                     <bdi dir="ltr">{image.id}</bdi> — <bdi>{image.credit}</bdi>
                   </span>
                 </span>
               )}
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-subtle mt-0.5 ps-6">
                 {image.sourceUrl && (
                   <>
                     <span dir="ltr" className="break-all">

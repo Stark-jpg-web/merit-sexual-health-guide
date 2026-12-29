@@ -39,14 +39,14 @@ export default function ContactPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('contact.title', 'تواصل معنا')}
         </h1>
-        <p className="text-[16px] text-text-muted m-0 leading-relaxed">
+        <p className="text-base text-text-muted m-0 leading-relaxed">
           {t('contact.lead', 'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بسرية تامة.')}
         </p>
       </div>
 
       {/* Direct contact buttons only — NO data input form (brief §contact) */}
       <section className="merit-card p-6 sm:p-8 space-y-6">
-        <p className="m-0 text-[15px] text-text leading-relaxed">
+        <p className="m-0 text-base text-text leading-relaxed">
           {t(
             'contact.body',
             'يمكنك استخدام زر واتساب أدناه أو الاتصال مباشرةً في أي وقت. جميع خدمات مبادرة ميريت مجانية بالكامل، وتُقدَّم بسرية تامة.',
@@ -61,7 +61,7 @@ export default function ContactPage() {
             className="rounded-2xl p-5 bg-wa-green text-[#052E16] flex flex-col items-center justify-center gap-2.5 text-center shadow-soft hover:opacity-95 transition"
           >
             <WhatsAppIcon className="w-7 h-7" />
-            <strong className="text-[16px]">{t('contact.whatsapp', 'واتساب')}</strong>
+            <strong className="text-base">{t('contact.whatsapp', 'واتساب')}</strong>
             <span dir="ltr" className="text-xs font-latin opacity-90">
               {SITE_CONFIG.phoneDisplay}
             </span>
@@ -74,7 +74,7 @@ export default function ContactPage() {
             className="rounded-2xl p-5 bg-[#0F1419] border border-[#0F1419] hover:bg-black text-white flex flex-col items-center justify-center gap-2.5 text-center shadow-soft transition"
           >
             <XLogoIcon className="w-6 h-6" />
-            <strong className="text-[16px]">{t('contact.x', 'منصة X')}</strong>
+            <strong className="text-base">{t('contact.x', 'منصة X')}</strong>
             <span dir="ltr" className="text-xs font-latin text-white/85">
               {SITE_CONFIG.xHandle}
             </span>
@@ -84,10 +84,10 @@ export default function ContactPage() {
             href="https://www.facebook.com/profile.php?id=61581875152583"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-2xl p-5 bg-[#1877F2] border border-[#1877F2] hover:opacity-95 text-white flex flex-col items-center justify-center gap-2.5 text-center shadow-soft transition"
+            className="rounded-2xl p-5 bg-[#125bb8] border border-[#125bb8] hover:opacity-95 text-white flex flex-col items-center justify-center gap-2.5 text-center shadow-soft transition"
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.49 21v-7.55h2.54l.38-2.95h-2.92V8.61c0-.85.24-1.43 1.47-1.43h1.57V4.54c-.27-.04-1.2-.12-2.3-.12-2.28 0-3.84 1.39-3.84 3.96v2.12H7.82v2.95h2.57V21h3.1z" /></svg>
-            <strong className="text-[16px]">Facebook</strong>
+            <strong className="text-base">Facebook</strong>
           </a>
         </div>
 

@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('privacy.title', 'سياسة الخصوصية')}
         </h1>
-        <p className="text-[15px] text-text-muted m-0">
+        <p className="text-base text-text-muted m-0">
           {t('site.privacySummary', SITE_CONFIG.privacySummary)}
         </p>
       </div>
@@ -70,10 +70,10 @@ export default function PrivacyPage() {
       <div className="space-y-4">
         {PRIVACY_POINTS.map((pt, i) => (
           <section key={pt.title} className="merit-card p-5 sm:p-6 space-y-2">
-            <h2 className="text-[17px] font-bold text-primary m-0">
+            <h2 className="text-lg font-bold text-primary m-0">
               {t(`privacy.point.${i}.title`, pt.title)}
             </h2>
-            <p className="m-0 text-[15px] text-text leading-relaxed">
+            <p className="m-0 text-base text-text leading-relaxed">
               {t(`privacy.point.${i}.text`, pt.text)}
             </p>
             {/* confirmNote داخلي: لا يُعرض للزوار. */}

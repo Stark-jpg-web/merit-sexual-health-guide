@@ -109,7 +109,7 @@ function ExpandableArticle({
           <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
             <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           </span>
-          <span className="flex-1 text-[16.5px] font-bold text-text">{title}</span>
+          <span className="flex-1 text-base font-bold text-text">{title}</span>
           <ChevronDown
             className={`w-5 h-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
             strokeWidth={2}
@@ -190,20 +190,20 @@ export default function PreventionPage() {
             open={openId === id}
             onToggle={() => toggle(id)}
           >
-            <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
+            <p className="m-0 text-sm text-text-muted leading-relaxed">
               {t(`prevention.pillar.${i}.text`, text)}
             </p>
-            <ul className="m-0 ps-5 list-disc space-y-1.5 text-[14.5px] text-text-muted leading-relaxed">
+            <ul className="m-0 ps-5 list-disc space-y-1.5 text-sm text-text-muted leading-relaxed">
               {more.map((item, j) => (
                 <li key={j}>{t(`prevention.pillar.${i}.more.${j}`, item)}</li>
               ))}
             </ul>
             {id === 'barriers' && (
               <div className="space-y-2">
-                <h3 className="m-0 text-[14.5px] font-bold text-text">
+                <h3 className="m-0 text-sm font-bold text-text">
                   {t('prevention.condomChooseTitle', 'إزاي تختار الكاندوم المناسب')}
                 </h3>
-                <ul className="m-0 ps-5 list-disc space-y-1.5 text-[14.5px] text-text-muted leading-relaxed">
+                <ul className="m-0 ps-5 list-disc space-y-1.5 text-sm text-text-muted leading-relaxed">
                   {[
                     'المقاس والملاءمة: لازم يكون مظبوط على الجسم، لا ضيق يخنق ولا واسع يزحلق. المقاسات والأشكال بتختلف من شركة لشركة، فجرّب أكتر من نوع لحد ما تلاقي المريح — الكاندوم اللي بيزحلق أو بيضغط احتماله أكبر يفشل أو يتشال.',
                     'الخامة: اللاتكس هو الأساسي. لو عندك أو عند شريكك حساسية من اللاتكس، استخدم كاندوم بولي أيزوبرين أو بولي يوريثان. الكاندوم المصنوع من جلد الخروف لا يحمي من العدوى المنقولة جنسياً.',
@@ -232,7 +232,7 @@ export default function PreventionPage() {
                   className="w-full max-w-[280px] rounded-2xl border border-border object-cover"
                   loading="lazy"
                 />
-                <figcaption className="text-[12.5px] text-text-subtle">
+                <figcaption className="text-xs text-text-subtle">
                   {t(
                     id === 'prep' ? 'prevention.prepPhotoCaption' : 'prevention.pepPhotoCaption',
                     id === 'prep'
@@ -258,7 +258,7 @@ export default function PreventionPage() {
             )}
             {id === 'vaccines' && (
               <div className="space-y-2">
-                <h3 className="m-0 text-[14.5px] font-bold text-text">
+                <h3 className="m-0 text-sm font-bold text-text">
                   {t('prevention.vaxWhereTitle', 'أين يمكن الحصول على كل لقاح؟')}
                 </h3>
                 <ul className="m-0 p-0 list-none grid gap-2">
@@ -272,8 +272,8 @@ export default function PreventionPage() {
                       key={row.key}
                       className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
                     >
-                      <span className="text-[14.5px] font-bold text-text">{row.label}</span>
-                      <span className="text-[13.5px] text-text-muted">
+                      <span className="text-sm font-bold text-text">{row.label}</span>
+                      <span className="text-sm text-text-muted">
                         {t(
                           'prevention.vaxWhereWip',
                           'مكان الحصول عليه: سيُضاف لاحقاً (قيد العمل)',
@@ -295,13 +295,13 @@ export default function PreventionPage() {
         open={openId === 'doxy-pep'}
         onToggle={() => toggle('doxy-pep')}
       >
-        <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
+        <p className="m-0 text-sm text-text-muted leading-relaxed">
           {t(
             'prevention.doxyBody',
             'جرعة واحدة من الدوكسيسيكلين 200 مجم خلال 72 ساعة بعد جنس بدون واقي تُحدث انخفاضات كبيرة في الزهري والكلاميديا؛ أما تأثيرها على السيلان فأصغر ومتغير حسب مقاومة البكتيريا للمضادات الحيوية محلياً، فلا ينبغي الاعتماد عليها للوقاية من السيلان. تُناقش مع الطبيب لمن لديه خطر متكرر (مثل الرجال الذين يمارسون الجنس مع رجال، أو من أُصيب بعدوى بكتيرية خلال آخر 12 شهراً)، وهي لا تحمي من HIV ولا تُغني عن الواقي.',
           )}
         </p>
-        <ul className="m-0 ps-5 list-disc space-y-1.5 text-[14.5px] text-text-muted leading-relaxed">
+        <ul className="m-0 ps-5 list-disc space-y-1.5 text-sm text-text-muted leading-relaxed">
           <li>
             {t(
               'prevention.doxyMore.0',
@@ -361,12 +361,12 @@ export default function PreventionPage() {
               key={row.key}
               className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
             >
-              <span className="text-[14.5px] font-bold text-text">{row.label}</span>
-              <span className="text-[13.5px] text-text-muted">{row.value}</span>
+              <span className="text-sm font-bold text-text">{row.label}</span>
+              <span className="text-sm text-text-muted">{row.value}</span>
             </li>
           ))}
         </ul>
-        <p className="m-0 text-[14.5px] text-text-muted leading-relaxed">
+        <p className="m-0 text-sm text-text-muted leading-relaxed">
           {t(
             'prevention.vaxNote',
             'قد يختلف الجدول حسب العمر والحالة الصحية والتطعيمات السابقة؛ الطبيب يؤكد الجرعات والمواعيد المناسبة لك، ومن لم يكمل سلسلة بدأها يكملها عادة دون البدء من جديد.',
@@ -376,7 +376,7 @@ export default function PreventionPage() {
 
       <div className="merit-card bg-band p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <strong className="block text-[17px] text-text mb-1">
+          <strong className="block text-lg text-text mb-1">
             {t('prevention.packTitle', 'اطلب حزمة وقائية مجانية')}
           </strong>
           <p className="m-0 text-sm text-text-muted">

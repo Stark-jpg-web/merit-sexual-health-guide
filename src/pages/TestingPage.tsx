@@ -39,7 +39,7 @@ export default function TestingPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('testing.whenUseful', 'متى تُفيد النتيجة؟')}
         </h1>
-        <p className="m-0 text-[15px] text-text-muted">
+        <p className="m-0 text-base text-text-muted">
           {t(
           'testing.whenUsefulBody',
           'يختلف توقيت ظهور العدوى في الفحص بحسب الفيروس ونوع الاختبار وموضع التعرض.',
@@ -57,7 +57,7 @@ export default function TestingPage() {
 
         <div className="space-y-3">
           <h3 className="text-base font-bold text-text m-0">{t('testing.byGeneration', 'حسب جيل الاختبار')}</h3>
-          <p className="m-0 text-[14px] text-text-muted">
+          <p className="m-0 text-sm text-text-muted">
             {t(
           'testing.byGenerationBody',
           'تختلف المدة التي تُفيد بعدها النتيجة بحسب جيل الاختبار:',
@@ -69,11 +69,11 @@ export default function TestingPage() {
                 key={item.id}
                 className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
               >
-                <span className="text-[14.5px] font-bold text-text">
+                <span className="text-sm font-bold text-text">
                   {item.name}{' '}
                   <span className="font-latin text-xs text-primary">({item.englishName})</span>
                 </span>
-                <span className="text-[14.5px] font-bold text-primary">{item.daysLabel}</span>
+                <span className="text-sm font-bold text-primary">{item.daysLabel}</span>
               </li>
             ))}
           </ul>
@@ -83,7 +83,7 @@ export default function TestingPage() {
           <h3 className="text-base font-bold text-text m-0">
           PCR (NAT) — {t('testing.differentTestType', 'نوع اختبار مختلف')}
         </h3>
-          <p className="m-0 text-[14px] text-text-muted">
+          <p className="m-0 text-sm text-text-muted">
             {t(
           'testing.differentTestTypeBody',
           'ليس من تقسيم الأجيال أعلاه، ويُذكر هنا كنوع اختبار مستقل:',
@@ -114,7 +114,7 @@ export default function TestingPage() {
                     style={{ width: `${endWidth}%`, marginInlineStart: `${startWidth - 12}%` }}
                   />
                 </div>
-                <p className="m-0 text-[14px] leading-relaxed text-text-muted">
+                <p className="m-0 text-sm leading-relaxed text-text-muted">
                   {item.description}
                 </p>
               </article>
@@ -150,7 +150,7 @@ export default function TestingPage() {
                 )}
                 <h3 className="m-0 text-base font-bold text-text">{method.title}</h3>
               </div>
-              <p className="m-0 text-[14px] leading-relaxed text-text-muted">
+              <p className="m-0 text-sm leading-relaxed text-text-muted">
                 {method.description}
               </p>
             </article>
@@ -162,7 +162,7 @@ export default function TestingPage() {
         <h2 id="who-when-heading" className="text-xl font-bold text-text m-0">
           {t('testing.whoWhenTitle', 'مين يعمل فحص وإمتى؟')}
         </h2>
-        <p className="m-0 text-[14px] text-text-muted">
+        <p className="m-0 text-sm text-text-muted">
           {t(
             'testing.whoWhenBody',
             'الفحص المنتظم هو أسهل طريقة تعرف بها حالتك وتحمي بها شريكك، حتى لو مفيش أي أعراض.',
@@ -221,7 +221,7 @@ export default function TestingPage() {
           ].map((card) => (
             <article key={card.key} className="merit-card p-5 space-y-2">
               <h3 className="m-0 text-base font-bold text-text">{card.title}</h3>
-              <p className="m-0 text-[14px] leading-relaxed text-text-muted">{card.body}</p>
+              <p className="m-0 text-sm leading-relaxed text-text-muted">{card.body}</p>
             </article>
           ))}
         </div>
@@ -231,7 +231,7 @@ export default function TestingPage() {
         <h2 id="non-hiv-window-heading" className="text-xl font-bold text-text m-0">
           {t('testing.nonHivWindowTitle', 'فترات النافذة في عدوى أخرى')}
         </h2>
-        <p className="m-0 text-[14px] text-text-muted">
+        <p className="m-0 text-sm text-text-muted">
           {t(
             'testing.nonHivWindowBody',
             'فترة النافذة تعني الوقت بين التعرض وظهور النتيجة في التحليل. هذه تقديرات عامة، ويحدد الطبيب موعد إعادة الفحص.',
@@ -273,8 +273,8 @@ export default function TestingPage() {
               key={row.key}
               className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl bg-surface-muted border border-border px-4 py-3"
             >
-              <span className="text-[14.5px] font-bold text-text">{row.label}</span>
-              <span className="text-[13.5px] text-text-muted">{row.value}</span>
+              <span className="text-sm font-bold text-text">{row.label}</span>
+              <span className="text-sm text-text-muted">{row.value}</span>
             </li>
           ))}
         </ul>
@@ -294,7 +294,7 @@ export default function TestingPage() {
           <p className="m-0 mt-1 text-sm text-text-muted">
             {t('testing.freeTestBody', 'تحليل HIV وتحليل الزهري مجاناً من مبادرة ميريت، وبسرية تامة.')}
           </p>
-          <p className="m-0 mt-1 text-[12.5px] text-text-subtle leading-relaxed">
+          <p className="m-0 mt-1 text-xs text-text-subtle leading-relaxed">
             {t('site.labDiscount', SITE_CONFIG.labDiscountNote)}
           </p>
         </div>

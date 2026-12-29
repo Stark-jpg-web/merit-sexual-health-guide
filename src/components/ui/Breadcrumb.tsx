@@ -5,6 +5,8 @@ import { useI18n } from '../../i18n/I18nProvider';
 export interface BreadcrumbItem {
   label: string;
   to?: string;
+  lang?: string;
+  dir?: string;
 }
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
@@ -24,7 +26,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                   {item.label}
                 </Link>
               ) : (
-                <span className={isLast ? 'text-text font-bold' : ''} aria-current={isLast ? 'page' : undefined}>
+                <span lang={item.lang} dir={item.dir} className={isLast ? 'text-text font-bold' : ''} aria-current={isLast ? 'page' : undefined}>
                   {item.label}
                 </span>
               )}

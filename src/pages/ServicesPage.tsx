@@ -32,7 +32,7 @@ export default function ServicesPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('services.title', 'خدماتنا')}
         </h1>
-        <p className="text-[15.5px] leading-relaxed text-text-muted m-0">
+        <p className="text-base leading-relaxed text-text-muted m-0">
           {t(
             'services.intro',
             'تقدّم ميريت خدماتها في أسيوط بسرية تامة، ويُطلب أيٌّ منها عبر واتساب. ويوجد أيضاً خصم على تحاليل المعامل الخارجية.',
@@ -56,7 +56,7 @@ export default function ServicesPage() {
           {SITE_CONFIG.freeServices.map((srv, i) => (
             <li
               key={srv}
-              className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[14px] font-bold text-text"
+              className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm font-bold text-text"
             >
               <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} aria-hidden="true" />
               <span>{t(`site.free.${i}`, srv)}</span>
@@ -67,7 +67,7 @@ export default function ServicesPage() {
 
       <section className="rounded-2xl border border-note-border bg-note-bg p-6 sm:p-7 space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-note-text text-white px-3 py-1 text-[12.5px] font-bold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-note-text text-white px-3 py-1 text-xs font-bold">
             <Percent className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
             <span>{t('services.labBadge', 'حتى 60% خصم')}</span>
           </span>
@@ -75,7 +75,7 @@ export default function ServicesPage() {
             {t('services.labHeading', 'خصم على تحاليل المعامل')}
           </h2>
         </div>
-        <p className="m-0 text-[14.5px] leading-relaxed text-text">
+        <p className="m-0 text-sm leading-relaxed text-text">
           {t('site.labDiscount', SITE_CONFIG.labDiscountNote)}
         </p>
       </section>

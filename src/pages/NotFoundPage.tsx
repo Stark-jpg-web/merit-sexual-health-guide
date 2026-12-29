@@ -21,7 +21,7 @@ export default function NotFoundPage({
       <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
         {t('nf.heading', 'الصفحة التي تبحث عنها غير موجودة')}
       </h1>
-      <p className="text-[15.5px] text-text-muted m-0">
+      <p className="text-base text-text-muted m-0">
         {t(
           'nf.body',
           'ربما تغيّر الرابط أو كان غير مكتمل. يمكنك البحث في الدليل أو العودة إلى الصفحة الرئيسية.',
