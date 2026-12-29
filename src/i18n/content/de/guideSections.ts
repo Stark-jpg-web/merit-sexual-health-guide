@@ -566,7 +566,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     icon: 'circle-dot',
     isInfection: true,
     summary:
-      'Ein verbreitetes Virus mit zwei Haupttypen: HSV-1 wird vor allem mit Lippenherpes und HSV-2 mit Genitalherpes in Verbindung gebracht, aber beide können Mund oder Genitalbereich infizieren. Das Virus bleibt in den Nerven latent und kann reaktiviert werden.',
+      'Ein verbreitetes Virus mit zwei Haupttypen: HSV-1 wird vor allem mit Lippenherpes und HSV-2 mit Genitalherpes in Verbindung gebracht, aber beide können Mund oder Genitalbereich infizieren. Das Virus bleibt in den Nerven latent und kann reaktiviert werden. Speziell zum Genitalherpes siehe den separaten Leitfadenartikel „Genitalherpes“.',
     subsections: [
       {
         title: 'Mögliche Symptome',
@@ -597,6 +597,84 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     readingMinutes: 3,
     searchKeywords:
       'herpes HSV herpes simplex lippenherpes genitalherpes geschwüre bläschen schmerz juckreiz brennen fieber lymphknoten PCR aciclovir valaciclovir',
+  },
+  {
+    id: 'genital-herpes',
+    slug: 'genital-herpes',
+    category: 'viral',
+    kicker: 'Virale Infektion',
+    title: 'Genitalherpes',
+    englishTag: 'Genital HSV-1 / HSV-2',
+    shortLabel: 'Genitalherpes',
+    icon: 'circle-dot',
+    isInfection: true,
+    summary:
+      'Eine verbreitete Virusinfektion der Genitalien, des Afters und der umliegenden Haut, verursacht durch die Herpes-simplex-Viren HSV-1 und HSV-2; beide Typen können Genitalherpes verursachen. Das Virus bleibt in den Nerven latent und Ausbrüche können von Zeit zu Zeit wiederkehren, und viele Menschen haben keine deutlichen Symptome. Zum Herpes im Allgemeinen und zum Lippenherpes im Besonderen siehe den separaten Leitfadenartikel „Herpes simplex“.',
+    subsections: [
+      {
+        title: 'Mögliche Symptome',
+        bullets: [
+          'Kleine Gruppen schmerzhafter Bläschen an den Genitalien, am After, am Gesäß oder an den oberen Oberschenkeln, die zu oberflächlichen Geschwüren werden und dann abheilen.',
+          'Juckreiz, Kribbeln, Brennen oder Schmerzen in dem Bereich, bevor die Bläschen erscheinen; diese Vorboten gehen einem Ausbruch oft voraus.',
+          'Schmerzen oder Brennen beim Wasserlassen, wenn die Läsionen nahe der Harnröhrenöffnung liegen, und manchmal ungewöhnlicher Ausfluss.',
+          'Beim ersten Ausbruch können die Symptome schwerer sein: Fieber, Kopfschmerzen, Gliederschmerzen und schmerzhaft geschwollene Lymphknoten in der Leiste.',
+          'Wiederkehrende Ausbrüche sind meist kürzer und milder als der erste Ausbruch und können mit der Zeit nachlassen.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Viele Menschen haben nie deutliche Symptome, oder sie sind zu mild, um bemerkt zu werden, und das Virus kann auch ohne sichtbare Läsionen übertragen werden, wobei das Übertragungsrisiko während eines Ausbruchs höher ist.',
+        },
+      },
+      {
+        title: 'Diagnose und Vorbeugung',
+        paragraphs: [
+          'Ein PCR-Abstrich direkt von einem aktiven Bläschen oder einer aktiven Läsion ist eines der wichtigsten Mittel, um Genitalherpes zu bestätigen und seinen Typ zu bestimmen; suchen Sie daher früh während eines Ausbruchs eine Abklärung auf. Bluttests werden meist nicht routinemäßig eingesetzt, und eine routinemäßige Untersuchung auf sexuell übertragbare Infektionen umfasst Herpes möglicherweise nicht, wenn Sie keine Symptome erwähnen.',
+          'Vermeiden Sie vaginalen, analen und oralen Sex während der Vorboten und Läsionen, bis sie vollständig abgeheilt sind. Kondome senken das Übertragungsrisiko, beseitigen es aber nicht, weil sie nicht die gesamte Haut abdecken, die das Virus tragen kann.',
+        ],
+      },
+      {
+        title: 'Die Infektion',
+        paragraphs: [
+          'Genitalherpes wird durch Kontakt mit Haut oder Schleimhäuten übertragen, die das Virus tragen, bei vaginalem, analem oder oralem Sex; Lippenherpes bei einer Partnerin oder einem Partner kann beim Oralsex auf die Genitalien übergehen, und auch das Umgekehrte ist möglich. Das Virus kann von der Haut ohne sichtbare Läsionen ausgeschieden und übertragen werden, ohne dass es eine der beiden Personen weiß, aber das Übertragungsrisiko ist während eines Ausbruchs oder wenn vorher Kribbeln und Brennen gespürt werden, viel höher.',
+        ],
+        bullets: [
+          'Viele Menschen haben nie Symptome; bei manchen erscheint der erste Ausbruch innerhalb von Tagen nach der Infektion, bei anderen kommt der erste wahrnehmbare Ausbruch Jahre später, sodass Zeitpunkt und Quelle der Infektion meist nicht bestimmt werden können, und ein Ausbruch bedeutet nicht unbedingt eine kürzliche Infektion oder Untreue der Partnerin oder des Partners.',
+          'Das Virus bleibt lebenslang in den Nerven latent und kann von Zeit zu Zeit reaktiviert werden; Genitalherpes durch HSV-2 kehrt meist häufiger wieder als Genitalherpes durch HSV-1.',
+          'Die Erkrankung kann bei geschwächter Immunität schwerer verlaufen, mit ausgedehnten, langsam heilenden oder sich ausbreitenden Läsionen. Das Virus kann während der Geburt auf ein Neugeborenes übergehen, besonders bei einer Erstinfektion kurz vor der Entbindung oder aktiven Läsionen, und das kann für das Baby gefährlich sein.',
+          'Suchen Sie schnell eine Abklärung bei den ersten schmerzhaften Bläschen oder Läsionen auf, damit ein Abstrich genommen werden kann, solange sie aktiv sind, und sagen Sie der Ärztin oder dem Arzt, wenn Sie schwanger sind oder eine geschwächte Immunität haben.',
+        ],
+      },
+      {
+        title: 'Behandlung',
+        paragraphs: [
+          'Keine Behandlung beseitigt das Virus endgültig, aber Virostatika wie Aciclovir oder Valaciclovir helfen, Ausbrüche zu bewältigen. Sie können zu Beginn jedes Ausbruchs eingenommen werden, um ihn zu verkürzen und seine Schwere zu verringern, oder täglich als Suppressionstherapie, wenn Ausbrüche häufig oder schwer sind, oder um die Wahrscheinlichkeit zu senken, das Virus an eine Partnerin oder einen Partner weiterzugeben.',
+        ],
+        bullets: [
+          'Beginnen Sie die Behandlung beim ersten Kribbeln, Brennen oder Erscheinen von Bläschen nach dem ärztlichen Plan; je früher sie beginnt, desto mehr hilft sie. Warten Sie nicht, wenn es ein erster oder schwerer Ausbruch ist oder bei geschwächter Immunität oder Schwangerschaft.',
+          'Schmerzmittel, lockere Kleidung, sanfte Hygiene und genügend Flüssigkeit helfen, und Wasser über den Bereich zu gießen, während Sie Wasser lassen, kann Schmerzen durch Läsionen verringern. Platzen Sie Bläschen nicht auf, waschen Sie sich nach dem Berühren des Bereichs die Hände und berühren Sie Ihre Augen nicht.',
+          'Vermeiden Sie oralen, vaginalen und analen Sex während der Vorboten und Läsionen, bis sie vollständig abgeheilt sind; Kondome senken das Risiko, beseitigen es aber nicht.',
+          'Sagen Sie es Ihrer Partnerin oder Ihrem Partner, damit sie oder er weiß, worauf zu achten ist, und eine Abklärung aufsuchen kann, wenn Symptome auftreten; eine Partnerin oder ein Partner ohne Symptome braucht meist keine routinemäßige vorbeugende Behandlung, und eine tägliche Suppressionstherapie kann besprochen werden, wenn die Partnerin oder der Partner nicht infiziert ist oder die Angst vor Übertragung groß ist.',
+        ],
+      },
+      {
+        title: 'Nach der Infektion',
+        paragraphs: [
+          'Genitalherpes ist sehr verbreitet und bewältigbar, und er mindert Ihren Wert nicht und bedeutet nicht, dass Ihr Sexleben vorbei ist. Es einer Partnerin oder einem Partner vor dem Sex zu sagen, schafft Vertrauen und ermöglicht gemeinsame Entscheidungen über Vorbeugung und Behandlung.',
+        ],
+        bullets: [
+          'Ausbrüche werden mit der Zeit oft seltener oder milder. Manche Menschen bemerken Auslöser wie Krankheit, Müdigkeit, Stress, Reibung oder Menstruation; sie zu bemerken hilft bei der Planung und ist kein Grund, sich selbst die Schuld zu geben.',
+          'Wenn Ausbrüche häufig oder schwer sind oder Ihr Gefühls- oder Sexleben beeinträchtigen, besprechen Sie eine tägliche Suppressionstherapie mit einer Ärztin oder einem Arzt und überprüfen Sie sie von Zeit zu Zeit.',
+          'Sagen Sie Ihrer Schwangerschaftsbetreuung von einer früheren Genitalherpes-Erkrankung, auch wenn sie lange zurückliegt, und kontaktieren Sie sie sofort, wenn ein erster Ausbruch während der Schwangerschaft auftritt oder Symptome nahe der Entbindung erscheinen, damit Behandlung und Geburt bei Bedarf geplant werden können.',
+          'Suchen Sie dringend Hilfe auf, wenn Sie kein Wasser lassen können, oder bei Augenschmerzen oder -rötung, Lichtempfindlichkeit oder einer Sehveränderung, starken Kopfschmerzen, Nackensteifigkeit oder Verwirrtheit, sich ausbreitenden oder nicht heilenden Läsionen oder jeglichen Bläschen oder Fieber bei einem Neugeborenen.',
+        ],
+      },
+    ],
+    testNameCopy: [{ label: 'Herpes-Abstrich von einer aktiven Genitalläsion', value: 'HSV PCR Swab' }],
+    sourceIds: ['aidsmap-herpes'],
+    symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
+    readingMinutes: 5,
+    searchKeywords:
+      'genitalherpes HSV-2 HSV-1 genitalgeschwüre bläschen schmerz juckreiz brennen kribbeln wiederkehrender ausbruch PCR aciclovir valaciclovir partner schwangerschaft neugeborenes',
   },
   {
     id: 'chlamydia',

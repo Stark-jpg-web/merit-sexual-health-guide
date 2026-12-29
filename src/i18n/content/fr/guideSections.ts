@@ -567,7 +567,7 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     icon: 'circle-dot',
     isInfection: true,
     summary:
-      'Un virus courant à deux types principaux : le HSV-1 est surtout lié à l\u2019herpès buccal et le HSV-2 à l\u2019herpès génital, mais l\u2019un ou l\u2019autre peut infecter la bouche ou les organes génitaux. Le virus reste latent dans les nerfs et peut se réactiver.',
+      'Un virus courant à deux types principaux : le HSV-1 est surtout lié à l\u2019herpès buccal et le HSV-2 à l\u2019herpès génital, mais l\u2019un ou l\u2019autre peut infecter la bouche ou les organes génitaux. Le virus reste latent dans les nerfs et peut se réactiver. Pour l\u2019herpès génital en particulier, consultez l\u2019article séparé du guide « Herpès génital ».',
     subsections: [
       {
         title: 'Symptômes possibles',
@@ -598,6 +598,84 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     readingMinutes: 3,
     searchKeywords:
       'herpès HSV herpès simplex buccal génital ulcères vésicules douleur démangeaisons brûlures fièvre ganglions PCR aciclovir valaciclovir',
+  },
+  {
+    id: 'genital-herpes',
+    slug: 'genital-herpes',
+    category: 'viral',
+    kicker: 'Infection virale',
+    title: 'Herpès génital',
+    englishTag: 'Genital HSV-1 / HSV-2',
+    shortLabel: 'Herpès génital',
+    icon: 'circle-dot',
+    isInfection: true,
+    summary:
+      'Une infection virale courante des organes génitaux, de l\u2019anus et de la peau environnante, causée par les virus de l\u2019herpès simplex HSV-1 et HSV-2 ; l\u2019un ou l\u2019autre type peut provoquer un herpès génital. Le virus reste latent dans les nerfs et les épisodes peuvent récidiver de temps à autre, et beaucoup de personnes n\u2019ont pas de symptômes nets. Pour l\u2019herpès en général, et l\u2019herpès buccal en particulier, consultez l\u2019article séparé du guide « Herpès simplex ».',
+    subsections: [
+      {
+        title: 'Symptômes possibles',
+        bullets: [
+          'Petits groupes de vésicules douloureuses sur les organes génitaux, l\u2019anus, les fesses ou le haut des cuisses, qui se transforment en ulcères superficiels puis guérissent.',
+          'Démangeaisons, picotements, brûlures ou douleur dans la zone avant l\u2019apparition des vésicules ; ces symptômes annonciateurs précèdent souvent un épisode.',
+          'Douleur ou brûlures en urinant si les lésions sont proches du méat urinaire, et parfois des écoulements inhabituels.',
+          'Lors du premier épisode, les symptômes peuvent être plus sévères : fièvre, maux de tête, courbatures et ganglions douloureux et gonflés dans l\u2019aine.',
+          'Les épisodes récurrents sont généralement plus courts et plus légers que le premier épisode, et peuvent s\u2019atténuer avec le temps.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Beaucoup de personnes n\u2019ont jamais de symptômes nets, ou ils sont trop légers pour être remarqués, et le virus peut se transmettre même sans lésions visibles, bien que le risque de transmission soit plus élevé pendant un épisode.',
+        },
+      },
+      {
+        title: 'Diagnostic et prévention',
+        paragraphs: [
+          'Un écouvillonnage PCR réalisé directement sur une vésicule ou une lésion active est l\u2019un des moyens les plus importants de confirmer un herpès génital et d\u2019en identifier le type ; il vaut donc mieux consulter tôt pendant un épisode. Les analyses de sang ne sont généralement pas utilisées en routine, et un dépistage de routine des infections sexuellement transmissibles peut ne pas inclure l\u2019herpès si vous ne mentionnez pas de symptômes.',
+          'Évitez les rapports vaginaux, anaux et buccaux pendant les symptômes annonciateurs et les lésions jusqu\u2019à leur guérison complète. Les préservatifs réduisent le risque de transmission mais ne l\u2019éliminent pas, car ils ne couvrent pas toute la peau susceptible de porter le virus.',
+        ],
+      },
+      {
+        title: 'L\u2019infection',
+        paragraphs: [
+          'L\u2019herpès génital se transmet par contact avec la peau ou les muqueuses portant le virus, lors de rapports vaginaux, anaux ou buccaux ; l\u2019herpès buccal d\u2019un partenaire peut passer aux organes génitaux lors de rapports buccaux, et l\u2019inverse est aussi possible. Le virus peut être excrété par la peau sans lésions visibles et être transmis sans qu\u2019aucune des deux personnes le sache, mais le risque de transmission est beaucoup plus élevé pendant un épisode ou lorsque des picotements et des brûlures sont ressentis au préalable.',
+        ],
+        bullets: [
+          'Beaucoup de personnes n\u2019ont jamais de symptômes ; chez certaines, le premier épisode apparaît dans les jours suivant l\u2019infection, et chez d\u2019autres, le premier épisode perceptible survient des années plus tard ; le moment et la source de l\u2019infection ne peuvent donc généralement pas être déterminés, et un épisode ne signifie pas nécessairement une infection récente ni une infidélité du partenaire.',
+          'Le virus reste latent dans les nerfs toute la vie et peut se réactiver de temps à autre ; l\u2019herpès génital dû au HSV-2 récidive généralement plus souvent que l\u2019herpès génital dû au HSV-1.',
+          'La maladie peut être plus sévère en cas d\u2019immunité affaiblie, avec des lésions étendues, à guérison lente ou qui s\u2019étendent. Le virus peut passer à un nouveau-né pendant l\u2019accouchement, surtout en cas de première infection proche de l\u2019accouchement ou de lésions actives, et cela peut être dangereux pour le bébé.',
+          'Consultez rapidement dès les premières vésicules ou lésions douloureuses afin qu\u2019un écouvillonnage puisse être réalisé pendant qu\u2019elles sont actives, et dites au médecin si vous êtes enceinte ou si votre immunité est affaiblie.',
+        ],
+      },
+      {
+        title: 'Traitement',
+        paragraphs: [
+          'Aucun traitement n\u2019élimine définitivement le virus, mais les médicaments antiviraux comme l\u2019aciclovir ou le valaciclovir aident à gérer les épisodes. Ils peuvent être pris au début de chaque épisode pour le raccourcir et en réduire la sévérité, ou chaque jour en traitement suppressif lorsque les épisodes sont fréquents ou sévères, ou pour réduire le risque de transmettre le virus à un partenaire.',
+        ],
+        bullets: [
+          'Commencez le traitement dès les premiers picotements, brûlures ou l\u2019apparition de vésicules, selon le plan du médecin ; plus il commence tôt, plus il aide. N\u2019attendez pas s\u2019il s\u2019agit d\u2019un premier épisode ou d\u2019un épisode sévère, ou en cas d\u2019immunité affaiblie ou de grossesse.',
+          'Les antalgiques, des vêtements amples, une hygiène douce et le fait de boire suffisamment de liquides aident, et verser de l\u2019eau sur la zone en urinant peut réduire la douleur causée par les lésions. Ne percez pas les vésicules, lavez-vous les mains après avoir touché la zone et ne vous touchez pas les yeux.',
+          'Évitez les rapports buccaux, vaginaux et anaux pendant les symptômes annonciateurs et les lésions jusqu\u2019à leur guérison complète ; les préservatifs réduisent le risque mais ne l\u2019éliminent pas.',
+          'Informez votre partenaire afin qu\u2019il sache à quoi être attentif et puisse consulter si des symptômes apparaissent ; un partenaire sans symptômes n\u2019a généralement pas besoin d\u2019un traitement préventif de routine, et un traitement suppressif quotidien peut être envisagé si le partenaire n\u2019est pas infecté ou si l\u2019anxiété liée à la transmission est élevée.',
+        ],
+      },
+      {
+        title: 'Après l\u2019infection',
+        paragraphs: [
+          'L\u2019herpès génital est très courant et gérable, et il ne diminue pas votre valeur ni ne signifie la fin de votre vie sexuelle. Informer un partenaire avant les rapports renforce la confiance et vous permet de prendre ensemble des décisions sur la prévention et le traitement.',
+        ],
+        bullets: [
+          'Les épisodes deviennent souvent moins fréquents ou plus légers avec le temps. Certaines personnes remarquent des déclencheurs comme la maladie, la fatigue, le stress, les frottements ou les règles ; les remarquer aide à s\u2019organiser et n\u2019est pas une raison de se blâmer.',
+          'Si les épisodes sont fréquents, sévères ou affectent votre vie émotionnelle ou sexuelle, discutez d\u2019un traitement suppressif quotidien avec un médecin et réévaluez-le de temps à autre.',
+          'Informez la personne qui suit votre grossesse d\u2019antécédents d\u2019herpès génital, même s\u2019ils remontent à longtemps, et contactez-la immédiatement si un premier épisode survient pendant la grossesse ou si des symptômes apparaissent près de l\u2019accouchement, afin que le traitement et l\u2019accouchement puissent être planifiés si nécessaire.',
+          'Consultez en urgence si vous ne pouvez pas uriner, ou en cas de douleur ou de rougeur oculaire, de sensibilité à la lumière ou de changement de vision, de maux de tête sévères, de raideur de la nuque ou de confusion, de lésions qui s\u2019étendent ou ne guérissent pas, ou de toute vésicule ou fièvre chez un nouveau-né.',
+        ],
+      },
+    ],
+    testNameCopy: [{ label: 'Écouvillonnage d\u2019herpès sur une lésion génitale active', value: 'HSV PCR Swab' }],
+    sourceIds: ['aidsmap-herpes'],
+    symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
+    readingMinutes: 5,
+    searchKeywords:
+      'herpès génital HSV-2 HSV-1 ulcères génitaux vésicules douleur démangeaisons brûlures picotements épisode récurrent PCR aciclovir valaciclovir partenaire grossesse nouveau-né',
   },
   {
     id: 'chlamydia',

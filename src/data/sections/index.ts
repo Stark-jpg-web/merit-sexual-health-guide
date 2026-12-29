@@ -11,6 +11,7 @@ import { mpoxSection } from './mpox';
 import { syphilisSection } from './syphilis';
 import { hpvSection } from './hpv';
 import { herpesSection } from './herpes';
+import { genitalHerpesSection } from './genital-herpes';
 import { chlamydiaSection } from './chlamydia';
 import { gonorrheaSection } from './gonorrhea';
 import { mgenSection } from './mgen';
@@ -35,6 +36,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   syphilisSection,
   hpvSection,
   herpesSection,
+  genitalHerpesSection,
   chlamydiaSection,
   gonorrheaSection,
   mgenSection,
