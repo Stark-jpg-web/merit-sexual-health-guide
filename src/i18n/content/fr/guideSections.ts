@@ -120,6 +120,56 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     searchKeywords: 'infection maladie IST MST différence terminologie stigmatisation',
   },
   {
+    id: 'conscription-exemption',
+    slug: 'conscription-exemption',
+    category: 'basics',
+    kicker: 'Droits et démarches en Égypte',
+    title: 'Service militaire obligatoire pour les personnes vivant avec le VIH',
+    englishTag: 'Conscription exemption — Egypt',
+    shortLabel: 'Service militaire et exemption',
+    icon: 'scale',
+    summary:
+      'Les démarches d’exemption du service militaire obligatoire pour les personnes vivant avec le VIH en Égypte, étape par étape telles qu’elles sont présentées dans une affiche de sensibilisation communautaire, avec des conseils pour protéger votre vie privée pendant les examens et les tests. Les démarches peuvent changer, vérifiez donc les étapes actuelles avant de commencer.',
+    subsections: [
+      {
+        title: 'Les démarches d’exemption, étape par étape',
+        bullets: [
+          'Orientation vers une commission supérieure et examen par un médecin ; vous pouvez parler de votre situation au médecin, tout en protégeant votre vie privée lorsque le résultat de votre test est présenté.',
+          'Un prélèvement de sang est effectué pour le test du virus.',
+          'Signature dans un registre, et votre document est tamponné en rouge.',
+          'Examen dans toutes les autres cliniques.',
+          'Remise du Form 110 et de la carte pour la commission supérieure de médecine interne, ainsi que de deux copies de votre carte d’identité (recto et verso de la carte sur la même face).',
+          'Réception d’un formulaire bleu indiquant votre état de santé.',
+          'Aller au Kobri El-Qobba Hospital pour le test.',
+          'Réception d’une carte verte « inapte au service pour raisons médicales » lors de la conscription ; demandez que la mention « incapable de gagner sa vie » soit modifiée si elle y figure.',
+          'Acheter un formulaire médical et le remplir.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Ces étapes sont celles présentées dans une affiche de sensibilisation partagée par des personnes vivant avec le VIH à partir de leur propre expérience ; il ne s’agit pas d’un avis juridique et elles ne garantissent pas un résultat particulier.',
+        },
+      },
+      {
+        title: 'Conseils pour protéger votre vie privée',
+        bullets: [
+          'Ne lisez pas le résultat du test à voix haute devant le personnel infirmier.',
+          'Vous n’avez pas besoin d’aller auprès de l’autorité si vous êtes désigné comme officier, puisque vous avez déjà été examiné par la commission supérieure.',
+          'Vous pouvez demander à parler au médecin en privé lorsque le résultat de votre test est présenté, afin de protéger votre vie privée.',
+        ],
+      },
+      {
+        title: 'Avant de commencer',
+        paragraphs: [
+          'Les démarches de conscription et d’exemption peuvent changer de temps à autre, et les détails peuvent varier d’un lieu à l’autre. Vérifiez les étapes actuelles auprès de l’autorité de conscription ou d’une organisation de confiance avant de commencer, et si vous avez besoin de conseils ou d’accompagnement, Merit peut vous aider sur WhatsApp.',
+        ],
+      },
+    ],
+    symptomTags: [],
+    readingMinutes: 3,
+    searchKeywords:
+      'conscription exemption service militaire Égypte personnes vivant avec le VIH commission supérieure Kobri El-Qobba inapte Form 110 carte verte military Egypt HIV تجنيد إعفاء متعايشين',
+  },
+  {
     id: 'hiv',
     slug: 'hiv',
     category: 'viral',

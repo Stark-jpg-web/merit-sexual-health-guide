@@ -19,7 +19,10 @@ import { Callout } from './Callout';
 import { TransmissionGrid } from './TransmissionGrid';
 import { DiseaseImage } from './DiseaseImage';
 import { IllustrativeFigure } from '../ui/IllustrativeFigure';
-import { HIV_TREATMENT_FORM_IMAGE } from '../../data/illustrativeImages';
+import {
+  CONSCRIPTION_POSTER_IMAGE,
+  HIV_TREATMENT_FORM_IMAGE,
+} from '../../data/illustrativeImages';
 
 // Treatment subsection titles across the 9 content languages, used to
 // place the illustrative HIV treatment-form photo inside that subsection.
@@ -307,6 +310,22 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           </p>
         ))}
       </div>
+
+      {/* Community conscription-exemption poster (article page only) */}
+      {standalone && section.slug === 'conscription-exemption' && (
+        <IllustrativeFigure
+          image={CONSCRIPTION_POSTER_IMAGE}
+          alt={t(
+            'guide.conscriptionPosterAlt',
+            'ملصق توعوي بعنوان «إجراءات الإعفاء من التجنيد للمتعايشين» يلخص خطوات الإعفاء ونصائح الخصوصية، مع رسوم جنود وطائرات',
+          )}
+          caption={t(
+            'guide.conscriptionPosterCaption',
+            'ملصق توعوي يلخص إجراءات الإعفاء من التجنيد للمتعايشين كما وردت في هذا المقال.',
+          )}
+          maxWidthClass="max-w-[520px]"
+        />
+      )}
 
       {/* Transmission comparison (HIV, etc.) */}
       {section.transmitYes && section.transmitNo && (

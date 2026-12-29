@@ -51,6 +51,13 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'sti-std',
         keywords: 'عدوى مرض STI STD الفرق',
       },
+      {
+        id: 'conscription-exemption',
+        label: 'التجنيد الإجباري للمتعايشين',
+        route: '/guide/conscription-exemption',
+        anchorId: 'conscription-exemption',
+        keywords: 'تجنيد إجباري إعفاء متعايشين لجنة عليا كوبري القبة غير لائق طبياً conscription exemption military',
+      },
     ],
   },
   {
@@ -286,6 +293,7 @@ export const TOC_GROUPS: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS = [
   { id: 'intro', label: 'المقدمة' },
+  { id: 'conscription-exemption', label: 'التجنيد والإعفاء' },
   { id: 'hiv', label: 'HIV' },
   { id: 'hav', label: 'الكبد A' },
   { id: 'hbv', label: 'الكبد B' },

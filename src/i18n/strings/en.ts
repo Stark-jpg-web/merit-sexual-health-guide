@@ -619,5 +619,7 @@ export const en: StringDict = {
   'guide.images.note': 'Sensitive content',
   'guide.images.credit': 'Image:',
   'guide.hivTreatmentPhotoCaption': 'Illustrative form of HIV treatment tablets — tablet and packaging appearance varies by medicine and manufacturer.',
+  'guide.conscriptionPosterCaption': 'Awareness poster summarising the conscription exemption procedures for people living with HIV, as set out in this article.',
+  'guide.conscriptionPosterAlt': 'Awareness poster titled “Conscription exemption procedures for people living with HIV”, summarising the exemption steps and privacy tips, with drawings of soldiers and aircraft',
   'guide.hivTreatmentPhotoAlt': 'Large white tablets in a silver blister pack',
 };

@@ -8,6 +8,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'intro', label: 'Introduction', route: '/guide/intro', anchorId: 'intro', keywords: 'introduction merit initiative' },
       { id: 'sexual-health', label: 'What is sexual health?', route: '/guide/sexual-health', anchorId: 'sexual-health', keywords: 'sexual health WHO' },
       { id: 'sti-std', label: 'Infection or disease?', tag: 'STI/STD', route: '/guide/sti-std', anchorId: 'sti-std', keywords: 'infection disease STI STD difference' },
+      { id: 'conscription-exemption', label: 'Compulsory conscription for people living with HIV', route: '/guide/conscription-exemption', anchorId: 'conscription-exemption', keywords: 'conscription exemption military Egypt people living with HIV higher committee Kobri El-Qobba medically unfit' },
     ],
   },
   {
@@ -70,6 +71,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'intro', label: 'Intro' },
+  { id: 'conscription-exemption', label: 'Conscription' },
   { id: 'hiv', label: 'HIV' },
   { id: 'hav', label: 'Hep A' },
   { id: 'hbv', label: 'Hep B' },

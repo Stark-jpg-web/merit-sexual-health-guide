@@ -120,6 +120,56 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     searchKeywords: 'enfeksiyon hastalık cybe cybh fark terminoloji damgalama',
   },
   {
+    id: 'conscription-exemption',
+    slug: 'conscription-exemption',
+    category: 'basics',
+    kicker: 'Mısır’da haklar ve işlemler',
+    title: 'HIV ile yaşayanlar için zorunlu askerlik',
+    englishTag: 'Conscription exemption — Egypt',
+    shortLabel: 'Askerlik ve muafiyet',
+    icon: 'scale',
+    summary:
+      'Mısır’da HIV ile yaşayanlar için zorunlu askerlikten muafiyet işlemleri, topluluk farkındalık afişinde anlatıldığı şekliyle adım adım, muayene ve testler sırasında gizliliğinizi korumaya yönelik ipuçlarıyla birlikte. İşlemler değişebilir, bu yüzden başlamadan önce güncel adımları kontrol edin.',
+    subsections: [
+      {
+        title: 'Muafiyet işlemleri, adım adım',
+        bullets: [
+          'Üst kurula sevk ve bir doktor tarafından muayene; test sonucunuz gösterilirken gizliliğinizi koruyarak durumunuzu doktora anlatabilirsiniz.',
+          'Virüs testi için kan örneği alınır.',
+          'Bir deftere imza atılır ve belgenize kırmızı damga vurulur.',
+          'Diğer tüm kliniklerde muayene.',
+          'Form 110’un ve üst iç hastalıkları kurulu kartının, ayrıca kimlik kartınızın iki kopyasının teslim edilmesi (kartın her iki yüzü aynı tarafta).',
+          'Sağlık durumunuzu belirten mavi bir formun alınması.',
+          'Test için Kobri El-Qobba Hospital’a gidilmesi.',
+          'Askerlikte yeşil «sağlık nedeniyle elverişsiz» kartının alınması; üzerinde «geçimini sağlayamaz» ifadesi varsa değiştirilmesini isteyin.',
+          'Tıbbi bir form satın alınması ve doldurulması.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Bu adımlar, HIV ile yaşayanların kendi deneyimlerinden paylaştığı bir farkındalık afişinde anlatılanlardır; hukuki tavsiye değildir ve belirli bir sonucu garanti etmez.',
+        },
+      },
+      {
+        title: 'Gizlilik ipuçları',
+        bullets: [
+          'Test sonucunu hemşirenin önünde yüksek sesle okumayın.',
+          'Subay olarak aday gösterilirseniz kuruma gitmenize gerek yoktur, çünkü üst kurul tarafından zaten muayene edildiniz.',
+          'Gizliliğinizi korumak için test sonucunuz gösterilirken doktorla özel olarak konuşmayı isteyebilirsiniz.',
+        ],
+      },
+      {
+        title: 'Başlamadan önce',
+        paragraphs: [
+          'Askerlik ve muafiyet işlemleri zaman zaman değişebilir ve ayrıntılar yerden yere farklılık gösterebilir. Başlamadan önce güncel adımları askerlik kurumu veya güvenilir bir kuruluşla kontrol edin; tavsiye veya yönlendirmeye ihtiyacınız olursa Merit size WhatsApp üzerinden yardımcı olabilir.',
+        ],
+      },
+    ],
+    symptomTags: [],
+    readingMinutes: 3,
+    searchKeywords:
+      'askerlik muafiyet zorunlu askerlik Mısır HIV ile yaşayanlar üst kurul Kobri El-Qobba elverişsiz Form 110 yeşil kart conscription exemption military Egypt HIV تجنيد إعفاء متعايشين',
+  },
+  {
     id: 'hiv',
     slug: 'hiv',
     category: 'viral',

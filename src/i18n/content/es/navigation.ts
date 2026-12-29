@@ -8,6 +8,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'intro', label: 'Introducción', route: '/guide/intro', anchorId: 'intro', keywords: 'introducción iniciativa merit' },
       { id: 'sexual-health', label: '¿Qué es la salud sexual?', route: '/guide/sexual-health', anchorId: 'sexual-health', keywords: 'salud sexual OMS' },
       { id: 'sti-std', label: '¿Infección o enfermedad?', tag: 'ITS/ETS', route: '/guide/sti-std', anchorId: 'sti-std', keywords: 'infección enfermedad ITS ETS diferencia' },
+      { id: 'conscription-exemption', label: 'Servicio militar obligatorio para las personas que viven con el VIH', route: '/guide/conscription-exemption', anchorId: 'conscription-exemption', keywords: 'reclutamiento exención servicio militar Egipto personas que viven con el VIH comisión superior Kobri El-Qobba no apto conscription exemption military Egypt HIV' },
     ],
   },
   {
@@ -70,6 +71,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS_ES = [
   { id: 'intro', label: 'Intro' },
+  { id: 'conscription-exemption', label: 'Reclutamiento' },
   { id: 'hiv', label: 'VIH' },
   { id: 'hav', label: 'Hep. A' },
   { id: 'hbv', label: 'Hep. B' },

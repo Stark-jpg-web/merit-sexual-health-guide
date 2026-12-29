@@ -8,6 +8,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'intro', label: 'Giriş', route: '/guide/intro', anchorId: 'intro', keywords: 'giriş merit girişimi' },
       { id: 'sexual-health', label: 'Cinsel sağlık nedir?', route: '/guide/sexual-health', anchorId: 'sexual-health', keywords: 'cinsel sağlık DSÖ' },
       { id: 'sti-std', label: 'Enfeksiyon mu, hastalık mı?', tag: 'CYBE/CYBH', route: '/guide/sti-std', anchorId: 'sti-std', keywords: 'enfeksiyon hastalık CYBE CYBH fark' },
+      { id: 'conscription-exemption', label: 'HIV ile yaşayanlar için zorunlu askerlik', route: '/guide/conscription-exemption', anchorId: 'conscription-exemption', keywords: 'askerlik muafiyet zorunlu askerlik Mısır HIV ile yaşayanlar üst kurul Kobri El-Qobba elverişsiz conscription exemption military Egypt HIV' },
     ],
   },
   {
@@ -70,6 +71,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'intro', label: 'Giriş' },
+  { id: 'conscription-exemption', label: 'Askerlik' },
   { id: 'hiv', label: 'HIV' },
   { id: 'hav', label: 'Hep. A' },
   { id: 'hbv', label: 'Hep. B' },

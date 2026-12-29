@@ -69,6 +69,10 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     targetIds: ['prevention'],
   },
   {
+    terms: ['تجنيد', 'إعفاء', 'اعفاء', 'متعايشين', 'لجنة عليا', 'كوبري القبة', 'غير لائق', 'conscription', 'exemption', 'military'],
+    targetIds: ['conscription-exemption'],
+  },
+  {
     terms: ['طوارئ', 'عاجل', 'اعتداء', 'اغتصاب', 'ألم خصية', 'الم خصية', 'فوراً', 'فورا'],
     targetIds: ['urgent'],
   },

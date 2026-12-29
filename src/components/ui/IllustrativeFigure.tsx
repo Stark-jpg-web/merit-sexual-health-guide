@@ -33,14 +33,18 @@ export function IllustrativeFigure({
         {caption}{' '}
         <span>
           {t('guide.images.credit', 'الصورة:')}{' '}
-          <a
-            href={image.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-primary hover:underline underline-offset-4 transition"
-          >
-            <bdi dir="ltr">{image.credit}</bdi>
-          </a>
+          {image.sourceUrl ? (
+            <a
+              href={image.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary hover:underline underline-offset-4 transition"
+            >
+              <bdi>{image.credit}</bdi>
+            </a>
+          ) : (
+            <bdi>{image.credit}</bdi>
+          )}
         </span>
       </figcaption>
     </figure>

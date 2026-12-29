@@ -120,6 +120,56 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     searchKeywords: 'infección enfermedad ITS ETS diferencia terminología estigma',
   },
   {
+    id: 'conscription-exemption',
+    slug: 'conscription-exemption',
+    category: 'basics',
+    kicker: 'Derechos y trámites en Egipto',
+    title: 'Servicio militar obligatorio para las personas que viven con el VIH',
+    englishTag: 'Conscription exemption — Egypt',
+    shortLabel: 'Servicio militar y exención',
+    icon: 'scale',
+    summary:
+      'Los trámites para la exención del servicio militar obligatorio para las personas que viven con el VIH en Egipto, paso a paso tal como se exponen en un cartel comunitario de sensibilización, con consejos para proteger tu privacidad durante los exámenes y las pruebas. Los trámites pueden cambiar, así que comprueba los pasos actuales antes de empezar.',
+    subsections: [
+      {
+        title: 'Trámites de exención, paso a paso',
+        bullets: [
+          'Derivación a una comisión superior y examen por un médico; puedes hablar de tu situación con el médico, protegiendo tu privacidad cuando se muestre el resultado de tu prueba.',
+          'Se toma una muestra de sangre para la prueba del virus.',
+          'Firma en un registro, y tu documento se sella en rojo.',
+          'Examen en todas las demás clínicas.',
+          'Entrega del Form 110 y de la tarjeta para la comisión superior de medicina interna, además de dos copias de tu documento de identidad (ambas caras de la tarjeta en el mismo lado).',
+          'Recepción de un formulario azul que indica tu estado de salud.',
+          'Ir al Kobri El-Qobba Hospital para la prueba.',
+          'Recepción de una tarjeta verde de «no apto por motivos médicos» en el reclutamiento; pide que se cambie la frase «incapaz de ganarse la vida» si aparece.',
+          'Comprar un formulario médico y rellenarlo.',
+        ],
+        note: {
+          tone: 'info',
+          text: 'Estos pasos son los que se exponen en un cartel de sensibilización compartido por personas que viven con el VIH a partir de su propia experiencia; no constituyen asesoramiento jurídico ni garantizan un resultado concreto.',
+        },
+      },
+      {
+        title: 'Consejos de privacidad',
+        bullets: [
+          'No leas el resultado de la prueba en voz alta delante del personal de enfermería.',
+          'No necesitas acudir a la autoridad si eres designado como oficial, ya que ya has sido examinado por la comisión superior.',
+          'Puedes pedir hablar con el médico en privado cuando se muestre el resultado de tu prueba, para proteger tu privacidad.',
+        ],
+      },
+      {
+        title: 'Antes de empezar',
+        paragraphs: [
+          'Los trámites de reclutamiento y exención pueden cambiar de vez en cuando, y los detalles pueden variar de un lugar a otro. Comprueba los pasos actuales con la autoridad de reclutamiento o una organización de confianza antes de empezar, y si necesitas asesoramiento u orientación, Merit puede ayudarte por WhatsApp.',
+        ],
+      },
+    ],
+    symptomTags: [],
+    readingMinutes: 3,
+    searchKeywords:
+      'reclutamiento exención servicio militar Egipto personas que viven con el VIH comisión superior Kobri El-Qobba no apto Form 110 tarjeta verde conscription exemption military Egypt HIV تجنيد إعفاء متعايشين',
+  },
+  {
     id: 'hiv',
     slug: 'hiv',
     category: 'viral',

@@ -12,8 +12,13 @@
  * same pattern as public/images/prep-bottle.svg.
  *
  * Alt/caption text lives in the i18n dictionaries
- * (prevention.vaccinePhoto*, guide.hivTreatmentPhoto*) with Arabic
- * fallbacks at the call sites.
+ * (prevention.vaccinePhoto*, guide.hivTreatmentPhoto*,
+ * guide.conscriptionPoster*) with Arabic fallbacks at the call sites.
+ *
+ * The conscription poster is a community awareness poster shared with
+ * Merit (permission confirmed by Ali; authors' names and organisation
+ * logo removed from the image at his request, so no credit beyond
+ * 'community awareness poster' and no source URL).
  */
 export interface IllustrativeImage {
   id: string;
@@ -49,7 +54,19 @@ export const HIV_TREATMENT_FORM_IMAGE: IllustrativeImage = {
   licence: 'Pexels License',
 };
 
+
+export const CONSCRIPTION_POSTER_IMAGE: IllustrativeImage = {
+  id: 'conscription-exemption-poster',
+  file: './images/conscription-exemption.svg',
+  width: 720,
+  height: 720,
+  credit: 'ملصق توعوي مجتمعي',
+  sourceUrl: '',
+  licence: 'Community awareness poster (permission confirmed)',
+};
+
 export const ILLUSTRATIVE_IMAGES: IllustrativeImage[] = [
   VACCINE_FORM_IMAGE,
   HIV_TREATMENT_FORM_IMAGE,
+  CONSCRIPTION_POSTER_IMAGE,
 ];
