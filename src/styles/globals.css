@@ -16,9 +16,9 @@
   --band: #e9f3f2;
   --surface: #ffffff;
   --surface-muted: #edf5f4;
-  --text: #15333c;
-  --text-muted: #4c6b73;
-  --text-subtle: #6b868d;
+  --text: #0d252d;
+  --text-muted: #334e56;
+  --text-subtle: #425e66;
   --border: #d8e6e6;
   --border-strong: #b6d2d2;
   --primary: #147a7e;
@@ -64,9 +64,9 @@
   --band: #11232a;
   --surface: #142a32;
   --surface-muted: #19333c;
-  --text: #e8f3f4;
-  --text-muted: #a2bcc3;
-  --text-subtle: #839fa7;
+  --text: #f4fbfc;
+  --text-muted: #c6dde3;
+  --text-subtle: #aecdd5;
   --border: #24414b;
   --border-strong: #355863;
   --primary: #57c3c8;
@@ -77,10 +77,10 @@
   --hero-start: #113e49;
   --hero-end: #185e64;
   --hero-bg: #113e49;
-  --hero-text: #e8f3f4;
-  --hero-muted: #a2bcc3;
+  --hero-text: #f4fbfc;
+  --hero-muted: #c6dde3;
   --chip-bg: #09191e;
-  --chip-text: #e8f3f4;
+  --chip-text: #f4fbfc;
   --on-primary: #0d1a1e;
   --focus-ring: #57c3c8;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
@@ -95,7 +95,7 @@
   --safe-border: #8ce0ac;
   --safe-text: #a8e9c3;
   --footer-bg: #09191e;
-  --footer-text: #b6d2d6;
+  --footer-text: #d2e6ea;
   --wa-green: #25d366;
 
   /* Category accents tuned for dark contrast */
@@ -110,9 +110,11 @@
   html {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
-    font-size: 16px;
+    font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 17px;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -145,7 +147,7 @@
 
   bdi,
   .en-term {
-    font-family: 'IBM Plex Sans', 'Tajawal', sans-serif;
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
   }
 
   :focus-visible {
@@ -174,7 +176,7 @@ html[lang='sw'] .font-brand {
 }
 
 html[lang='ur'] {
-  font-family: 'Noto Naskh Arabic', 'Tajawal', serif;
+  font-family: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
   line-height: 1.95;
 }
 
@@ -275,13 +277,13 @@ mark.search-mark {
 /* Reading size: three steps around the default, applied to the whole page so
    the same rule serves RTL and LTR. Set from the font size control. */
 html[data-font-scale='sm'] {
-  font-size: 15px;
+  font-size: 16px;
 }
 html[data-font-scale='lg'] {
-  font-size: 17px;
+  font-size: 18.5px;
 }
 html[data-font-scale='xl'] {
-  font-size: 18.5px;
+  font-size: 20px;
 }
 
 @media print {
@@ -332,12 +334,15 @@ a:not([class*='rounded']):focus-visible {
 
 /* Arabic needs a little more leading than Latin at the same size */
 html[dir='rtl'] body {
-  line-height: 1.7;
+  line-height: 1.8;
 }
 html[dir='ltr'] body {
-  line-height: 1.6;
+  line-height: 1.65;
 }
 html[dir='rtl'] :is(h1, h2, h3, h4) {
+  letter-spacing: 0;
+}
+html[lang='ar'] body {
   letter-spacing: 0;
 }
 

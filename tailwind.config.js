@@ -33,9 +33,19 @@ export default {
         'wa-green': 'var(--wa-green)',
       },
       fontFamily: {
-        sans: ['Tajawal', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
-        brand: ['Noto Kufi Arabic', 'Reem Kufi', 'Tajawal', 'sans-serif'],
-        latin: ['IBM Plex Sans', 'Tajawal', 'sans-serif'],
+        sans: ['IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+        brand: ['IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'sans-serif'],
+        latin: ['IBM Plex Sans', 'IBM Plex Sans Arabic', 'sans-serif'],
+      },
+      fontSize: {
+        xs: ['0.78rem', { lineHeight: '1.15rem' }],
+        sm: ['0.9rem', { lineHeight: '1.3rem' }],
+        base: ['1.03rem', { lineHeight: '1.6rem' }],
+        lg: ['1.16rem', { lineHeight: '1.8rem' }],
+        xl: ['1.3rem', { lineHeight: '1.85rem' }],
+        '2xl': ['1.58rem', { lineHeight: '2.1rem' }],
+        '3xl': ['1.95rem', { lineHeight: '2.4rem' }],
+        '4xl': ['2.35rem', { lineHeight: '2.6rem' }],
       },
       boxShadow: {
         soft: 'var(--shadow)',

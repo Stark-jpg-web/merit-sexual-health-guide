@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Forward, MessageCircle, SendHorizonal, X } from 'lucide-react';
+import { AlertTriangle, MessageCircle, SendHorizonal, X } from 'lucide-react';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useNewsArticles } from '../../pages/NewsPage';
@@ -8,13 +8,17 @@ import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 import { askSiteAssistant, type AssistantAnswer } from '../../utils/siteAssistant';
+import { logAssistantQuestion } from '../../utils/assistantLog';
 import { buildAssistantDocs } from './buildAssistantDocs';
 import { WhatsAppIcon } from '../ui/BrandIcons';
 import { ForwardArrow } from '../ui/DirIcon';
 
 type Message =
   | { role: 'user'; text: string }
+  | { role: 'loading' }
   | { role: 'assistant'; answer: AssistantAnswer };
+
+const ANSWER_DELAY_MS = 900;
 
 const SUGGESTION_FALLBACKS = [
   'مارست جنس بدون واقي امبارح، أعمل إيه بخصوص PEP؟',
@@ -27,11 +31,12 @@ const SUGGESTION_FALLBACKS = [
 
 /**
  * «اسأل ميريت» — a personal-assistant style panel that answers only from
- * this site's own bundled content. No AI, no network calls, and questions
- * are kept only in memory for the open panel: never stored or sent.
+ * this site's own bundled content. No AI. Questions and answers are logged
+ * anonymously (no personal data) so the assistant can improve; answered
+ * questions are deleted from the log.
  */
 export function SiteAssistant() {
-  const { t, dir } = useI18n();
+  const { t, dir, lang } = useI18n();
   const content = useContent();
   const { articles } = useNewsArticles();
   const [open, setOpen] = useState(false);
@@ -40,6 +45,39 @@ export function SiteAssistant() {
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const answerTimerRef = useRef<number | null>(null);
+  const pendingAnswerRef = useRef<AssistantAnswer | null>(null);
+  const loading = messages.some((message) => message.role === 'loading');
+
+  const finishLoading = () => {
+    if (answerTimerRef.current !== null) {
+      window.clearTimeout(answerTimerRef.current);
+      answerTimerRef.current = null;
+    }
+    const answer = pendingAnswerRef.current;
+    pendingAnswerRef.current = null;
+    if (answer) {
+      setMessages((prev) =>
+        prev.map((message) =>
+          message.role === 'loading' ? { role: 'assistant', answer } : message,
+        ),
+      );
+    }
+  };
+
+  const closePanel = () => {
+    finishLoading();
+    setOpen(false);
+  };
+
+  useEffect(
+    () => () => {
+      if (answerTimerRef.current !== null) {
+        window.clearTimeout(answerTimerRef.current);
+      }
+    },
+    [],
+  );
 
   const docs = useMemo(
     () => buildAssistantDocs(content, articles, t),
@@ -50,7 +88,7 @@ export function SiteAssistant() {
   useFocusTrap({
     active: open,
     containerRef: panelRef,
-    onEscape: () => setOpen(false),
+    onEscape: closePanel,
     initialFocusRef: inputRef,
   });
 
@@ -59,16 +97,31 @@ export function SiteAssistant() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, open]);
 
+  useEffect(() => {
+    if (open && !loading && messages.length > 0) inputRef.current?.focus();
+  }, [open, loading, messages.length]);
+
   const ask = (raw: string) => {
     const question = raw.trim();
-    if (!question) return;
+    if (!question || loading) return;
     const answer = askSiteAssistant(docs, question);
+    const best = answer.confident ? answer.hits[0] : undefined;
+    logAssistantQuestion({
+      question,
+      answer: best ? best.excerpt : 'NO_MATCH',
+      matchedDoc: best ? `${best.doc.id} — ${best.doc.title}` : '',
+      confident: answer.confident,
+      language: lang,
+      page: window.location.pathname,
+    });
+    pendingAnswerRef.current = answer;
     setMessages((prev) => [
       ...prev,
       { role: 'user', text: question },
-      { role: 'assistant', answer },
+      { role: 'loading' },
     ]);
     setInput('');
+    answerTimerRef.current = window.setTimeout(finishLoading, ANSWER_DELAY_MS);
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -104,7 +157,7 @@ export function SiteAssistant() {
           aria-modal="true"
           aria-label={t('assistant.title', 'اسأل ميريت')}
           onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false);
+            if (e.target === e.currentTarget) closePanel();
           }}
         >
           <div
@@ -126,7 +179,7 @@ export function SiteAssistant() {
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={closePanel}
                 aria-label={t('assistant.close', 'إغلاق')}
                 className="rounded-lg p-1.5 text-text-muted transition hover:bg-surface-muted hover:text-text"
               >
@@ -140,14 +193,41 @@ export function SiteAssistant() {
               aria-live="polite"
             >
               <div className="max-w-[92%] rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3 text-[14.5px] leading-relaxed text-text">
-                {t(
-                  'assistant.greeting',
-                  'أهلاً، أنا مساعد ميريت. اسألني عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهجاوبك من محتوى الموقع فقط.',
-                )}
+                <p className="m-0">
+                  {t(
+                    'assistant.greeting',
+                    'أهلاً، أنا مساعد ميريت. اسألني عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهجاوبك من محتوى الموقع فقط.',
+                  )}
+                </p>
+                <p className="m-0 mt-2 text-[13px] leading-relaxed text-text-muted">
+                  {t(
+                    'assistant.detailHint',
+                    'اكتب المزيد من التفاصيل للحصول على إجابة أدق، زي: حرقان في البول، إفرازات، حبوب حمرا في الضهر، حكة في العانة، قرحة مش بتوجع، الكاندوم اتقطع…',
+                  )}
+                </p>
               </div>
 
               {messages.map((message, i) =>
-                message.role === 'user' ? (
+                message.role === 'loading' ? (
+                  <div
+                    key={i}
+                    role="status"
+                    aria-label={t(
+                      'assistant.loading',
+                      'جاري البحث في محتوى الموقع…',
+                    )}
+                    className="flex w-fit items-center gap-1.5 rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3.5"
+                  >
+                    {[0, 1, 2].map((dot) => (
+                      <span
+                        key={dot}
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-primary motion-safe:animate-bounce"
+                        style={{ animationDelay: `${dot * 150}ms` }}
+                      />
+                    ))}
+                  </div>
+                ) : message.role === 'user' ? (
                   <div key={i} className="flex justify-end">
                     <div className="max-w-[88%] rounded-2xl rounded-se-md bg-primary px-4 py-3 text-[14.5px] leading-relaxed text-primary-ink">
                       {message.text}
@@ -157,7 +237,7 @@ export function SiteAssistant() {
                   <AssistantAnswerBubble
                     key={i}
                     answer={message.answer}
-                    onNavigate={() => setOpen(false)}
+                    onNavigate={closePanel}
                   />
                 ),
               )}
@@ -172,6 +252,7 @@ export function SiteAssistant() {
                     <button
                       key={suggestion}
                       type="button"
+                      disabled={loading}
                       onClick={() => ask(suggestion)}
                       className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-start text-[13px] font-bold text-primary transition hover:bg-accent-soft"
                     >
@@ -188,15 +269,16 @@ export function SiteAssistant() {
                 <input
                   ref={inputRef}
                   type="text"
+                  disabled={loading}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t('assistant.placeholder', 'اكتب سؤالك هنا…')}
                   aria-label={t('assistant.placeholder', 'اكتب سؤالك هنا…')}
-                  className="h-12 min-w-0 flex-1 rounded-2xl border border-border bg-surface px-4 text-[15px] text-text outline-none placeholder:text-text-subtle focus:border-primary"
+                  className="h-12 min-w-0 flex-1 rounded-2xl border border-border bg-surface px-4 text-[15px] text-text outline-none placeholder:text-text-subtle focus:border-primary disabled:opacity-60"
                 />
                 <button
                   type="submit"
-                  disabled={!input.trim()}
+                  disabled={loading || !input.trim()}
                   aria-label={t('assistant.send', 'إرسال')}
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-ink transition hover:opacity-95 disabled:opacity-40"
                 >
@@ -210,7 +292,7 @@ export function SiteAssistant() {
               <p className="m-0 mt-2.5 text-center text-[11.5px] leading-relaxed text-text-subtle">
                 {t(
                   'assistant.privacy',
-                  'أسئلتك لا تُحفظ ولا تُرسل لأي مكان — البحث بيتم داخل متصفحك من محتوى الموقع فقط.',
+                  'أسئلتك بتتسجل بشكل مجهول (السؤال والإجابة بس، من غير اسم أو بيانات شخصية) عشان نحسّن المساعد، والأسئلة اللي اتجاوب عليها بتتمسح من السجل.',
                 )}
               </p>
             </div>
@@ -229,7 +311,7 @@ function AssistantAnswerBubble({
   onNavigate: () => void;
 }) {
   const { t } = useI18n();
-  const [best, ...related] = answer.hits;
+  const [best] = answer.hits;
 
   return (
     <div className="max-w-[94%] space-y-3">
@@ -277,27 +359,6 @@ function AssistantAnswerBubble({
             {t('assistant.readMore', 'اقرأ الصفحة كاملة')}: {best.doc.title}
             <ForwardArrow className="h-4 w-4" strokeWidth={2} />
           </Link>
-          {related.length > 0 && (
-            <div className="mt-3 border-t border-border pt-2.5">
-              <p className="m-0 text-[12px] font-bold text-text-muted">
-                {t('assistant.related', 'ممكن يهمك كمان:')}
-              </p>
-              <ul className="m-0 mt-1.5 list-none space-y-1 p-0">
-                {related.map((hit) => (
-                  <li key={hit.doc.id}>
-                    <Link
-                      to={hit.doc.route}
-                      onClick={onNavigate}
-                      className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-                    >
-                      <Forward className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={2} aria-hidden="true" />
-                      {hit.doc.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       ) : (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
@@ -305,6 +366,12 @@ function AssistantAnswerBubble({
             {t(
               'assistant.noMatch',
               'مش لاقي إجابة في محتوى الموقع. جرّب كلمات مختلفة، أو ابعت لميريت على واتساب وهنساعدك.',
+            )}
+          </p>
+          <p className="m-0 mt-2 text-[13px] leading-relaxed text-text-muted">
+            {t(
+              'assistant.noMatchHint',
+              'اكتب المزيد من التفاصيل للحصول على إجابة أدق: العرض، ومكانه في الجسم، ومن إمتى — زي «حرقان في البول من يومين» أو «حبوب حمرا في الضهر» أو «حكة في العانة».',
             )}
           </p>
           <a

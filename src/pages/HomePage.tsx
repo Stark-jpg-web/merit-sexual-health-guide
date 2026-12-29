@@ -81,7 +81,7 @@ export default function HomePage({
             {t('home.trustLine', 'محتوى طبي مراجَع · سري 100%')}
           </p>
 
-          <h1 className="font-brand font-extrabold text-[32px] sm:text-[44px] leading-[1.35] m-0 mb-2 text-text">
+          <h1 className="font-brand font-bold text-[34px] sm:text-[46px] leading-[1.35] m-0 mb-2 text-text">
             {t('site.guideTitle', SITE_CONFIG.guideTitle)}
           </h1>
 
