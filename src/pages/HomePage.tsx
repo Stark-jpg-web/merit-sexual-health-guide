@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
@@ -35,12 +35,29 @@ export default function HomePage({
   const { t } = useI18n();
   const { categoryMeta: CATEGORY_META, guideSections } = useContent();
   const [heroQuery, setHeroQuery] = useState('');
-  // Dynamic quick access: a different guide article on each visit,
-  // never the introduction.
-  const randomArticle = useMemo(() => {
+  // Dynamic quick access: show a guide article itself (never the
+  // introduction) and rotate to another one every 4 seconds.
+  const articlePool = useMemo(() => {
     const pool = guideSections.filter((section) => section.slug !== 'intro');
-    return pool[Math.floor(Math.random() * pool.length)];
+    const shuffled = [...pool];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
   }, [guideSections]);
+  const [articleIndex, setArticleIndex] = useState(0);
+  const [rotationPaused, setRotationPaused] = useState(false);
+  const randomArticle = articlePool[articleIndex % Math.max(articlePool.length, 1)];
+
+  useEffect(() => {
+    if (rotationPaused || articlePool.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setArticleIndex((index) => (index + 1) % articlePool.length);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [articlePool.length, rotationPaused]);
 
   usePageMeta({
     title: t('site.guideTitle', SITE_CONFIG.guideTitle),
@@ -147,8 +164,8 @@ export default function HomePage({
               num: '03',
               chipBg: '#E4E0F6',
               chipText: '#5B4B8A',
-              title: t('home.qa.random.title', 'مقال عشوائي'),
-              sub: randomArticle ? randomArticle.title : '',
+              title: randomArticle ? randomArticle.title : '',
+              sub: randomArticle ? randomArticle.summary : '',
             },
           ].map((row) => {
             const content = (
@@ -160,11 +177,14 @@ export default function HomePage({
                 >
                   {row.num}
                 </span>
-                <span className="min-w-0 flex-1">
+                <span
+                  key={row.key === 'random' ? row.to : row.key}
+                  className="min-w-0 flex-1 expand-transition"
+                >
                   <strong className="block text-[15.5px] font-bold text-text leading-snug">
                     {row.title}
                   </strong>
-                  <span className="block text-[13.5px] text-text-muted leading-relaxed">
+                  <span className="block truncate text-[13.5px] text-text-muted leading-relaxed">
                     {row.sub}
                   </span>
                 </span>
@@ -175,7 +195,23 @@ export default function HomePage({
               'flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted';
 
             return (
-              <Link key={row.key} to={row.to} className={rowClass}>
+              <Link
+                key={row.key}
+                to={row.to}
+                className={rowClass}
+                onMouseEnter={
+                  row.key === 'random' ? () => setRotationPaused(true) : undefined
+                }
+                onMouseLeave={
+                  row.key === 'random' ? () => setRotationPaused(false) : undefined
+                }
+                onFocus={
+                  row.key === 'random' ? () => setRotationPaused(true) : undefined
+                }
+                onBlur={
+                  row.key === 'random' ? () => setRotationPaused(false) : undefined
+                }
+              >
                 {content}
               </Link>
             );
