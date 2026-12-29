@@ -1,3 +1,4 @@
+import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -221,17 +222,9 @@ export default function PreventionPage() {
             )}
             {(id === 'prep' || id === 'pep') && (
               <figure className="m-0 space-y-1.5">
-                <img
-                  src={id === 'prep' ? './images/prep-bottle.svg' : './images/pep-bottle.svg'}
-                  alt={t(
-                    id === 'prep' ? 'prevention.prepPhotoAlt' : 'prevention.pepPhotoAlt',
-                    id === 'prep'
-                      ? 'علبة أقراص PrEP (إمتريسيتابين وتينوفوفير)'
-                      : 'علبة أقراص PEP (إيفافيرينز ولاميفودين وتينوفوفير)',
-                  )}
-                  className="w-full max-w-[280px] rounded-2xl border border-border object-cover"
-                  loading="lazy"
-                />
+                <div className="max-w-[280px]">
+                  <BottlePhoto kind={id} />
+                </div>
                 <figcaption className="text-xs text-text-subtle">
                   {t(
                     id === 'prep' ? 'prevention.prepPhotoCaption' : 'prevention.pepPhotoCaption',

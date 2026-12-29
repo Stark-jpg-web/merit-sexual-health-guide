@@ -1,3 +1,4 @@
+import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
@@ -240,25 +241,9 @@ export default function HomePage({
           </div>
 
           <figure className="m-0 space-y-1.5">
-            <div className="flex gap-2">
-              <img
-                src="./images/pep-bottle.svg"
-                alt={t(
-                  'prevention.pepPhotoAlt',
-                  'علبة أقراص PEP (إيفافيرينز ولاميفودين وتينوفوفير)',
-                )}
-                className="min-w-0 flex-1 sm:flex-none sm:w-[132px] rounded-md border border-border object-cover"
-                loading="lazy"
-              />
-              <img
-                src="./images/prep-bottle.svg"
-                alt={t(
-                  'prevention.prepPhotoAlt',
-                  'علبة أقراص PrEP (إمتريسيتابين وتينوفوفير)',
-                )}
-                className="min-w-0 flex-1 sm:flex-none sm:w-[132px] rounded-md border border-border object-cover"
-                loading="lazy"
-              />
+            <div className="grid grid-cols-2 gap-2 max-w-[320px] mx-auto sm:w-[280px]">
+              <BottlePhoto kind="pep" />
+              <BottlePhoto kind="prep" />
             </div>
             <figcaption className="text-xs text-text-subtle">
               {t('home.servicesPhotoCaption', 'أقراص PEP وPrEP المتاحة في ميريت.')}
