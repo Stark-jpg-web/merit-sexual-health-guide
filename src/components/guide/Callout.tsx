@@ -60,7 +60,7 @@ export function Callout({
     >
       <div className="flex items-start gap-2.5">
         <Icon className="w-5 h-5 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
           {title && <strong className="block font-bold mb-1">{title}</strong>}
           <div>{children}</div>
         </div>

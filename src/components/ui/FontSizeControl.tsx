@@ -14,6 +14,7 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
   const { scale, setScale } = useFontScale();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
   const label = t('font.label', 'حجم الخط');
@@ -34,6 +35,7 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
+        trigger.current?.focus();
         setOpen(false);
       }
     };
@@ -46,6 +48,7 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
   }, [open]);
 
   const choose = (key: FontScale) => {
+    trigger.current?.focus();
     setScale(key);
     setOpen(false);
   };
@@ -53,19 +56,22 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
   return (
     <div
       ref={wrapRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
       className={`relative ${variant === 'segmented' ? 'w-full' : ''} ${className}`}
     >
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label={`${label}: ${current.text}`}
-        aria-haspopup="menu"
+        ref={trigger}
         aria-expanded={open}
-        aria-controls={menuId}
+        aria-controls={open ? menuId : undefined}
         title={`${label}: ${current.text}`}
         className={
           variant === 'segmented'
-            ? 'inline-flex w-full items-center justify-between gap-2 h-11 px-3 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong transition'
+            ? 'inline-flex w-full items-center justify-between gap-2 min-h-11 px-3 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong transition'
             : 'inline-flex items-center justify-center gap-1 h-10 px-2.5 rounded-xl border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong transition'
         }
       >
@@ -75,7 +81,7 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
             strokeWidth={2}
             aria-hidden="true"
           />
-          {variant === 'segmented' && <span className="truncate text-[13px] font-bold">{current.text}</span>}
+          {variant === 'segmented' && <span className="text-sm font-bold">{current.text}</span>}
         </span>
         <ChevronDown
           className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
@@ -87,12 +93,12 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
       {open && (
         <ul
           id={menuId}
-          role="menu"
+          role="group"
           aria-label={label}
-          className={`absolute end-0 z-50 rounded-xl border border-border bg-surface shadow-modal p-1.5 space-y-0.5 ${
+          className={`rounded-xl border border-border bg-surface shadow-modal p-1.5 space-y-0.5 ${
             variant === 'segmented'
-              ? 'start-0 bottom-[calc(100%+6px)] w-full'
-              : 'top-[calc(100%+6px)] w-[230px]'
+              ? 'mt-2 w-full'
+              : 'absolute end-0 z-50 top-[calc(100%+6px)] w-[230px] max-h-[55dvh] overflow-y-auto'
           }`}
         >
           {options.map(({ key, Icon, text }) => {
@@ -101,8 +107,7 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
               <li key={key} role="none">
                 <button
                   type="button"
-                  role="menuitemradio"
-                  aria-checked={active}
+                  aria-pressed={active}
                   onClick={() => choose(key)}
                   title={text}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13.5px] transition text-start ${
@@ -123,7 +128,7 @@ export function FontSizeControl({ variant = 'compact', className = '' }: FontSiz
                       strokeWidth={2}
                       aria-hidden="true"
                     />
-                    <span className="truncate">{text}</span>
+                    <span className="[overflow-wrap:anywhere]">{text}</span>
                   </span>
                   {active && <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
                 </button>

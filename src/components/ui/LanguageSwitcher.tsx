@@ -63,7 +63,11 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
         <ul
           role="group"
           aria-label={label}
-          className="absolute end-0 top-[calc(100%+6px)] z-50 max-h-[55dvh] overflow-y-auto w-[200px] rounded-xl border border-border bg-surface shadow-modal p-1.5 space-y-0.5"
+          className={`rounded-xl border border-border bg-surface shadow-modal p-1.5 space-y-0.5 ${
+            variant === 'full'
+              ? 'mt-2 w-full'
+              : 'absolute end-0 top-[calc(100%+6px)] z-50 max-h-[55dvh] overflow-y-auto w-[200px]'
+          }`}
         >
           {LANGUAGES.map((l) => {
             const ready = isReady(l.code);
@@ -82,7 +86,7 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
                     setLang(l.code);
                     setOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[14px] transition text-start ${
+                  className={`w-full flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg text-[14px] transition text-start ${
                     active
                       ? 'bg-accent-soft text-primary font-bold'
                       : ready
@@ -94,12 +98,12 @@ export function LanguageSwitcher({ variant = 'compact', className = '' }: Langua
                     <span className="font-latin text-[11px] text-text-subtle w-[18px] shrink-0">
                       {l.short}
                     </span>
-                    <span className="truncate">{l.label}</span>
+                    <span>{l.label}</span>
                   </span>
                   {active ? (
                     <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                   ) : !ready ? (
-                    <span className="text-[10.5px] shrink-0">
+                    <span lang={lang} dir={current.dir} className="text-xs">
                       {t('switcher.soon', 'قريباً')}
                     </span>
                   ) : null}

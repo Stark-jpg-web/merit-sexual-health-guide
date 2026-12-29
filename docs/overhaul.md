@@ -10,7 +10,9 @@ Check every category destination with a keyboard and a touch device. Verify that
 
 Page text uses relative sizes to follow the reading-size control. Guide and news paragraphs have a limited line length. Headings and long words can wrap. Controls use the current theme, and the language menu can scroll on short screens.
 
-Before release, test each language at 320, 768 and 1280 CSS pixels in light and dark themes. Include the largest reading setting and 200% browser zoom. Check focus visibility around the sticky header, tables, dialogs and floating buttons. Test Arabic and Urdu direction changes and mixed Latin abbreviations with a screen reader. Check a real Android device with TalkBack and iOS with VoiceOver.
+Chromium checks covered all ten locales at 320, 768 and 1280 CSS pixels in both themes at the largest reading size. They checked homepage width, header control overlap and overflow inside main content. A separate 320 × 420 check changed text size and language in the drawer, then verified the desktop selection and Escape focus return. Keyboard activation reached all five category lists.
+
+Before release, repeat the reading checks at 200% browser zoom. Check focus visibility around the sticky header, tables, dialogs and floating buttons. Test Arabic and Urdu direction changes and mixed Latin abbreviations with a screen reader. Check a real Android device with TalkBack and iOS with VoiceOver.
 
 ## 3. Review translation fidelity
 
