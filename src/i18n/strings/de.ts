@@ -177,7 +177,7 @@ export const de: StringDict = {
   'home.intent.testing.sub': 'NAT · Labor-Ag/Ab · Schnelltest · zu Hause.',
   'home.intent.prevention.kicker': 'Vorbeugung',
   'home.intent.prevention.title': 'Vorbeugung, Impfungen und PrEP/PEP',
-  'home.intent.prevention.sub': 'Klare praktische Schritte und das Prinzip I=I.',
+  'home.intent.prevention.sub': 'Klare praktische Schritte.',
 
   // ---- guide ---------------------------------------------------------------
   'guide.metaTitle': 'Leitfaden sexuell übertragbarer Infektionen',
@@ -580,11 +580,7 @@ export const de: StringDict = {
   'home.qa.testing.sub': 'Finden Sie eine Teststelle in Ihrer Nähe',
   'home.qa.prevention.title': 'PrEP & PEP',
   'home.qa.prevention.sub': 'Schützen Sie sich mit Sicherheit',
-  'home.qa.uu.title': 'U=U',
-  'home.qa.uu.sub': 'Nicht nachweisbar = nicht übertragbar',
   'home.qa.random.title': 'Zufälliger Artikel',
-  'home.uu.title': 'Was ist U=U?',
-  'home.uu.body': 'U=U steht für Undetectable = Untransmittable (nicht nachweisbar = nicht übertragbar). Wer mit HIV lebt, die Behandlung einhält und eine nicht nachweisbare Viruslast behält, überträgt HIV nicht auf Sexualpartner. Die Viruslast wird per Bluttest gemessen, und die Ärztin oder der Arzt entscheidet, wann der nicht nachweisbare Wert erreicht ist.',
   'home.aboutTitle': 'Über MERIT',
   'home.aboutBody': 'MERIT ist eine Gemeinschaftsinitiative in Assiut, die HIV-Stigma abbauen und Test und Prävention leichter zugänglich machen will – vertraulich und ohne personenbezogene Daten auf der Website zu speichern.',
   'home.aboutLink': 'Mehr über MERIT',

@@ -150,15 +150,6 @@ export default function HomePage({
               title: t('home.qa.random.title', 'مقال عشوائي'),
               sub: randomArticle ? randomArticle.title : '',
             },
-            {
-              key: 'uu',
-              anchor: 'uu-card',
-              num: '04',
-              chipBg: '#E6F0D4',
-              chipText: '#5A7A38',
-              title: t('home.qa.uu.title', 'U=U'),
-              sub: t('home.qa.uu.sub', 'غير قابل للكشف = لا ينتقل جنسياً'),
-            },
           ].map((row) => {
             const content = (
               <>
@@ -183,48 +174,12 @@ export default function HomePage({
             const rowClass =
               'flex items-center gap-3 px-4 sm:px-5 py-3 transition hover:bg-surface-muted';
 
-            if (row.anchor) {
-              return (
-                <button
-                  key={row.key}
-                  type="button"
-                  onClick={() =>
-                    document
-                      .getElementById(row.anchor as string)
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }
-                  className={`${rowClass} w-full text-start`}
-                >
-                  {content}
-                </button>
-              );
-            }
-
             return (
-              <Link key={row.key} to={row.to as string} className={rowClass}>
+              <Link key={row.key} to={row.to} className={rowClass}>
                 {content}
               </Link>
             );
           })}
-        </div>
-      </section>
-
-      {/* What U=U means, next to quick access */}
-      <section
-        id="uu-card"
-        className="max-w-[1120px] mx-auto px-4 scroll-anchor"
-        aria-labelledby="uu-card-heading"
-      >
-        <div className="rounded-md border border-border bg-surface p-4 sm:p-5 space-y-2.5">
-          <h2 id="uu-card-heading" className="text-[16px] font-bold text-text m-0">
-            {t('home.uu.title', 'إيه هو U=U؟')}
-          </h2>
-          <p className="m-0 text-[14px] leading-[1.75] text-text-muted max-w-[75ch]">
-            {t(
-              'home.uu.body',
-              'U=U اختصار Undetectable = Untransmittable: «غير قابل للكشف = لا ينتقل جنسياً». الشخص المتعايش مع HIV اللي بيواظب على العلاج ويحافظ على حمل فيروسي غير قابل للكشف مش بينقل الفيروس لشركائه جنسياً. الحمل الفيروسي بيتقاس بتحليل دم، والطبيب هو اللي بيحدد إنه وصل للمستوى غير القابل للكشف.',
-            )}
-          </p>
         </div>
       </section>
 
