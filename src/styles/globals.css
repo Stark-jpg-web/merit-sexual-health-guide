@@ -414,10 +414,10 @@ html[lang='zh'] body {
    without JS; reduced-motion users never get the class. */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(18px);
   transition:
-    opacity 0.55s ease,
-    transform 0.55s ease;
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -789,7 +789,7 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
     .home-layout > section:not(.welcome) {
       animation: home-scroll-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 65%;
     }
     .home-layout > section:focus-within { animation: none; }
   }

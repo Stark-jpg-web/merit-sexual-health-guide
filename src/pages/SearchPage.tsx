@@ -68,15 +68,7 @@ export default function SearchPage() {
         ]}
       />
 
-      <div className="page-intro space-y-2">
-        <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-          <Search className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
-          <span>{t('nav.search', 'البحث في الدليل')}</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('search.title', 'نتائج البحث')}
-        </h1>
-      </div>
+      
 
       <form
         onSubmit={handleSubmit}
