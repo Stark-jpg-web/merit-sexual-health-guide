@@ -1,5 +1,5 @@
-import { FormEvent, useMemo, useState } from 'react';
-import { AlertCircle, Printer, Send, TriangleAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertCircle, Printer, TriangleAlert } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -11,7 +11,6 @@ import { WhatsAppIcon, XLogoIcon } from '../components/ui/BrandIcons';
 const URGENT_ITEMS = [
   'تعرض محتمل لـ HIV خلال 72 ساعة لتقييم PEP، وكلما أبكر كان أفضل.',
   'ألم مفاجئ أو شديد في الخصية، أو ألم شديد أسفل البطن، أو حمى مع ألم بالحوض.',
-  'تغير مفاجئ في الرؤية أو السمع، أو صداع شديد مع أعراض عصبية.',
   'اعتداء جنسي حديث: رعاية عاجلة تشمل PEP والوقاية من التهاب الكبد B ومنع الحمل الطارئ.',
 ];
 
@@ -35,12 +34,6 @@ const SOON_ITEMS = [
 
 export default function UrgentHelpPage() {
   const { t } = useI18n();
-  const opt = (value: string) => t(`opt.${value}`, value);
-  const [exposureTime, setExposureTime] = useState('');
-  const [customExposureTime, setCustomExposureTime] = useState('');
-  const [protectedSex, setProtectedSex] = useState('');
-  const [wounds, setWounds] = useState('');
-  const [exposureType, setExposureType] = useState('');
 
   usePageMeta({
     title: t('urgent.title', 'متى أطلب المساعدة الطبية؟'),
@@ -49,31 +42,6 @@ export default function UrgentHelpPage() {
       'الحالات العاجلة التي تستدعي التوجه الفوري للرعاية الطبية (بما فيها PEP خلال 72 ساعة)، والحالات التي تستدعي حجز تقييم قريب.',
     ),
   });
-
-  const whatsappMessage = useMemo(() => {
-    const notChosen = t('urgent.form.notChosen', 'لم يتم الاختيار');
-    const questions = [
-      `${t('urgent.form.when', 'متى تم التعرض')}: ${
-        exposureTime === 'أكتب منذ متى حصل التعرض'
-          ? customExposureTime
-            ? `${t('urgent.form.since', 'منذ')} ${customExposureTime}`
-            : t('urgent.form.noDuration', 'لم يذكر المدة')
-          : exposureTime
-            ? opt(exposureTime)
-            : notChosen
-      }`,
-      `${t('urgent.form.protected', 'هل كانت العلاقة محمية')}: ${protectedSex ? opt(protectedSex) : notChosen}`,
-      `${t('urgent.form.wounds', 'هل حدثت جروح أو كانت هناك جروح سابقة')}: ${wounds ? opt(wounds) : notChosen}`,
-      `${t('urgent.form.type', 'نوع التعرض')}: ${exposureType ? opt(exposureType) : notChosen}`,
-    ];
-
-    return `${t('urgent.form.intro', 'مرحباً، أريد استبياناً عاجلاً بخصوص تعرض محتمل لـ HIV')}\n\n${questions.join('\n')}`;
-  }, [exposureTime, customExposureTime, protectedSex, wounds, exposureType, t]);
-
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    window.open(buildWhatsappUrl(whatsappMessage), '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6 sm:py-8 space-y-7">
@@ -104,7 +72,37 @@ export default function UrgentHelpPage() {
         </button>
       </div>
 
-      <section
+     
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section
+          aria-labelledby="urgent-now-heading"
+          className="merit-card bg-urgent-soft border-urgent-border border-s-4 p-5 sm:p-6 space-y-5"
+        >
+          <div className="flex items-center gap-2.5 text-urgent-text">
+            <TriangleAlert className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <h2 id="urgent-now-heading" className="text-xl font-bold m-0">
+              {t('urgent.nowHeading', 'علامات تستدعي الخطر ')}
+            </h2>
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-base font-bold m-0 text-urgent-text">
+              
+            </h3>
+            <ul className="list-disc ps-6 m-0 space-y-2 text-sm leading-relaxed text-text">
+              {URGENT_ITEMS.map((item, index) => (
+                <li key={item}>{t(`urgent.item.${index}`, item)}</li>
+              ))}
+            </ul>
+            <Link
+              to="/urgent/consult"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#F0FDFA] text-[#06011a] text-base font-bold transition hover:opacity-95"
+            >
+              <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
+            </Link>
+          </div>
+        </section>
+  <section
         id="quick-consult"
         aria-labelledby="quick-consult-heading"
         className="merit-card border-s-4 border-urgent-border bg-urgent-soft p-5 sm:p-6 space-y-4 scroll-anchor"
@@ -115,9 +113,9 @@ export default function UrgentHelpPage() {
             <h2 id="quick-consult-heading" className="text-xl font-bold m-0 text-urgent-text">
               {t('urgent.quick.title', 'متى أطلب المساعدة الطبية')}
             </h2>
-            <p className="m-0 mt-0.5 text-sm font-bold text-urgent-text/80">
-              {t('urgent.quick.kicker', 'استشارة طبية سريعة')}
-            </p>
+          <h3 className="text-sm font-bold m-0 text-urgent-text">
+            {t('urgent.signsHeading', '(علامات تستدعي التوجه الفوري إلى الطوارئ)')}
+            </h3>
           </div>
         </div>
 
@@ -127,42 +125,8 @@ export default function UrgentHelpPage() {
           ))}
         </ul>
 
-        <a
-          href={buildWhatsappUrl(
-            t('urgent.quick.waMessage', 'مرحباً، محتاج استشارة طبية سريعة بخصوص حالة عاجلة.'),
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-base font-bold transition hover:opacity-95"
-        >
-          <WhatsAppIcon className="w-5 h-5" />
-          <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
-        </a>
+        
       </section>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section
-          aria-labelledby="urgent-now-heading"
-          className="merit-card bg-urgent-soft border-urgent-border border-s-4 p-5 sm:p-6 space-y-5"
-        >
-          <div className="flex items-center gap-2.5 text-urgent-text">
-            <TriangleAlert className="w-6 h-6 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <h2 id="urgent-now-heading" className="text-xl font-bold m-0">
-              {t('urgent.nowHeading', 'عاجل (اذهب فوراً)')}
-            </h2>
-          </div>
-          <div className="space-y-2">
-            <h3 className="text-base font-bold m-0 text-urgent-text">
-              {t('urgent.signsHeading', 'علامات تستدعي التوجه الفوري إلى الطوارئ')}
-            </h3>
-            <ul className="list-disc ps-6 m-0 space-y-2 text-sm leading-relaxed text-text">
-              {URGENT_ITEMS.map((item, index) => (
-                <li key={item}>{t(`urgent.item.${index}`, item)}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section
           aria-labelledby="book-soon-heading"
           className="merit-card bg-note-bg border-s-4 border-s-note-border p-6 space-y-4 text-note-text"
@@ -215,119 +179,6 @@ export default function UrgentHelpPage() {
               'لك الحق في الرعاية الطبية والدعم النفسي دون إبلاغ الشرطة. الإبلاغ قرارك أنت، ويمكنك طلب المشورة قبل أي خطوة.',
             )}
           </Callout>
-        </section>
-
-        <section
-          aria-labelledby="urgent-form-heading"
-          className="md:col-span-2 merit-card bg-surface border-border p-5 sm:p-6 space-y-5"
-        >
-          <div className="space-y-1.5">
-            <h2 id="urgent-form-heading" className="text-xl font-bold m-0 text-text">
-              {t('urgent.form.title', 'استشارة طبية سريعة (عن طريق واتس اب)')}
-            </h2>
-            <p className="text-sm text-text-muted m-0">
-              {t(
-                'urgent.form.subtitle',
-                'أجب عن الأسئلة التالية لنرسل لك إجاباتك على واتساب مع توجيه سريع.',
-              )}
-            </p>
-          </div>
-          <form onSubmit={handleSubmit} className="space-y-5 text-text">
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-bold mb-1">{t('urgent.form.when', 'متى تم التعرض؟')}</legend>
-              <div className="grid grid-cols-2 gap-2">
-                {['خلال 24 ساعة', '24–48 ساعة', '48–72 ساعة', 'أكثر من 72 ساعة', 'أكتب منذ متى حصل التعرض'].map((option) => (
-                  <label key={option} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${exposureTime === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
-                    <input
-                      type="radio"
-                      name="exposureTime"
-                      value={option}
-                      checked={exposureTime === option}
-                      onChange={(event) => setExposureTime(event.target.value)}
-                      className="mt-1 accent-primary"
-                    />
-                    <span>{opt(option)}</span>
-                  </label>
-                ))}
-              </div>
-              {exposureTime === 'أكتب منذ متى حصل التعرض' && (
-                <input
-                  type="text"
-                  value={customExposureTime}
-                  onChange={(event) => setCustomExposureTime(event.target.value)}
-                  placeholder={t('urgent.form.customPlaceholder', 'مثلاً: منذ 3 أيام')}
-                  className="w-full mt-3 rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                />
-              )}
-            </fieldset>
-
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-bold mb-1">{t('urgent.form.protected', 'هل كانت العلاقة محمية؟')}</legend>
-              <div className="grid grid-cols-2 gap-2">
-                {['نعم', 'لا', 'غير متأكد'].map((option) => (
-                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${protectedSex === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
-                    <input type="radio" name="protectedSex" value={option} checked={protectedSex === option} onChange={(event) => setProtectedSex(event.target.value)} className="accent-primary" />
-                    <span>{opt(option)}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-bold mb-1">
-                {t('urgent.form.wounds', 'هل حدثت جروح أو كانت هناك جروح سابقة؟')}
-              </legend>
-              <div className="grid grid-cols-2 gap-2">
-                {['نعم - جروح حديثة', 'نعم - جروح سابقة', 'لا', 'غير متأكد'].map((option) => (
-                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${wounds === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
-                    <input type="radio" name="wounds" value={option} checked={wounds === option} onChange={(event) => setWounds(event.target.value)} className="accent-primary" />
-                    <span>{opt(option)}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-bold mb-1">{t('urgent.form.type', 'كيف تم التعرض؟')}</legend>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {['علاقة جنسية', 'وخز بإبرة أو مشاركة إبرة', 'جرح دموي أو تلامس دم', 'اعتداء جنسي / تعرض غير متفق عليه', 'غير متأكد'].map((option) => (
-                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${exposureType === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
-                    <input type="radio" name="exposureType" value={option} checked={exposureType === option} onChange={(event) => setExposureType(event.target.value)} className="accent-primary" />
-                    <span>{opt(option)}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            {['خلال 24 ساعة', '24–48 ساعة', '48–72 ساعة'].includes(exposureTime) && (
-              <p className="m-0 rounded-xl border border-urgent-border bg-urgent-soft px-4 py-3 text-sm font-bold text-urgent-text">
-                {t(
-                  'urgent.form.within72',
-                  'توجّه فوراً لأقرب خدمة طبية لتقييم PEP. ومبادرة ميريت تصرف PEP: كلمنا على واتساب 01155890128، وكل ساعة تفرق.',
-                )}
-              </p>
-            )}
-            {exposureTime === 'أكثر من 72 ساعة' && (
-              <p className="m-0 rounded-xl border border-note-border bg-note-bg px-4 py-3 text-sm font-bold text-note-text">
-                {t('urgent.form.over72', 'فات وقت PEP، لكن راجع طبيباً لتحديد مواعيد الفحص.')}
-              </p>
-            )}
-
-            <p className="m-0 text-xs text-text-subtle leading-relaxed">
-              {t(
-                'urgent.form.privacy',
-                'إجاباتك لا تُحفظ على الموقع؛ تُرسل عبر واتساب، الذي يُظهر رقم هاتفك للمبادرة.',
-              )}
-            </p>
-
-            <button
-              type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-wa-green text-[#052E16] text-sm font-bold transition hover:opacity-95"
-            >
-              <Send className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              <span>{t('urgent.form.submit', 'إرسال الإجابات عبر واتساب')}</span>
-            </button>
-          </form>
         </section>
       </div>
 
