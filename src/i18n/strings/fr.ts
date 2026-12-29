@@ -35,7 +35,7 @@ export const fr: StringDict = {
   'services.cta': 'Demander sur WhatsApp',
   'services.metaDescription': 'Tous les services de Merit au même endroit : services gratuits et réduction sur les analyses de laboratoire.',
   "services.quiz.heading": "Choisissez les services que vous voulez",
-  "services.quiz.intro": "Touchez les services gratuits dont vous avez besoin, puis appuyez sur « Contactez-nous » et nous préparerons un message WhatsApp avec vos choix.",
+  "services.quiz.intro": "Touchez les services dont vous avez besoin, puis appuyez sur « Contactez-nous » et nous préparerons un message WhatsApp avec vos choix.",
   "services.quiz.pepNote": "La PEP est urgente : elle doit commencer dans les 72 heures suivant l’exposition, et chaque heure compte. Allez d’abord à l’établissement médical le plus proche et écrivez-nous sur WhatsApp en même temps.",
   "services.quiz.noneHint": "Vous n’avez encore rien choisi — touchez un ou plusieurs services ci-dessus.",
   "services.quiz.selected": "Vous avez choisi {n} service(s) : {list}",

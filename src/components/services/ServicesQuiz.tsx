@@ -6,7 +6,8 @@ import { WhatsAppIcon } from '../ui/BrandIcons';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 
 /**
- * Service-selection quiz: the visitor taps the free services they want
+ * Service-selection quiz: the visitor taps the services they want
+ * (the free services plus the lab-test discount as option 11)
  * (numbered chips), then presses «تواصل معانا» to open WhatsApp with a
  * prefilled message listing the selection, e.g.
  * «لو سمحت، كنت عايز: 1) تحليل HIV، 3) واقيات ذكرية (كوندوم)».
@@ -26,7 +27,12 @@ export default function ServicesQuiz() {
     });
 
   const chosen = [...selected].sort((a, b) => a - b);
-  const serviceName = (i: number) => t(`site.free.${i}`, SITE_CONFIG.freeServices[i]);
+  // Options 1-10 are the free services; option 11 is the lab-test discount.
+  const optionCount = SITE_CONFIG.freeServices.length + 1;
+  const serviceName = (i: number) =>
+    i < SITE_CONFIG.freeServices.length
+      ? t(`site.free.${i}`, SITE_CONFIG.freeServices[i])
+      : t('services.labHeading', 'خصم على تحاليل المعامل');
   const list = chosen.map((i) => `${i + 1}) ${serviceName(i)}`).join('، ');
   const message = t('services.quiz.waMessage', 'لو سمحت، كنت عايز: {list}').replace(
     '{list}',
@@ -47,16 +53,16 @@ export default function ServicesQuiz() {
       <p className="m-0 text-sm text-text-muted leading-relaxed">
         {t(
           'services.quiz.intro',
-          'دوس على الخدمات المجانية اللي محتاجها، وبعدين دوس «تواصل معانا» وهنجهز لك رسالة واتساب باختياراتك.',
+          'دوس على الخدمات اللي محتاجها، وبعدين دوس «تواصل معانا» وهنجهز لك رسالة واتساب باختياراتك.',
         )}
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label={t('services.quiz.heading', 'اختار الخدمات اللي عايزها')}>
-        {SITE_CONFIG.freeServices.map((srv, i) => {
+        {Array.from({ length: optionCount }, (_, i) => {
           const active = selected.has(i);
           return (
             <button
-              key={srv}
+              key={i}
               type="button"
               aria-pressed={active}
               onClick={() => toggle(i)}

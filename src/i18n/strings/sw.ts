@@ -31,7 +31,7 @@ export const sw: StringDict = {
   "services.cta": "Omba kwa WhatsApp",
   "services.metaDescription": "Huduma zote za Merit mahali pamoja: huduma za bure na punguzo kwa vipimo vya maabara.",
   "services.quiz.heading": "Chagua huduma unazotaka",
-  "services.quiz.intro": "Gusa huduma za bure unazohitaji, kisha bonyeza “Wasiliana nasi” na tutaandaa ujumbe wa WhatsApp wenye chaguo zako.",
+  "services.quiz.intro": "Gusa huduma unazohitaji, kisha bonyeza “Wasiliana nasi” na tutaandaa ujumbe wa WhatsApp wenye chaguo zako.",
   "services.quiz.pepNote": "PEP ni ya dharura: lazima ianze ndani ya saa 72 baada ya kuathirika, na kila saa ni muhimu. Nenda kwanza kituo cha afya kilicho karibu na ututumie ujumbe WhatsApp wakati huo huo.",
   "services.quiz.noneHint": "Bado hujachagua chochote — gusa huduma moja au zaidi hapo juu.",
   "services.quiz.selected": "Umechagua huduma {n}: {list}",

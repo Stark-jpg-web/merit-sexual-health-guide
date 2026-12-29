@@ -35,7 +35,7 @@ export const en: StringDict = {
   'services.cta': 'Request on WhatsApp',
   'services.metaDescription': 'All Merit services in one place: free services and a discount on lab tests.',
   "services.quiz.heading": "Choose the services you want",
-  "services.quiz.intro": "Tap the free services you need, then press “Contact us” and we will prepare a WhatsApp message with your choices.",
+  "services.quiz.intro": "Tap the services you need, then press “Contact us” and we will prepare a WhatsApp message with your choices.",
   "services.quiz.pepNote": "PEP is urgent: it must start within 72 hours of exposure, and every hour counts. Go to the nearest medical facility first and message us on WhatsApp at the same time.",
   "services.quiz.noneHint": "You have not chosen anything yet — tap one or more services above.",
   "services.quiz.selected": "You chose {n} service(s): {list}",
