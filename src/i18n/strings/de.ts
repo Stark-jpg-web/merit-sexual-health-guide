@@ -614,6 +614,6 @@ export const de: StringDict = {
   'home.servicesPhotoCaption': 'PEP- und PrEP-Tabletten bei Merit erhältlich.',
   'guide.images.show': 'Bilder anzeigen',
   'guide.images.hide': 'Bilder ausblenden',
-  'guide.images.note': 'Ein medizinisches Foto einer Person mit sichtbaren Symptomen, absichtlich unscharf. Du entscheidest, ob du es antippst und ansiehst.',
+  'guide.images.note': 'Sensibler Inhalt',
   'guide.images.credit': 'Bild:',
 };

@@ -56,7 +56,7 @@ export function DiseaseImage({ slug }: { slug: string }) {
             <span className="max-w-[42ch] text-[13px] leading-relaxed [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
               {t(
                 'guide.images.note',
-                'صورة طبية لشخص ظاهر عليه أعراض، ومشوّشة عمداً. إنت اللي تختار تدوس وتشوفها ولا لا.',
+                'محتوى حساس',
               )}
             </span>
           </button>

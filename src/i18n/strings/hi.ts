@@ -531,6 +531,6 @@ export const hi: StringDict = {
   "home.servicesPhotoCaption": "Merit में उपलब्ध PEP और PrEP गोलियाँ।",
   "guide.images.show": "छवियाँ दिखाएँ",
   "guide.images.hide": "छवियाँ छिपाएँ",
-  "guide.images.note": 'दिखने वाले लक्षणों वाले व्यक्ति की चिकित्सा तस्वीर, जानबूझकर धुंधली की गई है। इसे छूकर देखना है या नहीं, यह आपका चुनाव है।',
+  "guide.images.note": 'संवेदनशील सामग्री',
   "guide.images.credit": "छवि:",
 };
