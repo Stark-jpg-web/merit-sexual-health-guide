@@ -1,7 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
-// Arabic-only for now: this page has no reviewed translation yet, so it is
-// mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionTr } from './oral';
 
 export const CATEGORY_META_TR: Record<
   GuideCategory,
@@ -216,7 +214,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       { label: 'Nükleik asit testi', value: 'HIV NAT' },
       { label: 'Laboratuvar antijen/antikor testi', value: 'HIV Ag/Ab (4. nesil)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -551,7 +549,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
         ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -594,7 +592,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Etkin ülserden herpes sürüntüsü', value: 'HSV PCR (sürüntü)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -640,7 +638,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Klamidya testi', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -685,7 +683,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Gonore testi', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -764,7 +762,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       tone: 'info',
       text: 'Sürekli makat ağrısı veya lenf düğümü şişliği tıbbi değerlendirme ve özel testler gerektirir; çünkü görünüm ve belirtiler tek başına nedeni tanımlamaz.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lenfogranüloma venereum klamidya proktit makat ağrısı lenf düğümü',
@@ -892,5 +890,5 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     searchKeywords:
       'benzer durumlar bakteriyel vajinoz BV kandidiyaz mantar idrar yolu enfeksiyonu İYE idrar yaparken yanma kaşıntı akıntı',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionTr, slug: 'oral' },
 ];

@@ -40,7 +40,7 @@ export const chlamydiaSection: GuideSection = {
     },
   ],
   testNameCopy: [{ label: 'تحليل الكلاميديا', value: 'Chlamydia NAAT' }],
-  sourceIds: ['cdc-chlamydia'],
+  sourceIds: ['aidsmap-chlamydia'],
   symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
   readingMinutes: 2,
   searchKeywords:

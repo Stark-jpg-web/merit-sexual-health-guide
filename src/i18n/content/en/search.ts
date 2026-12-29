@@ -44,8 +44,8 @@ export const STATIC_PAGES_EN = [
     title: 'Medical references',
     subtitle: 'Dedicated page',
     route: '/sources',
-    text: 'References from the World Health Organization (WHO) and the Centers for Disease Control and Prevention (CDC) on sexually transmitted infections.',
-    keywords: 'references WHO CDC world health organization',
+    text: 'References from the World Health Organization (WHO) and the Centers for Disease Control and Prevention (CDC), and aidsmap, on sexually transmitted infections.',
+    keywords: 'references WHO CDC aidsmap world health organization',
   },
   {
     id: 'about',

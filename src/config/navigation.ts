@@ -254,7 +254,7 @@ export const TOC_GROUPS: TocGroup[] = [
         label: 'المراجع الطبية',
         route: '/sources',
         isPage: true,
-        keywords: 'WHO CDC منظمة الصحة العالمية مراجع',
+        keywords: 'WHO CDC aidsmap منظمة الصحة العالمية مراجع',
       },
     ],
   },

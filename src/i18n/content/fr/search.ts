@@ -44,8 +44,8 @@ export const STATIC_PAGES_FR = [
     title: 'Références médicales',
     subtitle: 'Page dédiée',
     route: '/sources',
-    text: 'Références de l\u2019Organisation mondiale de la Santé (OMS) et des Centers for Disease Control and Prevention (CDC) sur les infections sexuellement transmissibles.',
-    keywords: 'références OMS CDC organisation mondiale de la santé',
+    text: 'Références de l\u2019Organisation mondiale de la Santé (OMS) et des Centers for Disease Control and Prevention (CDC) et aidsmap sur les infections sexuellement transmissibles.',
+    keywords: 'références OMS CDC aidsmap organisation mondiale de la santé',
   },
   {
     id: 'about',

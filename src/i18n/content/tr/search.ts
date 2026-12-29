@@ -44,8 +44,8 @@ export const STATIC_PAGES_TR = [
     title: 'Tıbbi kaynaklar',
     subtitle: 'Ayrı sayfa',
     route: '/sources',
-    text: 'Cinsel yolla bulaşan enfeksiyonlar hakkında Dünya Sağlık Örgütü (WHO) ve Centers for Disease Control and Prevention (CDC) kaynakları.',
-    keywords: 'kaynaklar WHO CDC dünya sağlık örgütü',
+    text: 'Cinsel yolla bulaşan enfeksiyonlar hakkında Dünya Sağlık Örgütü (WHO) ve Centers for Disease Control and Prevention (CDC) ve aidsmap kaynakları.',
+    keywords: 'kaynaklar WHO CDC aidsmap dünya sağlık örgütü',
   },
   {
     id: 'about',

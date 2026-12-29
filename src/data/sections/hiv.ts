@@ -38,16 +38,6 @@ export const hivSection: GuideSection = {
         'عندما يكون الحمل الفيروسي غير قابل للكشف لا يلزم الواقي الذكري لمنع انتقال HIV، لكن عدم الكشف لا يحمي من بقية العدوى المنقولة جنسياً.',
         'U=U يخص الانتقال الجنسي فقط؛ لذلك لا ينطبق على طرق أخرى مثل الحمل والرضاعة أو مشاركة الإبر.',
       ],
-      links: [
-        {
-          label: 'المصدر: aidsmap — Undetectable = Untransmittable (U=U)',
-          url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-        },
-        {
-          label: 'المصدر: aidsmap — What does U=U mean?',
-          url: 'https://aidsmap.com/about-hiv/transmission-prevention/faq-what-does-undetectable-untransmittable-u-u-mean/',
-        },
-      ],
     },
     {
       title: 'التاريخ باختصار',
@@ -96,12 +86,6 @@ export const hivSection: GuideSection = {
         'لا يذكر هذا الدليل تفاصيل العلاج الدوائي لـHIV؛ ويذكر أن العلاج المنتظم قد يخفض الحمل الفيروسي إلى مستوى غير قابل للكشف (U=U).',
         'بعد التشخيص: إذا انتظم الشخص على العلاج ووصل الحمل الفيروسي إلى مستوى غير قابل للكشف واستمر كذلك ستة أشهر على الأقل، فلا ينتقل الفيروس جنسياً. التفاصيل في قسم U=U في أعلى الصفحة.',
       ],
-      links: [
-        {
-          label: 'المصدر: aidsmap — Undetectable = Untransmittable (U=U)',
-          url: 'https://aidsmap.com/about-hiv/transmission-prevention/basics-undetectable-untransmittable-u-u/',
-        },
-      ],
       note: {
         tone: 'note',
         text: 'تحديد العلاج ومتابعته يكونان مع مقدم الرعاية الطبية.',
@@ -126,9 +110,9 @@ export const hivSection: GuideSection = {
     { label: 'تحليل الحمض النووي', value: 'HIV NAT' },
     { label: 'مستضد/أجسام مضادة مخبري', value: 'HIV Ag/Ab (4th Gen)' },
   ],
-  sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+  sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
   symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
   readingMinutes: 5,
   searchKeywords:
-    'HIV فيروس نقص المناعة البشرية الإيدز ايدز AIDS مناعة CD4 حمى طفح تضخم غدد تعرق ليلي فقدان وزن PrEP PEP 2-1-1 U=U غير قابل للكشف aidsmap نافذة 10 33 14 28 56 NAT PCR منزلي سريع',
+    'HIV فيروس نقص المناعة البشرية الإيدز ايدز AIDS مناعة CD4 حمى طفح تضخم غدد تعرق ليلي فقدان وزن PrEP PEP 2-1-1 U=U غير قابل للكشف نافذة 10 33 14 28 56 NAT PCR منزلي سريع',
 };

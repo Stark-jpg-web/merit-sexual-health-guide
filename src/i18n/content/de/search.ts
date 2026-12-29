@@ -44,8 +44,8 @@ export const STATIC_PAGES_DE = [
     title: 'Medizinische Quellen',
     subtitle: 'Eigene Seite',
     route: '/sources',
-    text: 'Quellen der Weltgesundheitsorganisation (WHO) und der Centers for Disease Control and Prevention (CDC) zu sexuell übertragbaren Infektionen.',
-    keywords: 'quellen WHO CDC weltgesundheitsorganisation',
+    text: 'Quellen der Weltgesundheitsorganisation (WHO) und der Centers for Disease Control and Prevention (CDC) und aidsmap zu sexuell übertragbaren Infektionen.',
+    keywords: 'quellen WHO CDC aidsmap weltgesundheitsorganisation',
   },
   {
     id: 'about',

@@ -1,7 +1,5 @@
 import type { GuideCategory, GuideSection } from '../../../data/types';
-// Arabic-only for now: this page has no reviewed translation yet, so it is
-// mirrored from the Arabic source (same result as the built-in Arabic fallback).
-import { oralSection } from '../../../data/sections/oral';
+import { oralSectionDe } from './oral';
 
 export const CATEGORY_META_DE: Record<
   GuideCategory,
@@ -216,7 +214,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       { label: 'Nukleinsäuretest', value: 'HIV NAT' },
       { label: 'Labor-Antigen-/Antikörpertest', value: 'HIV Ag/Ab (4. Gen.)' },
     ],
-    sourceIds: ['cdc-hiv-testing', 'cdc-pep', 'cdc-pep-2025'],
+    sourceIds: ['aidsmap-hiv-testing', 'aidsmap-pep', 'aidsmap-prep', 'aidsmap-uu', 'cdc-pep-2025'],
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
@@ -551,7 +549,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
         ],
       },
     ],
-    sourceIds: ['cdc-hpv'],
+    sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -594,7 +592,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Herpes-Abstrich von einem aktiven Geschwür', value: 'HSV-PCR (Abstrich)' }],
-    sourceIds: ['cdc-herpes'],
+    sourceIds: ['aidsmap-herpes'],
     symptomTags: ['ulcers-blisters', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 3,
     searchKeywords:
@@ -640,7 +638,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Chlamydien-Test', value: 'Chlamydia NAAT' }],
-    sourceIds: ['cdc-chlamydia'],
+    sourceIds: ['aidsmap-chlamydia'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -685,7 +683,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       },
     ],
     testNameCopy: [{ label: 'Gonorrhoe-Test', value: 'Gonorrhea NAAT' }],
-    sourceIds: ['cdc-gonorrhea'],
+    sourceIds: ['aidsmap-gonorrhoea'],
     symptomTags: ['discharge', 'burning-urine', 'pain', 'asymptomatic'],
     readingMinutes: 2,
     searchKeywords:
@@ -764,7 +762,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       tone: 'info',
       text: 'Jeder anhaltende Analschmerz oder jede Lymphknotenschwellung erfordert eine medizinische Abklärung und spezielle Tests, weil Aussehen und Symptome allein die Ursache nicht erkennen lassen.',
     },
-    sourceIds: ['who-sti', 'cdc-chlamydia'],
+    sourceIds: ['who-sti', 'aidsmap-chlamydia'],
     symptomTags: ['ulcers-blisters', 'pain', 'discharge'],
     readingMinutes: 1,
     searchKeywords: 'LGV lymphogranuloma venereum chlamydien proktitis analschmerz lymphknoten',
@@ -892,5 +890,5 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     searchKeywords:
       'ähnliche erkrankungen bakterielle vaginose BV candidose pilz harnwegsinfekt HWI brennen beim wasserlassen juckreiz ausfluss',
   },
-  { ...oralSection, slug: 'oral' },
+  { ...oralSectionDe, slug: 'oral' },
 ];
