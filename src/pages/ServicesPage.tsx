@@ -28,7 +28,7 @@ export default function ServicesPage() {
         ]}
       />
 
-      <div className="space-y-2 pb-4 border-b border-border">
+      <div className="page-intro space-y-2">
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
           {t('services.title', 'خدماتنا')}
         </h1>
@@ -67,7 +67,7 @@ export default function ServicesPage() {
 
       <section className="rounded-2xl border border-note-border bg-note-bg p-6 sm:p-7 space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-note-text text-white px-3 py-1 text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-note-text text-note-bg px-3 py-1 text-xs font-bold">
             <Percent className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
             <span>{t('services.labBadge', 'حتى 60% خصم')}</span>
           </span>

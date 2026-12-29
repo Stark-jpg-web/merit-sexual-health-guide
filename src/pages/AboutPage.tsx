@@ -35,6 +35,31 @@ const VALUES = [
 
 const MOTTO = 'المعرفة حق، والصحة حق، والكرامة حق للجميع.';
 
+// This editorial page has two editions, like the news articles.
+const english = {
+  intro: [
+    'Merit Health and Development (Merit Health) is a community initiative based in Assiut. We work to improve public health and access to health information and services, with a focus on sexual and reproductive health and the prevention of sexually transmitted infections, including HIV.',
+    'We provide reliable, easy-to-understand health information, raise awareness and help people access testing, medical referrals and health support. We respect each person’s privacy, dignity and right to care without stigma or discrimination.',
+    'We believe everyone has a right to health information. Communities are healthier and safer when people are well informed and can access health services.',
+  ],
+  vision: 'We want to help build a better-informed community where everyone has a fair chance to access reliable health information and services, in an environment that respects privacy and human dignity and is free from stigma and discrimination.',
+  mission: [
+    'Health education: We explain accurate, evidence-based medical information in plain language.',
+    'Prevention and early detection: We raise awareness of regular testing and early detection of sexually transmitted infections.',
+    'Access to services: We connect people with testing centres and appropriate medical services, and explain their options for prevention and care.',
+    'Privacy: We treat everyone with respect and confidentiality, collecting only essential personal information.',
+    'Challenging stigma and discrimination: We promote a culture of health based on human rights, equality and care without judgement.',
+    'Community empowerment: We give people the knowledge and tools to make informed health decisions.',
+  ],
+  values: [
+    'Privacy and confidentiality: We protect people’s information and respect their privacy.',
+    'Equality and non-discrimination: We support everyone regardless of social or economic background or personal differences.',
+    'Scientific credibility: We draw on reliable medical information and recognised scientific sources.',
+    'Human dignity: We respect each person and offer support without stigma or prejudice.',
+    'Community participation: We involve the community in raising awareness and improving access to healthcare.',
+  ],
+};
+
 function LabeledItem({ text }: { text: string }) {
   const idx = text.indexOf(':');
   if (idx === -1) return <span>{text}</span>;
@@ -47,7 +72,8 @@ function LabeledItem({ text }: { text: string }) {
 }
 
 export default function AboutPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const ar = lang === 'ar';
   usePageMeta({
     title: t('about.title', 'من نحن'),
     description: t(
@@ -65,58 +91,60 @@ export default function AboutPage() {
         ]}
       />
 
-      <div className="space-y-2 pb-4 border-b border-border">
+      <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <Info className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          من نحن | About Us
+          {t('about.title', 'من نحن')}
         </h1>
       </div>
 
-      <section className="space-y-4 text-base leading-[1.95] text-text">
-        {INTRO.map((paragraph) => (
-          <p key={paragraph} className="m-0">
-            {paragraph}
-          </p>
-        ))}
-      </section>
-
-      <section className="space-y-3 border-t border-border pt-6">
-        <h2 className="text-xl font-bold text-text m-0">رؤيتنا | Our Vision</h2>
-        <p className="m-0 text-base leading-[1.95] text-text">{VISION}</p>
-      </section>
-
-      <section className="space-y-3 border-t border-border pt-6">
-        <h2 className="text-xl font-bold text-text m-0">رسالتنا | Our Mission</h2>
-        <p className="m-0 text-base leading-[1.95] text-text">{MISSION_INTRO}</p>
-        <ul className="list-disc ps-6 m-0 space-y-2 text-base leading-[1.9]">
-          {MISSION.map((item) => (
-            <li key={item}>
-              <LabeledItem text={item} />
-            </li>
+      <div className="about-story space-y-6" lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>
+        <section className="space-y-4 text-base leading-[1.95] text-text">
+          {(ar ? INTRO : english.intro).map((paragraph) => (
+            <p key={paragraph} className="m-0">
+              {paragraph}
+            </p>
           ))}
-        </ul>
-      </section>
+        </section>
 
-      <section className="space-y-3 border-t border-border pt-6">
-        <h2 className="text-xl font-bold text-text m-0">قيمنا | Our Values</h2>
-        <ul className="list-disc ps-6 m-0 space-y-2 text-base leading-[1.9]">
-          {VALUES.map((item) => (
-            <li key={item}>
-              <LabeledItem text={item} />
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="space-y-3 border-t border-border pt-6">
+          <h2 className="text-xl font-bold text-text m-0">{ar ? 'رؤيتنا' : 'Our Vision'}</h2>
+          <p className="m-0 text-base leading-[1.95] text-text">{ar ? VISION : english.vision}</p>
+        </section>
 
-      <section className="rounded-md border border-border bg-surface p-5 sm:p-6 space-y-2">
-        <h2 className="text-sm font-bold tracking-wide text-text-muted m-0 font-latin">
-          OUR MOTTO
-        </h2>
-        <p className="m-0 text-lg font-bold leading-[1.8] text-text">{MOTTO}</p>
-      </section>
+        <section className="space-y-3 border-t border-border pt-6">
+          <h2 className="text-xl font-bold text-text m-0">{ar ? 'رسالتنا' : 'Our Mission'}</h2>
+          <p className="m-0 text-base leading-[1.95] text-text">{ar ? MISSION_INTRO : 'Our work to improve public health covers six areas.'}</p>
+          <ul className="list-disc ps-6 m-0 space-y-2 text-base leading-[1.9]">
+            {(ar ? MISSION : english.mission).map((item) => (
+              <li key={item}>
+                <LabeledItem text={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="space-y-3 border-t border-border pt-6">
+          <h2 className="text-xl font-bold text-text m-0">{ar ? 'قيمنا' : 'Our Values'}</h2>
+          <ul className="list-disc ps-6 m-0 space-y-2 text-base leading-[1.9]">
+            {(ar ? VALUES : english.values).map((item) => (
+              <li key={item}>
+                <LabeledItem text={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="rounded-md border border-border bg-surface p-5 sm:p-6 space-y-2">
+          <h2 className="text-sm font-bold tracking-wide text-text-muted m-0 font-latin">
+            {ar ? 'شعارنا' : 'Our motto'}
+          </h2>
+          <p className="m-0 text-lg font-bold leading-[1.8] text-text">{ar ? MOTTO : 'Knowledge, health and dignity are rights for everyone.'}</p>
+        </section>
+      </div>
 
       <div className="flex flex-wrap gap-3">
         <Link

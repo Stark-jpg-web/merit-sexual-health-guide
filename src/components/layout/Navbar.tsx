@@ -31,8 +31,8 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
   const { t } = useI18n();
 
   return (
-    <header className="print:hidden sticky top-0 z-40 border-b border-border bg-bg">
-      <div className="max-w-[1120px] xl:max-w-[1360px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-5 h-[60px] lg:h-[68px] grid grid-cols-[auto_1fr_auto] md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+    <header className="site-nav print:hidden sticky top-0 z-40 border-b border-border bg-bg">
+      <div className="max-w-[1120px] xl:max-w-[1360px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-5 h-[60px] lg:h-[68px] grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3">
         {/* Start side (Right in RTL): Menu button (mobile) + desktop nav tabs */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
           <button
@@ -46,7 +46,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
 
           <nav
           aria-label={t('nav.mainNav', 'التنقل الرئيسي')}
-          className="hidden lg:flex items-center gap-0 overflow-x-auto no-scrollbar h-full min-w-0 px-0"
+          className="hidden lg:flex items-center gap-0 overflow-x-auto thin-scroll h-full min-w-0 px-0"
         >
           {TOP_NAV_ITEMS.map((item) => (
             <NavLink
@@ -71,7 +71,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           </nav>
         </div>
 
-        {/* Center: wordmark, always centred on desktop and phone */}
+        {/* Wordmark moves to the start on desktop */}
         <div className="justify-self-center shrink-0">
           <BrandLogo compact />
         </div>
@@ -82,7 +82,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             to="/about"
             aria-label={t('nav.about', 'من نحن')}
             title={t('nav.about', 'من نحن')}
-            className="hidden md:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
+            className="hidden lg:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
           >
             <Info className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </NavLink>
@@ -90,7 +90,7 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             to="/contact"
             aria-label={t('nav.contact', 'تواصل معنا')}
             title={t('nav.contact', 'تواصل معنا')}
-            className="hidden md:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
+            className="hidden lg:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
           >
             <MessageCircle className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </NavLink>
@@ -102,8 +102,8 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-11 px-2.5 lg:px-3.5 rounded-lg border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-semibold transition min-w-11`}
           >
             <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span className="hidden xl:inline">{t('nav.searchPlaceholder', 'ابحث في الدليل...')}</span>
-            <kbd className="hidden 2xl:inline-flex items-center px-1.5 py-0.5 text-[11px] font-latin bg-surface-muted border border-border rounded-md text-text-subtle">
+            <span className="hidden 2xl:inline">{t('nav.searchPlaceholder', 'ابحث في الدليل...')}</span>
+            <kbd className="hidden min-[1700px]:inline-flex items-center px-1.5 py-0.5 text-[11px] font-latin bg-surface-muted border border-border rounded-md text-text-subtle">
               Ctrl+K
             </kbd>
           </button>

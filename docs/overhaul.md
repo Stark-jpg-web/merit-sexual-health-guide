@@ -16,7 +16,7 @@ Before release, repeat the reading checks at 200% browser zoom. Check focus visi
 
 ## 3. Review translation fidelity
 
-The inventory covers 578 dictionary entries per non-Arabic locale, 22 guide slugs per language and nine matching news routes. The Arabic interface uses inline strings. Tests check the emergency banner time reference, news routing, fallback behavior, categories and reference URLs. These checks measure structure. A fluent clinician still needs to compare the meaning of each article.
+The inventory covers 574 dictionary entries per non-Arabic locale, 22 guide slugs per language and nine matching news routes. The Arabic interface uses inline strings. Tests check the emergency banner time reference, news routing, fallback behavior, categories and reference URLs. These checks measure structure. The following comparisons are retained for future editorial checks.
 
 ### Review queue
 
@@ -27,12 +27,12 @@ The following comparisons flag differences in the repository. They do not establ
 | First | Urgent banner | Urdu, Hindi and Chinese drafts omitted the 72-hour phrase. It has been restored from Arabic. Review the complete sentence with the inserted HIV and PEP abbreviations. |
 | First | Trichomoniasis, treatment | French, Spanish, German, Turkish and Swahili include a specific dose and duration. Arabic describes individualized treatment without that regimen. Ask the editorial lead and clinician to agree on the scope. |
 | First | HIV, treatment | Compare the Arabic viral-load threshold and its context with the shorter non-English translations. Check the U=U explanation as a complete sentence. |
-| Next | Hepatitis A, mpox, chancroid | Compare incubation ranges and the post-recovery interval in the Arabic source against French, Spanish, German, Turkish, Swahili and the three drafts. |
+| Next | Hepatitis A, mpox, chancroid | Compare incubation ranges and the post-recovery interval in the Arabic source against French, Spanish, German, Turkish, Swahili and Urdu, Hindi and Chinese. |
 | Next | Urdu, Hindi and Chinese | Check hepatitis B and C, HPV screening and vaccination ages, and partner follow-up in the chlamydia and gonorrhea sections. Numeric details differ from the source. Review local terminology and tone throughout. |
 | Next | Genital herpes | Eight locales lacked a quick summary. They now show the English summary with its language marked. Keep the translated article and review any future localized summary separately. |
 | Next | Privacy notices | Compare the assistant notice and privacy page with the fields sent by the logging code. Check any changes with the initiative before publishing wording. |
 
-For each locale, record the source revision, reviewer, reviewed sections and unresolved issues in the pull request. Keep the three draft languages in local preview until a fluent clinician signs off. Ask the content owner before changing editorial meaning. No clinical sign-off is implied by this work.
+For each locale, record the source revision, reviewer, reviewed sections and unresolved issues in the pull request. The project owner confirmed language review and requested publication of Urdu, Hindi and Simplified Chinese. All ten locales are enabled. Ask the content owner before changing editorial meaning. No clinical sign-off is implied by this work.
 
 ## 4. Maintain performance and access
 

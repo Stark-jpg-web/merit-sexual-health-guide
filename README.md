@@ -19,8 +19,7 @@ Merit is a community initiative in Assiut, Egypt. This Arabic-first website help
 | Status | Languages |
 | --- | --- |
 | Default and editorial source | Arabic |
-| Also available | English, French, Spanish, German, Turkish, Swahili |
-| Local review previews | Urdu, Simplified Chinese, Hindi |
+| Also available | English, French, Spanish, German, Turkish, Swahili, Urdu, Simplified Chinese, Hindi |
 
 The interface follows the selected language and writing direction. News currently has Arabic and English editions. Arabic readers see Arabic news and everyone else sees English news. Guide sections and quick summaries use the selected translation when available, then English, then the Arabic source.
 
@@ -44,7 +43,7 @@ npm ci
 npm run dev
 ```
 
-Open [the React entry](http://localhost:5173/app.html) on the port printed by Vite. The tracked `index.html` is a separate static entry. Keep both files. To preview draft languages locally, add `VITE_PREVIEW_DRAFTS=true` to an untracked `.env.local` and restart Vite. This flag only works in development.
+Open [the React entry](http://localhost:5173/app.html) on the port printed by Vite. The tracked `index.html` is a separate static entry. Keep both files. All ten languages are enabled in development and production.
 
 ## Verify and deploy
 

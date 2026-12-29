@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CONTENT_AR, loadContent, withFallback } from './content';
+import { READY_LANGS } from './availability';
 import { LANGUAGES } from './languages';
 import { loadStrings } from './strings';
 import { newsForLanguage } from '../pages/NewsPage';
@@ -7,6 +8,10 @@ import { NEWS_ARTICLES } from '../data/news';
 import { NEWS_ARTICLES_EN } from './content/en/news';
 
 describe('language coverage', () => {
+  it('offers all ten languages in production', () => {
+    expect([...READY_LANGS].sort()).toEqual(['ar', 'de', 'en', 'es', 'fr', 'hi', 'sw', 'tr', 'ur', 'zh']);
+  });
+
   it('keeps the same news routes in Arabic and English', () => {
     expect(NEWS_ARTICLES_EN.map(a => a.slug).sort()).toEqual(NEWS_ARTICLES.map(a => a.slug).sort());
   });
