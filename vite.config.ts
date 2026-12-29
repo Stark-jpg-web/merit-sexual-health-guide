@@ -23,6 +23,13 @@ function offlineServiceWorkerPlugin(): Plugin {
         }
       }
 
+      const imagesDir = resolve(outDir, 'images');
+      if (existsSync(imagesDir)) {
+        for (const name of readdirSync(imagesDir).sort()) {
+          precacheUrls.push(`./images/${name}`);
+        }
+      }
+
       const assetsDir = resolve(outDir, 'assets');
       if (existsSync(assetsDir)) {
         const assetFiles = readdirSync(assetsDir)

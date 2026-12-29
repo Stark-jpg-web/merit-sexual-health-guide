@@ -196,6 +196,29 @@ export default function PreventionPage() {
                 <li key={j}>{t(`prevention.pillar.${i}.more.${j}`, item)}</li>
               ))}
             </ul>
+            {(id === 'prep' || id === 'pep') && (
+              <figure className="m-0 space-y-1.5">
+                <img
+                  src={id === 'prep' ? './images/prep-bottle.svg' : './images/pep-bottle.svg'}
+                  alt={t(
+                    id === 'prep' ? 'prevention.prepPhotoAlt' : 'prevention.pepPhotoAlt',
+                    id === 'prep'
+                      ? 'علبة أقراص PrEP (إمتريسيتابين وتينوفوفير)'
+                      : 'علبة أقراص PEP (إيفافيرينز ولاميفودين وتينوفوفير)',
+                  )}
+                  className="w-full max-w-[280px] rounded-2xl border border-border object-cover"
+                  loading="lazy"
+                />
+                <figcaption className="text-[12.5px] text-text-subtle">
+                  {t(
+                    id === 'prep' ? 'prevention.prepPhotoCaption' : 'prevention.pepPhotoCaption',
+                    id === 'prep'
+                      ? 'أقراص PrEP المتاحة في ميريت.'
+                      : 'أقراص PEP المتاحة في ميريت — ابدأ بأسرع ما يمكن خلال 72 ساعة.',
+                  )}
+                </figcaption>
+              </figure>
+            )}
             {id === 'vaccines' && (
               <div className="space-y-2">
                 <h3 className="m-0 text-[14.5px] font-bold text-text">
