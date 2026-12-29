@@ -67,7 +67,7 @@ export default function HomePage({
           <form
             onSubmit={handleHeroSearch}
             role="search"
-            className="flex flex-wrap items-stretch max-w-xl focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 rounded-md overflow-hidden border-2 border-border-strong bg-surface"
+            className="flex flex-wrap items-stretch max-w-xl rounded-md overflow-hidden border border-border bg-surface transition focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/20"
           >
             <div className="flex items-center flex-1 min-w-0 px-3">
               <Search
@@ -81,7 +81,7 @@ export default function HomePage({
                 onChange={(e) => setHeroQuery(e.target.value)}
                 placeholder={t('nav.searchPlaceholder', 'ابحث في الدليل...')}
                 aria-label={t('home.searchAria', 'ابحث في دليل الصحة الجنسية')}
-                className="flex-1 min-w-0 px-2.5 py-3 text-base outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                className="flex-1 min-w-0 px-2.5 py-3 text-base outline-none focus-visible:outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
             </div>
             <button
@@ -113,7 +113,7 @@ export default function HomePage({
         <h2 id="quick-access-heading" className="sr-only">
           {t('home.quickAccess.title', 'وصول سريع')}
         </h2>
-        <Link to="/prevention#testing">
+        <Link to="/testing">
           <FlaskConical aria-hidden />
           <span>
             <strong>{t('home.qa.testing.title', 'فحص HIV مجاني')}</strong>

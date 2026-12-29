@@ -234,10 +234,10 @@ export const TOC_GROUPS: TocGroup[] = [
     items: [
       {
         id: 'testing',
-        label: 'الفحوصات وفترة النافذة',
-        route: '/prevention#testing',
+        label: 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟',
+        route: '/testing',
         isPage: true,
-        keywords: 'تحليل فحص فترة النافذة NAT NAAT منزلي سريع',
+        keywords: 'تحليل فحص متى يجب الفحص بعد 14 يوم NAT NAAT منزلي سريع',
       },
       {
         id: 'prevention',

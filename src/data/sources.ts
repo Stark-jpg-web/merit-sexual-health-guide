@@ -56,7 +56,7 @@ export const SOURCES: SourceItem[] = [
   {
     id: 'aidsmap-hiv-testing',
     org: 'aidsmap',
-    title: 'aidsmap: فحص HIV وفترة النافذة',
+    title: 'aidsmap: فحص HIV ومتى يجب الفحص',
     url: 'https://aidsmap.com/about-hiv/testing-health-monitoring/what-is-the-window-period-for-hiv-testing/',
   },
   {

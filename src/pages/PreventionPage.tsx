@@ -5,7 +5,6 @@ import {
   ChevronDown,
   Clock,
   HeartHandshake,
-  Microscope,
   ShieldCheck,
   ShieldPlus,
   Syringe,
@@ -16,7 +15,6 @@ import { useI18n } from '../i18n/I18nProvider';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
-import { TestingInformation } from '../components/guide/TestingInformation';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 import { IllustrativeFigure } from '../components/ui/IllustrativeFigure';
 import { PEP_URGENCY, PEP_DETAILS, PREP_DETAILS } from '../data/preventionDetails';
@@ -79,7 +77,7 @@ const PILLARS = [
     title: 'الفحص والحوار مع الشريك بلا وصم',
     text: 'إجراء الفحوصات المناسبة، ومناقشة الفحص مع الشريك دون لوم أو وصم. وعند تشخيص عدوى، يجب اتباع تعليمات الطبيب بشأن العلاج وإبلاغ الشركاء المعنيين بطريقة آمنة.',
     more: [
-      'افحص بعد شريك جديد وبانتظام عند استمرار احتمالات التعرض، مع مراعاة فترات النافذة لكل فحص.',
+      'افحص بعد شريك جديد وبانتظام عند استمرار احتمالات التعرض، مع مراعاة موعد الفحص المناسب لكل تحليل.',
       'عند تشخيص عدوى، أخبر الشركاء المعنيين بطريقة آمنة ليحصلوا على الفحص والعلاج، وتوقف عن الجنس حتى يسمح الطبيب.',
     ],
   },
@@ -154,6 +152,7 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
     return () => window.clearTimeout(timer);
   }, [hash, vaccinesOnly]);
 
+  if (!vaccinesOnly && hash === '#testing') return <Navigate replace to="/testing" />;
   if (!vaccinesOnly && ['#vaccines', '#adult-vaccines'].includes(hash)) return <Navigate replace to={'/vaccines' + hash} />;
 
   return (
@@ -179,8 +178,8 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
         <Link className="font-bold text-primary underline underline-offset-4" to={vaccinesOnly ? '/prevention' : '/vaccines'}>
           {vaccinesOnly ? t('nav.preventionFull', 'الوقاية') : t('nav.vaccines', 'اللقاحات')} <ForwardArrow className="inline w-4 h-4" />
         </Link>
-        {!vaccinesOnly && <Link to="/prevention#testing" onClick={() => setOpenId('testing')} className="font-bold text-primary underline underline-offset-4">
-          {t('testing.title', 'الفحوصات وفترة النافذة')} <ForwardArrow className="inline w-4 h-4" />
+        {!vaccinesOnly && <Link to="/testing" className="font-bold text-primary underline underline-offset-4">
+          {t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')} <ForwardArrow className="inline w-4 h-4" />
         </Link>}
       </div>
       {!vaccinesOnly && <Callout tone="urgent" title={t('prevention.pepUrgencyTitle', '72 ساعة ممكن تغيّر حياتك')}>
@@ -219,6 +218,11 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
                 <li key={j}>{t(`prevention.pillar.${i}.more.${j}`, item)}</li>
               ))}
             </ul>
+            {id === 'barriers' && (
+              <p className="m-0 text-sm font-semibold text-text">
+                {t('prevention.skinToSkinNote', 'في احتمالية للعدوى عن طريق ملامسة الجلد للجلد في فيروسات وبكتيريا جلدية زي الهربس والزهري وHPV، حتى من غير إيلاج، والواقي بيقلل الخطر لكنه ما بيغطيش كل الجلد.')}
+              </p>
+            )}
             {id === 'barriers' && (
               <div className="space-y-2">
                 <h3 className="m-0 text-sm font-bold text-text">
@@ -307,21 +311,31 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
                     'التوفر بيختلف حسب اللقاح والفرع، فاتأكد قبل ما تروح.',
                   )}
                 </p>
+                <p className="m-0 text-sm font-semibold text-text">
+                  {t(
+                    'prevention.vaxHpvProtectionNote',
+                    'لقاح HPV بيقي وبيحمي من الإصابة في المستقبل، لكن الحماية مش فورية: بتتبني مع الوقت، وبعد 3 شهور على الأقل من بدء التطعيم واستكمال الجرعات حسب الجدول، واللقاح ما بيعالجش عدوى موجودة أصلاً.',
+                  )}
+                </p>
+                <p className="m-0 text-sm font-semibold text-text">
+                  {t(
+                    'prevention.vaxHbvFreeNote',
+                    'تطعيم فيروس بي الكبدي متوفر مجاناً في مستشفيات الحميات للمتعايشين مع فيروس نقص المناعة.',
+                  )}
+                </p>
               </div>
             )}
           </ExpandableArticle>
         ))}
       </div>
 
-      {!vaccinesOnly && <ExpandableArticle
-        id="testing"
-        icon={Microscope}
-        title={t('testing.title', 'الفحوصات وفترة النافذة')}
-        open={openId === 'testing'}
-        onToggle={() => toggle('testing')}
-      >
-        <TestingInformation />
-      </ExpandableArticle>}
+      {!vaccinesOnly && <Link to="/testing" className="merit-card bg-band p-5 sm:p-6 flex items-center justify-between gap-4">
+        <span>
+          <strong className="block text-lg text-text">{t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')}</strong>
+          <span className="block mt-1 text-sm text-text-muted">{t('testing.whenIntro', 'بعد 14 يوم من وقت التعرض، وباقي الخيارات حسب نوع التحليل.')}</span>
+        </span>
+        <ForwardArrow className="w-5 h-5 shrink-0 text-primary" />
+      </Link>}
 
       {!vaccinesOnly && <ExpandableArticle
         id="doxy-pep"

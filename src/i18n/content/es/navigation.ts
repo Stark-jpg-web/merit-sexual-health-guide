@@ -57,7 +57,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
     id: 'help',
     title: 'Pruebas, prevención y ayuda',
     items: [
-      { id: 'testing', label: 'Pruebas y periodo ventana', route: '/prevention#testing', isPage: true, keywords: 'prueba pruebas ventana NAT NAAT rápida casa' },
+      { id: 'testing', label: '¿Cuándo hay que hacerse la prueba?', route: '/testing', isPage: true, keywords: 'prueba pruebas ventana NAT NAAT rápida casa' },
       { id: 'prevention', label: 'Prevención y vacunas', route: '/prevention', isPage: true, keywords: 'prevención preservativo vacuna PrEP PEP I=I' },
       { id: 'urgent', label: '¿Cuándo consultar?', route: '/urgent', isPage: true, keywords: 'urgencia 72 horas agresión dolor testicular' },
       { id: 'services', label: 'Nuestros servicios', route: '/services', isPage: true, keywords: 'servicios PEP PrEP condones lubricante pruebas consulta médico descuento laboratorio' },

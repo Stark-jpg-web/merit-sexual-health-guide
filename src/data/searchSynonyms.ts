@@ -249,6 +249,14 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
     targetIds: ['prevention-prep', 'news-lenacapavir-twice-yearly-injection', 'news-cabotegravir-injectable-treatment-adolescents'],
   },
   {
+    terms: ['اللمس', 'ملامسة الجلد', 'جلد لجلد', 'من غير إيلاج', 'بدون إيلاج', 'skin-to-skin', 'skin to skin'],
+    targetIds: ['prevention-barriers', 'herpes', 'genital-herpes', 'syphilis', 'hpv'],
+  },
+  {
+    terms: ['لقاح hpv بيحمي امتى', 'لقاح HPV بيحمي امتى', 'تطعيم hpv بيحمي امتى', 'لقاح الورم الحليمي بيحمي امتى', 'hpv vaccine when protect'],
+    targetIds: ['prevention-vaccines', 'hpv'],
+  },
+  {
     terms: ['تطعيم فين', 'اللقاح فين', 'فين اتطعم', 'فين أتطعم', 'اماكن التطعيم', 'أماكن التطعيم', 'مصل', 'vaccine where', 'where vaccine', 'vaccination'],
     targetIds: ['prevention-vaccines'],
   },

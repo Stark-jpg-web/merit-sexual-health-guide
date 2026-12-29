@@ -59,8 +59,8 @@ export const TESTING_METHODS_EN = [
   },
   {
     id: 'retest',
-    title: 'Retesting after the window period',
+    title: 'Retesting at the right time',
     description:
-      'A person may need to retest after the window period of that test type ends, because an early negative result does not always rule out infection.',
+      'A person may need to retest at the right time for that test type, because an early negative result does not always rule out infection.',
   },
 ];

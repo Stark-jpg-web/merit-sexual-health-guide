@@ -87,7 +87,7 @@ export default function ContactPage() {
             className="rounded-2xl p-5 bg-[#125bb8] border border-[#125bb8] hover:opacity-95 text-white flex flex-col items-center justify-center gap-2.5 text-center shadow-soft transition"
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.49 21v-7.55h2.54l.38-2.95h-2.92V8.61c0-.85.24-1.43 1.47-1.43h1.57V4.54c-.27-.04-1.2-.12-2.3-.12-2.28 0-3.84 1.39-3.84 3.96v2.12H7.82v2.95h2.57V21h3.1z" /></svg>
-            <strong className="text-base">Facebook</strong>
+            <strong className="text-base">Facebook · {t('contact.facebookName', 'ميريت')}</strong>
           </a>
         </div>
 

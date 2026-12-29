@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useRef } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './hooks/useToast';
 import { I18nProvider, useI18n } from './i18n/I18nProvider';
@@ -10,6 +10,8 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const GuidePage = lazy(() => import('./pages/GuidePage'));
 const TopicDetailPage = lazy(() => import('./pages/TopicDetailPage'));
 const PreventionPage = lazy(() => import('./pages/PreventionPage'));
+const TestingPage = lazy(() => import('./pages/TestingPage'));
+const SearchPage = lazy(() => import('./pages/SearchPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const UrgentHelpPage = lazy(() => import('./pages/UrgentHelpPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
@@ -52,7 +54,8 @@ function AppRoutes({ onOpenSearch }: { onOpenSearch: (q?: string) => void }) {
           />
           <Route path="/guide" element={<GuidePage />} />
           <Route path="/guide/:slug" element={<TopicDetailPage />} />
-          <Route path="/testing" element={<Navigate replace to="/prevention#testing" />} />
+          <Route path="/testing" element={<TestingPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/prevention" element={<PreventionPage />} />
           <Route path="/vaccines" element={<PreventionPage vaccinesOnly />} />
           <Route path="/services" element={<ServicesPage />} />

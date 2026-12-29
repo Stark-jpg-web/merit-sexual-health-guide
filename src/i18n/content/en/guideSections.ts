@@ -234,9 +234,9 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'Testing and the window period',
+        title: 'When should you test?',
         paragraphs: [
-          'The window period is the time between exposure and the point at which a particular test can detect the infection. It is not a fixed 72-hour dormancy, and it differs by test type:',
+          'The time between exposure and the point at which a particular test can detect the infection differs by test type. It is not a fixed 72-hour dormancy, and it differs by test type:',
         ],
         bullets: [
           'PCR test (NAT): usually 10 to 33 days.',
@@ -274,7 +274,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'The first weeks may pass with no symptoms at all, or with flu-like symptoms as in the symptoms section above. After that, a person may live for years without symptoms while the virus gradually weakens the immune system. Without treatment, susceptibility to opportunistic infections and some cancers increases; that is the advanced stage called AIDS.',
         ],
         bullets: [
-          'Get tested after any possible exposure, keeping the window period mentioned above in mind; and if the exposure was very recent, ask for a PEP assessment immediately without waiting for a test result.',
+          'Get tested after any possible exposure, keeping the timing mentioned above in mind; and if the exposure was very recent, ask for a PEP assessment immediately without waiting for a test result.',
           'Get tested if a sexual partner or injecting partner has been diagnosed with HIV, or when another sexually transmitted infection is diagnosed.',
           'Testing also matters during pregnancy or when planning one, because care and treatment greatly reduce the chance of the virus passing to the baby.',
           'Even without symptoms, testing is the only way to know your status, and early diagnosis allows treatment to start before the immune system is damaged.',
@@ -304,7 +304,8 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
         bullets: [
           'Keep up regular follow-up visits covering viral load and CD4 cells, monitoring of liver, kidney and heart health as your doctor advises, and testing for other sexually transmitted infections and hepatitis when needed.',
-          'Ask your doctor about the vaccines appropriate for your situation, and about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
+          'Ask your doctor about the vaccines appropriate for your situation — the hepatitis B vaccine is available free of charge at fever hospitals for people living with HIV.',
+          'Ask about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
           'Telling partners is a personal and sensitive decision; you can ask your care provider for support on how to tell them safely, and choose the timing and way that suit you.',
           'Anxiety or depression after diagnosis are common and are not a sign of weakness; seek psychological support or trusted support groups if you need them.',
           'See a doctor urgently for a persistent fever, noticeable weight loss, a cough or diarrhoea that does not improve, shortness of breath, or any severe or unusual infection.',
@@ -775,7 +776,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       {
         title: 'The infection',
         paragraphs: [
-          'Infection happens through direct contact with an infectious sore or lesion during vaginal, anal or oral sex. The sore may be hidden inside the vagina, rectum or mouth and is often painless, so the person may not notice it. Condoms reduce the risk, but they do not cover every area where a sore may be.',
+          'Infection happens through direct contact with an infectious sore or lesion during vaginal, anal or oral sex. The sore may be hidden inside the vagina, rectum or mouth and is often painless, so the person may not notice it. Condoms reduce the risk, but they do not cover every area where a sore may be. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin.',
         ],
         bullets: [
           'The sore usually appears weeks after exposure and may disappear on its own without the infection clearing; many people have no symptoms or do not notice them, and in the latent stage there are no symptoms but a blood test detects the infection.',
@@ -873,7 +874,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       {
         title: 'The infection',
         paragraphs: [
-          'HPV spreads mainly through intimate skin-to-skin contact in the genital area, including vaginal and anal sex and sometimes oral sex, and it can spread through sharing sex toys without cleaning or covering them. Condoms reduce the risk but do not cover all the skin. Because infection usually has no symptoms and warts may appear months later, it is usually impossible to know when infection happened or which partner it came from.',
+          'HPV spreads mainly through intimate skin-to-skin contact in the genital area, including vaginal and anal sex and sometimes oral sex, and it can spread through sharing sex toys without cleaning or covering them. Condoms reduce the risk but do not cover all the skin. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin. Because infection usually has no symptoms and warts may appear months later, it is usually impossible to know when infection happened or which partner it came from.',
         ],
         bullets: [
           'Most infections have no symptoms and are cleared by the immune system or become undetectable over time; high-risk types are usually silent and do not cause visible warts.',
@@ -885,7 +886,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       {
         title: 'Treatment',
         paragraphs: [
-          'No medicine removes the virus directly or cures the infection itself; the immune system clears most infections over time. Treatment deals with what the virus causes: warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection.',
+          'No medicine removes the virus directly or cures the infection itself; the immune system clears most infections over time. Treatment deals with what the virus causes: warts can be treated by freezing, cautery or topical medicines prescribed by a doctor, and they may return after treatment. The vaccine, such as Gardasil, protects against important HPV types but does not treat an existing infection. The HPV vaccine prevents and protects against future infection, but protection is not immediate: it builds over time, at least 3 months after starting vaccination and completing the doses on schedule, and the vaccine does not treat an existing infection.',
         ],
         bullets: [
           'Do not use ordinary wart treatments or home remedies on the genitals; the doctor chooses the method based on the site and size of the warts, pregnancy and immune status, and treatment may need to be repeated.',
@@ -945,7 +946,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Diagnosis and prevention',
         paragraphs: [
           'A PCR swab taken directly from an active ulcer or blister is among the most important ways to confirm a herpes diagnosis, so it is best to seek assessment early during an outbreak. Blood tests are not usually used routinely, and a routine sexually transmitted infection check may not include herpes unless you mention symptoms.',
-          'Avoid sexual or oral contact while sores or warning symptoms are present, and use barrier methods knowing that they do not cover all the skin that may carry the virus.',
+          'Avoid sexual or oral contact while sores or warning symptoms are present, and use barrier methods knowing that they do not cover all the skin that may carry the virus. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin.',
         ],
       },
       {
@@ -1032,7 +1033,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         title: 'Diagnosis and prevention',
         paragraphs: [
           'A PCR swab taken directly from an active blister or sore is among the most important ways to confirm genital herpes and identify its type, so seek assessment early during an outbreak. Blood tests are not usually used routinely, and a routine sexually transmitted infection check may not include herpes unless you mention symptoms.',
-          'Avoid vaginal, anal and oral sex during warning symptoms and sores until they have fully healed. Condoms reduce the risk of transmission but do not eliminate it, because they do not cover all the skin that may carry the virus.',
+          'Avoid vaginal, anal and oral sex during warning symptoms and sores until they have fully healed. Condoms reduce the risk of transmission but do not eliminate it, because they do not cover all the skin that may carry the virus. Skin-to-skin contact can transmit skin viruses and bacteria such as herpes, syphilis and HPV, even without penetration; condoms reduce the risk but do not cover all the skin.',
         ],
       },
       {

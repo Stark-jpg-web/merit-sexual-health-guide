@@ -220,7 +220,7 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
         },
       },
       {
-        title: 'Pruebas y periodo ventana',
+        title: '¿Cuándo hay que hacerse la prueba?',
         paragraphs: [
           'El periodo ventana es el tiempo entre la exposición y el momento en que una prueba concreta puede detectar la infección. No es un periodo fijo de 72 horas, y varía según el tipo de prueba:',
         ],

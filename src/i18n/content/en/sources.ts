@@ -52,7 +52,7 @@ export const SOURCES_EN: SourceItem[] = [
   {
     id: 'aidsmap-hiv-testing',
     org: 'aidsmap',
-    title: 'aidsmap: HIV testing and the window period',
+    title: 'aidsmap: HIV testing and when to test',
     url: 'https://aidsmap.com/about-hiv/testing-health-monitoring/what-is-the-window-period-for-hiv-testing/',
   },
   {

@@ -35,11 +35,11 @@ const STATIC_PAGE_TRANSLATION_KEYS: Record<string, { title: string; description:
 const STATIC_PAGES = [
   {
     id: 'testing',
-    title: 'الفحوصات وفترة النافذة',
+    title: 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟',
     subtitle: 'صفحة مخصصة',
-    route: '/prevention#testing',
-    text: 'لا يوجد تحليل واحد يكشف كل العدوى. فترات النافذة لـ HIV: اختبار PCR (NAT) من 10 إلى 33 يوماً، والاختبار السريع من الجيل الرابع 14 يوماً، واختبار الجيل الثالث 28 يوماً، واختبار الجيل الثاني 56 يوماً.',
-    keywords: 'فحص تحليل نافذة window period NAT NAAT PCR HIV منزلي سريع',
+    route: '/testing',
+    text: 'لا يوجد تحليل واحد يكشف كل العدوى. مواعيد فحص HIV: اختبار PCR (NAT) من 10 إلى 33 يوماً، والاختبار السريع من الجيل الرابع 14 يوماً، واختبار الجيل الثالث 28 يوماً، واختبار الجيل الثاني 56 يوماً.',
+    keywords: 'فحص تحليل متى يجب الفحص بعد 14 يوم NAT NAAT PCR HIV منزلي سريع',
   },
   {
     id: 'prevention',

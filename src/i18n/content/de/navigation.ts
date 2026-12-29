@@ -57,7 +57,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
     id: 'help',
     title: 'Tests, Vorbeugung und Hilfe',
     items: [
-      { id: 'testing', label: 'Tests und Fensterphase', route: '/prevention#testing', isPage: true, keywords: 'test tests fenster NAT NAAT schnell zu hause' },
+      { id: 'testing', label: 'Wann sollte man sich testen lassen?', route: '/testing', isPage: true, keywords: 'test tests fenster NAT NAAT schnell zu hause' },
       { id: 'prevention', label: 'Vorbeugung und Impfungen', route: '/prevention', isPage: true, keywords: 'vorbeugung kondom impfung PrEP PEP I=I' },
       { id: 'urgent', label: 'Wann zum Arzt?', route: '/urgent', isPage: true, keywords: 'notfall 72 stunden gewalt hodenschmerz' },
       { id: 'services', label: 'Unsere Angebote', route: '/services', isPage: true, keywords: 'angebote PEP PrEP kondome gleitgel tests beratung arzt labor rabatt' },
