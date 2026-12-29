@@ -551,7 +551,7 @@ function AssistantAnswerBubble({
           <p className="m-0 text-[14.5px] leading-relaxed text-text">
             {t(
               'assistant.noMatch',
-              'مش لاقي إجابة في محتوى الموقع. جرّب كلمات مختلفة، أو ابعت لميريت على واتساب وهنساعدك.',
+              'ممكن تسألني بشكل مختلف، ولو عايز إجابة أقوى وأسرع كلمني على الواتساب.',
             )}
           </p>
           <p className="m-0 mt-2 text-[13px] font-medium leading-relaxed text-text-muted">

@@ -597,7 +597,7 @@ export const sw: StringDict = {
   'assistant.possibilitiesNote': "Hizi ni uwezekano tu, si utambuzi — dalili nyingi hufanana, na upimaji ndio unaothibitisha.",
   'assistant.moreDetails': "Andika maelezo zaidi kwa jibu lililo wazi zaidi, na pitia kurasa za mwongozo kwenye tovuti kujifunza zaidi.",
   'assistant.related': 'Huenda pia ukahitaji:',
-  'assistant.noMatch': 'Sikupata jibu katika maudhui ya tovuti hii. Jaribu maneno mengine, au mtumie Merit ujumbe WhatsApp nasi tutakusaidia.',
+  'assistant.noMatch': 'Unaweza kuniuliza kwa njia nyingine, na ukitaka jibu bora na la haraka zaidi, nitumie ujumbe WhatsApp.',
   'assistant.detailHint': 'Andika maelezo zaidi ili upate jibu sahihi zaidi, kama: kuungua unapokojoa, uchafu unaotoka, vipele vyekundu mgongoni, kuwashwa sehemu za siri, kidonda kisichouma, kondomu imepasuka…',
   'assistant.loading': 'Inatafuta katika maudhui ya tovuti…',
   'assistant.typing': "Merit anaandika…",

@@ -598,7 +598,7 @@ export const zh: StringDict = {
   'assistant.possibilitiesNote': "这些只是可能性，不是诊断——许多症状相似，检测才能确认。",
   'assistant.moreDetails': "写更多细节以获得更清晰的回答，并浏览网站上的指南页面了解更多。",
   'assistant.related': '你可能还想了解：',
-  'assistant.noMatch': '我在本网站的内容中没有找到答案。请换个说法试试，或通过 WhatsApp 联系 Merit，我们会帮助你。',
+  'assistant.noMatch': '你可以换个方式问我；如果你想要更全面、更快的回答，就通过 WhatsApp 联系我。',
   'assistant.detailHint': '写得更详细一些，回答会更准确，例如：排尿灼痛、分泌物、背上长红疹、阴部瘙痒、不痛的溃疡、安全套破了……',
   'assistant.loading': '正在网站内容中搜索……',
   'assistant.typing': "Merit 正在输入……",

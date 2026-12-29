@@ -679,7 +679,7 @@ export const de: StringDict = {
   'assistant.possibilitiesNote': "Das sind nur Möglichkeiten, keine Diagnose — viele Symptome ähneln sich, und der Test bestätigt es.",
   'assistant.moreDetails': "Schreiben Sie mehr Details für eine klarere Antwort und stöbern Sie in den Ratgeberseiten der Website, um mehr zu erfahren.",
   'assistant.related': 'Vielleicht interessiert dich auch:',
-  'assistant.noMatch': 'Ich habe in den Inhalten dieser Website keine Antwort gefunden. Versuch es mit anderen Worten oder schreib Merit auf WhatsApp, wir helfen dir gern.',
+  'assistant.noMatch': 'Du kannst mich anders fragen, und wenn du eine ausführlichere und schnellere Antwort möchtest, schreib mir auf WhatsApp.',
   'assistant.detailHint': 'Schreib mehr Details für eine genauere Antwort, zum Beispiel: Brennen beim Wasserlassen, Ausfluss, rote Pickel auf dem Rücken, Jucken im Schambereich, eine schmerzlose Wunde, das Kondom ist gerissen…',
   'assistant.loading': 'Suche in den Inhalten der Website…',
   'assistant.typing': "Merit schreibt…",

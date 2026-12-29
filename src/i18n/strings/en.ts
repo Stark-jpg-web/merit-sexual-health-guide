@@ -679,7 +679,7 @@ export const en: StringDict = {
   'assistant.possibilitiesNote': "These are only possibilities, not a diagnosis — many symptoms look alike, and testing is what confirms it.",
   'assistant.moreDetails': "Write more details for a clearer answer, and browse the guide pages on the site to learn more.",
   'assistant.related': 'You may also want:',
-  'assistant.noMatch': 'I could not find an answer in this site’s content. Try different words, or message Merit on WhatsApp and we will help you.',
+  'assistant.noMatch': 'You can ask me in a different way, and if you want a stronger, faster answer, message me on WhatsApp.',
   'assistant.detailHint': 'Write more details for a more accurate answer, like: burning when urinating, discharge, red pimples on my back, itching in the pubic area, a painless sore, the condom broke…',
   'assistant.loading': 'Searching the site content…',
   'assistant.typing': "Merit is typing…",
