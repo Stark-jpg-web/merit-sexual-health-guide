@@ -1,0 +1,684 @@
+/**
+ * Pure, offline search-assistant engine.
+ *
+ * Answers a free-text question using ONLY the documents supplied by the
+ * caller: it ranks docs/passages and returns verbatim excerpts sliced out of
+ * the source passages. It never generates or paraphrases text and makes no
+ * network calls, so it is fully deterministic and unit-testable.
+ */
+import { SEARCH_SYNONYMS } from '../data/searchSynonyms';
+import { normalizeArabic } from './normalizeArabic';
+
+export interface AssistantPassage {
+  heading?: string;
+  text: string;
+}
+
+export interface AssistantDoc {
+  id: string;
+  title: string;
+  route: string;
+  category?: string;
+  keywords?: string;
+  passages: AssistantPassage[];
+}
+
+export interface AssistantHit {
+  doc: AssistantDoc;
+  excerpt: string;
+  heading?: string;
+  score: number;
+}
+
+export interface AssistantAnswer {
+  urgent: boolean;
+  hits: AssistantHit[];
+  confident: boolean;
+}
+
+/* ------------------------------------------------------------------ */
+/* Normalization + tokenization                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * normalizeArabic plus a few folds it does not do: Arabic-Indic / Eastern
+ * Arabic digits to Western digits (٧٢ -> 72) and Urdu-specific letter forms
+ * to their Arabic equivalents (ی->ي, ک->ك, ہ/ھ->ه, ے->ي).
+ */
+function normalizeForSearch(input: string): string {
+  if (!input) return '';
+  const digitsFolded = input
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+  return normalizeArabic(digitsFolded)
+    .replace(/ی/g, 'ي')
+    .replace(/ک/g, 'ك')
+    .replace(/[ہھ]/g, 'ه')
+    .replace(/ے/g, 'ي');
+}
+
+// Letters/marks/numbers, keeping intra-token "=" and "-" so "u=u", "2-1-1"
+// and "anti-hbc" stay single tokens. \p{M} keeps Devanagari vowel signs
+// attached to their base letters.
+const TOKEN_RE = /[\p{L}\p{M}\p{N}]+(?:[=\-][\p{L}\p{M}\p{N}]+)*/gu;
+const CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+
+/** Tokenize already-normalized text. CJK runs become overlapping bigrams. */
+function tokenize(normalized: string): string[] {
+  const raw = normalized.match(TOKEN_RE) ?? [];
+  const tokens: string[] = [];
+  for (const token of raw) {
+    if (!CJK_RE.test(token)) {
+      tokens.push(token);
+      continue;
+    }
+    // Split mixed tokens like "72小时" / "hiv检测" into CJK and non-CJK runs.
+    let run = '';
+    let runIsCjk: boolean | null = null;
+    const flush = () => {
+      if (!run) return;
+      if (!runIsCjk || run.length === 1) {
+        tokens.push(run);
+      } else {
+        for (let i = 0; i + 1 < run.length; i += 1) tokens.push(run.slice(i, i + 2));
+      }
+      run = '';
+    };
+    for (const ch of token) {
+      const isCjk = CJK_RE.test(ch);
+      if (runIsCjk === null || isCjk === runIsCjk) {
+        run += ch;
+        runIsCjk = isCjk;
+      } else {
+        flush();
+        run = ch;
+        runIsCjk = isCjk;
+      }
+    }
+    flush();
+  }
+  return tokens;
+}
+
+/**
+ * Light Arabic morphology variants of a token: strip the definite article
+ * (ال), single-letter clitics (و ف ب ل ك, e.g. لتحليل -> تحليل,
+ * بالواقي -> واقي) and common suffixes (ات / ين / ون / ة->ه, e.g.
+ * لقاحات -> لقاح, ساعات -> ساع so it meets ساعة -> ساع).
+ * The token itself is always included.
+ */
+function tokenVariants(token: string): Set<string> {
+  const variants = new Set<string>([token]);
+  let current = token;
+  // Iteratively peel prefixes: واللقاحات -> اللقاحات -> لقاحات.
+  for (let guard = 0; guard < 3; guard += 1) {
+    if (current.startsWith('ال') && current.length > 4) {
+      current = current.slice(2);
+    } else if (/^[وفبلك]/.test(current) && current.length >= 5) {
+      current = current.slice(1);
+    } else {
+      break;
+    }
+    variants.add(current);
+  }
+  for (const variant of [...variants]) {
+    if (variant.length >= 5 && /(?:ات|ين|ون)$/.test(variant)) {
+      variants.add(variant.slice(0, -2));
+    }
+    if (variant.length >= 4 && variant.endsWith('ه')) {
+      variants.add(variant.slice(0, -1));
+    }
+  }
+  return variants;
+}
+
+/* ------------------------------------------------------------------ */
+/* Stopwords                                                           */
+/* ------------------------------------------------------------------ */
+
+// Question words, pronouns, auxiliaries and filler across the site's
+// languages (Arabic Egyptian + MSA first). Entries are normalized and
+// tokenized at module load, so spelling variants (إيه/ايه, ة/ه, ى/ي,
+// accents) collapse automatically. Content-bearing words such as
+// قبل/بعد (pre/post-exposure), غير, بدون/without are deliberately kept.
+const STOPWORD_SOURCES: string[] = [
+  // Arabic (Egyptian + MSA)
+  'ايه إيه هل ما ماذا كيف ازاي إزاي فين أين متى امتى إمتى ليه لماذا من في على إلى عن أن إن أو و يا لو',
+  'عندي عايز عايزة عاوز عاوزة أريد اريد أود احتاج محتاج بدي ابغى ممكن يمكن هل يمكن من فضلك لو سمحت',
+  'كام بكام قد ايه عشان علشان لأن لان بس لكن اما إما ولا لا لم لن مش مو فيه فيها منه منها عليه عليها',
+  'لي ليا لك له لها مع معايا عند عندك عنده حتى منذ لدى بين خلال أنا انا انت انتي هو هي احنا هم هما',
+  'ده دي دول هذا هذه ذلك اللي اللى الذي التي أي اي كل هي هو كان كانت يكون تكون يبقى بقى صار اصبح',
+  'لازم ينفع اقدر أقدر اعرف أعرف اخد آخد اخدها آخدها ياخد المفروض اروح اجي ساعدني شكرا مرحبا اهلا أهلا سلام',
+  'امبارح النهاردة النهارده اليوم دلوقتي الآن الان حاليا مؤخرا جدا اوي شوية يعني كمان برضه طب طيب لسه كده كدا',
+  // English
+  'what how when where why who which can could should would will i you he she we they me my your',
+  'the a an is are was were be been being am do does did to of in on for with at by from about into',
+  'over under between through during within and or if then than there here it its this that these those',
+  'please thanks thank hello hi help need want get got have has had just also very really recently',
+  'yesterday today since ago as so but not no yes',
+  // French
+  "quoi comment quand où pourquoi qui quel quelle quels quelles est sont je tu il elle nous vous",
+  "les le la un une des de du au aux en dans sur pour avec sans et ou puis-je peux peut dois faut merci bonjour s'il vous plaît prendre faire aller",
+  // Spanish
+  'qué cómo cuándo dónde por qué quién cuál es son el la los las un una unos unas de en con sin y o',
+  'yo puedo puede debo gracias hola se me mi al del para favor contra',
+  // German
+  'was wie wann wo warum wer welche welcher ist sind ich du er sie wir ihr der die das den dem',
+  'ein eine einen und oder in im am an auf für mit ohne kann muss soll bitte danke bei von zu zum zur es sich gibt',
+  // Turkish
+  'ne nasıl nasil ne zaman nerede neden niçin nicin kim hangi bir ve veya ile için icin ben sen biz siz',
+  'mı mi mu mü lütfen lutfen merhaba var',
+  // Swahili
+  'nini vipi lini wapi kwa nani je na ya wa za cha vya katika kwenye mimi wewe yeye sisi',
+  'ninaweza unaweza tafadhali asante habari ni au ama kama',
+  // Urdu
+  'کیا کیسے کب کہاں کیوں کون ہے ہیں میں آپ ہم یہ وہ اور یا کا کی کے کو سے پر مجھے چاہیے شکریہ براہ کرم',
+  // Hindi
+  'क्या कैसे कब कहाँ कहां क्यों कौन है हैं मैं आप हम यह वह और या का की के को से पर मुझे चाहिए कृपया धन्यवाद नमस्ते',
+];
+
+const STOPWORDS = new Set<string>(
+  STOPWORD_SOURCES.flatMap((source) => tokenize(normalizeForSearch(source))),
+);
+
+// Chinese has no word spacing, so question words are stripped as substrings
+// (longest first) before tokenization instead of token-filtered.
+const ZH_STOPWORD_SUBSTRINGS = [
+  '什么时候', '为什么', '有没有', '请问', '怎么', '如何', '什么', '哪里', '哪儿', '可以',
+  '谁', '请', '吗', '呢', '的', '了',
+];
+
+function queryTokens(query: string): string[] {
+  let normalized = normalizeForSearch(query);
+  for (const stop of ZH_STOPWORD_SUBSTRINGS) {
+    normalized = normalized.split(stop).join(' ');
+  }
+  return tokenize(normalized).filter((token) => !STOPWORDS.has(token));
+}
+
+/* ------------------------------------------------------------------ */
+/* Urgent detection                                                    */
+/* ------------------------------------------------------------------ */
+
+// Substring phrases (normalized at load). Covers PEP / recent exposure /
+// sexual assault / emergency across the site's languages.
+const URGENT_PHRASES = [
+  // Arabic
+  'اعتداء جنسي', 'انتهاك جنسي', 'تعرض حديث', 'تعرض محتمل', 'حدث تعرض', 'حصل تعرض',
+  'تعرضت', 'اغتصاب', 'طوارئ', 'وخز إبرة',
+  // English
+  'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed',
+  'exposed to', 'post-exposure', 'post exposure', 'postexposure', 'needle stick', 'needlestick',
+  // French / Spanish / German / Turkish / Swahili
+  'agression sexuelle', 'exposition récente',
+  'agresión sexual', 'exposición reciente',
+  'sexueller übergriff', 'sexuelle gewalt', 'kürzliche exposition', 'nach exposition',
+  'cinsel saldırı', 'cinsel saldiri', 'maruz kaldım', 'maruz kaldim', 'yakın zamanda maruz',
+  'unyanyasaji wa kingono',
+  // Urdu / Hindi / Chinese
+  'جنسی زیادتی', 'ہنگامی',
+  'बलात्कार', 'यौन हमला', 'आपातकाल', 'हाल ही में संपर्क',
+  '强奸', '性侵', '紧急', '最近暴露', '暴露后',
+].map(normalizeForSearch);
+
+// Token prefixes (length >= 4) matched against token variants, so
+// "raped" -> rape, "الاعتداء" -> اعتداء, "عاجلة" -> عاجل.
+const URGENT_TOKEN_PREFIXES = [
+  'rape', 'assault', 'urgent', 'emergenc', 'viol', 'violacion', 'vergewaltigung',
+  'tecavuz', 'ubakaji', 'dharura', 'acil', 'urgencia', 'urgente', 'notfall',
+  'dringend', 'urgence', 'اعتداء', 'اغتصاب', 'طوارئ', 'عاجل', 'تعرضت',
+].map(normalizeForSearch);
+
+// Short urgent tokens matched exactly (against variants, so البيب -> بيب).
+// Exact matching avoids طبيب (doctor) matching بيب and pepper matching pep.
+// PrEP / بريب are deliberately NOT urgent.
+const URGENT_EXACT_TOKENS = new Set(['pep', 'بيب'].map(normalizeForSearch));
+
+const HOUR_TOKENS = new Set(
+  [
+    'ساعة', 'ساعات', 'hour', 'hours', 'heure', 'heures', 'hora', 'horas',
+    'stunde', 'stunden', 'saat', 'saa', 'masaa', 'घंटे', 'घंटा', 'گھنٹے', 'گھنٹہ',
+  ].map(normalizeForSearch),
+);
+
+export function isUrgentQuery(query: string): boolean {
+  const normalized = normalizeForSearch(query);
+  if (!normalized) return false;
+  if (URGENT_PHRASES.some((phrase) => phrase && normalized.includes(phrase))) return true;
+
+  const tokens = tokenize(normalized);
+  for (const token of tokens) {
+    const variants = tokenVariants(token);
+    for (const variant of variants) {
+      if (URGENT_EXACT_TOKENS.has(variant)) return true;
+      if (URGENT_TOKEN_PREFIXES.some((prefix) => variant.startsWith(prefix))) return true;
+    }
+  }
+
+  // "72 ساعة" / "72 hours" / "72小时" style PEP-window mentions.
+  const has72 = tokens.some((token) => token === '72' || /^72\p{L}/u.test(token));
+  if (has72) {
+    const hasHour =
+      normalized.includes('小时') ||
+      tokens.some((token) =>
+        [...tokenVariants(token)].some((variant) => HOUR_TOKENS.has(variant)),
+      );
+    if (hasHour) return true;
+  }
+  return false;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scoring                                                             */
+/* ------------------------------------------------------------------ */
+
+const FIELD_WEIGHTS = { title: 20, keywords: 10, heading: 8, category: 7, passage: 5 } as const;
+const PHRASE_BOOSTS = { title: 30, keywords: 22, heading: 18, category: 14, passage: 8 } as const;
+const SYNONYM_BOOST_PER_ENTRY = 16;
+const SYNONYM_BOOST_CAP = 32;
+const COHERENCE_PER_TOKEN = 2;
+const COHERENCE_CAP = 10;
+const HIT_SCORE_FLOOR = 4.5;
+const CONFIDENT_SCORE = 10;
+const MAX_HITS = 3;
+const EXCERPT_TARGET_CHARS = 160;
+const EXCERPT_MAX_CHARS = 320;
+
+interface FieldIndex {
+  tokens: string[];
+  tokenSet: Set<string>;
+  variantSet: Set<string>;
+  /** Tokens joined by single spaces, for phrase substring checks. */
+  joined: string;
+  /** Normalized raw text, for CJK substring checks. */
+  normalized: string;
+}
+
+function indexField(text: string | undefined): FieldIndex {
+  const normalized = normalizeForSearch(text ?? '');
+  const tokens = tokenize(normalized);
+  const variantSet = new Set<string>();
+  for (const token of tokens) {
+    for (const variant of tokenVariants(token)) variantSet.add(variant);
+  }
+  return { tokens, tokenSet: new Set(tokens), variantSet, joined: tokens.join(' '), normalized };
+}
+
+const HAS_DIGIT = /\p{N}/u;
+
+/**
+ * How well a query token matches a field: 1 exact, 0.9 variant-exact
+ * (ال/clitic/suffix differences), 0.75 prefix either way (Arabic
+ * morphology, letters only so 200 never matches 2000), 0.65 variant-prefix,
+ * 0.6 single CJK char inside a bigram, 0 no match.
+ */
+function matchQuality(queryToken: string, field: FieldIndex): number {
+  if (field.tokenSet.has(queryToken)) return 1;
+  const queryVariants = tokenVariants(queryToken);
+  if (field.variantSet.has(queryToken)) return 0.9;
+  for (const variant of queryVariants) {
+    if (field.tokenSet.has(variant)) return 0.9;
+  }
+  if (CJK_RE.test(queryToken)) {
+    if (queryToken.length >= 2 && field.normalized.includes(queryToken)) return 0.9;
+    if (queryToken.length === 1 && field.tokens.some((t) => t.includes(queryToken))) return 0.6;
+    return 0;
+  }
+  if (queryToken.length < 3 || HAS_DIGIT.test(queryToken)) return 0;
+  let best = 0;
+  for (const token of field.tokens) {
+    if (token.length < 3 || HAS_DIGIT.test(token)) continue;
+    if (token.startsWith(queryToken) || queryToken.startsWith(token)) {
+      return 0.75;
+    }
+    if (best < 0.65) {
+      for (const variant of tokenVariants(token)) {
+        if (variant.length < 3) continue;
+        for (const queryVariant of queryVariants) {
+          if (
+            queryVariant.length >= 3 &&
+            (variant.startsWith(queryVariant) || queryVariant.startsWith(variant))
+          ) {
+            best = 0.65;
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/** Token-to-token quality, used for synonym term matching. */
+function tokenMatchQuality(queryToken: string, termToken: string): number {
+  if (queryToken === termToken) return 1;
+  const queryVariants = tokenVariants(queryToken);
+  const termVariants = tokenVariants(termToken);
+  for (const variant of queryVariants) if (termVariants.has(variant)) return 0.9;
+  if (queryToken.length < 3 || termToken.length < 3) return 0;
+  if (HAS_DIGIT.test(queryToken) || HAS_DIGIT.test(termToken)) return 0;
+  if (queryToken.startsWith(termToken) || termToken.startsWith(queryToken)) return 0.75;
+  for (const variant of queryVariants) {
+    if (variant.length < 3) continue;
+    for (const termVariant of termVariants) {
+      if (
+        termVariant.length >= 3 &&
+        (variant.startsWith(termVariant) || termVariant.startsWith(variant))
+      ) {
+        return 0.65;
+      }
+    }
+  }
+  return 0;
+}
+
+interface SynonymMatch {
+  targetIds: Set<string>;
+  /** All term tokens of matched entries, used to pick the best passage. */
+  hintTokensByTarget: Map<string, Set<string>>;
+  boostByTarget: Map<string, number>;
+}
+
+function matchSynonyms(tokens: string[], normalizedQuery: string): SynonymMatch {
+  const boostByTarget = new Map<string, number>();
+  const hintTokensByTarget = new Map<string, Set<string>>();
+  const compactQuery = normalizedQuery.replace(/[\s\-=]/g, '');
+
+  for (const entry of SEARCH_SYNONYMS) {
+    let matched = false;
+    const entryHintTokens = new Set<string>();
+    for (const term of entry.terms) {
+      const termTokens = tokenize(normalizeForSearch(term)).filter((t) => !STOPWORDS.has(t));
+      termTokens.forEach((t) => entryHintTokens.add(t));
+      if (matched || termTokens.length === 0) continue;
+      // Every term token must be present in the query (so فيروس alone does
+      // not trigger the فيروس بي entry, but التجنيد triggers تجنيد).
+      matched = termTokens.every((termToken) =>
+        tokens.some((token) => tokenMatchQuality(token, termToken) > 0),
+      );
+      // "u = u" / "2 1 1" typed with spaces still match u=u / 2-1-1.
+      if (!matched && /[=\-]/.test(term)) {
+        const compactTerm = normalizeForSearch(term).replace(/[\s\-=]/g, '');
+        matched = compactTerm.length > 0 && compactQuery.includes(compactTerm);
+      }
+    }
+    if (!matched) continue;
+    for (const targetId of entry.targetIds) {
+      boostByTarget.set(
+        targetId,
+        Math.min(SYNONYM_BOOST_CAP, (boostByTarget.get(targetId) ?? 0) + SYNONYM_BOOST_PER_ENTRY),
+      );
+      const hints = hintTokensByTarget.get(targetId) ?? new Set<string>();
+      entryHintTokens.forEach((t) => hints.add(t));
+      hintTokensByTarget.set(targetId, hints);
+    }
+  }
+  return { targetIds: new Set(boostByTarget.keys()), hintTokensByTarget, boostByTarget };
+}
+
+/* ------------------------------------------------------------------ */
+/* Excerpt selection (verbatim slices only)                            */
+/* ------------------------------------------------------------------ */
+
+interface Sentence {
+  start: number;
+  end: number;
+}
+
+function splitSentences(text: string): Sentence[] {
+  const sentences: Sentence[] = [];
+  let start = 0;
+  const push = (end: number) => {
+    let s = start;
+    let e = end;
+    while (s < e && /\s/.test(text[s])) s += 1;
+    while (e > s && /\s/.test(text[e - 1])) e -= 1;
+    if (e > s) sentences.push({ start: s, end: e });
+  };
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '\n') {
+      push(i);
+      start = i + 1;
+    } else if ('.!؟?؛;…'.includes(ch)) {
+      // Keep decimals like 2.5 intact.
+      if (ch === '.' && /\p{N}/u.test(text[i - 1] ?? '') && /\p{N}/u.test(text[i + 1] ?? '')) {
+        continue;
+      }
+      let end = i + 1;
+      while (end < text.length && '"\'»)]'.includes(text[end])) end += 1;
+      push(end);
+      start = end;
+      i = end - 1;
+    }
+  }
+  push(text.length);
+  return sentences;
+}
+
+function buildExcerpt(
+  passage: AssistantPassage,
+  tokens: string[],
+  contentPhrase: string,
+  hintTokens: Set<string>,
+): string {
+  const text = passage.text ?? '';
+  const sentences = splitSentences(text);
+  if (sentences.length === 0) return (passage.heading ?? '').trim();
+
+  const sentenceScore = (sentence: Sentence): number => {
+    const field = indexField(text.slice(sentence.start, sentence.end));
+    let score = 0;
+    for (const token of tokens) {
+      if (matchQuality(token, field) > 0) score += HAS_DIGIT.test(token) ? 4 : 2;
+    }
+    for (const hint of hintTokens) {
+      if (!tokens.includes(hint) && matchQuality(hint, field) > 0) score += 1;
+    }
+    if (contentPhrase && field.joined.includes(contentPhrase)) score += 6;
+    return score;
+  };
+
+  let bestIndex = 0;
+  let bestScore = -1;
+  sentences.forEach((sentence, index) => {
+    const score = sentenceScore(sentence);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIndex = index;
+    }
+  });
+
+  // Grow with neighbouring sentences while the excerpt is still short.
+  let from = bestIndex;
+  let to = bestIndex;
+  const sliceLength = () => sentences[to].end - sentences[from].start;
+  while (sliceLength() < EXCERPT_TARGET_CHARS) {
+    if (to + 1 < sentences.length && sentences[to + 1].end - sentences[from].start <= EXCERPT_MAX_CHARS + 20) {
+      to += 1;
+    } else if (from - 1 >= 0 && sentences[to].end - sentences[from - 1].start <= EXCERPT_MAX_CHARS + 20) {
+      from -= 1;
+    } else {
+      break;
+    }
+  }
+
+  let excerpt = text.slice(sentences[from].start, sentences[to].end);
+  if (excerpt.length > EXCERPT_MAX_CHARS) {
+    const cut = excerpt.lastIndexOf(' ', EXCERPT_MAX_CHARS);
+    excerpt = excerpt.slice(0, cut > EXCERPT_MAX_CHARS / 2 ? cut : EXCERPT_MAX_CHARS).trimEnd();
+  }
+  return excerpt;
+}
+
+/* ------------------------------------------------------------------ */
+/* Main entry point                                                    */
+/* ------------------------------------------------------------------ */
+
+interface ScoredDoc {
+  hit: AssistantHit;
+  coverage: number;
+  strongMatch: boolean;
+  synonymMatch: boolean;
+  index: number;
+}
+
+export function askSiteAssistant(docs: AssistantDoc[], query: string): AssistantAnswer {
+  const urgent = isUrgentQuery(query);
+  const tokens = [...new Set(queryTokens(query))];
+  if (tokens.length === 0 || docs.length === 0) {
+    return { urgent, hits: [], confident: false };
+  }
+  const contentPhrase = tokens.length >= 2 ? tokens.join(' ') : '';
+  const synonyms = matchSynonyms(tokens, normalizeForSearch(query));
+
+  const scored: ScoredDoc[] = [];
+
+  docs.forEach((doc, index) => {
+    const titleField = indexField(doc.title);
+    const keywordsField = indexField(doc.keywords);
+    const categoryField = indexField(doc.category);
+    const passages = doc.passages ?? [];
+    const headingFields = passages.map((p) => indexField(p.heading));
+    const passageFields = passages.map((p) => indexField(p.text));
+    // Synonym targets may name a parent page (e.g. 'prevention') whose
+    // content is indexed as sub-docs ('prevention-pep', 'prevention-prep').
+    const synonymKeys = [...synonyms.boostByTarget.keys()].filter(
+      (key) => doc.id === key || doc.id.startsWith(`${key}-`),
+    );
+    const hintTokens = new Set<string>();
+    synonymKeys.forEach((key) =>
+      synonyms.hintTokensByTarget.get(key)?.forEach((hint) => hintTokens.add(hint)),
+    );
+
+    // Per-token best-field score.
+    let tokenScore = 0;
+    let matchedTokens = 0;
+    let titleOrKeywordMatch = false;
+    for (const token of tokens) {
+      const titleQuality = matchQuality(token, titleField);
+      const keywordsQuality = matchQuality(token, keywordsField);
+      if (titleQuality > 0 || keywordsQuality > 0) titleOrKeywordMatch = true;
+      const best = Math.max(
+        titleQuality * FIELD_WEIGHTS.title,
+        keywordsQuality * FIELD_WEIGHTS.keywords,
+        Math.max(0, ...headingFields.map((f) => matchQuality(token, f))) * FIELD_WEIGHTS.heading,
+        matchQuality(token, categoryField) * FIELD_WEIGHTS.category,
+        Math.max(0, ...passageFields.map((f) => matchQuality(token, f))) * FIELD_WEIGHTS.passage,
+      );
+      tokenScore += best;
+      if (best > 0) matchedTokens += 1;
+    }
+    const coverage = matchedTokens / tokens.length;
+
+    // Phrase boosts (content phrase = query minus stopwords).
+    let phraseScore = 0;
+    let phraseMatch = false;
+    if (contentPhrase) {
+      if (titleField.joined.includes(contentPhrase)) phraseScore += PHRASE_BOOSTS.title;
+      else if (keywordsField.joined.includes(contentPhrase)) phraseScore += PHRASE_BOOSTS.keywords;
+      else if (headingFields.some((f) => f.joined.includes(contentPhrase))) phraseScore += PHRASE_BOOSTS.heading;
+      else if (categoryField.joined.includes(contentPhrase)) phraseScore += PHRASE_BOOSTS.category;
+      else if (passageFields.some((f) => f.joined.includes(contentPhrase))) phraseScore += PHRASE_BOOSTS.passage;
+      phraseMatch = phraseScore > 0;
+    } else if (titleField.joined === tokens[0]) {
+      // Single-token query that is exactly the doc title.
+      phraseScore += 10;
+      phraseMatch = true;
+    }
+
+    // Best passage: heading/text token matches, phrase, and synonym hints
+    // (so a synonym-only hit like سنط still excerpts the HPV passage).
+    let bestPassageIndex = -1;
+    let bestPassageScore = -1;
+    let bestPassageMatchedTokens = 0;
+    passages.forEach((_, passageIndex) => {
+      const headingField = headingFields[passageIndex];
+      const passageField = passageFields[passageIndex];
+      let passageScore = 0;
+      let matchedInText = 0;
+      for (const token of tokens) {
+        if (matchQuality(token, headingField) > 0) passageScore += 3;
+        if (matchQuality(token, passageField) > 0) {
+          passageScore += 2;
+          matchedInText += 1;
+        }
+      }
+      for (const hint of hintTokens) {
+        if (tokens.includes(hint)) continue;
+        if (matchQuality(hint, headingField) > 0) passageScore += 1;
+        if (matchQuality(hint, passageField) > 0) passageScore += 1.5;
+      }
+      if (contentPhrase) {
+        if (headingField.joined.includes(contentPhrase)) passageScore += 6;
+        else if (passageField.joined.includes(contentPhrase)) passageScore += 6;
+      }
+      if (passageScore > bestPassageScore) {
+        bestPassageScore = passageScore;
+        bestPassageIndex = passageIndex;
+        bestPassageMatchedTokens = matchedInText;
+      }
+    });
+
+    const coherence = Math.min(COHERENCE_CAP, bestPassageMatchedTokens * COHERENCE_PER_TOKEN);
+    const coverageMultiplier = 0.55 + 0.45 * coverage;
+    const rawSynonymBoost = Math.max(
+      0,
+      ...synonymKeys.map((key) => synonyms.boostByTarget.get(key) ?? 0),
+    );
+    // A parent-page synonym boost should not lift every sub-doc equally:
+    // full boost only when a hint term is in this doc's title/keywords.
+    const hintInTitleOrKeywords = [...hintTokens].some(
+      (hint) =>
+        matchQuality(hint, titleField) > 0 ||
+        matchQuality(hint, keywordsField) > 0,
+    );
+    const synonymBoost =
+      rawSynonymBoost > 0 &&
+      !synonymKeys.includes(doc.id) &&
+      !hintInTitleOrKeywords
+        ? rawSynonymBoost * 0.25
+        : rawSynonymBoost;
+    const score =
+      (tokenScore + phraseScore + coherence) * coverageMultiplier + synonymBoost;
+
+    if (score < HIT_SCORE_FLOOR) return;
+
+    const bestPassage = bestPassageIndex >= 0 ? passages[bestPassageIndex] : undefined;
+    const excerpt = bestPassage
+      ? buildExcerpt(bestPassage, tokens, contentPhrase, hintTokens)
+      : doc.title;
+    scored.push({
+      hit: {
+        doc,
+        excerpt: excerpt || doc.title,
+        heading: bestPassage?.heading,
+        score: Math.round(score * 100) / 100,
+      },
+      coverage,
+      strongMatch: titleOrKeywordMatch || phraseMatch || synonymBoost > 0,
+      synonymMatch: synonymBoost > 0,
+      index,
+    });
+  });
+
+  // Dedupe by doc id (keep the highest score), sort, cap at MAX_HITS.
+  const byId = new Map<string, ScoredDoc>();
+  for (const entry of scored) {
+    const existing = byId.get(entry.hit.doc.id);
+    if (!existing || entry.hit.score > existing.hit.score) byId.set(entry.hit.doc.id, entry);
+  }
+  const ranked = [...byId.values()].sort(
+    (a, b) => b.hit.score - a.hit.score || b.coverage - a.coverage || a.index - b.index,
+  );
+  const top = ranked[0];
+  const confident = Boolean(
+    top &&
+      top.hit.score >= CONFIDENT_SCORE &&
+      (top.coverage >= 0.5 ||
+        (top.hit.score >= 20 && top.coverage >= 0.34) ||
+        (top.strongMatch && top.coverage >= 0.34) ||
+        (top.synonymMatch && tokens.length <= 2)),
+  );
+
+  return { urgent, hits: ranked.slice(0, MAX_HITS).map((entry) => entry.hit), confident };
+}
