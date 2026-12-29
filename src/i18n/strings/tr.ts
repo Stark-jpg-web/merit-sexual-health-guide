@@ -328,6 +328,7 @@ export const tr: StringDict = {
   "testing.clinicDerm": "Dermatoloji kliniği: Pazar.",
   "testing.clinicInternal": "İç hastalıkları kliniği: Pazartesi.",
   "testing.clinicPsych": "Psikiyatri kliniği: Salı ve Perşembe, önceden randevu ile.",
+  "testing.clinicDailyTest": "Her gün HIV ve frengi testi sunuyoruz.",
   "testing.clinicMapCta": "Yeri haritada gör",
 
   // ---- prevention page -----------------------------------------------------

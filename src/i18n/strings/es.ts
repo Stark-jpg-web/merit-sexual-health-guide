@@ -328,6 +328,7 @@ export const es: StringDict = {
   "testing.clinicDerm": "Consulta de dermatología: domingo.",
   "testing.clinicInternal": "Consulta de medicina interna: lunes.",
   "testing.clinicPsych": "Consulta de psiquiatría: martes y jueves, con cita previa.",
+  "testing.clinicDailyTest": "Ofrecemos pruebas de VIH y sífilis todos los días.",
   "testing.clinicMapCta": "Ver el lugar en el mapa",
 
   // ---- prevention page -----------------------------------------------------

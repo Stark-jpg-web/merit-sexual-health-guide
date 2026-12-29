@@ -293,6 +293,7 @@ export const zh: StringDict = {
   "testing.clinicDerm": "皮肤科门诊：周日。",
   "testing.clinicInternal": "内科门诊：周一。",
   "testing.clinicPsych": "精神科门诊：周二和周四，需提前预约。",
+  "testing.clinicDailyTest": "我们每天提供 HIV 和梅毒检测。",
   "testing.clinicMapCta": "在地图上查看地点",
   "prevention.title": "预防 · PrEP / PEP",
   "prevention.metaDescription": "预防性传播感染的实用措施：安全套、PrEP、PEP 和 U=U。",

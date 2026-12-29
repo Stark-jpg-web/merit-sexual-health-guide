@@ -293,6 +293,7 @@ export const hi: StringDict = {
   "testing.clinicDerm": "त्वचा रोग क्लिनिक: रविवार।",
   "testing.clinicInternal": "आंतरिक चिकित्सा क्लिनिक: सोमवार।",
   "testing.clinicPsych": "मनोरोग क्लिनिक: मंगलवार और गुरुवार, पहले से बुकिंग के साथ।",
+  "testing.clinicDailyTest": "हम हर दिन HIV और सिफलिस का परीक्षण प्रदान करते हैं।",
   "testing.clinicMapCta": "नक्शे पर जगह देखें",
   "prevention.title": "बचाव · PrEP / PEP",
   "prevention.metaDescription": "यौन संक्रमणों से बचाव के उपाय: कंडोम, PrEP, PEP और U=U।",
