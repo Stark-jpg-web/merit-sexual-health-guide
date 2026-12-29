@@ -29,16 +29,16 @@ export interface ShareImageOutcome {
 }
 
 export const FONT_STACKS: Record<LangCode, string> = {
-  ar: '"IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
-  ur: '"Noto Naskh Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
-  hi: '"Noto Sans Devanagari", "IBM Plex Sans", "Segoe UI", sans-serif',
-  zh: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
-  en: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
-  fr: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
-  es: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
-  de: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
-  tr: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
-  sw: '"Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  ar: '"One UI Sans", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
+  ur: '"One UI Sans", "Noto Naskh Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif',
+  hi: '"One UI Sans", "Noto Sans Devanagari", "IBM Plex Sans", "Segoe UI", sans-serif',
+  zh: '"One UI Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
+  en: '"One UI Sans", "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  fr: '"One UI Sans", "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  es: '"One UI Sans", "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  de: '"One UI Sans", "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  tr: '"One UI Sans", "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  sw: '"One UI Sans", "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
 };
 
 const CALLOUT_PALETTE: Record<
