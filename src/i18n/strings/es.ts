@@ -27,7 +27,7 @@ export const es: StringDict = {
   'site.labDiscount': 'Hasta un 60% de descuento en cualquier análisis de laboratorio realizado en un laboratorio externo.',
   'services.title': 'Nuestros servicios',
   'services.kicker': 'Lo que ofrece Merit',
-  'services.intro': 'Todo lo que ofrece Merit en un solo lugar: servicios totalmente gratuitos y un descuento en análisis de laboratorio realizados fuera de la iniciativa.',
+  'services.intro': 'Merit ofrece sus servicios en Asiut con total confidencialidad, y cualquiera de ellos puede solicitarse por WhatsApp. También hay un descuento en análisis de laboratorios externos.',
   'services.freeHeading': 'Servicios gratuitos',
   'services.freeNote': 'Con total confidencialidad y sin compartir tus datos.',
   'services.labHeading': 'Descuento en análisis de laboratorio',
@@ -476,6 +476,8 @@ export const es: StringDict = {
   'sources.whoGroup': 'Organización Mundial de la Salud (OMS)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.imageCreditsTitle': 'Fuentes de imágenes médicas',
+  'sources.imageCreditsNote': 'Las imágenes médicas de los artículos de la guía son opcionales y solo aparecen si eliges verlas. Cada imagen procede de una fuente pública (CDC PHIL o Wikimedia Commons), con su fuente y licencia acreditadas; esto no implica que la organización de origen respalde este sitio.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Página no encontrada',
@@ -605,4 +607,13 @@ export const es: StringDict = {
   'prevention.prepPhotoCaption': 'Comprimidos de PrEP disponibles en Merit.',
   'prevention.pepPhotoAlt': 'Frasco de comprimidos de PEP (efavirenz, lamivudina y tenofovir)',
   'prevention.pepPhotoCaption': 'Comprimidos de PEP disponibles en Merit: empieza lo antes posible, dentro de las 72 horas.',
+  'home.servicesBody': 'Merit tiene su sede en Asiut y todos sus servicios son totalmente confidenciales. Para solicitar un servicio o preguntar por uno, escríbenos por WhatsApp.',
+  'home.servicesGroup.prevention': 'Prevención',
+  'home.servicesGroup.tests': 'Pruebas',
+  'home.servicesGroup.care': 'Consulta y seguimiento',
+  'home.servicesPhotoCaption': 'Comprimidos de PEP y PrEP disponibles en Merit.',
+  'guide.images.show': 'Mostrar imágenes',
+  'guide.images.hide': 'Ocultar imágenes',
+  'guide.images.note': 'Imágenes médicas que pueden resultar sensibles para algunas personas. Tú decides si quieres verlas.',
+  'guide.images.credit': 'Imagen:',
 };

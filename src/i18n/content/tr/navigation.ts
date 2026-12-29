@@ -58,6 +58,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'testing', label: 'Testler ve pencere dönemi', route: '/testing', isPage: true, keywords: 'test tarama pencere NAT NAAT hızlı evde' },
       { id: 'prevention', label: 'Korunma ve aşılar', route: '/prevention', isPage: true, keywords: 'korunma prezervatif aşı PrEP PEP I=I' },
       { id: 'urgent', label: 'Ne zaman hekime gitmeli?', route: '/urgent', isPage: true, keywords: 'acil 72 saat saldırı testis ağrısı' },
+      { id: 'services', label: 'Hizmetlerimiz', route: '/services', isPage: true, keywords: 'hizmetler PEP PrEP kondom kayganlaştırıcı test danışma doktor laboratuvar indirimi' },
       { id: 'contact', label: 'İletişim', route: '/contact', isPage: true, keywords: 'whatsapp telefon ücretsiz danışmanlık X' },
       { id: 'privacy', label: 'Gizlilik politikası', route: '/privacy', isPage: true, keywords: 'gizlilik özel hayat veriler' },
       { id: 'news', label: 'Haberler', route: '/news', isPage: true, keywords: 'haberler HIV lenakapavir iğne' },

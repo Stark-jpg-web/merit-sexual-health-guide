@@ -58,6 +58,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'testing', label: 'Testing and the window period', route: '/testing', isPage: true, keywords: 'test window NAT NAAT rapid home' },
       { id: 'prevention', label: 'Prevention and vaccines', route: '/prevention', isPage: true, keywords: 'prevention condom vaccine PrEP PEP U=U' },
       { id: 'urgent', label: 'When should I get help?', route: '/urgent', isPage: true, keywords: 'urgent 72 hours assault testicular pain' },
+      { id: 'services', label: 'Our services', route: '/services', isPage: true, keywords: 'services PEP PrEP condoms lubricant testing consultation doctor lab discount' },
       { id: 'contact', label: 'Contact us', route: '/contact', isPage: true, keywords: 'whatsapp call free consultation X' },
       { id: 'privacy', label: 'Privacy policy', route: '/privacy', isPage: true, keywords: 'privacy confidentiality data' },
       { id: 'news', label: 'News', route: '/news', isPage: true, keywords: 'news updates HIV lenacapavir injection' },

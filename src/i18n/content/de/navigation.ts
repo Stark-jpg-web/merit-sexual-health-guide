@@ -58,6 +58,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
       { id: 'testing', label: 'Tests und Fensterphase', route: '/testing', isPage: true, keywords: 'test tests fenster NAT NAAT schnell zu hause' },
       { id: 'prevention', label: 'Vorbeugung und Impfungen', route: '/prevention', isPage: true, keywords: 'vorbeugung kondom impfung PrEP PEP I=I' },
       { id: 'urgent', label: 'Wann zum Arzt?', route: '/urgent', isPage: true, keywords: 'notfall 72 stunden gewalt hodenschmerz' },
+      { id: 'services', label: 'Unsere Angebote', route: '/services', isPage: true, keywords: 'angebote PEP PrEP kondome gleitgel tests beratung arzt labor rabatt' },
       { id: 'contact', label: 'Kontakt', route: '/contact', isPage: true, keywords: 'whatsapp anruf kostenlos beratung X' },
       { id: 'privacy', label: 'Datenschutzerklärung', route: '/privacy', isPage: true, keywords: 'vertraulichkeit privatsphäre daten' },
       { id: 'news', label: 'Neuigkeiten', route: '/news', isPage: true, keywords: 'Neuigkeiten HIV Lenacapavir Spritze' },

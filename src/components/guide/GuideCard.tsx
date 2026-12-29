@@ -17,6 +17,7 @@ import { useToast } from '../../hooks/useToast';
 import { GuideIcon } from '../ui/GuideIcon';
 import { Callout } from './Callout';
 import { TransmissionGrid } from './TransmissionGrid';
+import { DiseaseImage } from './DiseaseImage';
 
 interface GuideCardProps {
   section: GuideSection;
@@ -276,6 +277,9 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           ))}
         </div>
       )}
+
+      {/* Opt-in disease image (article page only, hidden until chosen) */}
+      {standalone && <DiseaseImage key={section.slug} slug={section.slug} />}
 
       {/* Main summary & paragraphs */}
       <div className="space-y-3 text-[15.5px] sm:text-[16px] leading-[1.95] text-text max-w-[70ch]">

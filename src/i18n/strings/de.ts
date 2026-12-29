@@ -27,7 +27,7 @@ export const de: StringDict = {
   'site.labDiscount': 'Bis zu 60 % Rabatt auf jede Laboruntersuchung in einem externen Labor.',
   'services.title': 'Unsere Angebote',
   'services.kicker': 'Was Merit bietet',
-  'services.intro': 'Alles, was Merit bietet, an einem Ort: vollständig kostenlose Angebote und ein Rabatt auf Laboruntersuchungen außerhalb der Initiative.',
+  'services.intro': 'Merit bietet seine Angebote in Assiut streng vertraulich an, und jedes davon kann über WhatsApp angefragt werden. Außerdem gibt es einen Rabatt auf Tests in externen Laboren.',
   'services.freeHeading': 'Kostenlose Angebote',
   'services.freeNote': 'Vollständig vertraulich, ohne Weitergabe Ihrer Daten.',
   'services.labHeading': 'Rabatt auf Laboruntersuchungen',
@@ -476,6 +476,8 @@ export const de: StringDict = {
   'sources.whoGroup': 'Weltgesundheitsorganisation (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.imageCreditsTitle': 'Quellen der medizinischen Bilder',
+  'sources.imageCreditsNote': 'Die medizinischen Bilder in den Artikeln des Ratgebers sind optional und erscheinen nur, wenn Sie sie sehen möchten. Jedes Bild stammt aus einer öffentlichen Quelle (CDC PHIL oder Wikimedia Commons) mit Quellen- und Lizenzangabe; dies bedeutet keine Billigung dieser Website durch die Quellenorganisation.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Seite nicht gefunden',
@@ -605,4 +607,13 @@ export const de: StringDict = {
   'prevention.prepPhotoCaption': 'PrEP-Tabletten bei Merit erhältlich.',
   'prevention.pepPhotoAlt': 'Flasche mit PEP-Tabletten (Efavirenz, Lamivudin und Tenofovir)',
   'prevention.pepPhotoCaption': 'PEP-Tabletten bei Merit erhältlich — so früh wie möglich beginnen, innerhalb von 72 Stunden.',
+  'home.servicesBody': 'Merit sitzt in Assiut, und alle Angebote sind streng vertraulich. Um ein Angebot anzufragen oder eine Frage zu stellen, schreib uns auf WhatsApp.',
+  'home.servicesGroup.prevention': 'Vorbeugung',
+  'home.servicesGroup.tests': 'Tests',
+  'home.servicesGroup.care': 'Beratung und Betreuung',
+  'home.servicesPhotoCaption': 'PEP- und PrEP-Tabletten bei Merit erhältlich.',
+  'guide.images.show': 'Bilder anzeigen',
+  'guide.images.hide': 'Bilder ausblenden',
+  'guide.images.note': 'Medizinische Bilder, die für manche Menschen belastend sein können. Du entscheidest, ob du sie sehen möchtest.',
+  'guide.images.credit': 'Bild:',
 };

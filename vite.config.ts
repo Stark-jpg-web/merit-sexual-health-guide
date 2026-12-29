@@ -25,9 +25,24 @@ function offlineServiceWorkerPlugin(): Plugin {
 
       const imagesDir = resolve(outDir, 'images');
       if (existsSync(imagesDir)) {
-        for (const name of readdirSync(imagesDir).sort()) {
-          precacheUrls.push(`./images/${name}`);
-        }
+        // Recursive so subdirectories are precached as files, not as a bare
+        // directory entry. images/diseases/ is excluded on purpose: those
+        // medical images are opt-in, so they must not download before the
+        // user chooses to see them. The service worker runtime-caches each
+        // one after its first reveal, so offline viewing still works then.
+        const walk = (dir: string, prefix: string) => {
+          for (const entry of readdirSync(dir, { withFileTypes: true }).sort(
+            (a, b) => a.name.localeCompare(b.name),
+          )) {
+            if (entry.isDirectory()) {
+              if (prefix === '' && entry.name === 'diseases') continue;
+              walk(resolve(dir, entry.name), `${prefix}${entry.name}/`);
+            } else {
+              precacheUrls.push(`./images/${prefix}${entry.name}`);
+            }
+          }
+        };
+        walk(imagesDir, '');
       }
 
       const assetsDir = resolve(outDir, 'assets');

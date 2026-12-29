@@ -27,7 +27,7 @@ export const tr: StringDict = {
   'site.labDiscount': 'Dış laboratuvarda yapılan her laboratuvar testinde %60’a varan indirim.',
   'services.title': 'Hizmetlerimiz',
   'services.kicker': 'Merit neler sunuyor',
-  'services.intro': 'Merit’in sunduğu her şey tek yerde: tamamen ücretsiz hizmetler ve girişimin dışında yapılan laboratuvar testlerinde indirim.',
+  'services.intro': 'Merit, hizmetlerini Asyut\'ta tamamen gizli şekilde sunar ve her biri WhatsApp üzerinden talep edilebilir. Ayrıca dış laboratuvarlardaki testlerde indirim vardır.',
   'services.freeHeading': 'Ücretsiz hizmetler',
   'services.freeNote': 'Tam gizlilikle, verileriniz paylaşılmadan.',
   'services.labHeading': 'Laboratuvar testlerinde indirim',
@@ -474,6 +474,8 @@ export const tr: StringDict = {
   'sources.whoGroup': 'Dünya Sağlık Örgütü (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.imageCreditsTitle': 'Tıbbi görsel kaynakları',
+  'sources.imageCreditsNote': 'Rehber makalelerindeki tıbbi görseller isteğe bağlıdır ve yalnızca görmeyi seçerseniz görünür. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Wikimedia Commons); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Sayfa bulunamadı',
@@ -603,4 +605,13 @@ export const tr: StringDict = {
   'prevention.prepPhotoCaption': 'Merit\'te bulunan PrEP tabletleri.',
   'prevention.pepPhotoAlt': 'PEP tabletleri şişesi (efavirenz, lamivudin ve tenofovir)',
   'prevention.pepPhotoCaption': 'Merit\'te bulunan PEP tabletleri — mümkün olan en kısa sürede, 72 saat içinde başlayın.',
+  'home.servicesBody': 'Merit, Asyut merkezlidir ve tüm hizmetleri tamamen gizlidir. Bir hizmet talep etmek veya sormak için bize WhatsApp\'tan yazın.',
+  'home.servicesGroup.prevention': 'Korunma',
+  'home.servicesGroup.tests': 'Testler',
+  'home.servicesGroup.care': 'Danışma ve takip',
+  'home.servicesPhotoCaption': 'Merit\'te bulunan PEP ve PrEP tabletleri.',
+  'guide.images.show': 'Görselleri göster',
+  'guide.images.hide': 'Görselleri gizle',
+  'guide.images.note': 'Bazı kişiler için hassas olabilecek tıbbi görseller. Görüp görmemek sizin seçiminiz.',
+  'guide.images.credit': 'Görsel:',
 };

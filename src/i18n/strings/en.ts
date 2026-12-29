@@ -27,7 +27,7 @@ export const en: StringDict = {
   'site.labDiscount': 'Up to 60% off any lab test done at an outside lab.',
   'services.title': 'Our services',
   'services.kicker': 'What Merit provides',
-  'services.intro': 'Everything Merit provides in one place: services that are completely free, and a discount on lab tests done outside the initiative.',
+  'services.intro': 'Merit offers its services in Assiut in full confidence, and any of them can be requested on WhatsApp. There is also a discount on tests at outside labs.',
   'services.freeHeading': 'Free services',
   'services.freeNote': 'In full confidence, without sharing your data.',
   'services.labHeading': 'Discount on lab tests',
@@ -476,6 +476,8 @@ export const en: StringDict = {
   'sources.whoGroup': 'World Health Organization (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.imageCreditsTitle': 'Medical image sources',
+  'sources.imageCreditsNote': 'The medical images in the guide articles are optional and only appear if you choose to see them. Each image is from a public source (CDC PHIL or Wikimedia Commons) with its source and licence credited; this does not imply endorsement of this site by the source organisation.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page not found',
@@ -605,4 +607,13 @@ export const en: StringDict = {
   'prevention.prepPhotoCaption': 'PrEP tablets available at Merit.',
   'prevention.pepPhotoAlt': 'Bottle of PEP tablets (efavirenz, lamivudine and tenofovir)',
   'prevention.pepPhotoCaption': 'PEP tablets available at Merit — start as soon as possible, within 72 hours.',
+  'home.servicesBody': 'Merit is based in Assiut, and all its services are fully confidential. To request a service or ask about one, message us on WhatsApp.',
+  'home.servicesGroup.prevention': 'Prevention',
+  'home.servicesGroup.tests': 'Testing',
+  'home.servicesGroup.care': 'Consultation and care',
+  'home.servicesPhotoCaption': 'PEP and PrEP tablets available at Merit.',
+  'guide.images.show': 'Show images',
+  'guide.images.hide': 'Hide images',
+  'guide.images.note': 'Medical images that may be sensitive for some people. You choose whether to see them.',
+  'guide.images.credit': 'Image:',
 };
