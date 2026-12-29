@@ -18,6 +18,23 @@ import { GuideIcon } from '../ui/GuideIcon';
 import { Callout } from './Callout';
 import { TransmissionGrid } from './TransmissionGrid';
 import { DiseaseImage } from './DiseaseImage';
+import { IllustrativeFigure } from '../ui/IllustrativeFigure';
+import { HIV_TREATMENT_FORM_IMAGE } from '../../data/illustrativeImages';
+
+// Treatment subsection titles across the 9 content languages, used to
+// place the illustrative HIV treatment-form photo inside that subsection.
+const TREATMENT_TITLES = new Set([
+  'العلاج',
+  'Treatment',
+  'Traitement',
+  'Tratamiento',
+  'Behandlung',
+  'Tedavi',
+  'उपचार',
+  'Matibabu',
+  'علاج',
+  '治疗',
+]);
 
 interface GuideCardProps {
   section: GuideSection;
@@ -354,6 +371,19 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 {p}
               </p>
             ),
+          )}
+          {standalone && section.slug === 'hiv' && TREATMENT_TITLES.has(sub.title) && (
+            <IllustrativeFigure
+              image={HIV_TREATMENT_FORM_IMAGE}
+              alt={t(
+                'guide.hivTreatmentPhotoAlt',
+                'أقراص بيضاء كبيرة في شريط فضي (بليستر)',
+              )}
+              caption={t(
+                'guide.hivTreatmentPhotoCaption',
+                'شكل توضيحي لأقراص علاج HIV — قد يختلف شكل القرص والعبوة حسب الدواء والشركة.',
+              )}
+            />
           )}
           {sub.bullets && (
             <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] leading-[1.85] text-text">

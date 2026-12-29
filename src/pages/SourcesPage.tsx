@@ -6,6 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { Callout } from '../components/guide/Callout';
 import { DISEASE_IMAGES } from '../data/diseaseImages';
+import { ILLUSTRATIVE_IMAGES } from '../data/illustrativeImages';
 
 export default function SourcesPage() {
   const { t } = useI18n();
@@ -116,12 +117,12 @@ export default function SourcesPage() {
       <section className="merit-card p-5 sm:p-6 space-y-3">
         <h2 className="text-lg font-bold text-primary pb-2.5 border-b border-border m-0">
           {t('sources.imageCreditsTitle', 'مصادر الصور الطبية')} (
-          {Object.values(DISEASE_IMAGES).flat().length})
+          {Object.values(DISEASE_IMAGES).flat().length + ILLUSTRATIVE_IMAGES.length})
         </h2>
         <p className="text-[14px] text-text-muted m-0">
           {t(
             'sources.imageCreditsNote',
-            'صور مقالات الدليل صور طبية لأشخاص، وتظهر مشوّشة حتى يختار القارئ إظهارها. كل صورة من مصدر عام (CDC PHIL) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
+            'صور مقالات الدليل صور طبية لأشخاص، وتظهر مشوّشة حتى يختار القارئ إظهارها؛ أما الصور التوضيحية لشكل اللقاح والعلاج فتظهر مباشرة. كل صورة من مصدر عام (CDC PHIL أو Pexels) مع ذكر المصدر والترخيص، ولا يعني ذلك تأييد الجهة المصدر لهذا الموقع.',
           )}
         </p>
         <ul className="divide-y divide-border/80 m-0 p-0 list-none">
@@ -153,6 +154,32 @@ export default function SourcesPage() {
             </li>
             )),
           )}
+          {ILLUSTRATIVE_IMAGES.map((image) => (
+            <li key={image.file} className="py-3">
+              <a
+                href={image.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-start gap-2 text-[14.5px] sm:text-[15px] font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+              >
+                <ExternalLink
+                  className="w-4 h-4 shrink-0 mt-1 text-primary"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>
+                  <bdi dir="ltr">{image.id}</bdi> — <bdi dir="ltr">{image.credit}</bdi>
+                </span>
+              </a>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-text-subtle mt-0.5 ps-6">
+                <span dir="ltr" className="break-all">
+                  {image.sourceUrl}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span dir="ltr">{image.licence}</span>
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

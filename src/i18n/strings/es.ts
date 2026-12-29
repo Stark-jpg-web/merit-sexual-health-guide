@@ -477,7 +477,7 @@ export const es: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Fuentes de imágenes médicas',
-  'sources.imageCreditsNote': 'Las imágenes de los artículos de la guía son fotos médicas de personas y se muestran desenfocadas hasta que eliges verlas. Cada imagen procede de una fuente pública (CDC PHIL), con su fuente y licencia acreditadas; esto no implica que la organización de origen respalde este sitio.',
+  'sources.imageCreditsNote': 'Las imágenes de los artículos de la guía son fotos médicas de personas, desenfocadas hasta que eliges verlas; las fotos ilustrativas de la vacuna y de la forma del tratamiento se muestran directamente. Cada imagen procede de una fuente pública (CDC PHIL o Pexels), con su fuente y licencia acreditadas; esto no implica que la organización de origen respalde este sitio.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Página no encontrada',
@@ -607,6 +607,8 @@ export const es: StringDict = {
   'prevention.prepPhotoCaption': 'Comprimidos de PrEP disponibles en Merit.',
   'prevention.pepPhotoAlt': 'Frasco de comprimidos de PEP (efavirenz, lamivudina y tenofovir)',
   'prevention.pepPhotoCaption': 'Comprimidos de PEP disponibles en Merit: empieza lo antes posible, dentro de las 72 horas.',
+  'prevention.vaccinePhotoCaption': 'Forma ilustrativa de una vacuna (vial y jeringa): el envase varía según la vacuna y el fabricante.',
+  'prevention.vaccinePhotoAlt': 'Manos con guantes extrayendo una dosis de un vial de vacuna de vidrio con una jeringa',
   'home.servicesBody': 'Merit tiene su sede en Asiut y todos sus servicios son totalmente confidenciales. Para solicitar un servicio o preguntar por uno, escríbenos por WhatsApp.',
   'home.servicesGroup.prevention': 'Prevención',
   'home.servicesGroup.tests': 'Pruebas',
@@ -616,4 +618,6 @@ export const es: StringDict = {
   'guide.images.hide': 'Ocultar imágenes',
   'guide.images.note': 'Contenido sensible',
   'guide.images.credit': 'Imagen:',
+  'guide.hivTreatmentPhotoCaption': 'Forma ilustrativa de los comprimidos del tratamiento del VIH: el aspecto del comprimido y del envase varía según el medicamento y el fabricante.',
+  'guide.hivTreatmentPhotoAlt': 'Comprimidos blancos grandes en un blíster plateado',
 };

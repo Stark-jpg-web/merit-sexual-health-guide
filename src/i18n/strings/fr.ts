@@ -477,7 +477,7 @@ export const fr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Sources des images médicales',
-  'sources.imageCreditsNote': 'Les images des articles du guide sont des photos médicales de personnes, floutées jusqu\'à ce que vous choisissiez de les voir. Chaque image provient d\'une source publique (CDC PHIL), avec mention de la source et de la licence ; cela n\'implique aucune approbation de ce site par l\'organisme source.',
+  'sources.imageCreditsNote': 'Les images des articles du guide sont des photos médicales de personnes, floutées jusqu’à ce que vous choisissiez de les voir ; les photos illustratives du vaccin et de la forme du traitement s’affichent directement. Chaque image provient d’une source publique (CDC PHIL ou Pexels), avec mention de la source et de la licence ; cela n’implique aucune approbation de ce site par l’organisme source.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Page introuvable',
@@ -607,6 +607,8 @@ export const fr: StringDict = {
   'prevention.prepPhotoCaption': 'Comprimés de PrEP disponibles chez Merit.',
   'prevention.pepPhotoAlt': 'Flacon de comprimés de PEP (éfavirenz, lamivudine et ténofovir)',
   'prevention.pepPhotoCaption': 'Comprimés de PEP disponibles chez Merit — commencez dès que possible, dans les 72 heures.',
+  'prevention.vaccinePhotoCaption': 'Forme illustrative d’un vaccin (flacon et seringue) — l’emballage varie selon le vaccin et le fabricant.',
+  'prevention.vaccinePhotoAlt': 'Mains gantées prélevant une dose d’un flacon de vaccin en verre dans une seringue',
   'home.servicesBody': 'Merit est basée à Assiout, et tous ses services sont entièrement confidentiels. Pour demander un service ou poser une question, écrivez-nous sur WhatsApp.',
   'home.servicesGroup.prevention': 'Prévention',
   'home.servicesGroup.tests': 'Dépistage',
@@ -616,4 +618,6 @@ export const fr: StringDict = {
   'guide.images.hide': 'Masquer les images',
   'guide.images.note': 'Contenu sensible',
   'guide.images.credit': 'Image :',
+  'guide.hivTreatmentPhotoCaption': 'Forme illustrative des comprimés du traitement du VIH — l’aspect du comprimé et de l’emballage varie selon le médicament et le fabricant.',
+  'guide.hivTreatmentPhotoAlt': 'Gros comprimés blancs dans un blister argenté',
 };

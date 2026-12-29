@@ -475,7 +475,7 @@ export const tr: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.imageCreditsTitle': 'Tıbbi görsel kaynakları',
-  'sources.imageCreditsNote': 'Rehber makalelerindeki görseller, kişilerin tıbbi fotoğraflarıdır ve siz görmeyi seçene kadar bulanık gösterilir. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
+  'sources.imageCreditsNote': 'Rehber makalelerindeki görseller, siz görmeyi seçene kadar bulanık gösterilen tıbbi insan fotoğraflarıdır; aşı ve tedavi şeklini gösteren temsili fotoğraflar doğrudan gösterilir. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Pexels); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
 
   // ---- not found -----------------------------------------------------------
   'nf.title': 'Sayfa bulunamadı',
@@ -605,6 +605,8 @@ export const tr: StringDict = {
   'prevention.prepPhotoCaption': 'Merit\'te bulunan PrEP tabletleri.',
   'prevention.pepPhotoAlt': 'PEP tabletleri şişesi (efavirenz, lamivudin ve tenofovir)',
   'prevention.pepPhotoCaption': 'Merit\'te bulunan PEP tabletleri — mümkün olan en kısa sürede, 72 saat içinde başlayın.',
+  'prevention.vaccinePhotoCaption': 'Aşının temsili şekli (flakon ve şırınga) — ambalaj, aşıya ve üreticiye göre değişir.',
+  'prevention.vaccinePhotoAlt': 'Eldivenli eller cam aşı flakonundan şırıngaya doz çekiyor',
   'home.servicesBody': 'Merit, Asyut merkezlidir ve tüm hizmetleri tamamen gizlidir. Bir hizmet talep etmek veya sormak için bize WhatsApp\'tan yazın.',
   'home.servicesGroup.prevention': 'Korunma',
   'home.servicesGroup.tests': 'Testler',
@@ -614,4 +616,6 @@ export const tr: StringDict = {
   'guide.images.hide': 'Görselleri gizle',
   'guide.images.note': 'Hassas içerik',
   'guide.images.credit': 'Görsel:',
+  'guide.hivTreatmentPhotoCaption': 'HIV tedavisi tabletlerinin temsili şekli — tablet ve ambalaj görünümü ilaca ve üreticiye göre değişir.',
+  'guide.hivTreatmentPhotoAlt': 'Gümüş blister ambalajda büyük beyaz tabletler',
 };
