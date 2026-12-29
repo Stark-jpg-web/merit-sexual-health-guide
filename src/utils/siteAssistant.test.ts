@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   askSiteAssistant,
+  isExplainQuery,
   isRejectionQuery,
+  simplifyExcerpt,
   isUrgentQuery,
   type AssistantDoc,
 } from './siteAssistant';
@@ -364,5 +366,27 @@ describe('assistant conversational narrowing', () => {
     const next = askSiteAssistant(docs, query, { excludeDocIds: [topId] });
     expect(next.hits.map((h) => h.doc.id)).not.toContain(topId);
     expect(next.hits[0]?.doc.id).not.toBe(topId);
+  });
+});
+
+describe('assistant explain-more follow-ups', () => {
+  it('recognises confusion and bare question words', () => {
+    for (const q of ['يعني إيه؟', 'يعني ايه', 'مش فاهم', 'مش فاهمة', 'مفهمتش', 'ازاي؟', 'ليه؟', 'إيه؟', 'امتى؟', 'فين؟', 'هل؟', 'ماذا؟', 'كيف؟', 'لماذا؟', 'اشرحلي', "I don't understand", 'explain']) {
+      expect(isExplainQuery(q), q).toBe(true);
+    }
+  });
+
+  it('does not hijack full questions with a topic', () => {
+    for (const q of ['إيه هو PrEP ولمين؟', 'امتى تحليل HIV يدي نتيجة موثوقة؟', 'عندي حرقان في البول', 'إيه خدمات ميريت وإزاي أطلب خدمة؟']) {
+      expect(isExplainQuery(q), q).toBe(false);
+    }
+  });
+
+  it('simplifies an excerpt to its first sentence(s)', () => {
+    const long = 'الوقاية بعد التعرض فعالة إذا بدأت خلال 72 ساعة من التعرض. يستمر العلاج عادة 28 يوماً كاملة. وكلما بدأت أبكر كان أفضل بكثير.';
+    const simple = simplifyExcerpt(long);
+    expect(simple).toContain('72 ساعة');
+    expect(simple.length).toBeLessThan(long.length);
+    expect(simplifyExcerpt('جملة واحدة قصيرة.')).toBe('جملة واحدة قصيرة.');
   });
 });

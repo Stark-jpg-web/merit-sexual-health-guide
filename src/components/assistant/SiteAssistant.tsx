@@ -9,8 +9,11 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 import {
   askSiteAssistant,
+  isExplainQuery,
   isRejectionQuery,
+  simplifyExcerpt,
   type AssistantAnswer,
+  type AssistantHit,
 } from '../../utils/siteAssistant';
 import { logAssistantQuestion } from '../../utils/assistantLog';
 import { buildAssistantDocs } from './buildAssistantDocs';
@@ -20,7 +23,14 @@ import { ForwardArrow } from '../ui/DirIcon';
 type Message =
   | { role: 'user'; text: string }
   | { role: 'loading' }
-  | { role: 'assistant'; answer: AssistantAnswer };
+  | {
+      role: 'assistant';
+      answer: AssistantAnswer;
+      /** Simpler re-explanation of the previous topic («تحب أشرحلك أكتر؟»). */
+      explain?: boolean;
+      /** Confusion with no previous topic: ask what to explain. */
+      askWhat?: boolean;
+    };
 
 const ANSWER_DELAY_MS = 900;
 
@@ -66,7 +76,12 @@ export default function SiteAssistant({ open, setOpen }: {
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const answerTimerRef = useRef<number | null>(null);
-  const pendingAnswerRef = useRef<AssistantAnswer | null>(null);
+  const pendingAnswerRef = useRef<{
+    answer: AssistantAnswer;
+    explain?: boolean;
+    askWhat?: boolean;
+  } | null>(null);
+  const lastHitRef = useRef<AssistantHit | null>(null);
   // Conversational narrowing, session-only: symptom context from the last
   // possibilities answer, plus conditions the user rejected («لا») so the
   // next ranking excludes them and suggests the next possibility.
@@ -79,12 +94,14 @@ export default function SiteAssistant({ open, setOpen }: {
       window.clearTimeout(answerTimerRef.current);
       answerTimerRef.current = null;
     }
-    const answer = pendingAnswerRef.current;
+    const pending = pendingAnswerRef.current;
     pendingAnswerRef.current = null;
-    if (answer) {
+    if (pending) {
       setMessages((prev) =>
         prev.map((message) =>
-          message.role === 'loading' ? { role: 'assistant', answer } : message,
+          message.role === 'loading'
+            ? { role: 'assistant', ...pending }
+            : message,
         ),
       );
     }
@@ -94,6 +111,7 @@ export default function SiteAssistant({ open, setOpen }: {
     finishLoading();
     symptomContextRef.current = null;
     excludedIdsRef.current = new Set();
+    lastHitRef.current = null;
     setOpen(false);
   };
 
@@ -131,6 +149,52 @@ export default function SiteAssistant({ open, setOpen }: {
   const ask = (raw: string) => {
     const question = raw.trim();
     if (!question || loading) return;
+    if (isExplainQuery(question)) {
+      // «يعني إيه؟ / مش فاهم / ازاي؟» — explain the previous topic more
+      // simply; a topic named in the message itself wins if it matches.
+      const named = askSiteAssistant(docs, question);
+      const hit =
+        named.confident && named.hits[0] ? named.hits[0] : lastHitRef.current;
+      if (hit) {
+        const simple = simplifyExcerpt(hit.excerpt);
+        const answer: AssistantAnswer = {
+          urgent: false,
+          confident: true,
+          hits: [{ ...hit, excerpt: simple }],
+        };
+        lastHitRef.current = answer.hits[0];
+        logAssistantQuestion({
+          question,
+          answer: simple,
+          matchedDoc: `${hit.doc.id} — ${hit.doc.title}`,
+          confident: true,
+          language: lang,
+          page: window.location.pathname,
+        });
+        pendingAnswerRef.current = { answer, explain: true };
+      } else {
+        logAssistantQuestion({
+          question,
+          answer: 'NO_MATCH',
+          matchedDoc: '',
+          confident: false,
+          language: lang,
+          page: window.location.pathname,
+        });
+        pendingAnswerRef.current = {
+          answer: { urgent: false, confident: false, hits: [] },
+          askWhat: true,
+        };
+      }
+      setMessages((prev) => [
+        ...prev,
+        { role: 'user', text: question },
+        { role: 'loading' },
+      ]);
+      setInput('');
+      answerTimerRef.current = window.setTimeout(finishLoading, ANSWER_DELAY_MS);
+      return;
+    }
     const context = symptomContextRef.current;
     const rejection = Boolean(context) && isRejectionQuery(question);
     if (rejection && context) excludedIdsRef.current.add(context.topId);
@@ -159,6 +223,7 @@ export default function SiteAssistant({ open, setOpen }: {
       excludedIdsRef.current = new Set();
     }
     const best = answer.confident ? answer.hits[0] : undefined;
+    if (best) lastHitRef.current = best;
     logAssistantQuestion({
       question,
       answer: best ? best.excerpt : 'NO_MATCH',
@@ -167,7 +232,7 @@ export default function SiteAssistant({ open, setOpen }: {
       language: lang,
       page: window.location.pathname,
     });
-    pendingAnswerRef.current = answer;
+    pendingAnswerRef.current = { answer };
     setMessages((prev) => [
       ...prev,
       { role: 'user', text: question },
@@ -281,6 +346,10 @@ export default function SiteAssistant({ open, setOpen }: {
                   <AssistantAnswerBubble
                     key={i}
                     answer={message.answer}
+                    explain={message.explain}
+                    askWhat={message.askWhat}
+                    suggestions={suggestions}
+                    onAsk={ask}
                     onNavigate={closePanel}
                   />
                 ),
@@ -349,9 +418,17 @@ export default function SiteAssistant({ open, setOpen }: {
 
 function AssistantAnswerBubble({
   answer,
+  explain,
+  askWhat,
+  suggestions,
+  onAsk,
   onNavigate,
 }: {
   answer: AssistantAnswer;
+  explain?: boolean;
+  askWhat?: boolean;
+  suggestions: string[];
+  onAsk: (question: string) => void;
   onNavigate: () => void;
 }) {
   const { t } = useI18n();
@@ -383,10 +460,33 @@ function AssistantAnswerBubble({
         </div>
       )}
 
-      {answer.confident && best ? (
+      {askWhat ? (
+        <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
+          <p className="m-0 text-[14.5px] leading-relaxed text-text">
+            {t(
+              'assistant.explainAskWhat',
+              'تحب أشرحلك أكتر؟ قولي أشرحلك إيه بالظبط، أو اختار سؤال من دول:',
+            )}
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => onAsk(suggestion)}
+                className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-start text-[13px] font-bold text-primary transition hover:bg-accent-soft"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : answer.confident && best ? (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
           <p className="m-0 text-[12px] font-bold text-primary">
-            {t('assistant.fromSite', 'حسب محتوى الموقع:')}
+            {explain
+              ? t('assistant.explainIntro', 'تحب أشرحلك أكتر؟ ببساطة:')
+              : t('assistant.fromSite', 'حسب محتوى الموقع:')}
           </p>
           {best.heading && (
             <p className="m-0 mt-1.5 text-[13px] font-bold text-text">
@@ -428,6 +528,11 @@ function AssistantAnswerBubble({
               {t('assistant.readMore', 'اقرأ الصفحة كاملة')}: {best.doc.title}
               <ForwardArrow className="h-4 w-4" strokeWidth={2} />
             </Link>
+          )}
+          {!explain && (
+            <p className="m-0 mt-2 text-[12.5px] font-bold leading-relaxed text-primary">
+              {t('assistant.explainOffer', 'تحب أشرحلك أكتر؟')}
+            </p>
           )}
           <p className="m-0 mt-2 text-[12.5px] font-medium leading-relaxed text-text-muted">
             {possibilities.length > 0
