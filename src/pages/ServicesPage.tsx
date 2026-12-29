@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, Percent } from 'lucide-react';
+import { Percent } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -7,6 +7,7 @@ import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
 import { buildWhatsappUrl } from '../utils/whatsapp';
+import ServicesQuiz from '../components/services/ServicesQuiz';
 
 export default function ServicesPage() {
   const { t } = useI18n();
@@ -40,30 +41,7 @@ export default function ServicesPage() {
         </p>
       </div>
 
-      <section className="merit-card p-6 sm:p-7 space-y-4">
-        <div className="flex items-center gap-2.5 text-primary">
-          <span className="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
-            <Check className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
-          </span>
-          <h2 className="text-lg font-bold text-text m-0">
-            {t('services.freeHeading', 'خدمات مجانية')}
-          </h2>
-        </div>
-        <p className="m-0 text-sm text-text-muted leading-relaxed">
-          {t('services.freeNote', 'بسرية تامة، ودون مشاركة بياناتك.')}
-        </p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 m-0 p-0 list-none">
-          {SITE_CONFIG.freeServices.map((srv, i) => (
-            <li
-              key={srv}
-              className="flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm font-bold text-text"
-            >
-              <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} aria-hidden="true" />
-              <span>{t(`site.free.${i}`, srv)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ServicesQuiz />
 
       <section className="rounded-2xl border border-note-border bg-note-bg p-6 sm:p-7 space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
