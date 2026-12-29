@@ -560,6 +560,71 @@ export function isRejectionQuery(query: string): boolean {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* «يعني إيه؟ / مش فاهم» — explain-more follow-ups                     */
+/* ------------------------------------------------------------------ */
+
+const CONFUSION_PHRASES = [
+  'يعني ايه', 'يعني إيه', 'مش فاهم', 'مش فاهمة', 'مش فاهمه', 'مفهمتش', 'ما فهمتش',
+  'اشرح', 'اشرحلي', 'اشرح لي', 'وضح', 'وضحلي', 'بسطها', 'ببساطة',
+  "don't understand", 'do not understand', 'what do you mean', 'explain',
+  'je ne comprends pas', 'explique', 'no entiendo', 'explica',
+  'verstehe nicht', 'erkläre', 'anlamadım', 'anlamadim', 'açıkla', 'acikla',
+  'sielewi', 'eleza', 'سمجھ نہیں', 'وضاحت', 'समझ नहीं', 'समझाइए', '不明白', '解释',
+].map(normalizeForSearch);
+
+const QUESTION_WORDS = new Set(
+  [
+    'ايه', 'إيه', 'ازاي', 'إزاي', 'ليه', 'امتى', 'إمتى', 'فين', 'هل', 'ماذا', 'كيف',
+    'لماذا', 'متى', 'أين', 'كام', 'بكام',
+    'what', 'how', 'when', 'where', 'why', 'who', 'which',
+    'quoi', 'comment', 'quand', 'où', 'pourquoi', 'qui',
+    'qué', 'cómo', 'cuándo', 'dónde', 'por', 'quién',
+    'was', 'wie', 'wann', 'wo', 'warum', 'wer',
+    'ne', 'nasıl', 'nasil', 'nerede', 'neden', 'kim', 'hangi',
+    'nini', 'vipi', 'lini', 'wapi', 'nani',
+    'کیا', 'کیسے', 'کب', 'کہاں', 'کیوں', 'کون',
+    'क्या', 'कैसे', 'कब', 'कहाँ', 'कहां', 'क्यों', 'कौन',
+    '什么', '怎么', '为什么', '哪里', '什么时候',
+  ].map(normalizeForSearch),
+);
+
+/**
+ * True when the user signals confusion or asks a bare question word
+ * («يعني إيه؟», «مش فاهم», «ازاي؟», "explain") — i.e. they want the
+ * previous answer explained more simply, rather than a new topic.
+ * A full question with content («إيه هو PrEP؟») is NOT an explain
+ * follow-up; it gets a normal answer (with an explain offer appended).
+ */
+export function isExplainQuery(query: string): boolean {
+  const normalized = normalizeForSearch(query).trim();
+  if (!normalized) return false;
+  const tokens = tokenize(normalized);
+  if (CONFUSION_PHRASES.some((phrase) => normalized.includes(phrase))) {
+    // «اشرحلي إيه هو PrEP» carries a topic; only treat as follow-up
+    // when little content remains beyond the confusion phrase itself.
+    return tokens.length <= 4;
+  }
+  if (tokens.length === 0 || tokens.length > 3) return false;
+  return tokens.some((token) => QUESTION_WORDS.has(token)) && queryTokens(query).length === 0;
+}
+
+/** Shorter, simpler re-explanation: first sentence(s) of an excerpt. */
+export function simplifyExcerpt(text: string, maxChars = 200): string {
+  const sentences = splitSentences(text);
+  if (sentences.length === 0) return text.trim();
+  let end = sentences[0].end;
+  if (end - sentences[0].start < 90 && sentences[1]) {
+    end = sentences[1].end;
+  }
+  let simple = text.slice(sentences[0].start, end).trim();
+  if (simple.length > maxChars) {
+    const cut = simple.lastIndexOf(' ', maxChars);
+    simple = `${simple.slice(0, cut > maxChars / 2 ? cut : maxChars).trimEnd()}…`;
+  }
+  return simple;
+}
+
 export function askSiteAssistant(
   docs: AssistantDoc[],
   query: string,
