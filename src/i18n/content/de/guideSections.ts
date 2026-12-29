@@ -254,20 +254,6 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
           'I=I: Eine regelmäßige Behandlung bei einer Person, die mit HIV lebt, kann die Viruslast auf ein nicht nachweisbares Niveau senken; solange die Nichtnachweisbarkeit besteht, wird das Virus sexuell nicht übertragen.',
         ],
       },
-      {
-        title: 'Erwerbsunfähigkeitsrente und soziale Unterstützung',
-        paragraphs: [
-          'Wenn Ihr Gesundheitszustand bedeutet, dass es keine Arbeit gibt, die zu Ihnen passt, beschreiben in der Community in Ägypten geteilte Verfahren zwei Wege zu finanzieller Unterstützung. Dies ist eine allgemeine Information und keine Rechtsberatung.',
-        ],
-        bullets: [
-          'Wenn Sie eine Versicherungsakte haben: Gehen Sie zum Versicherungsbezirk, der die Akte der versicherten Person führt, und reichen Sie einen Antrag ein, der fünfköpfigen Kommission vorgestellt zu werden, und fügen Sie einen Bericht eines Fieberkrankenhauses bei, der die HIV-Infektion ausweist.',
-          'Wenn Sie keine Versicherungsakte haben oder als Begünstigter eines verstorbenen Elternteils eine Rente erhalten: Sie können die Takaful-wa-Karama-Rente für Menschen mit chronischen Krankheiten über die Sozialeinheit Ihres Wohnorts beantragen, mit Kopien eines gültigen nationalen Personalausweises, eines Berichts eines Fieberkrankenhauses, der die HIV-Infektion ausweist, und den Antragsangaben des Programms zu den sozialen Verhältnissen der Familie. Die Familie oder die Person muss unter der Armutsgrenze liegen und darf kein festes monatliches Einkommen, keine Versicherungsrente und keine monatliche Sozialhilfe erhalten.',
-        ],
-        note: {
-          tone: 'note',
-          text: 'Verfahren und Bedingungen können sich ändern; prüfen Sie daher vor der Antragstellung die aktuellen Schritte und Unterlagen beim Versicherungsbezirk oder bei der Sozialeinheit. Merit kann Sie beraten und Ihnen über WhatsApp den richtigen Weg weisen.',
-        },
-      },
     ],
     callout: {
       tone: 'urgent',
@@ -282,7 +268,7 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     symptomTags: ['rash', 'ulcers-blisters', 'asymptomatic'],
     readingMinutes: 4,
     searchKeywords:
-      'HIV immundefizienz aids immunität CD4 fieber ausschlag lymphknoten nachtschweiß gewichtsverlust PrEP PEP 2-1-1 I=I fenster 10 33 14 28 56 NAT PCR schnelltest erwerbsunfähigkeitsrente Takaful wa Karama soziale unterstützung',
+      'HIV immundefizienz aids immunität CD4 fieber ausschlag lymphknoten nachtschweiß gewichtsverlust PrEP PEP 2-1-1 I=I fenster 10 33 14 28 56 NAT PCR schnelltest',
   },
   {
     id: 'hav',
