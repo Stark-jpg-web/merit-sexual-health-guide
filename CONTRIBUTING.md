@@ -44,7 +44,7 @@ Arabic (`src/data/`) is the canonical source of truth.
 
 - UI strings live in `src/i18n/strings/<lang>.ts`.
 - Translated guide content lives in `src/i18n/content/<lang>/` and is wired up in `src/i18n/content/index.ts`.
-- Medical text is never machine-translated in the browser. Any missing section or source falls back to the reviewed Arabic source via `withArabicFallback()` and displays the `guide.fallbackBadge` notice.
+- Medical text is never machine-translated in the browser. Missing guide sections and quick summaries use English when available, then Arabic. Missing reference entries use Arabic. News uses Arabic for Arabic readers and English for all other locales. See the [review plan](docs/overhaul.md) for draft preview and review checks.
 
 Before approving a translation PR, reviewers check:
 

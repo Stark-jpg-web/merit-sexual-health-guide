@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ListTree, SlidersHorizontal } from 'lucide-react';
-import { useContent, useFallbackSlugs } from '../i18n/useContent';
+import { useContent } from '../i18n/useContent';
 import { useI18n } from '../i18n/I18nProvider';
 import { GuideCategory } from '../data/types';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -20,8 +20,7 @@ const CATEGORY_TABS: { key: 'all' | GuideCategory; label: string }[] = [
 ];
 
 export default function GuidePage() {
-  const { t, lang } = useI18n();
-  const fallbackSlugs = useFallbackSlugs();
+  const { t } = useI18n();
   const {
     categoryMeta: CATEGORY_META,
     guideSections: GUIDE_SECTIONS,
@@ -110,21 +109,12 @@ export default function GuidePage() {
         ]}
       />
 
-      {lang !== 'ar' && fallbackSlugs.size > 0 && (
-        <p className="m-0 mb-4 text-[12.5px] leading-relaxed text-text-subtle">
-          {t(
-            'guide.fallbackNotice',
-            'بعض أقسام هذا الدليل لم تُترجم بعد وتُعرض بالعربية.',
-          )}
-        </p>
-      )}
-
       <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
             {t('guide.title', 'دليل العدوى المنقولة جنسياً')}
           </h1>
-          <p className="text-sm sm:text-[15px] text-text-muted m-0 mt-1.5">
+          <p className="text-sm sm:text-base text-text-muted m-0 mt-1.5">
             {t(
               'guide.subtitle',
               'معلومات مبسطة وموثوقة عن العدوى الفيروسية والبكتيرية والطفيلية والحالات المشابهة.',
@@ -165,7 +155,7 @@ export default function GuidePage() {
                     type="button"
                     onClick={() => handleCategoryChange(tab.key)}
                     aria-pressed={active}
-                    className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border text-[13.5px] font-bold transition ${
+                    className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-bold transition ${
                       active
                         ? 'bg-primary text-primary-ink border-primary shadow-sm'
                         : 'bg-surface text-text-muted border-border hover:text-text hover:border-border-strong'
@@ -187,7 +177,7 @@ export default function GuidePage() {
                 type="button"
                 onClick={() => setShowSymptoms((v) => !v)}
                 aria-expanded={showSymptoms}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-[13px] font-bold transition ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-sm font-bold transition ${
                   showSymptoms || selectedSymptom
                     ? 'bg-accent-soft text-primary border-primary/40'
                     : 'bg-surface-muted text-text-muted border-border hover:text-text'
@@ -200,7 +190,7 @@ export default function GuidePage() {
 
             {showSymptoms && (
               <div className="merit-card p-4 space-y-2.5 bg-band">
-                <p className="m-0 text-[12.5px] text-text-muted">
+                <p className="m-0 text-xs text-text-muted">
                   {t('guide.filterNote', 'تُستخدم هذه الفلاتر للوصول السريع للمعلومات فقط،')}{' '}
                   <strong className="text-text">{t('guide.filterNoteStrong', 'ولا تُعد تشخيصاً طبياً')}</strong>.
                 </p>
@@ -215,7 +205,7 @@ export default function GuidePage() {
                           setSelectedSymptom(active ? null : chip.id)
                         }
                         aria-pressed={active}
-                        className={`px-3.5 py-1.5 rounded-full text-[13px] font-bold border transition ${
+                        className={`px-3.5 py-1.5 rounded-full text-sm font-bold border transition ${
                           active
                             ? 'bg-primary text-primary-ink border-primary'
                             : 'bg-surface text-text border-border hover:border-primary'
@@ -229,7 +219,7 @@ export default function GuidePage() {
                     <button
                       type="button"
                       onClick={() => setSelectedSymptom(null)}
-                      className="px-3 py-1.5 text-[13px] font-bold text-primary hover:underline"
+                      className="px-3 py-1.5 text-sm font-bold text-primary hover:underline"
                     >
                       {t('guide.clearFilter', 'مسح الفلتر')}
                     </button>
@@ -285,10 +275,10 @@ export default function GuidePage() {
                       </span>
                     )}
                     <span className="min-w-0">
-                      <strong className="block text-[15.5px] font-bold text-text">
+                      <strong className="block text-base font-bold text-text">
                         {sec.title}
                       </strong>
-                      <span className="block text-[13.5px] leading-relaxed text-text-muted mt-1">
+                      <span className="block text-sm leading-relaxed text-text-muted mt-1">
                         {sec.summary}
                       </span>
                     </span>

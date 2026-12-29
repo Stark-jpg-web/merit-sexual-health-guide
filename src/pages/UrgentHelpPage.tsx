@@ -97,7 +97,7 @@ export default function UrgentHelpPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="print:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-text hover:border-primary hover:text-primary text-[13.5px] font-bold shadow-sm transition shrink-0"
+          className="print:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-text hover:border-primary hover:text-primary text-sm font-bold shadow-sm transition shrink-0"
         >
           <Printer className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
           <span>{t('urgent.print', 'طباعة / حفظ كـ PDF')}</span>
@@ -115,13 +115,13 @@ export default function UrgentHelpPage() {
             <h2 id="quick-consult-heading" className="text-xl font-bold m-0 text-urgent-text">
               {t('urgent.quick.title', 'متى أطلب المساعدة الطبية')}
             </h2>
-            <p className="m-0 mt-0.5 text-[13px] font-bold text-urgent-text/80">
+            <p className="m-0 mt-0.5 text-sm font-bold text-urgent-text/80">
               {t('urgent.quick.kicker', 'استشارة طبية سريعة')}
             </p>
           </div>
         </div>
 
-        <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] font-bold leading-relaxed text-urgent-text">
+        <ul className="list-disc ps-6 m-0 space-y-1.5 text-base font-bold leading-relaxed text-urgent-text">
           {QUICK_SIGNS.map((item, index) => (
             <li key={item}>{t(`urgent.quick.sign.${index}`, item)}</li>
           ))}
@@ -133,7 +133,7 @@ export default function UrgentHelpPage() {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-[15px] font-bold transition hover:opacity-95"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-wa-green text-[#052E16] text-base font-bold transition hover:opacity-95"
         >
           <WhatsAppIcon className="w-5 h-5" />
           <span>{t('urgent.quick.cta', 'ابعتلنا فورًا')}</span>
@@ -152,10 +152,10 @@ export default function UrgentHelpPage() {
             </h2>
           </div>
           <div className="space-y-2">
-            <h3 className="text-[15px] font-bold m-0 text-urgent-text">
+            <h3 className="text-base font-bold m-0 text-urgent-text">
               {t('urgent.signsHeading', 'علامات تستدعي التوجه الفوري إلى الطوارئ')}
             </h3>
-            <ul className="list-disc ps-6 m-0 space-y-2 text-[14.5px] leading-relaxed text-text">
+            <ul className="list-disc ps-6 m-0 space-y-2 text-sm leading-relaxed text-text">
               {URGENT_ITEMS.map((item, index) => (
                 <li key={item}>{t(`urgent.item.${index}`, item)}</li>
               ))}
@@ -173,7 +173,7 @@ export default function UrgentHelpPage() {
               {t('urgent.bookSoon', 'احجز تقييماً قريباً')}
             </h2>
           </div>
-          <ul className="list-disc ps-6 m-0 space-y-2.5 text-[15px] leading-relaxed">
+          <ul className="list-disc ps-6 m-0 space-y-2.5 text-base leading-relaxed">
             {SOON_ITEMS.map((item, index) => (
               <li key={item}>{t(`urgent.soon.${index}`, item)}</li>
             ))}
@@ -190,13 +190,13 @@ export default function UrgentHelpPage() {
               {t('urgent.assaultTitle', 'بعد اعتداء جنسي: الخطوات العاجلة')}
             </h2>
           </div>
-          <p className="m-0 text-[14px] text-text-muted leading-relaxed">
+          <p className="m-0 text-sm text-text-muted leading-relaxed">
             {t(
               'urgent.assaultIntro',
               'الاعتداء الجنسي ليس ذنبك، والرعاية العاجلة متاحة بسرية. كل ساعة تفرق، فحاول الوصول لرعاية طبية في أسرع وقت.',
             )}
           </p>
-          <ul className="list-disc ps-6 m-0 space-y-2 text-[14.5px] leading-relaxed text-text">
+          <ul className="list-disc ps-6 m-0 space-y-2 text-sm leading-relaxed text-text">
             {[
               'اذهب لأقرب مستشفى أو مركز رعاية عاجلة فوراً، وكلما كان ذلك أسرع كان أفضل.',
               'الوقاية من HIV (PEP) تُبدأ خلال 72 ساعة من التعرض، والأفضل خلال أول 24 ساعة، وتُكمل لمدة 28 يوماً.',
@@ -225,7 +225,7 @@ export default function UrgentHelpPage() {
             <h2 id="urgent-form-heading" className="text-xl font-bold m-0 text-text">
               {t('urgent.form.title', 'استشارة طبية سريعة (عن طريق واتس اب)')}
             </h2>
-            <p className="text-[13px] text-text-muted m-0">
+            <p className="text-sm text-text-muted m-0">
               {t(
                 'urgent.form.subtitle',
                 'أجب عن الأسئلة التالية لنرسل لك إجاباتك على واتساب مع توجيه سريع.',
@@ -237,7 +237,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">{t('urgent.form.when', 'متى تم التعرض؟')}</legend>
               <div className="grid grid-cols-2 gap-2">
                 {['خلال 24 ساعة', '24–48 ساعة', '48–72 ساعة', 'أكثر من 72 ساعة', 'أكتب منذ متى حصل التعرض'].map((option) => (
-                  <label key={option} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${exposureTime === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
+                  <label key={option} className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${exposureTime === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input
                       type="radio"
                       name="exposureTime"
@@ -256,7 +256,7 @@ export default function UrgentHelpPage() {
                   value={customExposureTime}
                   onChange={(event) => setCustomExposureTime(event.target.value)}
                   placeholder={t('urgent.form.customPlaceholder', 'مثلاً: منذ 3 أيام')}
-                  className="w-full mt-3 rounded-xl border border-border-strong bg-surface px-4 py-3 text-[14.5px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="w-full mt-3 rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               )}
             </fieldset>
@@ -265,7 +265,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">{t('urgent.form.protected', 'هل كانت العلاقة محمية؟')}</legend>
               <div className="grid grid-cols-2 gap-2">
                 {['نعم', 'لا', 'غير متأكد'].map((option) => (
-                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${protectedSex === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
+                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${protectedSex === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input type="radio" name="protectedSex" value={option} checked={protectedSex === option} onChange={(event) => setProtectedSex(event.target.value)} className="accent-primary" />
                     <span>{opt(option)}</span>
                   </label>
@@ -279,7 +279,7 @@ export default function UrgentHelpPage() {
               </legend>
               <div className="grid grid-cols-2 gap-2">
                 {['نعم - جروح حديثة', 'نعم - جروح سابقة', 'لا', 'غير متأكد'].map((option) => (
-                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${wounds === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
+                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${wounds === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input type="radio" name="wounds" value={option} checked={wounds === option} onChange={(event) => setWounds(event.target.value)} className="accent-primary" />
                     <span>{opt(option)}</span>
                   </label>
@@ -291,7 +291,7 @@ export default function UrgentHelpPage() {
               <legend className="text-sm font-bold mb-1">{t('urgent.form.type', 'كيف تم التعرض؟')}</legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {['علاقة جنسية', 'وخز بإبرة أو مشاركة إبرة', 'جرح دموي أو تلامس دم', 'اعتداء جنسي / تعرض غير متفق عليه', 'غير متأكد'].map((option) => (
-                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-[14px] cursor-pointer transition shadow-sm ${exposureType === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
+                  <label key={option} className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3.5 text-sm cursor-pointer transition shadow-sm ${exposureType === option ? 'border-primary bg-accent-soft text-primary font-bold' : 'border-border bg-surface text-text hover:border-primary/60 hover:bg-surface-muted'}`}>
                     <input type="radio" name="exposureType" value={option} checked={exposureType === option} onChange={(event) => setExposureType(event.target.value)} className="accent-primary" />
                     <span>{opt(option)}</span>
                   </label>
@@ -300,7 +300,7 @@ export default function UrgentHelpPage() {
             </fieldset>
 
             {['خلال 24 ساعة', '24–48 ساعة', '48–72 ساعة'].includes(exposureTime) && (
-              <p className="m-0 rounded-xl border border-urgent-border bg-urgent-soft px-4 py-3 text-[14px] font-bold text-urgent-text">
+              <p className="m-0 rounded-xl border border-urgent-border bg-urgent-soft px-4 py-3 text-sm font-bold text-urgent-text">
                 {t(
                   'urgent.form.within72',
                   'توجّه فوراً لأقرب خدمة طبية لتقييم PEP. ومبادرة ميريت تصرف PEP: كلمنا على واتساب 01155890128، وكل ساعة تفرق.',
@@ -308,12 +308,12 @@ export default function UrgentHelpPage() {
               </p>
             )}
             {exposureTime === 'أكثر من 72 ساعة' && (
-              <p className="m-0 rounded-xl border border-note-border bg-note-bg px-4 py-3 text-[14px] font-bold text-note-text">
+              <p className="m-0 rounded-xl border border-note-border bg-note-bg px-4 py-3 text-sm font-bold text-note-text">
                 {t('urgent.form.over72', 'فات وقت PEP، لكن راجع طبيباً لتحديد مواعيد الفحص.')}
               </p>
             )}
 
-            <p className="m-0 text-[12.5px] text-text-subtle leading-relaxed">
+            <p className="m-0 text-xs text-text-subtle leading-relaxed">
               {t(
                 'urgent.form.privacy',
                 'إجاباتك لا تُحفظ على الموقع؛ تُرسل عبر واتساب، الذي يُظهر رقم هاتفك للمبادرة.',

@@ -48,7 +48,9 @@ interface GuideCardProps {
 export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
   const { t, lang, dir } = useI18n();
-  const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES } = useContent();
+  const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES, sectionFallbacks, summaryFallbacks } = useContent();
+  const fallback = sectionFallbacks?.[section.slug];
+  const summaryLang = summaryFallbacks?.[section.slug];
   const cat = CATEGORY_META[section.category];
 
   const FREE_BADGES: Record<string, { key: string; fallback: string }> = {
@@ -167,9 +169,14 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
   return (
     <article
       id={section.id}
+      lang={fallback}
+      dir={fallback && (fallback === 'ar' ? 'rtl' : 'ltr')}
       className="merit-card scroll-anchor p-5 sm:p-7 space-y-4 border-s-4"
       style={{ borderInlineStartColor: cat.colorVar }}
     >
+      {fallback && <p lang={lang} dir={dir} className="text-sm text-text-muted">
+        {t('guide.fallbackNotice', 'بعض أقسام هذا الدليل لم تُترجم بعد.')} · <bdi>{fallback === 'ar' ? 'العربية' : 'English'}</bdi>
+      </p>}
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
@@ -183,8 +190,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-1">
               <span
-                className="text-[12px] font-bold"
-                style={{ color: cat.colorVar }}
+                className="text-sm font-bold text-primary"
               >
                 {cat.label}
               </span>
@@ -205,7 +211,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 <span>{section.title}</span>
                 {section.englishTag && (
                   <span
-                    dir="ltr"
+                    lang="en" dir="ltr"
                     className="text-xs sm:text-sm font-bold font-latin px-3 py-0.5 rounded bg-accent-soft text-primary"
                   >
                     {section.englishTag}
@@ -217,7 +223,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 <span>{section.title}</span>
                 {section.englishTag && (
                   <span
-                    dir="ltr"
+                    lang="en" dir="ltr"
                     className="text-xs font-bold font-latin px-2.5 py-0.5 rounded bg-accent-soft text-primary"
                   >
                     {section.englishTag}
@@ -256,7 +262,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           <button
             type="button"
             onClick={handleCopyLink}
-            aria-label={`${t('card.shareLink', 'مشاركة رابط')} ${section.title}`}
+            aria-label={`${t('card.copyLink', 'نسخ الرابط')} ${section.title}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border bg-surface-muted hover:bg-accent-soft text-text-muted hover:text-primary text-[12.5px] font-bold transition"
           >
             <Link2 className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -277,7 +283,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
 
       {/* Quick summary: الأعراض / الفحص / العلاج / اللقاح */}
       {QUICK_SUMMARIES[section.slug] && (
-        <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-[14.5px] leading-relaxed max-w-[70ch]">
+        <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-base leading-relaxed max-w-[70ch]">
           {(
             [
               [t('quick.symptoms', 'الأعراض'), QUICK_SUMMARIES[section.slug].symptoms],
@@ -293,7 +299,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
             .map(([label, value]) => (
             <p key={label} className="m-0">
               <strong className="text-primary font-bold">{label}: </strong>
-              <span className="text-text">{value}</span>
+              <bdi lang={summaryLang} className="text-text">{value}</bdi>
             </p>
           ))}
         </div>
@@ -303,7 +309,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {standalone && <DiseaseImage key={section.slug} slug={section.slug} />}
 
       {/* Main summary & paragraphs */}
-      <div className="space-y-3 text-[15.5px] sm:text-[16px] leading-[1.95] text-text max-w-[70ch]">
+      <div className="space-y-3 text-base leading-[1.95] text-text max-w-[70ch]">
         <p className="m-0">{section.summary}</p>
         {section.paragraphs?.map((p, i) => (
           <p key={i} className="m-0">
@@ -341,7 +347,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {section.subsections?.map((sub, i) => (
         <div key={i} id={`sub-${i}`} className="space-y-2.5 max-w-[70ch] pt-1 scroll-anchor">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-[17px] font-bold text-primary m-0 min-w-0">
+            <h3 className="text-lg font-bold text-primary m-0 min-w-0">
               {sub.title}
             </h3>
             <button
@@ -387,7 +393,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
                 {p}
               </strong>
             ) : (
-              <p key={idx} className="m-0 text-[15px] leading-[1.9] text-text">
+              <p key={idx} className="m-0 text-base leading-[1.9] text-text">
                 {p}
               </p>
             ),
@@ -406,7 +412,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
             />
           )}
           {sub.bullets && (
-            <ul className="list-disc ps-6 m-0 space-y-1.5 text-[15px] leading-[1.85] text-text">
+            <ul className="list-disc ps-6 m-0 space-y-1.5 text-base leading-[1.85] text-text">
               {sub.bullets.map((b, idx) => (
                 <li key={idx}>{b}</li>
               ))}

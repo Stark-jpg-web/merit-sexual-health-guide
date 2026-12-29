@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, ReactNode, useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PepUrgentBar } from './PepUrgentBar';
 import { Navbar } from './Navbar';
@@ -7,11 +7,41 @@ import { MobileNavDrawer } from './MobileNavDrawer';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
 import { SearchModal } from '../search/SearchModal';
-import { SiteAssistant } from '../assistant/SiteAssistant';
+import { MessageCircle, WifiOff } from 'lucide-react';
+import { SectionErrorBoundary } from '../ui/SectionErrorBoundary';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
-import { WifiOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useOfflineStatus } from '../../hooks/useOfflineStatus';
+
+const SiteAssistant = lazy(() => import('../assistant/SiteAssistant'));
+
+function AssistantLauncher() {
+  const { t } = useI18n();
+  const [opened, setOpened] = useState(false);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => { setOpened(true); setOpen(true); }}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        title={t('assistant.button', 'اسأل ميريت')}
+        className="print:hidden fixed end-3 bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] z-30 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-ink w-[52px] h-[52px] min-[1500px]:w-auto min-[1500px]:px-4 text-[15px] font-bold shadow-md"
+      >
+        <MessageCircle className="w-6 h-6" aria-hidden />
+        <span className="sr-only min-[1500px]:not-sr-only">{t('assistant.button', 'اسأل ميريت')}</span>
+      </button>
+      {opened && (
+        <SectionErrorBoundary>
+          <Suspense fallback={<span role="status">{t('common.loadingPage', 'جاري تحميل الصفحة…')}</span>}>
+            <SiteAssistant open={open} setOpen={setOpen} />
+          </Suspense>
+        </SectionErrorBoundary>
+      )}
+    </>
+  );
+}
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -78,7 +108,14 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-text">
-      <a href="#main-content" className="skip-link print:hidden">
+      <a href="#main-content" className="skip-link print:hidden"
+        onClick={(event) => {
+          // Let keyboard users skip navigation without changing the hash route.
+          event.preventDefault();
+          const main = document.getElementById('main-content');
+          main?.focus({ preventScroll: true });
+          main?.scrollIntoView({ block: 'start' });
+        }}>
         {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
       </a>
 
@@ -136,7 +173,7 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
         </div>
       )}
 
-      <main id="main-content" className="flex-1 min-w-0">
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
         <div key={pathname} className="page-transition">
           {children}
         </div>
@@ -146,7 +183,7 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
 
       <FloatingActions />
 
-      <SiteAssistant />
+      <AssistantLauncher />
 
       <SearchModal
         open={searchOpen}

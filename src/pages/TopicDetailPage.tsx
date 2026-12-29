@@ -118,10 +118,10 @@ export default function TopicDetailPage() {
                   strokeWidth={2}
                 />
                 <div className="min-w-0">
-                  <span className="block text-[12px] text-text-muted font-semibold">
+                  <span className="block text-xs text-text-muted font-semibold">
                     {t('topic.prev', 'القسم السابق')}
                   </span>
-                  <strong className="block text-[15px] text-text truncate">
+                  <strong className="block text-base text-text">
                     {prevSection.title}
                   </strong>
                 </div>
@@ -136,10 +136,10 @@ export default function TopicDetailPage() {
                 className="merit-card p-4 flex items-center justify-end gap-3 text-end hover:border-primary transition"
               >
                 <div className="min-w-0">
-                  <span className="block text-[12px] text-text-muted font-semibold">
+                  <span className="block text-xs text-text-muted font-semibold">
                     {t('topic.next', 'القسم التالي')}
                   </span>
-                  <strong className="block text-[15px] text-text truncate">
+                  <strong className="block text-base text-text">
                     {nextSection.title}
                   </strong>
                 </div>
@@ -154,7 +154,7 @@ export default function TopicDetailPage() {
           {/* Discreet support card */}
           <div className="merit-card bg-band p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <strong className="block text-[16px] text-text mb-1">
+              <strong className="block text-base text-text mb-1">
                 {t('topic.questionAbout', 'لديك سؤال حول')} {section.shortLabel}؟
               </strong>
               <p className="m-0 text-sm text-text-muted">

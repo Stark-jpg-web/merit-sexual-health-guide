@@ -75,7 +75,7 @@ export default function AboutPage() {
         </h1>
       </div>
 
-      <section className="space-y-4 text-[15.5px] leading-[1.95] text-text">
+      <section className="space-y-4 text-base leading-[1.95] text-text">
         {INTRO.map((paragraph) => (
           <p key={paragraph} className="m-0">
             {paragraph}
@@ -85,13 +85,13 @@ export default function AboutPage() {
 
       <section className="space-y-3 border-t border-border pt-6">
         <h2 className="text-xl font-bold text-text m-0">رؤيتنا | Our Vision</h2>
-        <p className="m-0 text-[15.5px] leading-[1.95] text-text">{VISION}</p>
+        <p className="m-0 text-base leading-[1.95] text-text">{VISION}</p>
       </section>
 
       <section className="space-y-3 border-t border-border pt-6">
         <h2 className="text-xl font-bold text-text m-0">رسالتنا | Our Mission</h2>
-        <p className="m-0 text-[15.5px] leading-[1.95] text-text">{MISSION_INTRO}</p>
-        <ul className="list-disc ps-6 m-0 space-y-2 text-[15px] leading-[1.9]">
+        <p className="m-0 text-base leading-[1.95] text-text">{MISSION_INTRO}</p>
+        <ul className="list-disc ps-6 m-0 space-y-2 text-base leading-[1.9]">
           {MISSION.map((item) => (
             <li key={item}>
               <LabeledItem text={item} />
@@ -102,7 +102,7 @@ export default function AboutPage() {
 
       <section className="space-y-3 border-t border-border pt-6">
         <h2 className="text-xl font-bold text-text m-0">قيمنا | Our Values</h2>
-        <ul className="list-disc ps-6 m-0 space-y-2 text-[15px] leading-[1.9]">
+        <ul className="list-disc ps-6 m-0 space-y-2 text-base leading-[1.9]">
           {VALUES.map((item) => (
             <li key={item}>
               <LabeledItem text={item} />
@@ -112,10 +112,10 @@ export default function AboutPage() {
       </section>
 
       <section className="rounded-md border border-border bg-surface p-5 sm:p-6 space-y-2">
-        <h2 className="text-[13px] font-bold tracking-wide text-text-muted m-0 font-latin">
+        <h2 className="text-sm font-bold tracking-wide text-text-muted m-0 font-latin">
           OUR MOTTO
         </h2>
-        <p className="m-0 text-[17px] font-bold leading-[1.8] text-text">{MOTTO}</p>
+        <p className="m-0 text-lg font-bold leading-[1.8] text-text">{MOTTO}</p>
       </section>
 
       <div className="flex flex-wrap gap-3">
