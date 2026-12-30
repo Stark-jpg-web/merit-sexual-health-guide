@@ -54,6 +54,16 @@ export interface AssistantAnswer {
   confident: boolean;
   /** Greeting-only message («صباحو» / «الوو» / «اهلا») — reply with a greeting. */
   greeting?: boolean;
+  greetingKind?: 'morning' | 'evening' | 'general';
+  /** User sounds afraid — reassure gently before the answer. */
+  fearful?: boolean;
+  /** Last-topic memory: doc id this answer is about. */
+  topicId?: string;
+  /** Clarifying options (buttons) when the assistant did not understand. */
+  clarifying?: { docId: string; title: string; question: string }[];
+  multiTopic?: boolean;
+  timeContext?: { days: number };
+  crisis?: 'self-harm' | 'violence' | 'assault';
   /** Polite-only message (thanks/apology) — reply politely. */
   polite?: 'thanks' | 'apology';
 }
@@ -68,6 +78,8 @@ export interface AssistantOptions {
    * hit for the same doc. Answers stay verbatim site excerpts.
    */
   predefinedReplies?: PredefinedReply[];
+  /** Memory of the last topic discussed (follow-ups like «وعلاجه إيه؟»). */
+  lastTopicId?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -188,6 +200,7 @@ const STOPWORD_SOURCES: string[] = [
   'امبارح النهاردة النهارده اليوم دلوقتي الآن الان حاليا مؤخرا جدا اوي شوية يعني كمان برضه طب طيب لسه كده كدا',
   'مثلا مثلاً الخ إلخ حد واحد حاجة حاجه موضوع سؤال استفسار حوالين حول على طول بسرعة',
   'اعمل أعمل بعمل تعمل وانا وانت نفسي ظهر طلع جالي حصل واخده واخدها اعمله',
+  'شو شنو وش بغيت بدي داير أبغى ابغى نعرف كتعرف احكيلي احجيلي وريني علمني عاود ليا زول',
   // English
   'what how when where why who which can could should would will i you he she we they me my your',
   'the a an is are was were be been being am do does did to of in on for with at by from about into',
@@ -294,10 +307,11 @@ const URGENT_PHRASES = [
   'تعرضت', 'اغتصاب', 'طوارئ', 'وخز إبرة',
   'كاندوم اتقطع', 'اتقطع الكاندوم', 'واقي اتقطع', 'اتقطع الواقي', 'كاندوم اتخرم',
   'كاندوم وقع', 'كاندوم انزلق', 'انزلق الكاندوم', 'الواقي اتمزق',
+  'بدون واقي', 'من غير واقي', 'بدون كاندوم', 'من غير كاندوم', 'علاقة بدون حماية', 'جنس بدون حماية', 'مارست بدون', 'حصلت علاقة بدون',
   // English
   'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed',
   'exposed to', 'post-exposure', 'post exposure', 'postexposure', 'needle stick', 'needlestick',
-  'condom broke', 'condom slipped', 'condom torn', 'broken condom',
+  'condom broke', 'condom slipped', 'condom torn', 'broken condom', 'unprotected sex', 'without a condom', 'no condom',
   // French / Spanish / German / Turkish / Swahili
   'agression sexuelle', 'exposition récente',
   'agresión sexual', 'exposición reciente',
@@ -434,7 +448,29 @@ function matchQuality(queryToken: string, field: FieldIndex): number {
       }
     }
   }
+  if (best === 0 && queryToken.length >= 7) {
+    for (const token of field.tokens) {
+      if (token.length >= 7 && token[0] === queryToken[0] && editDistanceAtMost(queryToken, token, queryToken.length >= 9 ? 2 : 1)) return 0.55;
+    }
+  }
   return best;
+}
+
+/** Bounded Levenshtein for typo tolerance (no AI, deterministic). */
+export function editDistanceAtMost(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      rowMin = Math.min(rowMin, cur[j]);
+    }
+    if (rowMin > max) return false;
+    prev = cur;
+  }
+  return prev[b.length] <= max;
 }
 
 /** Token-to-token quality, used for synonym term matching. */
@@ -457,6 +493,7 @@ function tokenMatchQuality(queryToken: string, termToken: string): number {
       }
     }
   }
+  if (queryToken.length >= 7 && termToken.length >= 7 && queryToken[0] === termToken[0] && editDistanceAtMost(queryToken, termToken, queryToken.length >= 9 ? 2 : 1)) return 0.55;
   return 0;
 }
 
@@ -741,7 +778,20 @@ interface SymptomRanking {
 
 function rankSymptoms(docs: AssistantDoc[], query: string): SymptomRanking {
   const queryField = indexField(query);
-  const queryConcepts = SYMPTOM_CONCEPTS.filter((c) => conceptMatchesText(c, queryField));
+  const negated = /(ماعنديش|ما عنديش|مش عندي|معنديش|لا يوجد|بدون|مش حاسس|ما فيش|مفيش|no |not |without )/.test(normalizeForSearch(query));
+  const negatedTerms = new Set<string>();
+  if (negated) {
+    const n = normalizeForSearch(query);
+    for (const m of n.matchAll(/(?:ماعنديش|ما عنديش|مش عندي|معنديش|لا يوجد|بدون|مش حاسس|ما فيش|مفيش|no|not|without)\s+(\S+(?:\s+\S+)?)/g)) {
+      tokenize(m[1]).forEach((t)=>negatedTerms.add(t));
+    }
+  }
+  const queryConcepts = SYMPTOM_CONCEPTS.filter((c) => conceptMatchesText(c, queryField))
+    .filter((c) => {
+      if (!negatedTerms.size) return true;
+      const terms = [...(c.groups?.flat() ?? []), ...(c.phrases ?? [])].map((t)=>termToken(t));
+      return !terms.some((t)=>negatedTerms.has(t));
+    });
   const byDocId = new Map<string, { matched: string[]; points: { id: string; value: number }[]; score: number }>();
   if (queryConcepts.length === 0) return { queryConcepts: [], byDocId };
 
@@ -834,7 +884,7 @@ export function isRejectionQuery(query: string): boolean {
 
 const CONFUSION_PHRASES = [
   'يعني ايه', 'يعني إيه', 'مش فاهم', 'مش فاهمة', 'مش فاهمه', 'مفهمتش', 'ما فهمتش',
-  'اشرح', 'اشرحلي', 'اشرح لي', 'وضح', 'وضحلي', 'بسطها', 'ببساطة',
+  'بسطهالي','بسّطهالي','اشرح', 'اشرحلي', 'اشرح لي', 'وضح', 'وضحلي', 'بسطها', 'ببساطة',
   "don't understand", 'do not understand', 'what do you mean', 'explain',
   'je ne comprends pas', 'explique', 'no entiendo', 'explica',
   'verstehe nicht', 'erkläre', 'anlamadım', 'anlamadim', 'açıkla', 'acikla',
@@ -894,18 +944,39 @@ export function simplifyExcerpt(text: string, maxChars = 200): string {
 }
 
 
-const GREETING_TOKENS = new Set(
-  ['صباحو', 'صباح', 'الخير', 'مساء', 'اهلا', 'أهلا', 'مرحبا', 'سلام', 'الو', 'هلا', 'hello', 'hi', 'hey'].map(normalizeForSearch),
-);
-/** Greeting-only messages from the unanswered log: «صباحو», «صباح الخير»,
- * «مساء الخير», «اهلا», «الوو» / «الووو». */
+// Greetings are detected BEFORE opener/stopword stripping, so
+// «صباح الخير» is recognised even though صباح/الخير would otherwise be
+// treated as filler. A greeting followed by a question answers the
+// question and flags greeting so the UI can greet back first.
+const GREETING_PHRASES: { kind: 'morning' | 'evening' | 'general'; phrases: string[] }[] = [
+  { kind: 'morning', phrases: ['صباح الخير', 'صباح النور', 'صباحو', 'sabah el kheir', 'sabah alkhair', 'good morning', 'bonjour', 'buenos días', 'buenos dias', 'guten morgen', 'günaydın', 'gunaydin', 'habari za asubuhi', 'صبح بخیر', 'सुप्रभात', '早上好'] },
+  { kind: 'evening', phrases: ['مساء الخير', 'مساء النور', 'good evening', 'bonsoir', 'buenas tardes', 'guten abend', 'iyi akşamlar', 'iyi aksamlar', 'habari za jioni', 'شام بخیر', 'शुभ संध्या', '晚上好'] },
+  { kind: 'general', phrases: ['السلام عليكم', 'سلام عليكم', 'اهلا وسهلا', 'أهلا وسهلا', 'اهلا', 'أهلا', 'مرحبا', 'هلا', 'الووو', 'الوو', 'الو', 'hello', 'hi there', 'hey there', 'salut', 'hola', 'hallo', 'merhaba', 'selam', 'habari', 'jambo', 'السلام علیکم', 'नमस्ते', '你好'] },
+];
+export function detectGreeting(query: string): { kind: 'morning' | 'evening' | 'general'; rest: string } | null {
+  const normalized = normalizeForSearch(query).trim();
+  if (!normalized) return null;
+  for (const group of GREETING_PHRASES) {
+    for (const phrase of group.phrases) {
+      const p = normalizeForSearch(phrase);
+      if (normalized === p) return { kind: group.kind, rest: '' };
+      if (normalized.startsWith(p) && /[\s،,.!؟?؟]/.test(normalized[p.length] ?? ' ')) {
+        return { kind: group.kind, rest: normalized.slice(p.length).replace(/^[\s،,.!؟?؟]+/, '').trim() };
+      }
+    }
+  }
+  return null;
+}
 export function isGreetingQuery(query: string): boolean {
-  const tokens = tokenize(normalizeForSearch(query)).map((tok) =>
-    tok.replace(/و{2,}/g, 'و'),
-  );
-  return tokens.length > 0 && tokens.length <= 3 && tokens.every((tok) => GREETING_TOKENS.has(tok));
+  const g = detectGreeting(query);
+  return Boolean(g && !g.rest);
 }
 
+const FEAR_PHRASES = ['خايف','خايفة','خايفه','قلقان','قلقانة','مرعوب','مرعوبة','متوتر','متوترة','بخاف','خوف','قلق','afraid','scared','worried','anxious','terrified','peur','inquiet','miedo','preocupado','angst','sorge','korkuyorum','endişe','endise','naogopa','wasiwasi','ڈر','فکر','डर','चिंता','害怕','担心'].map(normalizeForSearch);
+export function isFearfulQuery(query: string): boolean {
+  const n = normalizeForSearch(query);
+  return FEAR_PHRASES.some((p) => n.includes(p));
+}
 
 const THANKS_PHRASES = ['شكرا','شكراً','متشكر','متشكرة','تسلم','تسلمي','ربنا يخليك','thank','thanks','merci','gracias','danke','teşekkür','tesekkur','asante','شکریہ','धन्यवाद','谢谢'].map(normalizeForSearch);
 const APOLOGY_PHRASES = ['اسف','آسف','اسفة','معلش','معليش','حقك عليا','sorry','pardon','perdón','perdon','entschuldigung','özür','ozur','samahani','معذرت','माफ़','माफ','对不起'].map(normalizeForSearch);
@@ -917,25 +988,59 @@ export function politeKind(query: string): 'thanks'|'apology'|undefined {
   if (APOLOGY_PHRASES.some(p=>n.includes(p))) return 'apology';
   return undefined;
 }
+const CRISIS: { kind: 'self-harm'|'violence'|'assault'; phrases: string[] }[] = [
+  { kind: 'self-harm', phrases: ['انتحار','أقتل نفسي','اقتل نفسي','أذي نفسي','اذي نفسي','أؤذي نفسي','عايز أموت','عايزة أموت','مش عايز أعيش','suicide','kill myself','hurt myself','self harm','self-harm'] },
+  { kind: 'assault', phrases: ['اعتداء جنسي','اغتصاب','اتعرضت لاعتداء','sexual assault','raped','rape'] },
+  { kind: 'violence', phrases: ['ضربني','بيضربني','عنف منزلي','عنف أسري','بيهددني','domestic violence','hits me','beating me'] },
+];
+export function detectCrisis(query: string): 'self-harm'|'violence'|'assault'|undefined {
+  const n = normalizeForSearch(query);
+  for (const c of CRISIS) if (c.phrases.some((p)=>n.includes(normalizeForSearch(p)))) return c.kind;
+  return undefined;
+}
+export function parseTimeContext(query: string): { days: number } | undefined {
+  const n = normalizeForSearch(query);
+  const num = n.match(/(\d+)\s*(يوم|أيام|ايام|days?|jours?|días?|dias?|tage?|gün|gun|siku)/);
+  if (num) return { days: Number(num[1]) };
+  if (/(امبارح|أمس|امس|yesterday|hier|ayer|gestern|dün|dun|jana)/.test(n)) return { days: 1 };
+  if (/(النهاردة|النهارده|اليوم|today|aujourd|hoy|heute|bugün|bugun|leo)/.test(n)) return { days: 0 };
+  if (/(من شهر|قبل شهر|شهر فات|a month ago|last month)/.test(n)) return { days: 30 };
+  if (/(من أسبوع|من اسبوع|أسبوع فات|اسبوع فات|a week ago|last week)/.test(n)) return { days: 7 };
+  if (/(من يومين|يومين فاتوا|two days ago)/.test(n)) return { days: 2 };
+  return undefined;
+}
 export function askSiteAssistant(
   docs: AssistantDoc[],
   query: string,
   options?: AssistantOptions,
 ): AssistantAnswer {
-  const urgent = isUrgentQuery(query);
-  const tokens = [...new Set(queryTokens(query))];
+  const crisis = detectCrisis(query);
+  if (crisis) return { urgent: true, hits: [], confident: true, crisis };
+  const timeContext = parseTimeContext(query);
+  const urgent = isUrgentQuery(query) || Boolean(timeContext && timeContext.days <= 3 && /(بدون واقي|من غير واقي|تعرض|كاندوم|unprotected|condom)/.test(normalizeForSearch(query)));
+  const fearful = isFearfulQuery(query);
+  const greetingInfo = detectGreeting(query);
+  const effectiveQuery = greetingInfo?.rest ? greetingInfo.rest : query;
+  let tokens = [...new Set(queryTokens(effectiveQuery))];
+  // Last-topic memory: bare follow-ups («وعلاجه إيه؟», "and its treatment?")
+  // inherit the previous topic title as context.
+  const lastDoc = options?.lastTopicId ? docs.find((d) => d.id === options.lastTopicId) : undefined;
+  const followUp = Boolean(lastDoc) && tokens.length <= 4;
+  if (followUp && lastDoc) {
+    tokens = [...new Set([...tokens, ...queryTokens(lastDoc.title)])];
+  }
   const excluded = new Set(options?.excludeDocIds ?? []);
   const availableDocs = excluded.size
     ? docs.filter((doc) => !excluded.has(doc.id))
     : docs;
-  if (isGreetingQuery(query)) return { urgent: false, hits: [], confident: true, greeting: true };
-  const polite = politeKind(query);
+  if (greetingInfo && !greetingInfo.rest) return { urgent: false, hits: [], confident: true, greeting: true, greetingKind: greetingInfo.kind, fearful };
+  const polite = politeKind(effectiveQuery);
   if (polite && tokens.length <= 2) return { urgent: false, hits: [], confident: true, polite };
   if (tokens.length === 0 || availableDocs.length === 0) {
-    return { urgent, hits: [], confident: false };
+    return { urgent, hits: [], confident: false, fearful, greeting: Boolean(greetingInfo), greetingKind: greetingInfo?.kind, clarifying: clarifyingOptions(availableDocs, []) };
   }
   const predefined = options?.predefinedReplies?.length
-    ? matchPredefinedReply(options.predefinedReplies, query, excluded)
+    ? matchPredefinedReply(options.predefinedReplies, effectiveQuery, excluded)
     : null;
   if (predefined?.exact) {
     const doc = availableDocs.find((d) => d.id === predefined.reply.docId);
@@ -943,6 +1048,11 @@ export function askSiteAssistant(
       return {
         urgent,
         confident: true,
+        fearful,
+        timeContext,
+        greeting: Boolean(greetingInfo),
+        greetingKind: greetingInfo?.kind,
+        topicId: doc.id,
         hits: [
           {
             doc,
@@ -955,8 +1065,8 @@ export function askSiteAssistant(
     }
   }
   const contentPhrase = tokens.length >= 2 ? tokens.join(' ') : '';
-  const synonyms = matchSynonyms(tokens, normalizeForSearch(query));
-  const symptomRanking = rankSymptoms(availableDocs, query);
+  const synonyms = matchSynonyms(tokens, normalizeForSearch(effectiveQuery));
+  const symptomRanking = rankSymptoms(availableDocs, effectiveQuery);
 
   const scored: ScoredDoc[] = [];
 
@@ -1082,7 +1192,9 @@ export function askSiteAssistant(
     const score =
       (tokenScore + phraseScore + coherence) * coverageMultiplier +
       synonymBoost +
-      (symptomMatch?.score ?? 0) * 2;
+      (symptomMatch?.score ?? 0) * 2 +
+      (followUp && lastDoc && doc.id === lastDoc.id ? 12 : 0) +
+      (urgent && /(pep|urgent)/.test(doc.id) ? 30 : 0);
 
     if (score < HIT_SCORE_FLOOR) return;
 
@@ -1148,6 +1260,11 @@ export function askSiteAssistant(
         return {
           urgent,
           confident: true,
+          fearful,
+          timeContext,
+          greeting: Boolean(greetingInfo),
+          greetingKind: greetingInfo?.kind,
+          topicId: doc.id,
           hits: [
             {
               doc,
@@ -1161,5 +1278,32 @@ export function askSiteAssistant(
       }
     }
   }
-  return { urgent, hits, confident };
+  return {
+    urgent,
+    hits,
+    confident,
+    fearful,
+    timeContext,
+    multiTopic: confident && hits.length > 1 && hits[1].score >= 18,
+    greeting: Boolean(greetingInfo),
+    greetingKind: greetingInfo?.kind,
+    topicId: confident ? hits[0]?.doc.id : options?.lastTopicId,
+    clarifying: confident ? undefined : clarifyingOptions(availableDocs, hits),
+  };
+}
+
+function clarifyingOptions(docs: AssistantDoc[], hits: AssistantHit[]) {
+  const seen = new Set<string>();
+  const options: { docId: string; title: string; question: string }[] = [];
+  const push = (doc?: AssistantDoc) => {
+    if (!doc || seen.has(doc.id) || options.length >= 3) return;
+    seen.add(doc.id);
+    options.push({ docId: doc.id, title: doc.title, question: doc.title });
+  };
+  hits.forEach((h) => push(h.doc));
+  ['testing', 'prevention-pep', 'prevention-prep', 'services', 'hiv'].forEach((id) =>
+    push(docs.find((d) => d.id === id) ?? docs.find((d) => d.id.startsWith(`${id}-`))),
+  );
+  docs.slice(0, 8).forEach(push);
+  return options;
 }
