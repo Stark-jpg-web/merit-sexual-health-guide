@@ -48,6 +48,8 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'anal-fissure-hemorrhoids', label: 'Fisura anal y hemorroides', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'fisura anal hemorroides sangrado' },
       { id: 'hormones-transgender', label: 'Hormonas', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
       { id: 'vaginal-health', label: 'Personas con vagina: salud vaginal', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagina flujo picor salud' },
+      { id: 'safe-abortion', label: 'Aborto seguro', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'aborto embarazo no deseado' },
+      { id: 'positive-sexual-health', label: 'Salud sexual positiva', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'consentimiento placer salud sexual positiva' },
     ],
   },
   {
@@ -97,4 +99,6 @@ export const MOBILE_GUIDE_CHIPS_ES = [
   { id: 'anal-fissure-hemorrhoids', label: 'Fisura y hemorroides' },
   { id: 'hormones-transgender', label: 'Hormonas' },
   { id: 'vaginal-health', label: 'Vagina' },
+  { id: 'safe-abortion', label: 'Aborto' },
+  { id: 'positive-sexual-health', label: 'Salud positiva' },
 ];

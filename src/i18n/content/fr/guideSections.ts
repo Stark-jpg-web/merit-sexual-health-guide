@@ -1218,4 +1218,96 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vagin santé vaginale pertes démangeaisons vaginose mycose douche vaginale règles contraception"
 },
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Avortement sécurisé",
+  "title": "Avortement sécurisé",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Avortement",
+  "icon": "heart-pulse",
+  "summary": "L'avortement sécurisé met fin à une grossesse par une méthode médicale recommandée, adaptée à sa durée, avec information et suivi sans jugement.",
+  "subsections": [
+    {
+      "title": "Ce que c'est",
+      "bullets": [
+        "Méthode recommandée, informations correctes et accès aux soins en cas de complication.",
+        "Les méthodes dangereuses (objets, mélanges inconnus, coups) peuvent causer hémorragie, infection ou décès."
+      ]
+    },
+    {
+      "title": "Méthodes",
+      "bullets": [
+        "Médicamenteux : médicaments prescrits provoquant crampes et saignements ; aucune dose ici, suivez une source médicale fiable.",
+        "En clinique : aspiration douce le plus souvent, par une équipe formée."
+      ]
+    },
+    {
+      "title": "Après",
+      "bullets": [
+        "Saignements et crampes sont attendus ; repos, soutien et contraception à discuter, la fertilité revient vite.",
+        "Les émotions varient ; le soutien psychologique est un droit."
+      ]
+    },
+    {
+      "title": "Alertes",
+      "bullets": [
+        "Saignement très abondant, douleur intense, fièvre, pertes malodorantes, malaise : urgences immédiatement.",
+        "En Égypte la loi est très restrictive ; ce n'est pas un avis juridique. Contactez Merit sur WhatsApp en toute confidentialité."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Santé sexuelle positive",
+  "title": "Santé sexuelle positive",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Santé positive",
+  "icon": "heart-pulse",
+  "summary": "La santé sexuelle, c'est consentement, plaisir, communication, sécurité et acceptation du corps, sans coercition ni stigmatisation.",
+  "subsections": [
+    {
+      "title": "Consentement",
+      "bullets": [
+        "Accord libre, clair et enthousiaste à chaque étape ; le silence n'est pas un accord.",
+        "On peut dire non ou arrêter à tout moment, même en couple ou marié."
+      ]
+    },
+    {
+      "title": "Plaisir",
+      "bullets": [
+        "Le plaisir est pour toutes et tous ; l'orgasme peut arriver ou non, sans échec.",
+        "La douleur n'est pas normale : ralentir, lubrifiant, consulter si ça se répète."
+      ]
+    },
+    {
+      "title": "Communication",
+      "bullets": [
+        "Parler limites, préservatif, dépistage et contraception avant.",
+        "Contrôle, jalousie et pression sont des signes d'insécurité."
+      ]
+    },
+    {
+      "title": "Corps et sécurité",
+      "bullets": [
+        "Tous les corps méritent respect, plaisir et soins.",
+        "Préservatif, dépistage et vaccins sont des outils de sécurité."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
 ];

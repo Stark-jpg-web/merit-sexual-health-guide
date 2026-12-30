@@ -428,6 +428,7 @@ export const sw: StringDict = {
   "sources.whoGroup": "Shirika la Afya Duniani (WHO)",
   "sources.cdcGroup": "Vituo vya Kudhibiti na Kuzuia Magonjwa (CDC)",
   "sources.aidsmapGroup": "aidsmap",
+  'sources.sexTalkGroup': 'The Sex Talk بالعربي',
   "sources.imageCreditsTitle": "Vyanzo vya picha za kitabibu",
   "sources.imageCreditsNote": 'Picha za makala za mwongozo ni picha za kitabibu za watu, zimefichwa hadi uchague kuziona; picha za mfano za chanjo na umbo la matibabu huonyeshwa moja kwa moja. Kila picha imetoka chanzo cha umma (CDC PHIL, Pexels au chanzo cha CC) kikiwa na chanzo na leseni yake; hii haimaanishi shirika la chanzo linaidhinisha tovuti hii.',
   "nf.title": "Ukurasa haujapatikana",

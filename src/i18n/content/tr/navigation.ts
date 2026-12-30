@@ -48,6 +48,8 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'anal-fissure-hemorrhoids', label: 'Anal fissür ve hemoroid', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissür hemoroid kanama' },
       { id: 'hormones-transgender', label: 'Hormonlar', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
       { id: 'vaginal-health', label: 'Vajinası olanlar: vajinal sağlık', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vajina akıntı kaşıntı sağlık' },
+      { id: 'safe-abortion', label: 'Güvenli kürtaj', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'kürtaj istenmeyen gebelik' },
+      { id: 'positive-sexual-health', label: 'Pozitif cinsel sağlık', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'rıza haz pozitif cinsel sağlık' },
     ],
   },
   {
@@ -97,4 +99,6 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'anal-fissure-hemorrhoids', label: 'Fissür ve hemoroid' },
   { id: 'hormones-transgender', label: 'Hormonlar' },
   { id: 'vaginal-health', label: 'Vajina' },
+  { id: 'safe-abortion', label: 'Kürtaj' },
+  { id: 'positive-sexual-health', label: 'Pozitif sağlık' },
 ];

@@ -850,3 +850,42 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
     animation: none !important;
   }
 }
+
+/* Sex Talk-inspired editorial variant — ONLY for articles expanded from
+   The Sex Talk بالعربي material (safe abortion, positive sexual health,
+   vaginal health, hormones/transgender). Inspired by its purple/orange/pink
+   bold Arabic editorial look; no assets or code copied. Rest of site unchanged. */
+.sex-talk-article {
+  --st-purple: #4b1d7a;
+  --st-orange: #e86a17;
+  --st-pink: #d6336c;
+  background: linear-gradient(160deg, #fbf7ff 0%, #fff7f0 55%, #fff0f6 100%);
+  border: 2px solid #e3ccff;
+  border-inline-start: 8px solid var(--st-purple);
+  border-radius: 1.75rem;
+  box-shadow: 0 12px 32px rgba(75, 29, 122, 0.14);
+}
+.sex-talk-article h1, .sex-talk-article h2 { color: var(--st-purple); letter-spacing: -0.01em; }
+.sex-talk-article h3 {
+  color: var(--st-purple);
+  background: linear-gradient(90deg, #efe3ff, transparent);
+  border-inline-start: 5px solid var(--st-orange);
+  border-radius: .6rem;
+  padding: .35rem .7rem;
+}
+.sex-talk-article li::marker { color: var(--st-pink); font-weight: 800; }
+.sex-talk-article strong { color: var(--st-purple); }
+.sex-talk-article a { color: var(--st-purple); text-decoration-color: var(--st-orange); }
+[data-theme='dark'] .sex-talk-article, .dark .sex-talk-article {
+  --st-purple: #e9c6ff;
+  --st-orange: #ffb37a;
+  --st-pink: #ff9ec4;
+  background: linear-gradient(160deg, #241532 0%, #2b1a2e 55%, #33182a 100%);
+  border-color: #5b3a7a;
+  border-inline-start-color: #b07fe8;
+  box-shadow: 0 12px 32px rgba(0,0,0,.35);
+}
+[data-theme='dark'] .sex-talk-article h3, .dark .sex-talk-article h3 {
+  background: linear-gradient(90deg, rgba(176,127,232,.22), transparent);
+}
+@media print { .sex-talk-article { background: #fff; box-shadow: none; } }

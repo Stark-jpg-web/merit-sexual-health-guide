@@ -56,7 +56,10 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     hiv: { key: 'card.freeBadgeHiv', fallback: 'PEP وPrEP وتحليل HIV مجاناً من مبادرة ميريت' },
     syphilis: { key: 'card.freeBadgeSyphilis', fallback: 'تحليل الزهري مجاناً من مبادرة ميريت' },
   };
-  const NO_SERVICE_SLUGS = new Set(['intro', 'sti-std', 'sexual-health', 'lookalikes', 'meta', 'other']);
+  const NO_SERVICE_SLUGS = new Set(['intro', 'sti-std', 'sexual-health', 'lookalikes', 'meta', 'other', 'safe-abortion', 'positive-sexual-health']);
+  // Articles expanded from The Sex Talk بالعربي material get their own
+  // purple/orange editorial styling; the rest of the site is unchanged.
+  const SEX_TALK_SLUGS = new Set(['safe-abortion', 'positive-sexual-health', 'vaginal-health', 'hormones-transgender']);
   const freeBadge =
     FREE_BADGES[section.slug] ??
     (NO_SERVICE_SLUGS.has(section.slug)
@@ -170,7 +173,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       id={section.id}
       lang={fallback}
       dir={fallback && (fallback === 'ar' ? 'rtl' : 'ltr')}
-      className="merit-card scroll-anchor p-5 sm:p-7 space-y-4 border-s-4"
+      className={`merit-card scroll-anchor p-5 sm:p-7 space-y-4 border-s-4 ${SEX_TALK_SLUGS.has(section.slug) ? 'sex-talk-article' : ''}`}
       style={{ borderInlineStartColor: cat.colorVar }}
     >
       {fallback && <p lang={lang} dir={dir} className="text-sm text-text-muted">

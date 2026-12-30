@@ -340,4 +340,6 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'anal-fissure-hemorrhoids', label: 'الشرخ والبواسير' },
   { id: 'hormones-transgender', label: 'الهرمونات' },
   { id: 'vaginal-health', label: 'صحة المهبل' },
+  { id: 'safe-abortion', label: 'الإجهاض الآمن' },
+  { id: 'positive-sexual-health', label: 'صحة إيجابية' },
 ];

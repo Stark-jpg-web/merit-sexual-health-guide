@@ -506,6 +506,7 @@ export const es: StringDict = {
   'sources.whoGroup': 'Organización Mundial de la Salud (OMS)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.sexTalkGroup': 'The Sex Talk بالعربي',
   'sources.imageCreditsTitle': 'Fuentes de imágenes médicas',
   'sources.imageCreditsNote': 'Las imágenes de los artículos de la guía son fotos médicas de personas, desenfocadas hasta que eliges verlas; las fotos ilustrativas de la vacuna y de la forma del tratamiento se muestran directamente. Cada imagen procede de una fuente pública (CDC PHIL o Pexels, CC), con su fuente y licencia acreditadas; esto no implica que la organización de origen respalde este sitio.',
 

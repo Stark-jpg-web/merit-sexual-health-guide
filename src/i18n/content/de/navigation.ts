@@ -48,6 +48,8 @@ export const TOC_GROUPS_DE: TocGroup[] = [
       { id: 'anal-fissure-hemorrhoids', label: 'Analfissur und Hämorrhoiden', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'Analfissur Hämorrhoiden Blutung' },
       { id: 'hormones-transgender', label: 'Hormone', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
       { id: 'vaginal-health', label: 'Menschen mit Vagina: vaginale Gesundheit', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'Vagina Ausfluss Juckreiz Gesundheit' },
+      { id: 'safe-abortion', label: 'Sicherer Schwangerschaftsabbruch', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'Abtreibung ungewollte Schwangerschaft' },
+      { id: 'positive-sexual-health', label: 'Positive sexuelle Gesundheit', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'Einwilligung Lust positive sexuelle Gesundheit' },
     ],
   },
   {
@@ -97,4 +99,6 @@ export const MOBILE_GUIDE_CHIPS_DE = [
   { id: 'anal-fissure-hemorrhoids', label: 'Fissur & Hämorrhoiden' },
   { id: 'hormones-transgender', label: 'Hormone' },
   { id: 'vaginal-health', label: 'Vagina' },
+  { id: 'safe-abortion', label: 'Abbruch' },
+  { id: 'positive-sexual-health', label: 'Positive Gesundheit' },
 ];

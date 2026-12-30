@@ -1217,4 +1217,96 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "Vagina vaginale Gesundheit Ausfluss Juckreiz Vaginose Pilz Scheidenspülung Periode Verhütung"
 },
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Sicherer Schwangerschaftsabbruch",
+  "title": "Sicherer Schwangerschaftsabbruch",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Abbruch",
+  "icon": "heart-pulse",
+  "summary": "Ein sicherer Abbruch beendet eine Schwangerschaft mit empfohlener Methode passend zur Dauer, mit Information und Nachsorge ohne Urteil.",
+  "subsections": [
+    {
+      "title": "Was es ist",
+      "bullets": [
+        "Empfohlene Methode, richtige Information und Zugang zu Hilfe bei Komplikationen.",
+        "Gefährliche Methoden können Blutung, Infektion oder Tod verursachen."
+      ]
+    },
+    {
+      "title": "Methoden",
+      "bullets": [
+        "Medikamentös mit verschriebenen Mitteln, Krämpfen und Blutung; keine Dosierungen hier.",
+        "In der Klinik meist schonende Absaugung durch geschultes Team."
+      ]
+    },
+    {
+      "title": "Danach",
+      "bullets": [
+        "Blutung und Krämpfe sind erwartbar; Ruhe, Unterstützung, Verhütung besprechen, Fruchtbarkeit kehrt schnell zurück.",
+        "Gefühle variieren; psychologische Unterstützung ist ein Recht."
+      ]
+    },
+    {
+      "title": "Warnzeichen",
+      "bullets": [
+        "Sehr starke Blutung, starker Schmerz, Fieber, übelriechender Ausfluss oder Ohnmacht: sofort Notaufnahme.",
+        "Ägyptens Recht ist sehr restriktiv; keine Rechtsberatung. Merit per WhatsApp vertraulich kontaktieren."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Positive sexuelle Gesundheit",
+  "title": "Positive sexuelle Gesundheit",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Positive Gesundheit",
+  "icon": "heart-pulse",
+  "summary": "Sexuelle Gesundheit heißt Einwilligung, Lust, Kommunikation, Sicherheit und Körperakzeptanz ohne Zwang oder Stigma.",
+  "subsections": [
+    {
+      "title": "Einwilligung",
+      "bullets": [
+        "Freie, klare, begeisterte Zustimmung zu jedem Schritt; Schweigen ist keine Zustimmung.",
+        "Nein sagen oder stoppen geht jederzeit, auch in Beziehung oder Ehe."
+      ]
+    },
+    {
+      "title": "Lust",
+      "bullets": [
+        "Lust ist für alle; Orgasmus kann kommen oder nicht, kein Versagen.",
+        "Schmerz ist nicht normal: stoppen, Gleitmittel, bei Wiederholung Hilfe suchen."
+      ]
+    },
+    {
+      "title": "Kommunikation",
+      "bullets": [
+        "Grenzen, Kondom, Tests und Verhütung vorher besprechen.",
+        "Kontrolle, Eifersucht und Druck sind Warnzeichen."
+      ]
+    },
+    {
+      "title": "Körper und Sicherheit",
+      "bullets": [
+        "Alle Körper verdienen Respekt, Lust und Versorgung.",
+        "Kondom, Tests und Impfungen sind Sicherheitswerkzeuge."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
 ];

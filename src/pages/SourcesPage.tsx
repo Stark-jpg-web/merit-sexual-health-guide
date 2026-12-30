@@ -22,6 +22,7 @@ export default function SourcesPage() {
   const whoSources = SOURCES.filter((s) => s.org === 'WHO');
   const cdcSources = SOURCES.filter((s) => s.org === 'CDC');
   const aidsmapSources = SOURCES.filter((s) => s.org === 'aidsmap');
+  const sexTalkSources = SOURCES.filter((s) => s.org === 'The Sex Talk بالعربي');
 
   const renderGroup = (title: string, items: typeof SOURCES) => (
     <section className="merit-card p-5 sm:p-6 space-y-3">
@@ -112,6 +113,8 @@ export default function SourcesPage() {
         cdcSources,
       )}
       {renderGroup(t('sources.aidsmapGroup', 'aidsmap'), aidsmapSources)}
+      {sexTalkSources.length > 0 &&
+        renderGroup(t('sources.sexTalkGroup', 'The Sex Talk بالعربي'), sexTalkSources)}
 
       {/* Disease image credits (licence compliance) */}
       <section className="merit-card p-5 sm:p-6 space-y-3">
