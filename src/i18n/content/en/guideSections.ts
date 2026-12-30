@@ -304,6 +304,20 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'Women, people with a vagina, and HIV: your rights and health',
+        paragraphs: [
+          'HIV is not a “men’s disease” and not a moral stigma. Women and people with a vagina can acquire HIV, and can live full, healthy lives with treatment. An infection says nothing about your behaviour, and nobody has the right to judge or blame you — your health and rights matter more than gossip.',
+        ],
+        bullets: [
+          'You have the right to insist on a condom and to refuse any sex without your full consent. Negotiating condom use is a right; a partner who refuses or pressures you is using coercion, not love — your safety comes first.',
+          'After violence, rape or forced sex, seek a PEP assessment immediately within 72 hours, HIV and other STI testing, and emergency contraception if needed — without blame, and without being forced to share details you do not want to share.',
+          'In pregnancy, testing and treatment greatly reduce the chance of HIV passing to the baby. You have the right to respectful, confidential care and to make pregnancy, birth and breastfeeding decisions with clear information and no coercion.',
+          'Hormonal contraception prevents pregnancy but does not protect against HIV; internal or external condoms protect against infection. Ask about PrEP if your risk is high — prevention is your right, not a privilege.',
+          'Stigma and fear of family or partner reactions stop many people testing and treating. Testing and treatment are confidential, and Merit offers HIV and syphilis testing every day in complete privacy — ask for Dr Ali there.',
+          'If you live with HIV, you have the right to safe, pleasurable sex: with consistent treatment and an undetectable viral load, HIV is not passed on sexually (U=U). Your sexual health is part of your health, not a luxury.',
+        ],
+      },
+      {
         title: 'Disability pension and social support',
         paragraphs: [
           'If your health condition means there is no work that suits you, community-shared procedures in Egypt describe two routes to financial support. This is general information, not legal advice.',
@@ -899,12 +913,26 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'See a doctor if a growth grows quickly, bleeds or does not heal, or with pain or bleeding after sex, unusual bleeding or discharge, difficulty urinating, or widespread warts with weakened immunity or during pregnancy.',
         ],
       },
+      {
+        title: 'Women, people with a vagina, and HPV: your body, your rights',
+        paragraphs: [
+          'HPV is extremely common — not a shame, not proof of infidelity, and not “poor hygiene”. Most people acquire a type of it in their lifetime, usually without knowing. The real problem is not stigma; it is that cervical cancer is preventable with vaccination and screening, yet many women still cannot access either.',
+        ],
+        bullets: [
+          'Cervical cancer is one of the most preventable cancers: the HPV vaccine plus regular cervical screening protect people with a cervix. You have the right to know where to get both and to ask for them without shame or anyone’s permission.',
+          'A smear test is not a virginity test or a moral judgement, and no examination reveals your “sexual history”. You may refuse any examination, ask for every step to be explained, bring a companion, and ask for a female doctor if that helps.',
+          'The vaccine does not “encourage sex” and is not only for girls: boys and men also acquire and pass on HPV and develop cancers from it. Protecting girls and boys together is health justice, not a burden on women alone.',
+          'Warts or an abnormal smear do not mean a partner cheated: HPV can stay silent for years. Blame and violence are not treatment — medical follow-up is, and if there is violence or threats, seek safe support.',
+          'In pregnancy, warts can grow faster, so follow-up with a doctor matters. Decisions about your body and pregnancy are yours, with clear information and no pressure.',
+          'You have the right to sex with your consent and with a condom if you want one, even if you are married. Marriage is not permanent consent, and your sexual health, pleasure and safety matter as much as anyone’s.',
+        ],
+      },
     ],
     sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 5,
     searchKeywords:
-      'HPV human papillomavirus genital warts cauliflower bumps vaccine Gardasil cervical cancer',
+      'HPV human papillomavirus genital warts cauliflower bumps vaccine Gardasil cervical cancer women feminist screening rights virginity pregnancy violence',
   },
   {
     id: 'herpes',

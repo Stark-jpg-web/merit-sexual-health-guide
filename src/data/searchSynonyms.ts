@@ -5,6 +5,10 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['نسوية', 'نسوي', 'حقوق النساء', 'حقوق المرأة', 'عنف جنسي', 'اغتصاب', 'إكراه', 'اكراه', 'تفاوض على الواقي', 'مسحة عنق الرحم', 'فحص عنق الرحم', 'عذرية', 'feminist', 'women rights', 'sexual violence', 'rape', 'coercion', 'cervical screening', 'virginity'],
+    targetIds: ['hiv', 'hpv', 'vaginal-health', 'positive-sexual-health'],
+  },
+  {
     terms: ['إجهاض آمن', 'اجهاض امن', 'إجهاض', 'اجهاض', 'إنهاء حمل', 'انهاء حمل', 'حمل غير مرغوب', 'حبوب إجهاض', 'safe abortion', 'abortion', 'unwanted pregnancy'],
     targetIds: ['safe-abortion', 'vaginal-health'],
   },
