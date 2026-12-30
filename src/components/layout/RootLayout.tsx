@@ -10,6 +10,7 @@ import { MessageCircle, WifiOff } from 'lucide-react';
 import { SectionErrorBoundary } from '../ui/SectionErrorBoundary';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
 import { useI18n } from '../../i18n/I18nProvider';
+import { usePronouns } from '../../i18n/PronounProvider';
 import { useOfflineStatus } from '../../hooks/useOfflineStatus';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
@@ -35,7 +36,7 @@ function AssistantLauncher() {
       </button>
       {opened && (
         <SectionErrorBoundary>
-          <Suspense fallback={<span role="status">{t('common.loadingPage', 'جاري تحميل الصفحة…')}</span>}>
+          <Suspense fallback={<span role="status">{t('common.loadingPage', 'بنحمّل الصفحة…')}</span>}>
             <SiteAssistant open={open} setOpen={setOpen} />
           </Suspense>
         </SectionErrorBoundary>
@@ -51,6 +52,7 @@ interface RootLayoutProps {
 
 export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
   const { t, lang, dir, contentReady, loadError, clearLoadError } = useI18n();
+  const { choice: pronounChoice, form: pronounForm } = usePronouns();
   const { isOnline, offlineReady } = useOfflineStatus();
   const [menuOpen, setMenuOpen] = useState(false);
   const [tocSheetOpen, setTocSheetOpen] = useState(false);
@@ -107,7 +109,7 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-bg px-5 text-text" lang={lang} dir={dir}>
         <div className="merit-card px-6 py-4 text-center" role="status" aria-live="polite">
-          {t('root.loading', 'جاري تحميل الصفحة')}
+          {t('root.loading', 'بنحمّل الصفحة')}
         </div>
       </div>
     );
@@ -123,7 +125,7 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
           main?.focus({ preventScroll: true });
           main?.scrollIntoView({ block: 'start' });
         }}>
-        {t('root.skip', 'تخطَّ إلى المحتوى الرئيسي')}
+        {t('root.skip', 'عدّي للمحتوى الأساسي')}
       </a>
 
       <PepUrgentBar />
@@ -177,6 +179,29 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
                 : t('offline.uncachedTitle', 'هذه الصفحة غير محفوظة للاستخدام دون إنترنت')}
             </span>
           </div>
+        </div>
+      )}
+
+      {pronounChoice && (
+        <div className="border-b border-border bg-band" role="status">
+          <p className="max-w-[1120px] mx-auto px-4 py-2 m-0 text-[13px] font-semibold text-text">
+            {t(
+              pronounForm === 'feminine'
+                ? 'pronoun.greetingFeminine'
+                : pronounForm === 'masculine'
+                  ? 'pronoun.greetingMasculine'
+                  : pronounForm === 'any'
+                    ? 'pronoun.greetingAny'
+                    : pronounForm === 'name-only'
+                      ? 'pronoun.greetingNameOnly'
+                      : 'pronoun.greetingNeutral',
+              pronounForm === 'feminine'
+                ? 'أهلاً بيكي في ميريت — هنكلمك بصيغة المؤنث في الموقع كله، وإنتي في مكان آمن ومحترمة.'
+                : pronounForm === 'masculine'
+                  ? 'أهلاً بيك في ميريت — هنكلمك بصيغة المذكر في الموقع كله، وإنت في مكان آمن ومحترم.'
+                  : 'أهلاً وسهلاً في ميريت — هنكلمك بالصيغة اللي اخترتها في الموقع كله، مكان آمن ومحترم للجميع.',
+            ).replace('{choice}', pronounChoice)}
+          </p>
         </div>
       )}
 

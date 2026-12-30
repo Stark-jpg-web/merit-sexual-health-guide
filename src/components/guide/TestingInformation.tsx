@@ -3,11 +3,13 @@ import { Callout } from './Callout';
 import { HivWindowPeriods } from './HivWindowPeriods';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
+import { usePronouns } from '../../i18n/PronounProvider';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 
 export function TestingInformation() {
   const { t } = useI18n();
+  const { key: pronounKey, ar: pronounAr } = usePronouns();
   const { testingMethods: TESTING_METHODS, generationWindows, windowPeriods } = useContent();
   return (
     <div className="space-y-7">
@@ -54,7 +56,14 @@ export function TestingInformation() {
           ))}
         </ul>
         <p className="m-0 text-lg font-extrabold text-text">
-          {t('testing.clinicAsk', 'هتسأل على الدكتور علي هناك')}
+          {t(
+            pronounKey('testing.clinicAsk'),
+            pronounAr({
+              feminine: 'هتسألي على الدكتور علي هناك',
+              masculine: 'هتسأل على الدكتور علي هناك',
+              neutral: 'اسألوا على الدكتور علي هناك',
+            }),
+          )}
         </p>
         <a
           href="https://maps.app.goo.gl/EYFaXBKEUBCTf39k8?g_st=awb"
@@ -69,7 +78,7 @@ export function TestingInformation() {
 
       <section className="space-y-4" aria-labelledby="when-to-test-heading">
         <h3 id="when-to-test-heading" className="text-xl font-bold text-text m-0">
-          {t('testing.whenTitle', 'متى يجب الفحص؟')}
+          {t('testing.whenTitle', 'إمتى لازم الفحص؟')}
         </h3>
         <p className="m-0 text-sm text-text-muted">
           {t('testing.whenIntro', 'بعد 14 يوم من وقت التعرض، وباقي الخيارات حسب نوع التحليل:')}

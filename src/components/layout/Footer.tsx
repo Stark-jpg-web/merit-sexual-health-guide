@@ -3,6 +3,7 @@ import { CheckCircle2, WifiOff } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 import { ThemeToggle } from '../ui/ThemeToggle';
+import { PronounSelector } from '../ui/PronounSelector';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useOfflineStatus } from '../../hooks/useOfflineStatus';
 
@@ -32,14 +33,14 @@ export function Footer() {
                 {t('footer.guide', 'دليل العدوى')}
               </Link>
               <Link to="/testing" className="hover:text-white transition">
-                {t('footer.testing', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')}
+                {t('footer.testing', 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟')}
               </Link>
               <Link to="/prevention" className="hover:text-white transition">
                 {t('footer.prevention', 'الوقاية')}
               </Link>
               <Link to="/vaccines" className="hover:text-white transition">{t('nav.vaccines', 'اللقاحات')}</Link>
               <Link to="/urgent" className="hover:text-white transition">
-                {t('footer.urgent', 'متى أطلب المساعدة؟')}
+                {t('footer.urgent', 'إمتى أطلب مساعدة؟')}
               </Link>
               <Link to="/services" className="hover:text-white transition">
                 {t('footer.services', 'خدماتنا')}
@@ -51,13 +52,13 @@ export function Footer() {
                 {t('search.title', 'البحث في الموقع')}
               </Link>
               <Link to="/sources" className="hover:text-white transition">
-                {t('footer.sources', 'المراجع الطبية')}
+                {t('footer.sources', 'المصادر الطبية')}
               </Link>
               <Link to="/about" className="hover:text-white transition">
-                {t('footer.about', 'من نحن')}
+                {t('footer.about', 'إحنا مين؟')}
               </Link>
               <Link to="/contact" className="hover:text-white transition">
-                {t('footer.contact', 'تواصل معنا')}
+                {t('footer.contact', 'تواصل معانا')}
               </Link>
               <Link to="/privacy" className="hover:text-white transition">
                 {t('footer.privacy', 'سياسة الخصوصية')}
@@ -67,7 +68,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <strong className="text-white text-sm font-bold block">
-              {t('footer.contactConfidential', 'تواصل معنا بكل خصوصية')}
+              {t('footer.contactConfidential', 'تواصل معانا بكل خصوصية')}
             </strong>
             <div className="space-y-1.5 font-medium">
               <p className="m-0">
@@ -124,7 +125,7 @@ export function Footer() {
             </p>
             <p className="m-0 text-[12.5px] font-medium pt-1">
               {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
-              {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
+              {t('footer.lastPrepared', 'آخر تحديث')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
             </p>
             {SITE_CONFIG.lastMedicalReview && (
               <p className="m-0 text-[12.5px] font-medium">
@@ -151,7 +152,8 @@ export function Footer() {
                 </span>
               </p>
             )}
-            <div className="pt-2 max-w-[240px]">
+            <div className="pt-2 max-w-[240px] space-y-3">
+              <PronounSelector />
               <ThemeToggle variant="segmented" />
             </div>
           </div>

@@ -38,14 +38,14 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenMenu}
-            aria-label={t('nav.openMenu', 'فتح القائمة')}
+            aria-label={t('nav.openMenu', 'افتح القائمة')}
             className="lg:hidden w-10 h-10 rounded-xl inline-flex items-center justify-center text-text hover:bg-surface-muted transition shrink-0"
           >
             <Menu className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
           </button>
 
           <nav
-          aria-label={t('nav.mainNav', 'التنقل الرئيسي')}
+          aria-label={t('nav.mainNav', 'التنقل الأساسي')}
           className="hidden lg:flex items-center gap-0 overflow-x-auto thin-scroll h-full min-w-0 px-0"
         >
           {TOP_NAV_ITEMS.map((item) => (
@@ -80,16 +80,16 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
         <div className="flex items-center justify-end gap-1 sm:gap-1.5 min-w-0">
           <NavLink
             to="/about"
-            aria-label={t('nav.about', 'من نحن')}
-            title={t('nav.about', 'من نحن')}
+            aria-label={t('nav.about', 'إحنا مين؟')}
+            title={t('nav.about', 'إحنا مين؟')}
             className="hidden lg:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition"
           >
             <Info className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </NavLink>
           <NavLink
             to="/contact"
-            aria-label={t('nav.contact', 'تواصل معنا')}
-            title={t('nav.contact', 'تواصل معنا')}
+            aria-label={t('nav.contact', 'تواصل معانا')}
+            title={t('nav.contact', 'تواصل معانا')}
             className="hidden lg:inline-flex xl:hidden w-10 h-10 rounded-xl items-center justify-center text-primary hover:bg-accent-soft transition"
           >
             <MessageCircle className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -98,11 +98,11 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenSearch}
-            aria-label={t('nav.searchPlaceholder', 'ابحث في الدليل...')}
+            aria-label={t('nav.searchPlaceholder', 'دوّر في الدليل...')}
             className={`${isHome ? 'hidden sm:inline-flex' : 'inline-flex'} items-center justify-center gap-2 h-11 px-2.5 lg:px-3.5 rounded-lg border border-border bg-surface text-text-muted hover:text-text hover:border-border-strong text-[13.5px] font-semibold transition min-w-11`}
           >
             <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span className="hidden 2xl:inline">{t('nav.searchPlaceholder', 'ابحث في الدليل...')}</span>
+            <span className="hidden 2xl:inline">{t('nav.searchPlaceholder', 'دوّر في الدليل...')}</span>
             <kbd className="hidden min-[1700px]:inline-flex items-center px-1.5 py-0.5 text-[11px] font-latin bg-surface-muted border border-border rounded-md text-text-subtle">
               Ctrl+K
             </kbd>

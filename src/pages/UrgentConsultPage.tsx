@@ -55,7 +55,7 @@ export default function UrgentConsultPage() {
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
-          { label: t('urgent.crumb', 'متى أطلب المساعدة؟'), to: '/urgent' },
+          { label: t('urgent.crumb', 'إمتى أطلب مساعدة؟'), to: '/urgent' },
           { label: t('urgent.form.title', 'استشارة طبية سريعة (عن طريق واتس اب)') },
         ]}
       />
@@ -70,7 +70,7 @@ export default function UrgentConsultPage() {
         </h1>
       </div>
 
-      <Callout tone="safe" title={t('urgent.consult.privacyTitle', 'خصوصيتك أولاً')}>
+      <Callout tone="safe" title={t('urgent.consult.privacyTitle', 'خصوصيتك أول حاجة')}>
         {t(
           'urgent.consult.privacyBody',
           'إجاباتك وبياناتك سرية تماماً، ولا تُحفظ على الموقع أو تُشارك مع أي طرف دون موافقتك.',
@@ -200,7 +200,7 @@ export default function UrgentConsultPage() {
           {t('urgent.contactTitle', 'قنوات التواصل السريع مع مبادرة ميريت')}
         </h2>
         <p className="text-sm text-text-muted m-0">
-          {t('urgent.contactBody', 'في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة أو التوجيه السري المجاني يمكنك التواصل معنا مباشرة:')}
+          {t('urgent.contactBody', 'في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة أو التوجيه السري المجاني يمكنك التواصل معانا مباشرة:')}
         </p>
         <div className="flex flex-wrap gap-3">
           <a

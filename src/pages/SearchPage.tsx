@@ -106,7 +106,7 @@ export default function SearchPage() {
           className="inline-flex items-center justify-center gap-2 min-h-11 px-4 shrink-0 bg-primary hover:bg-primary-hover text-primary-ink text-sm font-bold transition"
         >
           <Search className="w-[18px] h-[18px] sm:hidden" strokeWidth={2} aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">{t('home.searchNow', 'بحث الآن')}</span>
+          <span className="sr-only sm:not-sr-only">{t('home.searchNow', 'دوّر دلوقتي')}</span>
         </button>
       </form>
 

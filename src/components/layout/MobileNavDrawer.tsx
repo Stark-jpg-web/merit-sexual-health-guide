@@ -33,12 +33,12 @@ const DRAWER_LINKS: { to: string; label: string; icon: typeof Home; end?: boolea
   { to: '/guide', label: 'دليل العدوى', icon: BookOpen, key: 'nav.guideFull' },
   { to: '/prevention', label: 'الوقاية', icon: ShieldPlus, key: 'nav.preventionFull' },
   { to: '/vaccines', label: 'اللقاحات', icon: Syringe, key: 'nav.vaccines' },
-  { to: '/urgent', label: 'متى أطلب المساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true, key: 'nav.urgentFull' },
+  { to: '/urgent', label: 'إمتى أطلب مساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true, key: 'nav.urgentFull' },
   { to: '/services', label: 'خدماتنا', icon: Sparkles, key: 'nav.services' },
   { to: '/news', label: 'الأخبار', icon: Newspaper, key: 'nav.news' },
-  { to: '/sources', label: 'المراجع الطبية', icon: BookCheck, key: 'nav.sources' },
-  { to: '/about', label: 'من نحن', icon: Info, key: 'nav.about' },
-  { to: '/contact', label: 'تواصل معنا', icon: MessageCircle, key: 'nav.contact' },
+  { to: '/sources', label: 'المصادر الطبية', icon: BookCheck, key: 'nav.sources' },
+  { to: '/about', label: 'إحنا مين؟', icon: Info, key: 'nav.about' },
+  { to: '/contact', label: 'تواصل معانا', icon: MessageCircle, key: 'nav.contact' },
   { to: '/privacy', label: 'سياسة الخصوصية', icon: Lock, key: 'nav.privacy' },
 ];
 

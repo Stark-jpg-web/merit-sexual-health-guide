@@ -179,7 +179,7 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
           {vaccinesOnly ? t('nav.preventionFull', 'الوقاية') : t('nav.vaccines', 'اللقاحات')} <ForwardArrow className="inline w-4 h-4" />
         </Link>
         {!vaccinesOnly && <Link to="/testing" className="font-bold text-primary underline underline-offset-4">
-          {t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')} <ForwardArrow className="inline w-4 h-4" />
+          {t('testing.title', 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟')} <ForwardArrow className="inline w-4 h-4" />
         </Link>}
       </div>
       {!vaccinesOnly && <Callout tone="urgent" title={t('prevention.pepUrgencyTitle', '72 ساعة ممكن تغيّر حياتك')}>
@@ -331,7 +331,7 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
 
       {!vaccinesOnly && <Link to="/testing" className="merit-card bg-band p-5 sm:p-6 flex items-center justify-between gap-4">
         <span>
-          <strong className="block text-lg text-text">{t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')}</strong>
+          <strong className="block text-lg text-text">{t('testing.title', 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟')}</strong>
           <span className="block mt-1 text-sm text-text-muted">{t('testing.whenIntro', 'بعد 14 يوم من وقت التعرض، وباقي الخيارات حسب نوع التحليل.')}</span>
         </span>
         <ForwardArrow className="w-5 h-5 shrink-0 text-primary" />

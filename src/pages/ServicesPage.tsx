@@ -72,7 +72,7 @@ export default function ServicesPage() {
           to="/contact"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-text text-sm font-bold hover:border-primary transition"
         >
-          <span>{t('nav.contact', 'تواصل معنا')}</span>
+          <span>{t('nav.contact', 'تواصل معانا')}</span>
           <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
       </div>

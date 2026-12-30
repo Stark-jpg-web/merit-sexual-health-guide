@@ -1,18 +1,9 @@
-import { useEffect, useState } from 'react';
 import { HeartHandshake } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
+import { usePronouns } from '../../i18n/PronounProvider';
+import { PRONOUN_OPTIONS, type PronounOption } from '../../i18n/pronouns';
 
-const OPTIONS = [
-  'she/her',
-  'he/him',
-  'they/them',
-  'she/they',
-  'he/they',
-  'any',
-  'name-only',
-] as const;
-type PronounOption = (typeof OPTIONS)[number];
-const STORAGE_KEY = 'merit-pronouns';
+const OPTIONS = PRONOUN_OPTIONS;
 
 /**
  * Respectful pronoun prompt at the top of the hormones/transgender page.
@@ -22,27 +13,7 @@ const STORAGE_KEY = 'merit-pronouns';
  */
 export function PronounPrompt() {
   const { t } = useI18n();
-  const [choice, setChoice] = useState<PronounOption | null>(null);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && (OPTIONS as readonly string[]).includes(saved)) {
-        setChoice(saved as PronounOption);
-      }
-    } catch {
-      // storage unavailable — prompt still works for this visit
-    }
-  }, []);
-
-  const pick = (option: PronounOption) => {
-    setChoice(option);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, option);
-    } catch {
-      // ignore
-    }
-  };
+  const { choice, setChoice: pick } = usePronouns();
 
   const label = (option: PronounOption) =>
     option === 'any'
