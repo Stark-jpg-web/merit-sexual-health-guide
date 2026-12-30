@@ -284,10 +284,11 @@ export default function SiteAssistant({ open, setOpen }: {
       excludedIdsRef.current = new Set();
     }
     const best = answer.confident ? answer.hits[0] : undefined;
+    const greetingText = t('assistant.greetingReply', 'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.');
     if (best) lastHitRef.current = best;
     logAssistantQuestion({
       question,
-      answer: best ? best.excerpt : 'NO_MATCH',
+      answer: best ? best.excerpt : answer.greeting ? greetingText : 'NO_MATCH',
       matchedDoc: best ? `${best.doc.id} — ${best.doc.title}` : '',
       confident: answer.confident,
       language: lang,
@@ -659,6 +660,15 @@ function AssistantAnswerBubble({
                   'assistant.moreDetails',
                   'اكتب المزيد من التفاصيل للحصول على إجابة أوضح، وتصفح صفحات الدليل في الموقع عشان تعرف أكتر.',
                 )}
+          </p>
+        </div>
+      ) : answer.greeting ? (
+        <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
+          <p className="m-0 text-[14.5px] leading-relaxed text-text">
+            {t(
+              'assistant.greetingReply',
+              'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.',
+            )}
           </p>
         </div>
       ) : (

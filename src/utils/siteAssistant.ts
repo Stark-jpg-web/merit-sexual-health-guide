@@ -12,6 +12,7 @@ import {
   type PredefinedReply,
 } from './predefinedReplies';
 import { normalizeArabic } from './normalizeArabic';
+import { egyptianRoot } from './egyptianWords';
 
 export interface AssistantPassage {
   heading?: string;
@@ -51,6 +52,8 @@ export interface AssistantAnswer {
   urgent: boolean;
   hits: AssistantHit[];
   confident: boolean;
+  /** Greeting-only message («صباحو» / «الوو» / «اهلا») — reply with a greeting. */
+  greeting?: boolean;
 }
 
 export interface AssistantOptions {
@@ -270,7 +273,9 @@ function queryTokens(query: string): string[] {
   for (const stop of ZH_STOPWORD_SUBSTRINGS) {
     normalized = normalized.split(stop).join(' ');
   }
-  return tokenize(normalized).filter((token) => !STOPWORDS.has(token));
+  return tokenize(normalized)
+    .map((token) => (token.length >= 6 ? egyptianRoot(token) ?? token : token))
+    .filter((token) => !STOPWORDS.has(token));
 }
 
 /* ------------------------------------------------------------------ */
@@ -634,7 +639,7 @@ const SYMPTOM_CONCEPTS: SymptomConcept[] = [
   { id: 'rash', points: 6, groups: [['طفح', 'rash']] },
   { id: 'palmsSoles', points: 20, phrases: ['كف ايدي', 'كف الإيد', 'كف اليد', 'باطن رجلي', 'باطن القدم', 'باطن الرجل', 'palms and soles', 'palms', 'soles'] },
   { id: 'itching', points: 5, groups: [['حكة', 'هرش', 'itching', 'itch', 'itchy']] },
-  { id: 'testicularPain', points: 15, groups: [['خصية', 'خصيتين', 'testicle', 'testicular'], ['وجع', 'ألم', 'الم', 'تورم', 'ثقل', 'pain', 'swelling', 'swollen']] },
+  { id: 'testicularPain', points: 15, groups: [['خصية', 'خصيتين', 'بضان', 'بضاني', 'بيض', 'testicle', 'testicular'], ['وجع', 'وجعاني', 'وجعان', 'ألم', 'الم', 'تورم', 'ثقل', 'pain', 'swelling', 'swollen']] },
   { id: 'pelvicPain', points: 10, phrases: ['وجع أسفل البطن', 'ألم أسفل البطن', 'وجع في الحوض', 'ألم الحوض', 'pelvic pain', 'lower abdominal pain'] },
   { id: 'rectalPainBleeding', points: 15, groups: [['شرج', 'مستقيم', 'تبرز', 'براز', 'rectal', 'anus', 'bowel'], ['وجع', 'ألم', 'الم', 'نزيف', 'دم', 'حرقان', 'pain', 'bleeding', 'blood']] },
   { id: 'analLump', points: 17, phrases: ['كتلة حوالين الشرج', 'تورم حوالين الشرج', 'كتلة طرية', 'بواسير', 'شرخ شرجي', 'anal lump', 'hemorrhoids', 'haemorrhoids', 'anal fissure'] },
@@ -884,6 +889,19 @@ export function simplifyExcerpt(text: string, maxChars = 200): string {
   return simple;
 }
 
+
+const GREETING_TOKENS = new Set(
+  ['صباحو', 'صباح', 'الخير', 'مساء', 'اهلا', 'أهلا', 'مرحبا', 'سلام', 'الو', 'هلا', 'hello', 'hi', 'hey'].map(normalizeForSearch),
+);
+/** Greeting-only messages from the unanswered log: «صباحو», «صباح الخير»,
+ * «مساء الخير», «اهلا», «الوو» / «الووو». */
+export function isGreetingQuery(query: string): boolean {
+  const tokens = tokenize(normalizeForSearch(query)).map((tok) =>
+    tok.replace(/و{2,}/g, 'و'),
+  );
+  return tokens.length > 0 && tokens.length <= 3 && tokens.every((tok) => GREETING_TOKENS.has(tok));
+}
+
 export function askSiteAssistant(
   docs: AssistantDoc[],
   query: string,
@@ -895,6 +913,7 @@ export function askSiteAssistant(
   const availableDocs = excluded.size
     ? docs.filter((doc) => !excluded.has(doc.id))
     : docs;
+  if (isGreetingQuery(query)) return { urgent: false, hits: [], confident: true, greeting: true };
   if (tokens.length === 0 || availableDocs.length === 0) {
     return { urgent, hits: [], confident: false };
   }

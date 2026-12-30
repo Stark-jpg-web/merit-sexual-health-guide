@@ -4,7 +4,7 @@ export const fr: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Initiative Merit',
-  'site.guideTitle': 'Guide de santé sexuelle',
+  'site.guideTitle': 'Guide de santé',
   'site.slogan': 'Construire une communauté qui peut accéder à ses droits en matière de santé et de droit',
   'about.motto': 'Notre devise',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const fr: StringDict = {
   'home.cta.symptoms': 'J\u2019ai des symptômes',
   'home.cta.wantTest': 'Je veux me faire dépister',
   'home.searchPlaceholder': 'Rechercher une infection ou un symptôme...',
-  'home.searchAria': 'Rechercher dans le guide de santé sexuelle',
+  'home.searchAria': 'Rechercher dans le guide de santé',
   'home.searchNow': 'Rechercher',
   'home.try': 'Essayez :',
   'home.whereToStart': 'Par où commencer ?',
@@ -458,7 +458,7 @@ export const fr: StringDict = {
   // ---- about page ----------------------------------------------------------
   'about.title': 'À propos',
   'about.metaDescription':
-    'Découvrez l\u2019Initiative Merit, avec vous partout, et sa mission : offrir un guide de santé sexuelle gratuitement et en toute confidentialité.',
+    'Découvrez l\u2019Initiative Merit, avec vous partout, et sa mission : offrir un guide de santé gratuitement et en toute confidentialité.',
   'about.kicker': 'À propos de l\u2019initiative',
   'about.missionBody.0':
     'Après avoir reçu des questions répétées sur ce que sont les infections sexuellement transmissibles, leurs modes de transmission et la différence entre une infection et une maladie, l\u2019Initiative Merit a préparé ce guide en langage simple, afin que l\u2019information de santé soit plus facile d\u2019accès et de compréhension.',
@@ -680,6 +680,7 @@ export const fr: StringDict = {
   'assistant.possibilitiesNote': "Ce ne sont que des possibilités, pas un diagnostic — beaucoup de symptômes se ressemblent, et le test est ce qui confirme.",
   'assistant.moreDetails': "Écrivez plus de détails pour une réponse plus claire, et parcourez les pages du guide sur le site pour en savoir plus.",
   'assistant.related': 'Vous cherchez peut-être aussi :',
+  'assistant.greetingReply': "Bonjour et bienvenue chez Merit 👋 Comment puis-je aider ? Posez-moi vos questions sur le dépistage, la prévention, les services ou le guide.",
   'assistant.noMatch': 'Je ne vous comprends pas. Vous pouvez me poser la question autrement, et si vous voulez une réponse plus complète et plus rapide, écrivez-moi sur WhatsApp.',
   'assistant.detailHint': 'Écrivez plus de détails pour une réponse plus précise, par exemple : brûlure en urinant, écoulement, boutons rouges dans le dos, démangeaisons au pubis, plaie indolore, le préservatif s’est déchiré…',
   'assistant.loading': 'Recherche dans le contenu du site…',
