@@ -46,6 +46,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'other', label: 'Kasık biti, uyuz ve molluskum', route: '/guide/other', anchorId: 'other', keywords: 'kasık biti uyuz molluskum' },
       { id: 'lookalikes', label: 'Enfeksiyona benzeyen durumlar', tag: 'BV/İYE', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV mantar İYE idrar' },
       { id: 'anal-fissure-hemorrhoids', label: 'Anal fissür ve hemoroid', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissür hemoroid kanama' },
+      { id: 'hormones-transgender', label: 'Hormonlar', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
     ],
   },
   {
@@ -93,4 +94,5 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'other', label: 'Diğer' },
   { id: 'lookalikes', label: 'Benzer' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fissür ve hemoroid' },
+  { id: 'hormones-transgender', label: 'Hormonlar' },
 ];

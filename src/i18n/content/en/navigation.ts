@@ -46,6 +46,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'other', label: 'Pubic lice, scabies and molluscum', route: '/guide/other', anchorId: 'other', keywords: 'pubic lice scabies molluscum' },
       { id: 'lookalikes', label: 'Conditions resembling infections', tag: 'BV/UTI', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV yeast UTI urinary' },
       { id: 'anal-fissure-hemorrhoids', label: 'Anal fissure and haemorrhoids', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissure hemorrhoids piles rectal bleeding' },
+      { id: 'hormones-transgender', label: 'Hormones and transgender health', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
     ],
   },
   {
@@ -93,4 +94,5 @@ export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'other', label: 'Other skin' },
   { id: 'lookalikes', label: 'Look-alikes' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fissure & piles' },
+  { id: 'hormones-transgender', label: 'Hormones' },
 ];

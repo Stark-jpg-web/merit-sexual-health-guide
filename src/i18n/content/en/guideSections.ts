@@ -1713,4 +1713,48 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     readingMinutes: 4,
     searchKeywords: "viral load copies ml undetectable untransmittable u=u after infection living with hiv cd4"
   },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Transgender health",
+    title: "Hormones and transgender health",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormones",
+    icon: "heart-pulse",
+    summary: "Hormones are a personal medical decision. Here we will not tell you what to use — only what to watch out for, for your safety. Most importantly: do not take any hormones without a specialist doctor.",
+    subsections: [
+      {
+        title: "Things to watch out for:",
+        bullets: [
+          "1) Monitoring and tests: any hormones need medical follow-up and regular blood tests (such as liver function, lipids, glucose, blood pressure and haemoglobin), because effects and risks differ from person to person.",
+          "2) Health risks: some hormones can raise the risk of clots or blood thickness, or affect blood pressure, lipids and mood, especially with smoking or a medical history. Monitoring matters more than speed of results.",
+          "3) Interactions: hormones can interact with other medicines, including some HIV, PrEP and PEP medicines. Tell the doctor about everything you take so no treatment loses effectiveness.",
+          "4) Fertility: hormones can reduce fertility, and the effect may not fully reverse. If having children later matters to you, discuss it with a doctor before any step.",
+          "5) Injections and source: never share injections or equipment, and unknown sources are dangerous because you do not know what you are really taking. If you use something from a non-medical source, tell the doctor honestly — the goal is your safety, not judgement.",
+          "6) Mental health and support: support, acceptance and protection from violence and discrimination are part of health. With depression, anxiety or thoughts of self-harm, seek specialist support immediately."
+        ]
+      },
+      {
+        title: "Important advice",
+        bullets: [
+          "Do not take any hormones without a specialist doctor, and do not raise any dose on your own for faster results.",
+          "Seek care quickly for pain or swelling in one leg, chest pain or breathlessness, sudden severe headache, yellowing eyes or skin, or severe mood change.",
+          "Hormones do not protect against HIV or sexually transmitted infections; condoms and regular testing still matter. You have the right to respectful, confidential care without judgement."
+        ]
+      },
+      {
+        title: "For more information",
+        bullets: [
+          "We recommend the Transat page (ترانسات) for more information — an Arabic platform by and for trans people in the Middle East and North Africa, with articles, support and information on gender identity. Search for “Transat ترانسات” on Facebook or Instagram.",
+          "If you need help or a referral to an understanding doctor, contact Merit on WhatsApp and we will help confidentially."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "hormones transgender trans estrogen testosterone hormone therapy feminizing masculinizing"
+  },
 ];

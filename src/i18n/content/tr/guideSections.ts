@@ -1117,4 +1117,45 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     readingMinutes: 4,
     searchKeywords: "viral yük kopya belirlenemeyen bulaştırmayan u=u enfeksiyon sonrası viral load"
   },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Transgender sağlığı",
+    title: "Hormonlar ve transgender sağlığı",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormonlar",
+    icon: "heart-pulse",
+    summary: "Hormonlar kişisel bir tıbbi karardır. Burada ne alınacağını söylemeyeceğiz, sadece dikkat edilecekleri. En önemlisi: uzman doktorsuz hiçbir hormon almayın.",
+    subsections: [
+      {
+        title: "Dikkat edilecekler:",
+        bullets: [
+          "1) Takip ve testler: doktor takibi ve düzenli testler (karaciğer, lipidler, şeker, tansiyon, hemoglobin), çünkü etkiler ve riskler kişiye göre değişir.",
+          "2) Riskler: bazı hormonlar pıhtı riskini veya kan koyuluğunu artırabilir, tansiyon, lipid ve ruh halini etkileyebilir; özellikle sigara veya hastalık öyküsünde.",
+          "3) Etkileşimler: HIV, PrEP ve PEP dahil başka ilaçlarla olabilir; doktora her şeyi söyleyin.",
+          "4) Doğurganlık: kalıcı olarak azalabilir; başlamadan önce konuşun.",
+          "5) Enjeksiyon ve kaynak: malzemeyi asla paylaşmayın; bilinmeyen kaynaklar tehlikelidir. Yargısızca doktora dürüst olun.",
+          "6) Ruh sağlığı: destek, kabul ve şiddetten korunma sağlığın parçasıdır; sıkıntıda uzman yardımı alın."
+        ]
+      },
+      {
+        title: "Önemli tavsiye",
+        bullets: [
+          "Uzman doktorsuz hormon almayın, dozu kendiniz artırmayın. Bacak ağrısı/şişliği, göğüs ağrısı, nefes darlığı, ani şiddetli baş ağrısı, sarılık veya ciddi ruh hali değişiminde hızlı başvurun. Hormonlar HIV veya CYBE'lerden korumaz."
+        ]
+      },
+      {
+        title: "Daha fazla bilgi",
+        bullets: [
+          "Transat (ترانسات) sayfasını öneriyoruz: Orta Doğu ve Kuzey Afrika'da trans kişiler tarafından ve onlar için Arapça bir platform. Facebook veya Instagram'da “Transat ترانسات” arayın ya da Merit'e WhatsApp'tan gizlice ulaşın."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "hormonlar transgender östrojen testosteron hormon tedavisi trans"
+  },
 ];

@@ -23,6 +23,7 @@ import { trichSection } from './trich';
 import { otherSection } from './other';
 import { lookalikesSection } from './lookalikes';
 import { analFissureHemorrhoidsSection } from './anal-fissure-hemorrhoids';
+import { hormonesTransgenderSection } from './hormones-transgender';
 
 export { CATEGORY_META, SYMPTOM_FILTER_CHIPS } from './meta';
 
@@ -51,6 +52,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   otherSection,
   lookalikesSection,
   analFissureHemorrhoidsSection,
+  hormonesTransgenderSection,
 ];
 
 export const GUIDE_MAP: Record<string, GuideSection> = Object.fromEntries(

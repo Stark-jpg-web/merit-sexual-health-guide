@@ -1118,4 +1118,45 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     readingMinutes: 4,
     searchKeywords: "charge virale copies indétectable intransmissible u=u après infection viral load"
   },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Santé transgenre",
+    title: "Hormones et santé transgenre",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormones",
+    icon: "heart-pulse",
+    summary: "Les hormones sont une décision médicale personnelle. Ici, nous ne dirons pas quoi prendre — seulement les précautions à connaître. Surtout : ne prenez aucune hormone sans médecin spécialiste.",
+    subsections: [
+      {
+        title: "À surveiller :",
+        bullets: [
+          "1) Suivi et analyses : suivi médical et bilans réguliers (foie, lipides, glycémie, tension, hémoglobine), car les effets et risques varient selon la personne.",
+          "2) Risques : certaines hormones peuvent augmenter le risque de caillot ou épaissir le sang, ou affecter tension, lipides et humeur, surtout en cas de tabac ou d’antécédents.",
+          "3) Interactions : possibles avec d’autres médicaments, dont certains traitements VIH, PrEP et PEP ; dites tout au médecin.",
+          "4) Fertilité : elle peut diminuer durablement ; parlez-en avant toute démarche.",
+          "5) Injections et source : ne partagez jamais le matériel ; les sources inconnues sont dangereuses. Dites-le honnêtement au médecin, sans jugement.",
+          "6) Santé mentale : soutien, acceptation et protection contre la violence font partie de la santé ; en cas de détresse, demandez de l’aide spécialisée."
+        ]
+      },
+      {
+        title: "Conseil important",
+        bullets: [
+          "Ne prenez aucune hormone sans médecin spécialiste, et n’augmentez jamais une dose seul. Consultez vite en cas de douleur ou gonflement d’une jambe, douleur thoracique, essoufflement, mal de tête brutal, jaunisse ou changement d’humeur sévère. Les hormones ne protègent ni du VIH ni des IST."
+        ]
+      },
+      {
+        title: "Pour plus d’informations",
+        bullets: [
+          "Nous recommandons la page Transat (ترانسات) : plateforme arabe par et pour les personnes trans au Moyen-Orient et en Afrique du Nord. Cherchez « Transat ترانسات » sur Facebook ou Instagram, ou contactez Merit sur WhatsApp en toute confidentialité."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "hormones transgenre œstrogène testostérone hormonothérapie transgender"
+  },
 ];

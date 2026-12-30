@@ -46,6 +46,7 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'other', label: 'Piojos del pubis, sarna y molusco', route: '/guide/other', anchorId: 'other', keywords: 'piojos del pubis sarna molusco' },
       { id: 'lookalikes', label: 'Afecciones parecidas a infecciones', tag: 'VB/IU', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'VB hongos IU urinaria' },
       { id: 'anal-fissure-hemorrhoids', label: 'Fisura anal y hemorroides', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'fisura anal hemorroides sangrado' },
+      { id: 'hormones-transgender', label: 'Hormonas', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
     ],
   },
   {
@@ -93,4 +94,5 @@ export const MOBILE_GUIDE_CHIPS_ES = [
   { id: 'other', label: 'Otras' },
   { id: 'lookalikes', label: 'Similares' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fisura y hemorroides' },
+  { id: 'hormones-transgender', label: 'Hormonas' },
 ];

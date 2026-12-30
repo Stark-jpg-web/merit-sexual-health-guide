@@ -5,6 +5,10 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['هرمونات', 'الهرمونات', 'ترانسجندر', 'ترانس', 'متحول', 'متحولة', 'استروجين', 'إستروجين', 'تستوستيرون', 'علاج هرموني', 'transgender', 'hormones', 'estrogen', 'testosterone', 'hormone therapy'],
+    targetIds: ['hormones-transgender'],
+  },
+  {
     terms: ['الحمل الفيروسي', 'عدد النسخ', 'عدد نسخ الفيروس', 'copies', 'viral load', 'u=u', 'غير قابل للكشف', 'غير قابل للانتقال', 'undetectable', 'untransmittable', 'ما بعد الإصابة'],
     targetIds: ['living-with-hiv-uu', 'hiv'],
   },

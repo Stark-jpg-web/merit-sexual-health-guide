@@ -226,6 +226,13 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'anal-fissure-hemorrhoids',
         keywords: 'شرخ شرجي بواسير نزيف من الشرج ألم عند التبرز',
       },
+      {
+        id: 'hormones-transgender',
+        label: 'الهرمونات والترانسجندر',
+        route: '/guide/hormones-transgender',
+        anchorId: 'hormones-transgender',
+        keywords: 'هرمونات ترانسجندر استروجين تستوستيرون transgender hormones',
+      },
     ],
   },
   {
@@ -331,4 +338,5 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'other', label: 'جلدية أخرى' },
   { id: 'lookalikes', label: 'حالات مشابهة' },
   { id: 'anal-fissure-hemorrhoids', label: 'الشرخ والبواسير' },
+  { id: 'hormones-transgender', label: 'الهرمونات' },
 ];
