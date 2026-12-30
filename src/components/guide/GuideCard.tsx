@@ -59,7 +59,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const NO_SERVICE_SLUGS = new Set(['intro', 'sti-std', 'sexual-health', 'lookalikes', 'meta', 'other', 'safe-abortion', 'positive-sexual-health']);
   // Articles expanded from The Sex Talk بالعربي material get their own
   // purple/orange editorial styling; the rest of the site is unchanged.
-  const SEX_TALK_SLUGS = new Set(['safe-abortion', 'positive-sexual-health', 'vaginal-health', 'hormones-transgender']);
+  const SEX_TALK_SLUGS = new Set(['safe-abortion', 'positive-sexual-health', 'vaginal-health', 'hormones-transgender', 'hiv', 'hpv']);
   const freeBadge =
     FREE_BADGES[section.slug] ??
     (NO_SERVICE_SLUGS.has(section.slug)
