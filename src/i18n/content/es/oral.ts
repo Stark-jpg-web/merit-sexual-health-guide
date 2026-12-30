@@ -76,7 +76,7 @@ export const oralSectionEs: GuideSection = {
         'Preservativo: usarlo durante el sexo oral en un pene reduce la probabilidad de transmitir muchas infecciones.',
         'Barrera bucal (cuadrado de látex): una lámina fina de látex o silicona que se usa durante el sexo oral-vaginal u oral-anal para reducir el contacto directo.',
         'Vacunas: ponerse las vacunas contra la hepatitis B y el VPH (HPV) según la recomendación médica.',
-        'Pruebas: hacerse pruebas acordes con el tipo de exposición, incluido un hisopado de garganta si se sospecha gonorrea o clamidia.',
+        'Hacerse pruebas acordes con el tipo de exposición, incluido un hisopado de garganta si se sospecha gonorrea o clamidia.',
         'Es mejor evitar el sexo oral mientras haya úlceras, ampollas o sangrado en la boca o en los genitales, hasta que lo revise un médico.',
       ],
     },

@@ -76,7 +76,7 @@ export const oralSectionDe: GuideSection = {
         'Kondome: Ihre Verwendung beim Oralverkehr am Penis senkt die Wahrscheinlichkeit, viele Infektionen zu übertragen.',
         'Kofferdam (Dental Dam): ein dünnes Latex- oder Silikontuch, das beim Oral-Vaginal- oder Oral-Anal-Verkehr verwendet wird, um direkten Kontakt zu verringern.',
         'Impfungen: Lassen Sie sich entsprechend der medizinischen Empfehlung gegen Hepatitis B und HPV impfen.',
-        'Tests: Lassen Sie Tests durchführen, die zur Art der Exposition passen, einschließlich eines Rachenabstrichs, wenn Gonorrhoe oder Chlamydien vermutet werden.',
+        'Lassen Sie Tests durchführen, die zur Art der Exposition passen, einschließlich eines Rachenabstrichs, wenn Gonorrhoe oder Chlamydien vermutet werden.',
         'Es ist am besten, auf Oralverkehr zu verzichten, solange Geschwüre, Bläschen oder Blutungen im Mund oder im Genitalbereich bestehen, bis eine Ärztin oder ein Arzt dies untersucht hat.',
       ],
     },

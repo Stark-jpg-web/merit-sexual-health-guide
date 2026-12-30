@@ -24,7 +24,7 @@ const subs: Partial<Sub>[] = [
     'Condoms: using one during oral sex on a penis lowers the chance of passing on many infections.',
     'Dental dam: a thin latex or silicone sheet used during oral-vaginal or oral-anal sex to reduce direct contact.',
     'Vaccines: get hepatitis B and HPV vaccines as medically recommended.',
-    'Testing: get tests that match the type of exposure, including a throat swab if gonorrhoea or chlamydia is suspected.',
+    'Get tests that match the type of exposure, including a throat swab if gonorrhoea or chlamydia is suspected.',
     'It is best to avoid oral sex while there are sores, blisters or bleeding in the mouth or genitals, until a doctor has checked.',
   ] },
   { title: 'Which tests after exposure?',

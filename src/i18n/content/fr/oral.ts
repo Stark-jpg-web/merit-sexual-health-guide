@@ -76,7 +76,7 @@ export const oralSectionFr: GuideSection = {
         'Préservatif : l’utiliser pendant un sexe oral sur un pénis réduit la probabilité de transmettre de nombreuses infections.',
         'Digue dentaire : une fine feuille de latex ou de silicone utilisée pendant un sexe oral-vaginal ou oral-anal pour réduire le contact direct.',
         'Vaccins : faites-vous vacciner contre l’hépatite B et le HPV selon les recommandations médicales.',
-        'Dépistage : faites des tests adaptés au type d’exposition, y compris un prélèvement de gorge si une gonorrhée ou une chlamydia est suspectée.',
+        'Faites des tests adaptés au type d’exposition, y compris un prélèvement de gorge si une gonorrhée ou une chlamydia est suspectée.',
         'Il vaut mieux éviter le sexe oral en présence d’ulcères, de vésicules ou de saignements dans la bouche ou sur les organes génitaux, jusqu’à ce qu’un médecin ait examiné.',
       ],
     },
