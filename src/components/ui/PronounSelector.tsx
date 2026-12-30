@@ -20,7 +20,7 @@ export function PronounSelector() {
         onChange={(event) => {
           if (isPronounOption(event.target.value)) setChoice(event.target.value);
         }}
-        className="w-full min-h-[44px] rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm font-semibold text-white [&>option]:text-text"
+        className="pronoun-select w-full min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold"
       >
         <option value="">{t('pronoun.selectorPlaceholder', 'اختار/اختاري البروناونس')}</option>
         {PRONOUN_OPTIONS.map((option) => (

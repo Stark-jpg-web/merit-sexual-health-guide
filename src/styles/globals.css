@@ -14,6 +14,7 @@
    deep teal-charcoal dark surfaces, soft (non-pure) text, AA contrast. */
 :root,
 [data-theme='light'] {
+  color-scheme: light;
   --bg: #f8f9f5;
   --band: #e9efe9;
   --surface: #ffffff;
@@ -50,6 +51,9 @@
   --safe-text: #165b33;
   --footer-bg: #123840;
   --footer-text: #e2efec;
+  --footer-control-bg: #1d4c55;
+  --footer-control-border: #5f8a90;
+  --footer-control-text: #f4faf8;
   --wa-green: #25d366;
 
   /* Category accents */
@@ -62,6 +66,7 @@
 
 [data-theme='dark'],
 .dark {
+  color-scheme: dark;
   --bg: #101d21;
   --band: #14262c;
   --surface: #182c33;
@@ -98,6 +103,9 @@
   --safe-text: #a9dfc0;
   --footer-bg: #0c1d23;
   --footer-text: #dfeeea;
+  --footer-control-bg: #17333c;
+  --footer-control-border: #466873;
+  --footer-control-text: #eef7f4;
   --wa-green: #25d366;
 
   /* Category accents tuned for dark contrast */
@@ -106,6 +114,24 @@
   --cat-bacterial: #ddb26a;
   --cat-parasitic: #9cc48f;
   --cat-lookalikes: #b8a6d8;
+}
+
+/* Pronoun selector sits on the dark footer in both themes: solid
+   theme-aware control colours (never a white native popup in dark
+   mode), with the dropdown list painted from surface/text tokens. */
+.pronoun-select {
+  color-scheme: inherit;
+  background-color: var(--footer-control-bg);
+  border-color: var(--footer-control-border);
+  color: var(--footer-control-text);
+}
+.pronoun-select option {
+  background-color: var(--surface);
+  color: var(--text);
+}
+.pronoun-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 @layer base {
