@@ -677,4 +677,7 @@ export const zh: StringDict = {
   "prevention.prepWho": "PrEP 适用于未感染 HIV 且可能反复暴露的人，例如未坚持使用安全套或共用注射器具的人。即使尚未发生暴露，也可以与医务人员讨论。",
   "prevention.prepHow": "按处方使用 PrEP 可大幅降低 HIV 感染风险。保护并非立即生效；所需时间取决于药物和暴露类型。开始前检测 HIV，按计划随访，不要自行开始或停药。",
   "prevention.prepNotPep": "如果过去 72 小时内可能发生暴露，请紧急接受 PEP 评估，而不要依赖现在才开始使用 PrEP。PrEP 和 PEP 均不能预防其他性传播感染。",
+  "toc.bodyRights": "身体、健康与权利",
+  "home.qa.services.sub": "选择您需要的服务",
+  "home.qa.news.sub": "性健康最新消息",
 };

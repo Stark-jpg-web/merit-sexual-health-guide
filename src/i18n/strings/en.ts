@@ -758,4 +758,7 @@ export const en: StringDict = {
   "prevention.prepWho": "PrEP is for people without HIV who may be exposed repeatedly, for example through inconsistent condom use or shared injection equipment. You can discuss it with a provider even before an exposure occurs.",
   "prevention.prepHow": "PrEP greatly reduces HIV risk when used as prescribed. Protection is not immediate; time to protection depends on the medicine and type of exposure. Test for HIV before starting, follow the monitoring plan, and do not start or stop on your own.",
   "prevention.prepNotPep": "If there has been a recent possible exposure within 72 hours, seek urgent PEP assessment instead of relying on starting PrEP now. Neither PrEP nor PEP protects against other STIs.",
+  'toc.bodyRights': 'Body, health and rights',
+  'home.qa.services.sub': 'Choose the services you need',
+  'home.qa.news.sub': 'Latest sexual-health news',
 };

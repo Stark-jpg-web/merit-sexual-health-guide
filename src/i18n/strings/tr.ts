@@ -756,4 +756,7 @@ export const tr: StringDict = {
   "prevention.prepWho": "PrEP, HIV’i olmayan ve örneğin düzensiz prezervatif kullanımı veya ortak enjeksiyon ekipmanı nedeniyle tekrar maruz kalabilecek kişiler içindir. Maruziyet olmadan önce de sağlık uzmanıyla görüşebilirsiniz.",
   "prevention.prepHow": "PrEP reçeteye uygun kullanıldığında HIV riskini büyük ölçüde azaltır. Koruma hemen başlamaz; süre ilaç ve maruziyet türüne bağlıdır. Başlamadan önce HIV testi yaptırın, takip planına uyun, kendi başınıza başlamayın veya bırakmayın.",
   "prevention.prepNotPep": "Son 72 saat içinde olası maruziyet varsa şimdi PrEP’e başlamak yerine acil PEP değerlendirmesi alın. PrEP ve PEP diğer CYBE’lere karşı korumaz.",
+  'toc.bodyRights': 'Beden, sağlık ve haklar',
+  'home.qa.services.sub': 'İhtiyacınız olan hizmetleri seçin',
+  'home.qa.news.sub': 'Cinsel sağlıkta son haberler',
 };

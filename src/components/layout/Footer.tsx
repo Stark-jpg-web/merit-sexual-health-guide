@@ -44,6 +44,12 @@ export function Footer() {
               <Link to="/services" className="hover:text-white transition">
                 {t('footer.services', 'خدماتنا')}
               </Link>
+              <Link to="/news" className="hover:text-white transition">
+                {t('nav.news', 'الأخبار')}
+              </Link>
+              <Link to="/search" className="hover:text-white transition">
+                {t('search.title', 'البحث في الموقع')}
+              </Link>
               <Link to="/sources" className="hover:text-white transition">
                 {t('footer.sources', 'المراجع الطبية')}
               </Link>

@@ -758,4 +758,7 @@ export const fr: StringDict = {
   "prevention.prepWho": "La PrEP s’adresse aux personnes sans VIH susceptibles d’être exposées régulièrement, par exemple en cas d’utilisation irrégulière du préservatif ou de partage de matériel d’injection. Parlez-en à un soignant même avant une exposition.",
   "prevention.prepHow": "La PrEP réduit fortement le risque de VIH lorsqu’elle est utilisée selon la prescription. La protection n’est pas immédiate : le délai dépend du médicament et du type d’exposition. Faites un test VIH avant de commencer, suivez le plan de suivi et ne commencez ni n’arrêtez seul.",
   "prevention.prepNotPep": "En cas d’exposition possible dans les 72 dernières heures, demandez une évaluation urgente pour la PEP plutôt que de compter sur une PrEP commencée maintenant. Ni la PrEP ni la PEP ne protègent des autres IST.",
+  'toc.bodyRights': 'Corps, santé et droits',
+  'home.qa.services.sub': 'Choisissez les services dont vous avez besoin',
+  'home.qa.news.sub': 'Dernières actualités en santé sexuelle',
 };
