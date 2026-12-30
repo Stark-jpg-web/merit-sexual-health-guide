@@ -424,7 +424,6 @@ export const ur: StringDict = {
   "sources.lastReview": "آخری طبی جائزہ:",
   "sources.itemLastReviewed": "آخری جائزہ",
   "sources.notReviewedYet": "ابھی تک نہیں ہوا",
-  "urgent.print": "پرنٹ کریں / PDF محفوظ کریں",
   "sources.callout": "یہ ورژن ورلڈ ہیلتھ آرگنائزیشن اور بیماریوں کے کنٹرول اور روک تھام کے مراکز اور aidsmap سے حقائق کے پرچے اور رہنما خطوط پر مبنی ہے۔",
   "sources.whoGroup": "ورلڈ ہیلتھ آرگنائزیشن (WHO)",
   "sources.cdcGroup": "سینٹرز فار ڈیزیز کنٹرول اینڈ پریوینشن (CDC)",

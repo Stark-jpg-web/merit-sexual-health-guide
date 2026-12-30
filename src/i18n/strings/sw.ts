@@ -423,7 +423,6 @@ export const sw: StringDict = {
   "sources.lastReview": "Mapitio ya mwisho ya matibabu:",
   "sources.itemLastReviewed": "Ilipitiwa mwisho",
   "sources.notReviewedYet": "Bado haijakamilika",
-  "urgent.print": "Chapisha / Hifadhi kama PDF",
   "sources.callout": "Toleo hili linatumia karatasi za ukweli na miongozo kutoka Shirika la Afya Ulimwenguni na Vituo vya Kudhibiti na Kuzuia Magonjwa na aidsmap.",
   "sources.whoGroup": "Shirika la Afya Duniani (WHO)",
   "sources.cdcGroup": "Vituo vya Kudhibiti na Kuzuia Magonjwa (CDC)",
