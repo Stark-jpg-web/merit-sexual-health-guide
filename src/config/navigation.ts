@@ -339,4 +339,5 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'lookalikes', label: 'حالات مشابهة' },
   { id: 'anal-fissure-hemorrhoids', label: 'الشرخ والبواسير' },
   { id: 'hormones-transgender', label: 'الهرمونات' },
+  { id: 'vaginal-health', label: 'صحة المهبل' },
 ];

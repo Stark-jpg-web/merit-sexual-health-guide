@@ -1158,4 +1158,63 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     readingMinutes: 5,
     searchKeywords: "hormonlar transgender östrojen testosteron hormon tedavisi trans"
   },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Vajinal sağlık",
+  "title": "Vajinası olanlar: vajinal cinsel sağlık",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vajina",
+  "icon": "heart-pulse",
+  "summary": "Vajina kendini temizler; akıntı sağlığının parçasıdır. Kimliği ne olursa olsun vajinası olan herkes için.",
+  "subsections": [
+    {
+      "title": "Görünüm ve his",
+      "bullets": [
+        "Vulva dış kısımdır; vajina esnek iç kanaldır. Şekil ve renk çok değişir, normaldir.",
+        "Normalde kalıcı kaşıntı, yanma veya ağrı olmaz. Su/silikon bazlı kayganlaştırıcı sürtünmeyi azaltır.",
+        "Normal akıntı: şeffaf, beyaz veya krem, hafif koku, döngüyle değişir. Görünüm tek başına tanı koymaz — test doğrular."
+      ]
+    },
+    {
+      "title": "Akıntı normal mi?",
+      "bullets": [
+        "Normal: kaşıntısız, güçlü kokusuz şeffaf/beyaz akıntı.",
+        "Kontrol gerekir: balık kokusu, gri akıntı, yoğun kaşıntıyla beyaz topaklı akıntı, sarı/yeşil akıntı veya adet dışı kanama.",
+        "Bakteriyel vajinoz: dengesizlik, balık kokusu. Mantar: kaşıntı, kalın beyaz akıntı. Belirtiler benzer; tanısız tekrar tedaviden kaçının."
+      ]
+    },
+    {
+      "title": "Duşsuz bakım",
+      "bullets": [
+        "Vajina içine duş, sabun veya kokulu ürün koymayın; sağlıklı bakterileri bozar.",
+        "Vulvayı ılık suyla nazikçe yıkayın, iyi kurulayın, pamuklu iç çamaşırı giyin.",
+        "Vajinaya asla sarımsak, sirke veya ot koymayın."
+      ]
+    },
+    {
+      "title": "Adet, doğum kontrolü, CYBE",
+      "bullets": [
+        "Ped/tampon/kabı düzenli değiştirin, ellerinizi yıkayın.",
+        "CYBE'den de koruyan tek yöntem kondomdur; diğerleri gebeliği önler. Doktorla seçin.",
+        "Vajinal seks: HIV, klamidya, bel soğukluğu, frengi, HPV, herpes, trikomonas olabilir, çoğu kez belirtisiz. Kondom, kayganlaştırıcı, düzenli test. Kondomsuz seksten sonra PEP 72 saat içinde başlamalı."
+      ]
+    },
+    {
+      "title": "Ne zaman doktora — Merit'te",
+      "bullets": [
+        "Şiddetli kasık ağrısı, ateş, seks sonrası kanama, ağrılı yaralar, kalıcı yanma veya gebelikte belirtiler: hızlı başvurun.",
+        "Merit'te her gün HIV ve frengi testi, pazar dermatoloji/zührevi, Faisal El Eshreen Caddesi'nde Dr. Ali'yi sorun. Ayrıntılar test sayfasında.",
+        "Saygılı, gizli, yargısız bakım."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vajina vajinal sağlık akıntı kaşıntı vajinoz mantar vajinal duş adet doğum kontrolü"
+},
 ];

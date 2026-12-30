@@ -47,6 +47,7 @@ export const TOC_GROUPS_DE: TocGroup[] = [
       { id: 'lookalikes', label: 'Erkrankungen, die Infektionen ähneln', tag: 'BV/HWI', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV pilz HWI harnweg' },
       { id: 'anal-fissure-hemorrhoids', label: 'Analfissur und Hämorrhoiden', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'Analfissur Hämorrhoiden Blutung' },
       { id: 'hormones-transgender', label: 'Hormone', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
+      { id: 'vaginal-health', label: 'Menschen mit Vagina: vaginale Gesundheit', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'Vagina Ausfluss Juckreiz Gesundheit' },
     ],
   },
   {
@@ -95,4 +96,5 @@ export const MOBILE_GUIDE_CHIPS_DE = [
   { id: 'lookalikes', label: 'Ähnliche' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fissur & Hämorrhoiden' },
   { id: 'hormones-transgender', label: 'Hormone' },
+  { id: 'vaginal-health', label: 'Vagina' },
 ];

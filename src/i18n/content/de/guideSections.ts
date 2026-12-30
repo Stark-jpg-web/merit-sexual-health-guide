@@ -1158,4 +1158,63 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     readingMinutes: 5,
     searchKeywords: "Hormone transgender Östrogen Testosteron Hormontherapie trans"
   },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Vaginale Gesundheit",
+  "title": "Menschen mit Vagina: vaginale sexuelle Gesundheit",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vagina",
+  "icon": "heart-pulse",
+  "summary": "Die Vagina reinigt sich selbst; Ausfluss gehört zu ihrer Gesundheit. Für alle Menschen mit Vagina, unabhängig von der Identität.",
+  "subsections": [
+    {
+      "title": "Aussehen und Gefühl",
+      "bullets": [
+        "Die Vulva ist außen, die Vagina ein flexibler innerer Kanal. Formen und Farben variieren stark — das ist normal.",
+        "Normalerweise kein anhaltender Juckreiz, Brennen oder Schmerz. Gleitmittel auf Wasser-/Silikonbasis mindert Reibung.",
+        "Normaler Ausfluss: klar, weiß oder cremig, milder Geruch, zyklusabhängig. Aussehen allein diagnostiziert nicht — Tests bestätigen."
+      ]
+    },
+    {
+      "title": "Ausfluss normal oder nicht",
+      "bullets": [
+        "Normal: klarer/weißer Ausfluss ohne Juckreiz oder starken Geruch.",
+        "Prüfen lassen: Fischgeruch, grauer Ausfluss, weiß-klumpiger Ausfluss mit starkem Juckreiz, gelb/grün oder Blutungen außerhalb der Periode.",
+        "Bakterielle Vaginose: Ungleichgewicht, Fischgeruch. Pilz: Juckreiz, dicker weißer Ausfluss. Symptome ähneln sich; keine wiederholte Selbstbehandlung ohne Diagnose."
+      ]
+    },
+    {
+      "title": "Pflege ohne Scheidenspülung",
+      "bullets": [
+        "Keine Spülungen, Seife oder Duftprodukte in der Vagina — sie stören gesunde Bakterien.",
+        "Vulva sanft mit warmem Wasser waschen, gut trocknen, Baumwollunterwäsche.",
+        "Niemals Knoblauch, Essig oder Kräuter in die Vagina geben."
+      ]
+    },
+    {
+      "title": "Periode, Verhütung, STI",
+      "bullets": [
+        "Binden/Tampons/Cup regelmäßig wechseln, Hände waschen.",
+        "Nur Kondome schützen auch vor STI; andere Methoden verhindern Schwangerschaft. Auswahl mit Ärztin/Arzt.",
+        "Vaginalsex: HIV, Chlamydien, Gonorrhö, Syphilis, HPV, Herpes, Trichomoniasis möglich, oft ohne Symptome. Kondom, Gleitmittel, regelmäßige Tests. Nach Sex ohne Kondom PEP innerhalb von 72 Std. beginnen."
+      ]
+    },
+    {
+      "title": "Wann zum Arzt — bei Merit",
+      "bullets": [
+        "Starker Beckenschmerz, Fieber, Blutung nach Sex, schmerzhafte Wunden, anhaltendes Brennen oder Symptome in der Schwangerschaft: schnell abklären.",
+        "Bei Merit: HIV- und Syphilis-Tests täglich, Dermatologie/Venerologie sonntags, nach Dr. Ali fragen, Faisal, El-Eshreen-Straße. Details auf der Testseite.",
+        "Respektvolle, vertrauliche Versorgung ohne Urteil."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "Vagina vaginale Gesundheit Ausfluss Juckreiz Vaginose Pilz Scheidenspülung Periode Verhütung"
+},
 ];

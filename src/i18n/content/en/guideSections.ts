@@ -1757,4 +1757,71 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     readingMinutes: 5,
     searchKeywords: "hormones transgender trans estrogen testosterone hormone therapy feminizing masculinizing"
   },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Vaginal health",
+  "title": "People with a vagina: vaginal sexual health",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vaginal health",
+  "icon": "heart-pulse",
+  "summary": "The vagina cleans itself, and discharge is a normal part of its health. This page is for everyone with a vagina, whatever their identity: what is normal, when a change matters, and care without internal washing.",
+  "subsections": [
+    {
+      "title": "What it looks and feels like",
+      "bullets": [
+        "Look: the vulva is the outside; the vagina is a flexible internal canal. Vulva shape, colour and labia size vary a lot from person to person — that variation is normal and needs no fixing.",
+        "Feel: normally no persistent itching, burning or pain. Lubrication increases with arousal; dryness can happen with stress, medicines or hormonal changes, and water- or silicone-based lubricant reduces friction and pain.",
+        "Forms: normal discharge is clear, white or creamy, with a mild or no strong smell, changing with the cycle — thinner and stretchier around ovulation, thicker at other times. Appearance alone is not a diagnosis — testing confirms."
+      ]
+    },
+    {
+      "title": "Discharge: normal and not normal",
+      "bullets": [
+        "Usually normal: clear or white discharge with no itching, burning or strong smell, even if the amount changes during the month, with arousal, pregnancy or hormonal contraception.",
+        "Needs a check: a strong fishy smell especially after sex, thin grey discharge, white clumpy cottage-cheese-like discharge with severe itching, yellow/green or frothy discharge, or bleeding unrelated to a period.",
+        "Bacterial vaginosis (BV) is an imbalance of vaginal bacteria, often grey discharge and a fishy smell. Yeast (candida) often causes itching, burning and thick white discharge. Symptoms overlap, so repeated pharmacy treatment without diagnosis can delay the right treatment."
+      ]
+    },
+    {
+      "title": "Daily care without douching",
+      "bullets": [
+        "The vagina cleans itself with discharge; do not use internal douches, washes, soap or scented products inside it — they disturb healthy bacteria and raise inflammation.",
+        "Wash the vulva outside gently with warm water, dry well, and wear cotton underwear and not-too-tight clothes. Avoid scented wipes and sprays if they irritate.",
+        "Never put garlic, vinegar, herbs or anything else inside the vagina to treat or clean it; it can burn, irritate and make things worse."
+      ]
+    },
+    {
+      "title": "Periods and contraception",
+      "bullets": [
+        "Periods vary in length, amount and pain. Change pads, tampons or a cup regularly, wash hands before and after, and clean a reusable cup as instructed.",
+        "Contraception options include external/internal condoms, pills, injections, IUDs and implants. Only condoms also protect against sexually transmitted infections; other methods prevent pregnancy only. Choose with a doctor based on health and preference.",
+        "A late period with possible pregnancy, heavy bleeding, severe pain or dizziness needs prompt medical assessment."
+      ]
+    },
+    {
+      "title": "Sex, infections and pain",
+      "bullets": [
+        "Vaginal sex can transmit HIV, chlamydia, gonorrhoea, syphilis, HPV, herpes and trichomoniasis, often with no symptoms. Condoms, lubricant and regular testing reduce risk; HPV, herpes and syphilis can also pass by skin contact.",
+        "Pain during sex is not something to endure: it may be dryness, infection, pelvic-floor spasm or another cause. Stop if it hurts, use lubricant, and get checked if it repeats.",
+        "After condomless sex or a broken condom: HIV PEP must start within 72 hours and every hour counts — go to the nearest medical facility and message Merit on WhatsApp at the same time. Ask about emergency contraception and testing times."
+      ]
+    },
+    {
+      "title": "When to see a doctor — and at Merit",
+      "bullets": [
+        "Seek care soon for severe pelvic pain or fever, bleeding after sex or between periods, painful sores or bumps, persistent burning when peeing, strong-smelling or changed discharge, or symptoms in pregnancy.",
+        "At Merit we offer HIV and syphilis testing every day, and a dermatology/venereology clinic on Sunday. Ask for Dr Ali there, in Faisal, El Eshreen Street. Details and map are on the testing page.",
+        "You have the right to respectful, confidential care without judgement, whatever your identity, appearance or sex life."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vagina vaginal health discharge itching BV yeast candida douching period contraception people with a vagina"
+},
 ];

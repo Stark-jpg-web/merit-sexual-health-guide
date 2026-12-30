@@ -47,6 +47,7 @@ export const TOC_GROUPS_FR: TocGroup[] = [
       { id: 'lookalikes', label: 'Affections ressemblant à des infections', tag: 'VB/IU', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'VB mycose IU urinaire' },
       { id: 'anal-fissure-hemorrhoids', label: 'Fissure anale et hémorroïdes', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'fissure anale hémorroïdes saignement' },
       { id: 'hormones-transgender', label: 'Hormones and transgender health', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
+      { id: 'vaginal-health', label: 'Personnes avec un vagin : santé vaginale', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagin pertes démangeaisons santé' },
     ],
   },
   {
@@ -95,4 +96,5 @@ export const MOBILE_GUIDE_CHIPS_FR = [
   { id: 'lookalikes', label: 'Similaires' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fissure et hémorroïdes' },
   { id: 'hormones-transgender', label: 'Hormones' },
+  { id: 'vaginal-health', label: 'Vagin' },
 ];
