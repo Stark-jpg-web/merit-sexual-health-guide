@@ -274,7 +274,7 @@ function queryTokens(query: string): string[] {
     normalized = normalized.split(stop).join(' ');
   }
   return tokenize(normalized)
-    .map((token) => (token.length >= 6 ? egyptianRoot(token) ?? token : token))
+    .map((token) => (token.length >= 5 ? egyptianRoot(token) ?? token : token))
     .filter((token) => !STOPWORDS.has(token));
 }
 
