@@ -430,6 +430,7 @@ export const ur: StringDict = {
   "sources.cdcGroup": "سینٹرز فار ڈیزیز کنٹرول اینڈ پریوینشن (CDC)",
   "sources.aidsmapGroup": "aidsmap",
   'sources.sexTalkGroup': 'The Sex Talk بالعربي',
+  'sources.transatGroup': 'ترانسات Transat',
   "sources.imageCreditsTitle": "طبی تصاویر کے ذرائع",
   "sources.imageCreditsNote": 'رہنما مضامین کی تصاویر افراد کی طبی تصاویر ہیں، جو اس وقت تک دھندلی رہتی ہیں جب تک آپ انہیں دیکھنا نہ چاہیں؛ ویکسین اور علاج کی شکل کی مثالی تصاویر براہ راست دکھائی جاتی ہیں۔ ہر تصویر عوامی ذریعے (CDC PHIL، Pexels یا CC لائسنس یافتہ ماخذ) سے ہے جس کا ذریعہ اور لائسنس درج ہے؛ اس کا مطلب یہ نہیں کہ ماخذ ادارہ اس ویب سائٹ کی تائید کرتا ہے۔',
   "nf.title": "صفحہ نہیں ملا",

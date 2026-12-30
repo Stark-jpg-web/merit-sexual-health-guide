@@ -36,7 +36,7 @@ describe('language coverage', () => {
         expect(tocIds).toContain(id);
       }
       expect(bundle.tocGroups.find(g => g.id === 'body-rights')?.items.map(i => i.id))
-        .toEqual(['hormones-transgender','vaginal-health','safe-abortion','positive-sexual-health']);
+        .toEqual(['hormones-transgender','vaginal-health','safe-abortion','positive-sexual-health','female-genital-mutilation','menstrual-cycle-mood','beauty-standards']);
       expect(bundle.mobileChips.map(c => c.id).sort())
         .toEqual(bundle.guideSections.map(s2 => s2.slug).sort());
       const dict = await loadStrings(code);

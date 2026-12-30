@@ -430,6 +430,7 @@ export const zh: StringDict = {
   "sources.cdcGroup": "疾病控制与预防中心 (CDC)",
   "sources.aidsmapGroup": "aidsmap",
   'sources.sexTalkGroup': 'The Sex Talk بالعربي',
+  'sources.transatGroup': 'ترانسات Transat',
   "sources.imageCreditsTitle": "医学图片来源",
   "sources.imageCreditsNote": '指南文章中的图片是人物医学照片，在你选择查看前保持模糊；疫苗和治疗形态的示意照片则直接显示。每张图片均来自公共来源（CDC PHIL、Pexels 或 CC 许可的开放获取来源），并注明来源和许可；这并不意味着来源机构认可本网站。',
   "nf.title": "找不到页面",

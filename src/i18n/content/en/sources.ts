@@ -151,4 +151,28 @@ export const SOURCES_EN: SourceItem[] = [
     "title": "The Sex Talk بالعربي: Warda Asks — Safe Abortion Guide in Arabic",
     "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
   },
+  {
+    "id": "who-fgm",
+    "org": "WHO",
+    "title": "WHO: Female genital mutilation",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation"
+  },
+  {
+    "id": "transat-myths",
+    "org": "ترانسات Transat",
+    "title": "Transat: Myths about trans people (Arabic)",
+    "url": "https://transatmena.org/%d8%ae%d8%b1%d8%a7%d9%81%d8%a7%d8%aa-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%a3%d8%b4%d8%ae%d8%a7%d8%b5-%d8%a7%d9%84%d8%aa%d8%b1%d8%a7%d9%86%d8%b3/"
+  },
+  {
+    "id": "transat-ally",
+    "org": "ترانسات Transat",
+    "title": "Transat: How to support trans people (Arabic)",
+    "url": "https://transatmena.org/productions/%d9%83%d9%8a%d9%81-%d8%aa%d9%83%d9%88%d9%86-%d8%af%d8%a7%d8%b9%d9%85%d9%8b%d8%a7-%d9%84%d9%84%d8%aa%d8%b1%d8%a7%d9%86%d8%b3/"
+  },
+  {
+    "id": "transat-identity",
+    "org": "ترانسات Transat",
+    "title": "Transat: Whirlpools of identity (Arabic)",
+    "url": "https://transatmena.org/%d8%af%d9%88%d8%a7%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%87%d9%88%d9%8a%d8%a9/"
+  },
 ];

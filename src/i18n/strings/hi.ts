@@ -430,6 +430,7 @@ export const hi: StringDict = {
   "sources.cdcGroup": "रोग नियंत्रण और रोकथाम केंद्र (सीडीसी)",
   "sources.aidsmapGroup": "aidsmap",
   'sources.sexTalkGroup': 'The Sex Talk بالعربي',
+  'sources.transatGroup': 'ترانسات Transat',
   "sources.imageCreditsTitle": "चिकित्सा छवियों के स्रोत",
   "sources.imageCreditsNote": 'गाइड लेखों की छवियाँ लोगों की चिकित्सा तस्वीरें हैं, जो तब तक धुंधली रहती हैं जब तक आप उन्हें देखना न चुनें; टीके और उपचार स्वरूप की उदाहरण तस्वीरें सीधे दिखाई जाती हैं। प्रत्येक छवि सार्वजनिक स्रोत (CDC PHIL, Pexels या CC-लाइसेंस प्राप्त स्रोत) से है, जिसका स्रोत और लाइसेंस दिया गया है; इसका अर्थ यह नहीं है कि स्रोत संगठन इस साइट का समर्थन करता है।',
   "nf.title": "पेज नहीं मिला",

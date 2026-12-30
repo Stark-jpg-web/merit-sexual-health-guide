@@ -27,6 +27,9 @@ import { hormonesTransgenderSection } from './hormones-transgender';
 import { vaginalHealthSection } from './vaginal-health';
 import { safeAbortionSection } from './safe-abortion';
 import { positiveSexualHealthSection } from './positive-sexual-health';
+import { femaleGenitalMutilationSection } from './female-genital-mutilation';
+import { menstrualCycleMoodSection } from './menstrual-cycle-mood';
+import { beautyStandardsSection } from './beauty-standards';
 
 export { CATEGORY_META, SYMPTOM_FILTER_CHIPS } from './meta';
 
@@ -59,6 +62,9 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   vaginalHealthSection,
   safeAbortionSection,
   positiveSexualHealthSection,
+  femaleGenitalMutilationSection,
+  menstrualCycleMoodSection,
+  beautyStandardsSection,
 ];
 
 export const GUIDE_MAP: Record<string, GuideSection> = Object.fromEntries(

@@ -5,6 +5,22 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['ختان', 'ختان البنات', 'تشويه الأعضاء التناسلية', 'طهور البنات', 'fgm', 'female genital mutilation', 'genital cutting'],
+    targetIds: ['female-genital-mutilation', 'vaginal-health'],
+  },
+  {
+    terms: ['دورة شهرية', 'الدورة الشهرية', 'بيريود', 'حيض', 'مزاج قبل الدورة', 'ألم الدورة', 'وجع الدورة', 'pms', 'pmdd', 'period mood', 'menstrual cycle'],
+    targetIds: ['menstrual-cycle-mood', 'vaginal-health'],
+  },
+  {
+    terms: ['معايير الجمال', 'صورة الجسم', 'تفتيح البشرة', 'كريم تفتيح', 'عدم رضا عن الجسم', 'beauty standards', 'body image', 'skin lightening'],
+    targetIds: ['beauty-standards', 'positive-sexual-health'],
+  },
+  {
+    terms: ['ترانسات', 'transat', 'خرافات حول الترانس', 'دعم الترانس', 'حليف الترانس', 'الانزعاج الجندري', 'ديسفوريا', 'gender dysphoria', 'trans ally'],
+    targetIds: ['hormones-transgender'],
+  },
+  {
     terms: ['نسوية', 'نسوي', 'حقوق النساء', 'حقوق المرأة', 'عنف جنسي', 'اغتصاب', 'إكراه', 'اكراه', 'تفاوض على الواقي', 'مسحة عنق الرحم', 'فحص عنق الرحم', 'عذرية', 'feminist', 'women rights', 'sexual violence', 'rape', 'coercion', 'cervical screening', 'virginity'],
     targetIds: ['hiv', 'hpv', 'vaginal-health', 'positive-sexual-health'],
   },

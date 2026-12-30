@@ -1772,6 +1772,16 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ]
       },
       {
+        title: "Identity and support: myths and facts",
+        bullets: [
+          "Gender identity is not sexual orientation: a trans person may be gay, straight, bisexual or otherwise, because identity is about who I am and orientation is about who I am drawn to.",
+          "Being trans is not a mental illness or a hormone disorder. Much psychological distress comes from rejection, violence and discrimination; gender dysphoria is distress from mismatch between body or social perception and identity, physically or socially.",
+          "As Transat puts it, there is no single path to transition. Some people choose medical interventions, some do not need them or cannot access them, and identity is not determined by surgery, hormones or body shape.",
+          "Practical support: use the name and pronouns the person chooses, do not ask curious questions about their body or surgery, and never out them without permission. Respect and confidentiality are real protection, especially where safety is uncertain.",
+          "This content mixes Transat material with general medical guidance; our sources are listed on the sources page. And still: do not take any hormones without a specialist doctor."
+        ]
+      },
+      {
         title: "For more information",
         bullets: [
           "We recommend the Transat page (ترانسات) for more information — an Arabic platform by and for trans people in the Middle East and North Africa, with articles, support and information on gender identity. Search for “Transat ترانسات” on Facebook or Instagram.",
@@ -1987,5 +1997,170 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
   ],
   "readingMinutes": 6,
   "searchKeywords": "positive sexual health consent pleasure communication boundaries body acceptance relationships"
+},
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Body and rights",
+  "title": "Female genital mutilation (FGM)",
+  "englishTag": "FGM",
+  "shortLabel": "FGM",
+  "icon": "scale",
+  "summary": "FGM is cutting or injuring girls' and women's external genitals for no medical reason. It is harmful and criminalised in Egypt, has no health benefit, and every girl has the right to bodily integrity.",
+  "subsections": [
+    {
+      "title": "What FGM is and its types",
+      "bullets": [
+        "Female genital mutilation is partial or total removal of the clitoris and/or labia, or other injury to external genitals, with no medical need. WHO classifies four types by what is cut or stitched; all are harmful.",
+        "It usually happens in childhood or adolescence, sometimes by a doctor or nurse — called medicalised FGM — but that is neither safe nor legal, because the harm is the cutting itself, not only the instruments.",
+        "FGM is not male circumcision and not cosmetic surgery freely chosen by an adult; it usually happens to a child unable to consent or refuse."
+      ]
+    },
+    {
+      "title": "Short- and long-term harms",
+      "bullets": [
+        "Immediately: severe pain, bleeding, shock, infection, difficulty or retention of urine, and sometimes death, plus injury to nearby tissue.",
+        "Long term: chronic pain, repeated urinary and vaginal infections, menstrual problems, scars and cysts, painful or difficult sex and reduced sensation, and pregnancy and childbirth complications.",
+        "Psychologically: fear, trauma, anxiety, depression and problems with trust and body image; the memory can stay painful for years. There is no guaranteed 'minor' safe cut."
+      ]
+    },
+    {
+      "title": "Myths and facts",
+      "bullets": [
+        "Myth: FGM protects chastity or reduces 'excess' desire. Fact: desire and behaviour are not controlled by cutting an organ; upbringing, consent and boundaries matter, not injury.",
+        "Myth: FGM is cleanliness, a religious duty or a condition for marriage. Fact: there is no health benefit, official religious institutions in Egypt have rejected it, and a girl's worth is not tied to cutting her body.",
+        "Myth: 'A doctor with anaesthesia means no harm.' Fact: anaesthesia may reduce pain at the moment but cannot restore cut tissue or prevent physical, psychological and sexual complications."
+      ]
+    },
+    {
+      "title": "Egyptian law and your rights",
+      "bullets": [
+        "FGM is criminalised in Egypt even if parents request it and even if a doctor performs it, with severe penalties that increase if disability or death results. This is general information, not legal advice.",
+        "If a girl is at risk, early action protects her: tell a trusted person, child helpline or rights organisation, or message Merit on WhatsApp in complete privacy. Immediate danger needs urgent reporting and protection.",
+        "Someone who was cut is not at fault and lacks nothing. She deserves respectful medical and psychological care without judgement, and may refuse unnecessary examination or ask for explanation and a companion."
+      ]
+    },
+    {
+      "title": "Care and support",
+      "bullets": [
+        "For pain, repeated infections, urinary or menstrual problems, painful sex, or pregnancy and birth complications, seek assessment from a respectful gynaecologist or dermatology/venereology doctor, stating your concerns and examination boundaries clearly.",
+        "Psychological support matters as much as medical care: trauma, fear, anger or grief are understandable. A specialist or safe support group can help, and nobody may pressure you to share details before you are ready.",
+        "Pleasure and consent remain your right after FGM. Many bodies can still feel sensation and pleasure in different ways; partner communication, lubricant and stopping anything painful are basics. Message Merit on WhatsApp for support or referral."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 7,
+  "searchKeywords": "female genital mutilation FGM cutting girls Egypt law"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Body and health",
+  "title": "Menstrual cycle and mood",
+  "englishTag": "Period and mood",
+  "shortLabel": "Period & mood",
+  "icon": "activity",
+  "summary": "A period is not only a few days of bleeding: hormonal changes across the month can affect mood, energy, desire and pain. Understanding them helps distinguish normal from needing a doctor, without stigma or mockery.",
+  "subsections": [
+    {
+      "title": "How the cycle works",
+      "bullets": [
+        "A cycle runs from the first day of bleeding to the first day of the next. For most adults it is 21–35 days, bleeding usually lasts two to seven days, and variation between people is normal.",
+        "Hormones rise and fall across the month: oestrogen rises before ovulation, progesterone after, and without pregnancy hormones fall and bleeding begins. This can affect sleep, appetite, concentration, desire and mood.",
+        "Desire is not constant: it may rise around ovulation for some and fall before a period or with tiredness, stress, poor sleep and medicines. That does not mean love has faded, and nobody owes sex from fear of upsetting a partner."
+      ]
+    },
+    {
+      "title": "Mood before a period: PMS and PMDD",
+      "bullets": [
+        "Premenstrual syndrome (PMS) brings physical and emotional symptoms in the days before bleeding: irritability, sadness, anxiety, bloating, breast pain, headache and tiredness, usually easing as bleeding starts.",
+        "Premenstrual dysphoric disorder (PMDD) is more severe: collapsed mood, intense anger or crying, feeling out of control, affecting work and relationships. It is a medical condition deserving diagnosis and treatment, not 'drama' or weak character.",
+        "Tracking cycle and mood for a few months helps you notice patterns and talk to a doctor with clear information. Sleep, balanced food, movement and less caffeine may ease symptoms for some."
+      ]
+    },
+    {
+      "title": "Pain and bleeding: when to worry",
+      "bullets": [
+        "Mild to moderate cramps in the first days are common; heat, movement and pain relief as medically advised may help. Pain that stops your life every month should not be endured in silence.",
+        "See a doctor for very heavy bleeding or large clots, periods longer than a week, bleeding between periods or after sex, severe or worsening pain, fever, foul discharge, or a late period with possible pregnancy.",
+        "Severe period pain can signal endometriosis, fibroids or infection, and heavy bleeding can cause anaemia. Early diagnosis matters, and you deserve respectful examination, explanation and refusal of any touch without consent."
+      ]
+    },
+    {
+      "title": "'Are you on your period?'",
+      "bullets": [
+        "Asked during an argument, this often cancels anger instead of hearing it, as if feelings were 'hormones' and therefore unreal. Hormones can affect mood, but anger can still have a real cause that deserves listening.",
+        "You may say: 'Hear the issue itself; do not explain my feelings by my period.' If you notice mood is harder before bleeding, that is body information to plan and rest around, not a stigma.",
+        "Periods are not shameful, impure or a disgraceful secret. Respectful talk at home, work and in relationships reduces fear and makes care easier to seek."
+      ]
+    },
+    {
+      "title": "Care and support",
+      "bullets": [
+        "Choose the bleeding product that suits you — pads, tampons, menstrual cup or period underwear — change regularly and wash hands before and after. No product is morally cleaner than another.",
+        "If mood, pain or bleeding affect your life, seek medical and psychological care. For non-judgemental talk or referral to a respectful doctor, message Merit on WhatsApp in complete privacy."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 7,
+  "searchKeywords": "menstrual cycle period mood PMS PMDD period pain bleeding"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Body and image",
+  "title": "Beauty standards",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Beauty standards",
+  "icon": "info",
+  "summary": "Beauty standards are not natural facts: images change by time and place, and cosmetic companies and social media profit when we feel not enough. Your body is not a permanent repair project.",
+  "subsections": [
+    {
+      "title": "Standards change and are sold",
+      "bullets": [
+        "What counts as 'beautiful' has changed across eras and countries: weight, colour, hair, facial features and body size. If a standard changes, it is taste, fashion and market, not a law of nature.",
+        "Cosmetic companies sell the solution after creating the problem: lightening and tanning, slimming and sculpting, hair removal and hair transplant, filler, Botox and 'anti-flaw' products. Advertising is not medical advice, and a filter is not a real face.",
+        "Social media shows selected moments, angles, lighting and edits, then we compare our ordinary day with them. That comparison raises anxiety and dissatisfaction even for people close to the standard."
+      ]
+    },
+    {
+      "title": "Skin, hair and weight",
+      "bullets": [
+        "Skin colour is not a measure of worth or cleanliness. Lightening creams may contain harmful mercury or strong steroids and cause inflammation, skin thinning and worse; ask a dermatologist before any colour-changing product.",
+        "Body hair is natural, and removing it is a personal choice, not a condition of cleanliness, femininity or acceptance. If you choose removal, dye or straightening, use safer methods and watch for allergy and burns.",
+        "Weight and shape are affected by genetics, hormones, medicines, sleep, stress and circumstances, not only 'willpower'. Health is energy, movement, tests, sleep and mood, not a scale number or clothing size."
+      ]
+    },
+    {
+      "title": "Body image and mental health",
+      "bullets": [
+        "Body dissatisfaction is common, but obsession with mirrors, photos or food, or intense self-hatred, deserves psychological support. Eating disorders are serious medical conditions, not successful dieting.",
+        "Warning signs: starving or deliberate vomiting, compulsive exercise, intense fear of weight gain, dizziness or fainting, or repeated cosmetic procedures despite harm. Seek medical and psychological help early, without shame.",
+        "Comments about people's weight, colour, hair and features can wound and stigmatise. Boundaries are a right: 'No comments on my body' is a complete sentence."
+      ]
+    },
+    {
+      "title": "Body acceptance without pressure",
+      "bullets": [
+        "Acceptance does not mean loving everything about yourself daily, nor forbidding care for your appearance. It means worth and rights to respect, pleasure and care are not conditional on one look.",
+        "Choose what suits you: make-up or none, long or short hair, loose or fitted clothes, exercise for pleasure and health not punishment. Free choice differs from fear of rejection.",
+        "Reduce content that makes you feel lacking and follow diverse, real bodies and faces. For supportive, non-judgemental talk, message Merit on WhatsApp in complete privacy."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 7,
+  "searchKeywords": "beauty standards body image skin lightening weight hair cosmetics"
 },
 ];

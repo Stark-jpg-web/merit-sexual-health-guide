@@ -56,10 +56,10 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
     hiv: { key: 'card.freeBadgeHiv', fallback: 'PEP وPrEP وتحليل HIV مجاناً من مبادرة ميريت' },
     syphilis: { key: 'card.freeBadgeSyphilis', fallback: 'تحليل الزهري مجاناً من مبادرة ميريت' },
   };
-  const NO_SERVICE_SLUGS = new Set(['intro', 'sti-std', 'sexual-health', 'lookalikes', 'meta', 'other', 'safe-abortion', 'positive-sexual-health']);
+  const NO_SERVICE_SLUGS = new Set(['intro', 'sti-std', 'sexual-health', 'lookalikes', 'meta', 'other', 'safe-abortion', 'positive-sexual-health', 'female-genital-mutilation', 'menstrual-cycle-mood', 'beauty-standards']);
   // Articles expanded from The Sex Talk بالعربي material get their own
   // purple/orange editorial styling; the rest of the site is unchanged.
-  const SEX_TALK_SLUGS = new Set(['safe-abortion', 'positive-sexual-health', 'vaginal-health', 'hormones-transgender', 'hiv', 'hpv']);
+  const SEX_TALK_SLUGS = new Set(['safe-abortion', 'positive-sexual-health', 'vaginal-health', 'hormones-transgender', 'hiv', 'hpv', 'female-genital-mutilation', 'menstrual-cycle-mood', 'beauty-standards']);
   const freeBadge =
     FREE_BADGES[section.slug] ??
     (NO_SERVICE_SLUGS.has(section.slug)

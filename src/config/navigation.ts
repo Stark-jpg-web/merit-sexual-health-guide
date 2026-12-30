@@ -236,6 +236,9 @@ export const TOC_GROUPS: TocGroup[] = [
       { id: 'vaginal-health', label: 'ذوات وذوي المهبل: الصحة الجنسية بالمهبل', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'مهبل إفرازات مهبلية حكة مهبلية صحة المهبل vaginal health' },
       { id: 'safe-abortion', label: 'الإجهاض الآمن', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'إجهاض آمن حمل غير مرغوب safe abortion' },
       { id: 'positive-sexual-health', label: 'الصحة الجنسية الإيجابية', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'صحة جنسية إيجابية رضا متعة consent pleasure' },
+      { id: 'female-genital-mutilation', label: 'الختان', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'ختان ختان البنات تشويه الأعضاء التناسلية FGM' },
+      { id: 'menstrual-cycle-mood', label: 'الدورة الشهرية والمزاج', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'دورة شهرية بيريود مزاج PMS PMDD ألم الدورة' },
+      { id: 'beauty-standards', label: 'معايير الجمال', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'معايير الجمال صورة الجسم تفتيح وزن beauty standards' },
     ],
   },
   {
@@ -350,4 +353,7 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'vaginal-health', label: 'صحة المهبل' },
   { id: 'safe-abortion', label: 'الإجهاض الآمن' },
   { id: 'positive-sexual-health', label: 'صحة إيجابية' },
+  { id: 'female-genital-mutilation', label: 'الختان' },
+  { id: 'menstrual-cycle-mood', label: 'الدورة والمزاج' },
+  { id: 'beauty-standards', label: 'معايير الجمال' },
 ];

@@ -55,7 +55,7 @@ export interface GuideSection {
 
 export interface SourceItem {
   id: string;
-  org: 'WHO' | 'CDC' | 'aidsmap' | 'The Sex Talk بالعربي';
+  org: 'WHO' | 'CDC' | 'aidsmap' | 'The Sex Talk بالعربي' | 'ترانسات Transat';
   title: string;
   url: string;
   note?: string;

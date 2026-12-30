@@ -50,6 +50,9 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'vaginal-health', label: 'People with a vagina: vaginal sexual health', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagina vaginal health discharge itching' },
       { id: 'safe-abortion', label: 'Safe abortion', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'safe abortion unwanted pregnancy' },
       { id: 'positive-sexual-health', label: 'Positive sexual health', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'consent pleasure positive sexual health' },
+      { id: 'female-genital-mutilation', label: 'Female genital mutilation (FGM)', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'fgm female genital mutilation cutting' },
+      { id: 'menstrual-cycle-mood', label: 'Menstrual cycle and mood', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'period menstrual mood PMS PMDD' },
+      { id: 'beauty-standards', label: 'Beauty standards', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'beauty standards body image' },
     ],
   },
   {
@@ -101,4 +104,7 @@ export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'vaginal-health', label: 'Vaginal health' },
   { id: 'safe-abortion', label: 'Abortion' },
   { id: 'positive-sexual-health', label: 'Positive health' },
+  { id: 'female-genital-mutilation', label: 'FGM' },
+  { id: 'menstrual-cycle-mood', label: 'Period' },
+  { id: 'beauty-standards', label: 'Beauty' },
 ];
