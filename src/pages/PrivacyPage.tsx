@@ -56,8 +56,9 @@ export default function PrivacyPage() {
           <Lock className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           <span>{t('privacy.kicker', 'السرية وحماية الخصوصية')}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('privacy.title', 'سياسة الخصوصية')}
+        <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
+          <span>{t('privacy.title', 'سياسة الخصوصية')}</span>
+          <img src="./images/merit/privacy.webp" width="102" height="102" alt="" />
         </h1>
         <p className="text-base text-text-muted m-0">
           {t('site.privacySummary', SITE_CONFIG.privacySummary)}

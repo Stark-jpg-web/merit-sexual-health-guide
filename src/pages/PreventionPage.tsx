@@ -169,8 +169,9 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
           <ShieldPlus className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
           <span>{t('prevention.kicker', 'خطوات عملية بلا وصم')}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {vaccinesOnly ? t('nav.vaccines', 'اللقاحات') : t('prevention.heading', 'الوقاية وتقليل احتمالات انتقال العدوى')}
+        <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
+          <span>{vaccinesOnly ? t('nav.vaccines', 'اللقاحات') : t('prevention.heading', 'الوقاية وتقليل احتمالات انتقال العدوى')}</span>
+          <img src="./images/merit/prevention.webp" width="102" height="102" alt="" />
         </h1>
       </div>
 

@@ -188,7 +188,7 @@ export default function SiteAssistant({ open, setOpen }: {
 
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el) el.scrollTop = messages.length ? el.scrollHeight : 0;
   }, [messages, open]);
 
   useEffect(() => {

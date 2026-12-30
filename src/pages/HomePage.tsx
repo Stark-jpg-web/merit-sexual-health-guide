@@ -106,7 +106,7 @@ export default function HomePage({
             ))}
           </div>
         </div>
-        <img src="./images/community.webp" width="920" height="690" alt="" className="welcome-art" />
+        <img src="./images/merit/welcome.webp" width="336" height="768" alt="" className="welcome-art" />
       </section>
 
       <section className="quick-access" aria-labelledby="quick-access-heading">

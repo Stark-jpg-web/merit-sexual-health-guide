@@ -6,7 +6,8 @@ import { MobileSectionStrip } from './MobileSectionStrip';
 import { MobileNavDrawer } from './MobileNavDrawer';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
-import { MessageCircle, WifiOff } from 'lucide-react';
+import MeritAvatar from '../assistant/MeritAvatar';
+import { WifiOff } from 'lucide-react';
 import { SectionErrorBoundary } from '../ui/SectionErrorBoundary';
 import { GuideTocSheet } from '../guide/GuideTocSheet';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -30,7 +31,7 @@ function AssistantLauncher() {
         title={t('assistant.button', 'اسأل ميريت')}
         className="assistant-action inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-ink w-[52px] h-[52px] text-[15px] font-bold shadow-md"
       >
-        <MessageCircle className="w-6 h-6" aria-hidden />
+        <MeritAvatar />
         <span className="action-name">{t('assistant.button', 'اسأل ميريت')}</span>
       </button>
       {opened && (

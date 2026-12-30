@@ -111,8 +111,9 @@ export default function GuidePage() {
 
       <div className="page-intro flex flex-wrap items-end justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-            {t('guide.title', 'دليل العدوى المنقولة جنسياً')}
+          <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
+            <span>{t('guide.title', 'دليل العدوى المنقولة جنسياً')}</span>
+            <img src="./images/merit/guide.webp" width="102" height="102" alt="" />
           </h1>
           <p className="text-sm sm:text-base text-text-muted m-0 mt-1.5">
             {t(
