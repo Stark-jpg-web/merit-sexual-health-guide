@@ -226,13 +226,16 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'anal-fissure-hemorrhoids',
         keywords: 'شرخ شرجي بواسير نزيف من الشرج ألم عند التبرز',
       },
-      {
-        id: 'hormones-transgender',
-        label: 'الهرمونات والترانسجندر',
-        route: '/guide/hormones-transgender',
-        anchorId: 'hormones-transgender',
-        keywords: 'هرمونات ترانسجندر استروجين تستوستيرون transgender hormones',
-      },
+    ],
+  },
+  {
+    id: 'body-rights',
+    title: 'الجسم والصحة والحقوق',
+    items: [
+      { id: 'hormones-transgender', label: 'الهرمونات والترانسجندر', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'هرمونات ترانسجندر بروناونس transgender hormones pronouns' },
+      { id: 'vaginal-health', label: 'ذوات وذوي المهبل: الصحة الجنسية بالمهبل', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'مهبل إفرازات مهبلية حكة مهبلية صحة المهبل vaginal health' },
+      { id: 'safe-abortion', label: 'الإجهاض الآمن', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'إجهاض آمن حمل غير مرغوب safe abortion' },
+      { id: 'positive-sexual-health', label: 'الصحة الجنسية الإيجابية', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'صحة جنسية إيجابية رضا متعة consent pleasure' },
     ],
   },
   {
@@ -305,6 +308,8 @@ export const TOC_GROUPS: TocGroup[] = [
         isPage: true,
         keywords: 'أخبار مستجدات HIV حقنة ليناكابافير news',
       },
+      { id: 'search', label: 'البحث في الموقع', route: '/search', isPage: true, keywords: 'بحث نتائج البحث search' },
+      { id: 'about', label: 'عن ميريت', route: '/about', isPage: true, keywords: 'عن ميريت من نحن أسيوط about' },
       {
         id: 'sources',
         label: 'المراجع الطبية',
@@ -318,6 +323,9 @@ export const TOC_GROUPS: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS = [
   { id: 'intro', label: 'المقدمة' },
+  { id: 'sexual-health', label: 'الصحة الجنسية' },
+  { id: 'sti-std', label: 'عدوى أم مرض؟' },
+  { id: 'oral', label: 'الجنس الفموي' },
   { id: 'conscription-exemption', label: 'التجنيد والإعفاء' },
   { id: 'hiv', label: 'HIV' },
   { id: 'living-with-hiv-uu', label: 'ما بعد الإصابة وU=U' },

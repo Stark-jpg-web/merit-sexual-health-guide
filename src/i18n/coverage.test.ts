@@ -29,6 +29,16 @@ describe('language coverage', () => {
       expect(toc.filter(item => item.route === '/prevention')).toHaveLength(1);
       expect(toc.find(item => item.id === 'testing')?.route).toBe('/testing');
       expect(toc.filter(item => item.route === '/testing')).toHaveLength(1);
+      // Index completeness: every article + main page, every language.
+      const tocIds = toc.map(item => item.id);
+      for (const section of bundle.guideSections) expect(tocIds).toContain(section.slug);
+      for (const id of ['testing','prevention','vaccines','urgent','services','news','search','about','contact','sources','privacy']) {
+        expect(tocIds).toContain(id);
+      }
+      expect(bundle.tocGroups.find(g => g.id === 'body-rights')?.items.map(i => i.id))
+        .toEqual(['hormones-transgender','vaginal-health','safe-abortion','positive-sexual-health']);
+      expect(bundle.mobileChips.map(c => c.id).sort())
+        .toEqual(bundle.guideSections.map(s2 => s2.slug).sort());
       const dict = await loadStrings(code);
       const docs = buildAssistantDocs(bundle, news.articles, (key, ar) => dict[key] ?? ar);
       expect(docs.find(doc => doc.id === 'prevention-vaccines')?.route).toBe('/vaccines');

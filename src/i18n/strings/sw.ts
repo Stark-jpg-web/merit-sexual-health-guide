@@ -676,4 +676,7 @@ export const sw: StringDict = {
   "prevention.prepWho": "PrEP ni kwa watu wasio na VVU ambao wanaweza kuwa katika hatari mara kwa mara, mfano kutotumia kondomu kila mara au kushiriki vifaa vya sindano. Unaweza kujadili PrEP na mhudumu hata kabla ya tukio.",
   "prevention.prepHow": "PrEP hupunguza sana hatari ya VVU ikitumiwa kwa kufuata maagizo. Kinga haianzi mara moja; muda hutegemea dawa na aina ya tukio. Pima VVU kabla ya kuanza, fuata mpango wa ufuatiliaji na usianze au kuacha mwenyewe.",
   "prevention.prepNotPep": "Ikiwa uwezekano wa kuathiriwa umetokea katika saa 72 zilizopita, tafuta tathmini ya haraka ya PEP badala ya kutegemea kuanza PrEP sasa. PrEP na PEP hazikingi dhidi ya maambukizi mengine ya zinaa.",
+  "toc.bodyRights": "Mwili, afya na haki",
+  "home.qa.services.sub": "Chagua huduma unazohitaji",
+  "home.qa.news.sub": "Habari za hivi karibuni za afya ya ngono",
 };
