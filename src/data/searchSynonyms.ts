@@ -5,6 +5,14 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['إجهاض آمن', 'اجهاض امن', 'إجهاض', 'اجهاض', 'إنهاء حمل', 'انهاء حمل', 'حمل غير مرغوب', 'حبوب إجهاض', 'safe abortion', 'abortion', 'unwanted pregnancy'],
+    targetIds: ['safe-abortion', 'vaginal-health'],
+  },
+  {
+    terms: ['صحة جنسية إيجابية', 'صحه جنسيه ايجابيه', 'رضا', 'الرضا', 'موافقة', 'متعة', 'المتعة', 'حدود', 'قبول الجسم', 'positive sexual health', 'consent', 'pleasure'],
+    targetIds: ['positive-sexual-health'],
+  },
+  {
     terms: ['مهبل', 'المهبل', 'إفرازات مهبلية', 'افرازات مهبلية', 'حكة مهبلية', 'حكه مهبليه', 'صحة المهبل', 'ذوات المهبل', 'ذوي المهبل', 'غسول مهبلي', 'دش مهبلي', 'vaginal health', 'vagina', 'vaginal discharge', 'vaginal itching', 'people with a vagina'],
     targetIds: ['vaginal-health', 'lookalikes', 'trich'],
   },

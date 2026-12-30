@@ -506,6 +506,7 @@ export const de: StringDict = {
   'sources.whoGroup': 'Weltgesundheitsorganisation (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.sexTalkGroup': 'The Sex Talk بالعربي',
   'sources.imageCreditsTitle': 'Quellen der medizinischen Bilder',
   'sources.imageCreditsNote': 'Die Bilder in den Ratgeberartikeln sind medizinische Fotos von Personen, unscharf, bis Sie sie sehen möchten; die illustrativen Fotos von Impfstoff und Behandlungsform werden direkt gezeigt. Jedes Bild stammt aus einer öffentlichen Quelle (CDC PHIL oder Pexels, CC) mit Quellen- und Lizenzangabe; dies bedeutet keine Billigung dieser Website durch die Quellenorganisation.',
 

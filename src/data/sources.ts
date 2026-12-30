@@ -143,6 +143,18 @@ export const SOURCES: SourceItem[] = [
     title: 'CDC: الميكوبلازما التناسلية (Mycoplasma genitalium)',
     url: 'https://www.cdc.gov/mgen/about/index.html',
   },
+  {
+    "id": "who-abortion",
+    "org": "WHO",
+    "title": "منظمة الصحة العالمية: الإجهاض (Abortion)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
+  },
+  {
+    "id": "sex-talk-safe-abortion",
+    "org": "The Sex Talk بالعربي",
+    "title": "The Sex Talk بالعربي: وردة تسأل — دليل الإجهاض الآمن بالعربي",
+    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
+  },
 ];
 
 export const SOURCE_MAP: Record<string, SourceItem> = Object.fromEntries(

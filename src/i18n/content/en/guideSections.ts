@@ -1816,12 +1816,148 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         "You have the right to respectful, confidential care without judgement, whatever your identity, appearance or sex life."
       ]
     }
-  ],
+  ,
+{
+      "title": "More: your body and rights",
+      "bullets": [
+            "The vulva and vagina are not a measure of worth or “virginity”, and no examination can prove sexual history. Hymens vary in shape and stretch; bleeding may not happen at all.",
+            "Itching, odour or changed discharge is not shameful and need not be endured silently; it deserves respectful diagnosis. Do not keep repeating vaginal treatments yourself if symptoms return.",
+            "You may ask why any examination is needed, refuse an uncomfortable examination, request a trusted person present, and ask for explanation before any procedure."
+      ]
+}
+    ,
+{
+      "title": "More precautions to keep in mind:",
+      "bullets": [
+            "7) Privacy and safety: plan who knows your health information and store medicines and reports safely if home is not safe. Do not share photos or data with unknown sources.",
+            "8) Pregnancy and prevention: hormones are not reliable contraception and do not protect against infections. If pregnancy is possible or sex was condomless, ask about contraception, testing and PEP in time.",
+            "9) Mental and physical follow-up: changes in mood, sleep or appetite, or new pain, deserve a doctor conversation, not silent endurance. Trusted community support can help.",
+            "Again: do not take any hormones without a specialist doctor; if you already obtain them non-medically, honesty with a doctor is safer than hiding it."
+      ]
+}
+    ],
   "symptomTags": [
     "discharge",
     "pain"
   ],
   "readingMinutes": 6,
   "searchKeywords": "vagina vaginal health discharge itching BV yeast candida douching period contraception people with a vagina"
+},
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Reproductive health",
+  "title": "Safe abortion",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Safe abortion",
+  "icon": "heart-pulse",
+  "summary": "Safe abortion means ending a pregnancy with a recommended medical method appropriate to its duration, with information, support and aftercare, without judgement. This is general information, not a substitute for medical or legal advice.",
+  "subsections": [
+    {
+      "title": "What safe abortion means",
+      "bullets": [
+        "Abortion ends an ongoing pregnancy. It is safe when done with a recommended method appropriate to pregnancy duration, with correct information and access to care if complications occur.",
+        "Reasons vary: social, economic, health or psychological circumstances, an unplanned pregnancy, or violence. The decision is personal, and everyone deserves respectful, confidential information without stigma.",
+        "Unsafe methods — inserting objects or substances, unknown mixtures or herbs, hitting the abdomen or jumping — are dangerous and unreliable, and can cause severe bleeding, infection, injury or death."
+      ]
+    },
+    {
+      "title": "Medical methods in general",
+      "bullets": [
+        "Medication abortion uses prescribed medicines that cause cramping, bleeding and passage of pregnancy tissue, similar to miscarriage. In early pregnancy it may be managed at home with information and support, but doses and timing must come from a trusted medical source — this page does not give doses.",
+        "Procedural abortion in a clinic or hospital usually uses gentle suction to empty the uterus; later pregnancies may need other procedures by a trained team. Sharp curettage is not preferred when suction is available.",
+        "Choice depends on pregnancy duration, health, preference and service availability. Confirming pregnancy and duration matters; severe one-sided pain or bleeding beforehand needs urgent assessment to exclude ectopic pregnancy."
+      ]
+    },
+    {
+      "title": "What to expect and aftercare",
+      "bullets": [
+        "Bleeding and cramps are expected and vary. A trusted person nearby, rest, food and fluids, pads, and pain relief as medically advised can help.",
+        "Feelings afterwards vary: relief, grief, guilt, anger, or nothing clear. All are understandable; psychological support is a right.",
+        "Fertility can return quickly, even before the first period. Discuss contraception and start it when a provider advises. Resume sex when physically and emotionally ready, with condoms for infection protection."
+      ]
+    },
+    {
+      "title": "Warning signs: seek care now",
+      "bullets": [
+        "Very heavy bleeding, such as soaking two large pads an hour for two hours in a row, or dizziness, fainting or pallor.",
+        "Severe pain that does not improve, fever or chills, foul-smelling discharge, or pain increasing after days instead of easing.",
+        "Continuing pregnancy symptoms, a positive test after the expected follow-up time, or no bleeding after medication abortion — assessment is needed for ongoing or ectopic pregnancy.",
+        "Even if you fear judgement or the law, bleeding and infection are emergencies. Go to the nearest emergency department and ask for confidential, respectful treatment of complications."
+      ]
+    },
+    {
+      "title": "Egypt context and support",
+      "bullets": [
+        "Egyptian law is highly restrictive; the recognised practical exception is saving the pregnant person's life, and application and documentation vary. This is not legal advice — ask a lawyer or trusted rights organisation about your exact position.",
+        "Restrictions and stigma push people towards unsafe methods, which is why correct information and non-judgemental support matter. Do not share personal data or photos with unknown sellers of medicines or services.",
+        "For information, support or referral to respectful care, message Merit on WhatsApp in complete privacy. If there is immediate danger, emergency care comes first."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "safe abortion medication abortion unwanted pregnancy ending pregnancy bleeding after abortion"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Positive sexual health",
+  "title": "Positive sexual health",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Positive health",
+  "icon": "heart-pulse",
+  "summary": "Sexual health is not only absence of disease or pregnancy: it is consent, pleasure, communication, safety, body acceptance and respectful relationships without coercion, fear or stigma.",
+  "subsections": [
+    {
+      "title": "Consent first, always",
+      "bullets": [
+        "Consent is free, clear and enthusiastic agreement to each step, from someone able to agree, without pressure, threats, or intoxication preventing a decision. Silence is not consent, and agreeing once is not agreeing always.",
+        "Anyone may say no or stop at any moment, even after starting, agreeing before, or being in a relationship or marriage. Respecting refusal is central to pleasure and safety.",
+        "Ask and listen: “Is this okay?”, “Shall we continue?”, “What feels good?” These questions build trust."
+      ]
+    },
+    {
+      "title": "Pleasure is for everyone",
+      "bullets": [
+        "Pleasure is not one partner's goal or a performance to prove something. Many bodies need foreplay, time and communication; orgasm may or may not happen, and that is not failure.",
+        "Exploring your body alone or with a consenting partner can help you learn what feels good. There is no single “normal” desire or pleasure.",
+        "Pain is not the price of pleasure. If there is pain, dryness or fear, stop or slow down, use lubricant, and seek care if it repeats."
+      ]
+    },
+    {
+      "title": "Communication and boundaries",
+      "bullets": [
+        "Talk about boundaries, desires, condoms, testing and contraception before sex, not under pressure in the moment. Clear talk reduces anxiety and misunderstanding.",
+        "Jealousy, control, phone monitoring and pressure for condomless sex are signs of an unsafe relationship. Healthy relationships include respect, privacy and room to refuse.",
+        "If boundaries are broken or there is violence or coercion, it is not your fault. Seek trusted medical, psychological and legal support, and HIV PEP within 72 hours if there is HIV risk."
+      ]
+    },
+    {
+      "title": "Body acceptance and difference",
+      "bullets": [
+        "Bodies, genitals, desires and identities vary. Shape, weight, disability, gender identity or orientation do not reduce your right to respect, pleasure and care.",
+        "Myths that pleasure is only for men, or that worth depends on a hymen or sexual experience, cause fear and stigma and are not medical information.",
+        "Compare yourself with your needs, not films or social media. What suits others need not suit you."
+      ]
+    },
+    {
+      "title": "Safety without fear",
+      "bullets": [
+        "Condoms and suitable lubricant, regular testing, vaccines, and PrEP/PEP when needed are safety tools, not signs of distrust.",
+        "Agree testing and results honestly, remembering many infections have no symptoms. Testing is a shared responsibility.",
+        "For non-judgemental talk about consent, pleasure, relationships or safety, message Merit on WhatsApp in complete privacy."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "positive sexual health consent pleasure communication boundaries body acceptance relationships"
 },
 ];

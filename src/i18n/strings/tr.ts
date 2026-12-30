@@ -504,6 +504,7 @@ export const tr: StringDict = {
   'sources.whoGroup': 'Dünya Sağlık Örgütü (WHO)',
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
+  'sources.sexTalkGroup': 'The Sex Talk بالعربي',
   'sources.imageCreditsTitle': 'Tıbbi görsel kaynakları',
   'sources.imageCreditsNote': 'Rehber makalelerindeki görseller, siz görmeyi seçene kadar bulanık gösterilen tıbbi insan fotoğraflarıdır; aşı ve tedavi şeklini gösteren temsili fotoğraflar doğrudan gösterilir. Her görsel, kaynağı ve lisansı belirtilen kamusal bir kaynaktandır (CDC PHIL veya Pexels, CC); bu, kaynak kuruluşun bu siteyi onayladığı anlamına gelmez.',
 

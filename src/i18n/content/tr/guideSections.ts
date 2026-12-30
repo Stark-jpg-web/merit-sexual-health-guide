@@ -1217,4 +1217,96 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vajina vajinal sağlık akıntı kaşıntı vajinoz mantar vajinal duş adet doğum kontrolü"
 },
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Güvenli kürtaj",
+  "title": "Güvenli kürtaj",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Kürtaj",
+  "icon": "heart-pulse",
+  "summary": "Güvenli kürtaj, gebeliği süresine uygun önerilen tıbbi yöntemle, bilgi ve yargısız bakımla sonlandırır.",
+  "subsections": [
+    {
+      "title": "Nedir",
+      "bullets": [
+        "Önerilen yöntem, doğru bilgi ve komplikasyonda bakıma erişim.",
+        "Tehlikeli yöntemler kanama, enfeksiyon veya ölüme yol açabilir."
+      ]
+    },
+    {
+      "title": "Yöntemler",
+      "bullets": [
+        "Reçeteli ilaçlarla kramp ve kanama; burada doz yok, güvenilir tıbbi kaynağa uyun.",
+        "Klinikte genellikle eğitimli ekiple nazik vakum aspirasyonu."
+      ]
+    },
+    {
+      "title": "Sonrası",
+      "bullets": [
+        "Kanama ve kramp beklenir; dinlenme, destek, doğum kontrolü, doğurganlık çabuk döner.",
+        "Duygular değişir; psikolojik destek haktır."
+      ]
+    },
+    {
+      "title": "Uyarılar",
+      "bullets": [
+        "Çok yoğun kanama, şiddetli ağrı, ateş, kötü kokulu akıntı veya bayılma: hemen acil.",
+        "Mısır yasası çok kısıtlayıcıdır; bu hukuki danışmanlık değildir. Merit'e WhatsApp'tan gizlice yazın."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Pozitif cinsel sağlık",
+  "title": "Pozitif cinsel sağlık",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Pozitif sağlık",
+  "icon": "heart-pulse",
+  "summary": "Cinsel sağlık; rıza, haz, iletişim, güvenlik ve beden kabulüdür, zorlama ve damga olmadan.",
+  "subsections": [
+    {
+      "title": "Rıza",
+      "bullets": [
+        "Her adımda özgür, açık, istekli onay; sessizlik onay değildir.",
+        "İlişkide veya evlilikte bile her an hayır denebilir, durulabilir."
+      ]
+    },
+    {
+      "title": "Haz",
+      "bullets": [
+        "Haz herkes içindir; orgazm olabilir ya da olmayabilir, başarısızlık değildir.",
+        "Ağrı normal değildir: durun, kayganlaştırıcı kullanın, tekrarlarsa yardım alın."
+      ]
+    },
+    {
+      "title": "İletişim",
+      "bullets": [
+        "Sınırları, kondomu, testleri ve korunmayı önceden konuşun.",
+        "Kontrol, kıskançlık ve baskı güvensizlik işaretidir."
+      ]
+    },
+    {
+      "title": "Beden ve güvenlik",
+      "bullets": [
+        "Tüm bedenler saygı, haz ve bakımı hak eder.",
+        "Kondom, test ve aşılar güvenlik araçlarıdır."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
 ];

@@ -48,6 +48,8 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'anal-fissure-hemorrhoids', label: 'Anal fissure and haemorrhoids', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissure hemorrhoids piles rectal bleeding' },
       { id: 'hormones-transgender', label: 'Hormones and transgender health', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
       { id: 'vaginal-health', label: 'People with a vagina: vaginal sexual health', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagina vaginal health discharge itching' },
+      { id: 'safe-abortion', label: 'Safe abortion', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'safe abortion unwanted pregnancy' },
+      { id: 'positive-sexual-health', label: 'Positive sexual health', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'consent pleasure positive sexual health' },
     ],
   },
   {
@@ -97,4 +99,6 @@ export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'anal-fissure-hemorrhoids', label: 'Fissure & piles' },
   { id: 'hormones-transgender', label: 'Hormones' },
   { id: 'vaginal-health', label: 'Vaginal health' },
+  { id: 'safe-abortion', label: 'Abortion' },
+  { id: 'positive-sexual-health', label: 'Positive health' },
 ];

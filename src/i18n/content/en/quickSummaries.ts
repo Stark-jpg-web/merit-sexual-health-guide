@@ -156,4 +156,14 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     testing: 'Examination and tests to distinguish BV, yeast and sexually transmitted infections.',
     treatment: 'The vagina cleans itself; no douching, treatment by cause after diagnosis.',
   },
+  'safe-abortion': {
+    symptoms: 'Unplanned or unwanted pregnancy, or questions about ending pregnancy safely.',
+    testing: 'Confirm pregnancy and duration, medical assessment, exclude ectopic pregnancy if pain or bleeding.',
+    treatment: 'Recommended medication or procedural method by pregnancy duration, with aftercare and contraception.',
+  },
+  'positive-sexual-health': {
+    symptoms: 'Questions about consent, pleasure, boundaries, communication and body acceptance.',
+    testing: 'Regular STI testing according to sexual activity, even without symptoms.',
+    treatment: 'Clear communication, ongoing consent, condoms and lubricant, care if pain or anxiety.',
+  },
 };

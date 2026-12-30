@@ -24,4 +24,16 @@ export const SOURCES_ES: SourceItem[] = [
   { id: 'cdc-mpox', org: 'CDC', title: 'CDC: mpox', url: 'https://www.cdc.gov/monkeypox/about/index.html' },
   { id: 'cdc-trich', org: 'CDC', title: 'CDC: tricomoniasis', url: 'https://www.cdc.gov/trichomoniasis/about/index.html' },
   { id: 'cdc-mgen', org: 'CDC', title: 'CDC: Mycoplasma genitalium', url: 'https://www.cdc.gov/mgen/about/index.html' },
+  {
+    "id": "who-abortion",
+    "org": "WHO",
+    "title": "WHO: Abortion",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
+  },
+  {
+    "id": "sex-talk-safe-abortion",
+    "org": "The Sex Talk بالعربي",
+    "title": "The Sex Talk بالعربي: Warda Asks — Safe Abortion Guide in Arabic",
+    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
+  },
 ];

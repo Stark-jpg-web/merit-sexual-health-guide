@@ -1218,4 +1218,96 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
   "readingMinutes": 6,
   "searchKeywords": "vagina salud vaginal flujo picor vaginosis hongos ducha vaginal regla anticoncepción"
 },
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Aborto seguro",
+  "title": "Aborto seguro",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Aborto",
+  "icon": "heart-pulse",
+  "summary": "El aborto seguro termina un embarazo con un método médico recomendado y adecuado a su duración, con información y cuidados sin juicio.",
+  "subsections": [
+    {
+      "title": "Qué es",
+      "bullets": [
+        "Método recomendado, información correcta y acceso a atención si hay complicaciones.",
+        "Los métodos peligrosos pueden causar hemorragia, infección o muerte."
+      ]
+    },
+    {
+      "title": "Métodos",
+      "bullets": [
+        "Con medicamentos recetados que causan calambres y sangrado; aquí no hay dosis, sigue una fuente médica fiable.",
+        "En clínica: aspiración suave, por un equipo capacitado."
+      ]
+    },
+    {
+      "title": "Después",
+      "bullets": [
+        "Sangrado y calambres son esperables; descanso, apoyo y anticoncepción, la fertilidad vuelve pronto.",
+        "Las emociones varían; el apoyo psicológico es un derecho."
+      ]
+    },
+    {
+      "title": "Alertas",
+      "bullets": [
+        "Sangrado muy abundante, dolor intenso, fiebre, flujo con mal olor o desmayo: urgencias ya.",
+        "En Egipto la ley es muy restrictiva; esto no es asesoría legal. Escribe a Merit por WhatsApp con privacidad."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Salud sexual positiva",
+  "title": "Salud sexual positiva",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Salud positiva",
+  "icon": "heart-pulse",
+  "summary": "La salud sexual es consentimiento, placer, comunicación, seguridad y aceptación del cuerpo, sin coerción ni estigma.",
+  "subsections": [
+    {
+      "title": "Consentimiento",
+      "bullets": [
+        "Acuerdo libre, claro y entusiasta en cada paso; el silencio no es acuerdo.",
+        "Se puede decir no o parar en cualquier momento, también en pareja o matrimonio."
+      ]
+    },
+    {
+      "title": "Placer",
+      "bullets": [
+        "El placer es para todas las personas; el orgasmo puede llegar o no, sin fracaso.",
+        "El dolor no es normal: parar, lubricante y consultar si se repite."
+      ]
+    },
+    {
+      "title": "Comunicación",
+      "bullets": [
+        "Hablar límites, condón, pruebas y anticoncepción antes.",
+        "Control, celos y presión son señales de inseguridad."
+      ]
+    },
+    {
+      "title": "Cuerpo y seguridad",
+      "bullets": [
+        "Todos los cuerpos merecen respeto, placer y atención.",
+        "Condón, pruebas y vacunas son herramientas de seguridad."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
 ];
