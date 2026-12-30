@@ -12,7 +12,7 @@ import {
   type PredefinedReply,
 } from './predefinedReplies';
 import { normalizeArabic } from './normalizeArabic';
-import { egyptianRoot } from './egyptianWords';
+import { egyptianRoot, egyptianMeaning } from './egyptianWords';
 
 export interface AssistantPassage {
   heading?: string;
@@ -54,6 +54,8 @@ export interface AssistantAnswer {
   confident: boolean;
   /** Greeting-only message («صباحو» / «الوو» / «اهلا») — reply with a greeting. */
   greeting?: boolean;
+  /** Polite-only message (thanks/apology) — reply politely. */
+  polite?: 'thanks' | 'apology';
 }
 
 export interface AssistantOptions {
@@ -273,9 +275,11 @@ function queryTokens(query: string): string[] {
   for (const stop of ZH_STOPWORD_SUBSTRINGS) {
     normalized = normalized.split(stop).join(' ');
   }
-  return tokenize(normalized)
+  const base = tokenize(normalized)
     .map((token) => (token.length >= 5 ? egyptianRoot(token) ?? token : token))
     .filter((token) => !STOPWORDS.has(token));
+  const meanings = base.map((t) => egyptianMeaning(t)).filter((m): m is string => Boolean(m));
+  return [...base, ...meanings];
 }
 
 /* ------------------------------------------------------------------ */
@@ -902,6 +906,17 @@ export function isGreetingQuery(query: string): boolean {
   return tokens.length > 0 && tokens.length <= 3 && tokens.every((tok) => GREETING_TOKENS.has(tok));
 }
 
+
+const THANKS_PHRASES = ['شكرا','شكراً','متشكر','متشكرة','تسلم','تسلمي','ربنا يخليك','thank','thanks','merci','gracias','danke','teşekkür','tesekkur','asante','شکریہ','धन्यवाद','谢谢'].map(normalizeForSearch);
+const APOLOGY_PHRASES = ['اسف','آسف','اسفة','معلش','معليش','حقك عليا','sorry','pardon','perdón','perdon','entschuldigung','özür','ozur','samahani','معذرت','माफ़','माफ','对不起'].map(normalizeForSearch);
+export function politeKind(query: string): 'thanks'|'apology'|undefined {
+  const n = normalizeForSearch(query).trim();
+  const tokens = tokenize(n);
+  if (tokens.length===0 || tokens.length>5) return undefined;
+  if (THANKS_PHRASES.some(p=>n.includes(p))) return 'thanks';
+  if (APOLOGY_PHRASES.some(p=>n.includes(p))) return 'apology';
+  return undefined;
+}
 export function askSiteAssistant(
   docs: AssistantDoc[],
   query: string,
@@ -914,6 +929,8 @@ export function askSiteAssistant(
     ? docs.filter((doc) => !excluded.has(doc.id))
     : docs;
   if (isGreetingQuery(query)) return { urgent: false, hits: [], confident: true, greeting: true };
+  const polite = politeKind(query);
+  if (polite && tokens.length <= 2) return { urgent: false, hits: [], confident: true, polite };
   if (tokens.length === 0 || availableDocs.length === 0) {
     return { urgent, hits: [], confident: false };
   }

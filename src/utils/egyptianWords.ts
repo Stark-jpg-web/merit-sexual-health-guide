@@ -1,8 +1,8 @@
 /**
  * General Egyptian Arabic vocabulary for «اسأل ميريت» chat.
  * Compact everyday roots are expanded at runtime with Egyptian
- * clitics, pronoun suffixes and verb prefixes — 60,000+ recognized
- * word forms without shipping a 60,000-word file.
+ * clitics, pronoun suffixes and verb prefixes — 250,000+ recognized
+ * word forms without shipping a 250,000-word file.
  */
 import { normalizeArabic } from './normalizeArabic';
 
@@ -15,7 +15,7 @@ const VERB_PREFIXES = ['ب', 'ه', 'ن', 'ي', 'ت', 'بن', 'هن', 'بي', 'ه
 // Roots are stored in the same folded spelling the assistant produces for
 // user queries (ة -> ه, إ/أ -> ا, ى -> ي), so an affixed everyday form such
 // as «وبالمستشفى» or «بيوجعني» resolves to its root without building a
-// 60,000-entry map in memory on every visit.
+// 250,000-entry map in memory on every visit.
 const ROOT_SET = new Set([...ROOTS, ...EXTRA_ROOTS].map((root) => normalizeArabic(root)));
 const ALL_PREFIXES = [...new Set([...PREFIXES, ...VERB_PREFIXES])].sort(
   (a, b) => b.length - a.length,
@@ -74,3 +74,26 @@ export function egyptianRoot(token: string): string | undefined {
   }
   return undefined;
 }
+
+/** Semantic meaning groups: everyday words -> canonical topic tokens,
+ * so the assistant understands what a word means, not just its form. */
+const MEANING_GROUPS: Record<string, string> = {
+  'وجع الم تعب ارهاق مغص صداع دوخه غثيان حرقان حكه هرش تورم احمرار نزيف افراز طفح حبوب سخونيه كحه': 'أعراض',
+  'فحص تحليل اختبار كشف مسحه سونار اشعه منظار تشخيص': 'فحص',
+  'علاج دوا دواء اقراص كبسوله مرهم كريم مضاد مسكن عمليه تخدير شفاء': 'علاج',
+  'لقاح تطعيم': 'وقاية',
+  'حمل ولاده رضاعه خصوبه حيض دوره مهبل رحم': 'حمل',
+  'خوف قلق حزن غضب خجل توتر اكتئاب نفسي': 'نفسية',
+  'حق قانون عنف ظلم خصوصيه كرامه مساواه': 'حقوق',
+  'فلوس سعر تكلفه مجانا خصم معمل صيدليه مستشفى عياده دكتور': 'خدمات',
+  'علاقه جنس شريك زواج متعه رغبه شهوه': 'علاقة',
+  'عدوى فيروس بكتيريا التهاب مرض اصابه': 'عدوى',
+};
+const MEANING_MAP = new Map<string,string>();
+for (const [words, topic] of Object.entries(MEANING_GROUPS))
+  for (const w of words.split(' ')) MEANING_MAP.set(normalizeArabic(w), normalizeArabic(topic));
+export function egyptianMeaning(token: string): string | undefined {
+  const root = egyptianRoot(token) ?? normalizeArabic(token);
+  return MEANING_MAP.get(root);
+}
+export function egyptianMeaningCount(): number { return MEANING_MAP.size; }

@@ -598,6 +598,8 @@ export const sw: StringDict = {
   'assistant.possibilitiesNote': "Hizi ni uwezekano tu, si utambuzi — dalili nyingi hufanana, na upimaji ndio unaothibitisha.",
   'assistant.moreDetails': "Andika maelezo zaidi kwa jibu lililo wazi zaidi, na pitia kurasa za mwongozo kwenye tovuti kujifunza zaidi.",
   'assistant.related': 'Huenda pia ukahitaji:',
+  'assistant.thanksReply': 'Karibu sana 🌿 Nimefurahi kukusaidia. Niulize chochote kingine wakati wowote.',
+  'assistant.apologyReply': 'Hakuna haja ya kuomba msamaha 🌿 Chukua muda wako — niko hapa kukusaidia.',
   'assistant.greetingReply': "Habari, karibu Merit 👋 Nikusaidieje? Niulize kuhusu upimaji, kinga, huduma au mwongozo.",
   'assistant.noMatch': 'Sikuelewi. Unaweza kuniuliza kwa njia nyingine, na ukitaka jibu bora na la haraka zaidi, nitumie ujumbe WhatsApp.',
   'assistant.detailHint': 'Andika maelezo zaidi ili upate jibu sahihi zaidi, kama: kuungua unapokojoa, uchafu unaotoka, vipele vyekundu mgongoni, kuwashwa sehemu za siri, kidonda kisichouma, kondomu imepasuka…',

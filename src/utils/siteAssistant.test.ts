@@ -520,11 +520,11 @@ describe('unanswered-log keywords', () => {
   });
 });
 
-import { egyptianRoot, egyptianRootCount, egyptianWordCount } from './egyptianWords';
+import { egyptianRoot, egyptianRootCount, egyptianWordCount, egyptianMeaning } from './egyptianWords';
 describe('Egyptian vocabulary', () => {
   it('recognizes at least 60,000 generated Egyptian word forms', () => {
     expect(egyptianRootCount()).toBeGreaterThanOrEqual(1000);
-    expect(egyptianWordCount()).toBeGreaterThanOrEqual(60000);
+    expect(egyptianWordCount()).toBeGreaterThanOrEqual(250000);
     expect(egyptianRoot('وبالكلام')).toBeTruthy();
     expect(egyptianRoot('وبالبيت')).toBe('بيت');
     expect(egyptianRoot('وبالمستشفى')).toBe('مستشفي');
@@ -532,5 +532,19 @@ describe('Egyptian vocabulary', () => {
     expect(egyptianRoot('صحتي')).toBe('صحه');
     expect(egyptianRoot('هكلمك')).toBe('كلم');
     expect(egyptianRoot('وجعاني')).toBe('وجع');
+  });
+});
+
+describe('meanings and politeness', () => {
+  it('understands word meanings', () => {
+    expect(egyptianMeaning('بيوجعني')).toBeTruthy();
+    expect(egyptianMeaning('تحليل')).toBeTruthy();
+  });
+  it('replies politely to thanks and apology', () => {
+    expect(askSiteAssistant(DOCS, 'شكرا').polite).toBe('thanks');
+    expect(askSiteAssistant(DOCS, 'تسلم').polite).toBe('thanks');
+    expect(askSiteAssistant(DOCS, 'معلش').polite).toBe('apology');
+    expect(askSiteAssistant(DOCS, 'thank you').polite).toBe('thanks');
+    expect(askSiteAssistant(DOCS, 'sorry').polite).toBe('apology');
   });
 });

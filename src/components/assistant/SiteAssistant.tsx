@@ -288,7 +288,7 @@ export default function SiteAssistant({ open, setOpen }: {
     if (best) lastHitRef.current = best;
     logAssistantQuestion({
       question,
-      answer: best ? best.excerpt : answer.greeting ? greetingText : 'NO_MATCH',
+      answer: best ? best.excerpt : answer.greeting ? greetingText : answer.polite ? t(answer.polite==='thanks'?'assistant.thanksReply':'assistant.apologyReply','العفو 🌿 أنا موجود أساعدك في أي وقت.') : 'NO_MATCH',
       matchedDoc: best ? `${best.doc.id} — ${best.doc.title}` : '',
       confident: answer.confident,
       language: lang,
@@ -662,13 +662,15 @@ function AssistantAnswerBubble({
                 )}
           </p>
         </div>
-      ) : answer.greeting ? (
+      ) : answer.greeting || answer.polite ? (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
           <p className="m-0 text-[14.5px] leading-relaxed text-text">
-            {t(
-              'assistant.greetingReply',
-              'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.',
-            )}
+            {answer.polite
+              ? t(answer.polite === 'thanks' ? 'assistant.thanksReply' : 'assistant.apologyReply', answer.polite === 'thanks' ? 'العفو 🌿 مبسوط إني قدرت أساعدك. اسألني في أي وقت عن أي حاجة تانية.' : 'ما تعتذرش خالص 🌿 خد وقتك، أنا موجود أساعدك وقت ما تحب.')
+              : t(
+                  'assistant.greetingReply',
+                  'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.',
+                )}
           </p>
         </div>
       ) : (
