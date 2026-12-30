@@ -1310,4 +1310,142 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
   "readingMinutes": 5,
   "searchKeywords": "positive sexual health consent pleasure"
 },
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Cuerpo y derechos",
+  "title": "Mutilación genital femenina",
+  "englishTag": "FGM",
+  "shortLabel": "MGF",
+  "icon": "scale",
+  "summary": "Cortar o lesionar los genitales de niñas sin motivo médico es dañino y está criminalizado en Egipto, sin beneficio para la salud.",
+  "subsections": [
+    {
+      "title": "Qué es",
+      "bullets": [
+        "Extirpación parcial o total del clítoris y/o labios, u otra lesión, sin necesidad médica; cuatro tipos según la OMS, todos dañinos.",
+        "Aunque lo haga un médico con anestesia, no es seguro ni legal: el daño es el corte mismo."
+      ]
+    },
+    {
+      "title": "Daños",
+      "bullets": [
+        "Dolor, hemorragia, infección, problemas urinarios y a veces muerte; a largo plazo dolor crónico, infecciones y problemas menstruales, sexuales y obstétricos.",
+        "Puede causar trauma, ansiedad y depresión; no existe un corte «menor» seguro."
+      ]
+    },
+    {
+      "title": "Mitos y ley",
+      "bullets": [
+        "No protege la castidad ni la limpieza ni es condición de matrimonio o religión.",
+        "Está criminalizada en Egipto incluso si lo piden los padres o lo hace un médico; protege pronto a una niña en riesgo."
+      ]
+    },
+    {
+      "title": "Apoyo",
+      "bullets": [
+        "La persona mutilada no tiene la culpa y merece atención médica y psicológica respetuosa.",
+        "Dolor, infecciones o dificultades sexuales: busca un médico respetuoso o escribe a Merit por WhatsApp."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Cuerpo y salud",
+  "title": "Ciclo menstrual y estado de ánimo",
+  "englishTag": "Period and mood",
+  "shortLabel": "Regla y ánimo",
+  "icon": "activity",
+  "summary": "Las hormonas del ciclo pueden afectar ánimo, energía, deseo y dolor; entenderlo ayuda a distinguir lo normal de lo que necesita médico.",
+  "subsections": [
+    {
+      "title": "El ciclo",
+      "bullets": [
+        "Generalmente 21 a 35 días, sangrado de dos a siete días; la variación es normal.",
+        "El deseo varía con hormonas, cansancio y estrés; nadie debe sexo por miedo a molestar."
+      ]
+    },
+    {
+      "title": "SPM y TDPM",
+      "bullets": [
+        "El síndrome premenstrual causa irritabilidad, tristeza, hinchazón y cansancio antes de la regla.",
+        "El trastorno disfórico premenstrual es más grave y merece diagnóstico y tratamiento, no burla."
+      ]
+    },
+    {
+      "title": "Alertas",
+      "bullets": [
+        "Dolor que impide vivir, sangrado muy abundante, más de una semana, fiebre o sangrado entre reglas: consulta.",
+        "El dolor intenso puede indicar endometriosis, fibromas o infección; sangrar mucho puede causar anemia."
+      ]
+    },
+    {
+      "title": "Respeto",
+      "bullets": [
+        "«¿Tienes la regla?» no debe anular un enfado legítimo; los sentimientos merecen escucha.",
+        "La regla no es vergonzosa ni impura; hablar con respeto facilita la atención."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Cuerpo e imagen",
+  "title": "Estándares de belleza",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Belleza",
+  "icon": "info",
+  "summary": "Los estándares cambian según época y lugar, y la industria cosmética gana cuando sentimos que no somos suficientes.",
+  "subsections": [
+    {
+      "title": "Un mercado",
+      "bullets": [
+        "Peso, color, pelo y rasgos «bellos» cambian: es moda y mercado, no naturaleza.",
+        "Publicidad y filtros no son rostros reales ni consejo médico."
+      ]
+    },
+    {
+      "title": "Piel, pelo, peso",
+      "bullets": [
+        "El color de piel no mide valor ni limpieza; las cremas blanqueadoras pueden ser peligrosas.",
+        "El vello es natural; el peso también depende de genética, hormonas, sueño y estrés."
+      ]
+    },
+    {
+      "title": "Imagen corporal",
+      "bullets": [
+        "Obsesión con espejo, comida u odio a una misma merece apoyo psicológico.",
+        "Trastornos alimentarios, vómitos provocados o desmayos: ayuda médica pronto, sin vergüenza."
+      ]
+    },
+    {
+      "title": "Aceptación",
+      "bullets": [
+        "Tu valor y derechos al respeto, placer y atención no dependen de una apariencia.",
+        "Elige libremente maquillaje, pelo, ropa y ejercicio por placer, no por miedo al rechazo."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];

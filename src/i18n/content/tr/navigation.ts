@@ -50,6 +50,9 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'vaginal-health', label: 'Vajinası olanlar: vajinal sağlık', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vajina akıntı kaşıntı sağlık' },
       { id: 'safe-abortion', label: 'Güvenli kürtaj', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'kürtaj istenmeyen gebelik' },
       { id: 'positive-sexual-health', label: 'Pozitif cinsel sağlık', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'rıza haz pozitif cinsel sağlık' },
+      { id: 'female-genital-mutilation', label: 'Kadın genital mutilasyonu', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'genital mutilasyon FGM' },
+      { id: 'menstrual-cycle-mood', label: 'Adet döngüsü ve ruh hali', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'adet döngü ruh hali PMS' },
+      { id: 'beauty-standards', label: 'Güzellik standartları', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'güzellik beden imgesi' },
     ],
   },
   {
@@ -101,4 +104,7 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'vaginal-health', label: 'Vajina' },
   { id: 'safe-abortion', label: 'Kürtaj' },
   { id: 'positive-sexual-health', label: 'Pozitif sağlık' },
+  { id: 'female-genital-mutilation', label: 'FGM' },
+  { id: 'menstrual-cycle-mood', label: 'Adet' },
+  { id: 'beauty-standards', label: 'Güzellik' },
 ];

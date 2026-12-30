@@ -50,6 +50,9 @@ export const TOC_GROUPS_ES: TocGroup[] = [
       { id: 'vaginal-health', label: 'Personas con vagina: salud vaginal', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagina flujo picor salud' },
       { id: 'safe-abortion', label: 'Aborto seguro', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'aborto embarazo no deseado' },
       { id: 'positive-sexual-health', label: 'Salud sexual positiva', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'consentimiento placer salud sexual positiva' },
+      { id: 'female-genital-mutilation', label: 'Mutilación genital femenina', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'mutilación genital femenina' },
+      { id: 'menstrual-cycle-mood', label: 'Ciclo menstrual y ánimo', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'regla ciclo ánimo SPM' },
+      { id: 'beauty-standards', label: 'Estándares de belleza', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'belleza imagen corporal' },
     ],
   },
   {
@@ -101,4 +104,7 @@ export const MOBILE_GUIDE_CHIPS_ES = [
   { id: 'vaginal-health', label: 'Vagina' },
   { id: 'safe-abortion', label: 'Aborto' },
   { id: 'positive-sexual-health', label: 'Salud positiva' },
+  { id: 'female-genital-mutilation', label: 'MGF' },
+  { id: 'menstrual-cycle-mood', label: 'Regla' },
+  { id: 'beauty-standards', label: 'Belleza' },
 ];

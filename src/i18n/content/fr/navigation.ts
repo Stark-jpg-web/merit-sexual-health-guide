@@ -50,6 +50,9 @@ export const TOC_GROUPS_FR: TocGroup[] = [
       { id: 'vaginal-health', label: 'Personnes avec un vagin : santé vaginale', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagin pertes démangeaisons santé' },
       { id: 'safe-abortion', label: 'Avortement sécurisé', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'avortement grossesse non désirée' },
       { id: 'positive-sexual-health', label: 'Santé sexuelle positive', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'consentement plaisir santé sexuelle positive' },
+      { id: 'female-genital-mutilation', label: 'Mutilations génitales féminines', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'excision mutilation génitale' },
+      { id: 'menstrual-cycle-mood', label: 'Cycle menstruel et humeur', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'règles cycle humeur SPM' },
+      { id: 'beauty-standards', label: 'Standards de beauté', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'beauté image corporelle' },
     ],
   },
   {
@@ -101,4 +104,7 @@ export const MOBILE_GUIDE_CHIPS_FR = [
   { id: 'vaginal-health', label: 'Vagin' },
   { id: 'safe-abortion', label: 'Avortement' },
   { id: 'positive-sexual-health', label: 'Santé positive' },
+  { id: 'female-genital-mutilation', label: 'Excision' },
+  { id: 'menstrual-cycle-mood', label: 'Règles' },
+  { id: 'beauty-standards', label: 'Beauté' },
 ];

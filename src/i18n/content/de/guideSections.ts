@@ -1309,4 +1309,142 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
   "readingMinutes": 5,
   "searchKeywords": "positive sexual health consent pleasure"
 },
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Körper und Rechte",
+  "title": "Weibliche Genitalverstümmelung",
+  "englishTag": "FGM",
+  "shortLabel": "FGM",
+  "icon": "scale",
+  "summary": "Genitalien von Mädchen ohne medizinischen Grund zu schneiden ist schädlich und in Ägypten strafbar, ohne Gesundheitsnutzen.",
+  "subsections": [
+    {
+      "title": "Was es ist",
+      "bullets": [
+        "Teilweise oder vollständige Entfernung von Klitoris und/oder Labien oder andere Verletzung ohne medizinische Notwendigkeit; vier WHO-Typen, alle schädlich.",
+        "Auch durch Ärzte mit Betäubung ist es weder sicher noch legal: Der Schaden ist der Schnitt selbst."
+      ]
+    },
+    {
+      "title": "Schäden",
+      "bullets": [
+        "Schmerz, Blutung, Infektion, Harnprobleme, manchmal Tod; langfristig chronische Schmerzen, Infektionen sowie Menstruations-, Sexual- und Geburtsprobleme.",
+        "Trauma, Angst und Depression sind möglich; es gibt keinen sicheren „kleinen“ Schnitt."
+      ]
+    },
+    {
+      "title": "Mythen und Recht",
+      "bullets": [
+        "Es schützt weder Keuschheit noch Sauberkeit und ist keine Ehe- oder Religionsbedingung.",
+        "In Ägypten strafbar, auch auf Elternwunsch oder durch Ärzte; gefährdete Mädchen früh schützen."
+      ]
+    },
+    {
+      "title": "Unterstützung",
+      "bullets": [
+        "Betroffene sind nicht schuld und verdienen respektvolle medizinische und psychologische Hilfe.",
+        "Bei Schmerz, Infektionen oder sexuellen Problemen respektvolle Ärztin/Arzt suchen oder Merit per WhatsApp kontaktieren."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Körper und Gesundheit",
+  "title": "Menstruationszyklus und Stimmung",
+  "englishTag": "Period and mood",
+  "shortLabel": "Periode & Stimmung",
+  "icon": "activity",
+  "summary": "Zyklushormone können Stimmung, Energie, Lust und Schmerz beeinflussen; Verständnis hilft, Normalem von Behandlungsbedarf zu unterscheiden.",
+  "subsections": [
+    {
+      "title": "Der Zyklus",
+      "bullets": [
+        "Meist 21–35 Tage, Blutung zwei bis sieben Tage; Unterschiede sind normal.",
+        "Lust schwankt mit Hormonen, Müdigkeit und Stress; niemand schuldet Sex aus Angst vor Ärger."
+      ]
+    },
+    {
+      "title": "PMS und PMDD",
+      "bullets": [
+        "Prämenstruelles Syndrom verursacht Reizbarkeit, Traurigkeit, Blähungen und Müdigkeit vor der Periode.",
+        "Prämenstruelle dysphorische Störung ist schwerer und verdient Diagnose und Behandlung, keinen Spott."
+      ]
+    },
+    {
+      "title": "Warnzeichen",
+      "bullets": [
+        "Schmerz, der das Leben stoppt, sehr starke Blutung, über eine Woche, Fieber oder Zwischenblutung: ärztlich abklären.",
+        "Starker Schmerz kann Endometriose, Myome oder Infektion anzeigen; starke Blutung kann Anämie verursachen."
+      ]
+    },
+    {
+      "title": "Respekt",
+      "bullets": [
+        "„Hast du deine Periode?“ darf berechtigte Wut nicht löschen; Gefühle verdienen Gehör.",
+        "Perioden sind nicht beschämend oder unrein; respektvolles Sprechen erleichtert Hilfe."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Körper und Bild",
+  "title": "Schönheitsstandards",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Schönheit",
+  "icon": "info",
+  "summary": "Standards ändern sich mit Zeit und Ort, und die Kosmetikindustrie profitiert vom Gefühl, nicht genug zu sein.",
+  "subsections": [
+    {
+      "title": "Ein Markt",
+      "bullets": [
+        "„Schönes“ Gewicht, Farbe, Haar und Gesichtszüge ändern sich: Mode und Markt, nicht Natur.",
+        "Werbung und Filter sind keine echten Gesichter oder medizinischer Rat."
+      ]
+    },
+    {
+      "title": "Haut, Haar, Gewicht",
+      "bullets": [
+        "Hautfarbe misst weder Wert noch Sauberkeit; Aufhellungscremes können gefährlich sein.",
+        "Körperhaar ist natürlich; Gewicht hängt auch von Genetik, Hormonen, Schlaf und Stress ab."
+      ]
+    },
+    {
+      "title": "Körperbild",
+      "bullets": [
+        "Besessenheit von Spiegel, Essen oder Selbsthass verdient psychologische Unterstützung.",
+        "Essstörungen, selbst ausgelöstes Erbrechen oder Ohnmacht: früh medizinische Hilfe, ohne Scham."
+      ]
+    },
+    {
+      "title": "Akzeptanz",
+      "bullets": [
+        "Wert und Rechte auf Respekt, Lust und Versorgung hängen nicht von einem Aussehen ab.",
+        "Make-up, Haar, Kleidung und Sport frei und aus Freude wählen, nicht aus Angst vor Ablehnung."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];

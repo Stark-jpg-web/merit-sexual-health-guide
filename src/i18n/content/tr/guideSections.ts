@@ -1309,4 +1309,142 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
   "readingMinutes": 5,
   "searchKeywords": "positive sexual health consent pleasure"
 },
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Beden ve haklar",
+  "title": "Kadın genital mutilasyonu",
+  "englishTag": "FGM",
+  "shortLabel": "FGM",
+  "icon": "scale",
+  "summary": "Kızların genitalini tıbbi neden olmadan kesmek zararlıdır ve Mısır'da suçtur; sağlık yararı yoktur.",
+  "subsections": [
+    {
+      "title": "Nedir",
+      "bullets": [
+        "Klitoris ve/veya labiaların kısmen veya tamamen alınması ya da başka yaralanma; DSÖ'nün dört tipi de zararlıdır.",
+        "Doktor ve anesteziyle de güvenli veya yasal değildir: zarar kesmenin kendisidir."
+      ]
+    },
+    {
+      "title": "Zararlar",
+      "bullets": [
+        "Ağrı, kanama, enfeksiyon, idrar sorunları, bazen ölüm; uzun vadede kronik ağrı, enfeksiyonlar, adet, cinsel ve doğum sorunları.",
+        "Travma, kaygı ve depresyon olabilir; güvenli «küçük» kesik yoktur."
+      ]
+    },
+    {
+      "title": "Mitler ve yasa",
+      "bullets": [
+        "Namusu veya temizliği korumaz, evlilik ya da din şartı değildir.",
+        "Mısır'da ebeveyn istese veya doktor yapsa da suçtur; riskteki kızı erken koruyun."
+      ]
+    },
+    {
+      "title": "Destek",
+      "bullets": [
+        "Kesilen kişi suçlu değildir; saygılı tıbbi ve psikolojik bakımı hak eder.",
+        "Ağrı, enfeksiyon veya cinsel zorlukta saygılı doktora gidin ya da Merit'e WhatsApp'tan yazın."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Beden ve sağlık",
+  "title": "Adet döngüsü ve ruh hali",
+  "englishTag": "Period and mood",
+  "shortLabel": "Adet ve ruh hali",
+  "icon": "activity",
+  "summary": "Döngü hormonları ruh halini, enerjiyi, isteği ve ağrıyı etkileyebilir; anlamak normali doktora gidilecekten ayırır.",
+  "subsections": [
+    {
+      "title": "Döngü",
+      "bullets": [
+        "Genellikle 21–35 gün, kanama iki-yedi gün; farklılık normaldir.",
+        "İstek hormonlar, yorgunluk ve stresle değişir; kimse kızdırmamak için seks borçlu değildir."
+      ]
+    },
+    {
+      "title": "PMS ve PMDD",
+      "bullets": [
+        "Premenstrüel sendrom adet öncesi sinirlilik, üzüntü, şişkinlik ve yorgunluk yapar.",
+        "Premenstrüel disforik bozukluk daha ağırdır; tanı ve tedaviyi hak eder, alayı değil."
+      ]
+    },
+    {
+      "title": "Uyarılar",
+      "bullets": [
+        "Hayatı durduran ağrı, çok yoğun kanama, bir haftadan uzun, ateş veya ara kanama: doktora gidin.",
+        "Şiddetli ağrı endometriozis, miyom veya enfeksiyon olabilir; yoğun kanama kansızlık yapabilir."
+      ]
+    },
+    {
+      "title": "Saygı",
+      "bullets": [
+        "«Adetin mi var?» haklı öfkeyi silmemeli; duygular dinlenmeyi hak eder.",
+        "Adet utanç verici veya kirli değildir; saygılı konuşmak bakımı kolaylaştırır."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Beden ve imge",
+  "title": "Güzellik standartları",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Güzellik",
+  "icon": "info",
+  "summary": "Standartlar zaman ve yere göre değişir; kozmetik endüstrisi yetersiz hissetmemizden kazanır.",
+  "subsections": [
+    {
+      "title": "Bir pazar",
+      "bullets": [
+        "«Güzel» kilo, renk, saç ve yüz özellikleri değişir: moda ve pazardır, doğa değil.",
+        "Reklam ve filtreler gerçek yüz veya tıbbi tavsiye değildir."
+      ]
+    },
+    {
+      "title": "Cilt, saç, kilo",
+      "bullets": [
+        "Cilt rengi değer veya temizlik ölçmez; beyazlatıcı kremler tehlikeli olabilir.",
+        "Vücut kılı doğaldır; kilo genetik, hormon, uyku ve stresten de etkilenir."
+      ]
+    },
+    {
+      "title": "Beden imgesi",
+      "bullets": [
+        "Ayna, yemek takıntısı veya kendinden nefret psikolojik desteği hak eder.",
+        "Yeme bozukluğu, kendini kusturma veya bayılma: erken tıbbi yardım, utanç olmadan."
+      ]
+    },
+    {
+      "title": "Kabul",
+      "bullets": [
+        "Değeriniz ve saygı, haz, bakım haklarınız bir görünüme bağlı değildir.",
+        "Makyaj, saç, kıyafet ve sporu reddedilme korkusuyla değil özgürce ve zevkle seçin."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];

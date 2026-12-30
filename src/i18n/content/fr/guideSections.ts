@@ -1310,4 +1310,142 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
   "readingMinutes": 5,
   "searchKeywords": "positive sexual health consent pleasure"
 },
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Corps et droits",
+  "title": "Mutilations génitales féminines",
+  "englishTag": "FGM",
+  "shortLabel": "Excision",
+  "icon": "scale",
+  "summary": "Couper ou blesser les organes génitaux des filles sans raison médicale est nocif et criminalisé en Égypte, sans aucun bénéfice pour la santé.",
+  "subsections": [
+    {
+      "title": "Ce que c'est",
+      "bullets": [
+        "Ablation partielle ou totale du clitoris et/ou des lèvres, ou autre blessure, sans besoin médical ; quatre types selon l'OMS, tous nocifs.",
+        "Même faite par un médecin avec anesthésie, ce n'est ni sûr ni légal : le mal est la coupure elle-même."
+      ]
+    },
+    {
+      "title": "Conséquences",
+      "bullets": [
+        "Douleur, hémorragie, infection, problèmes urinaires, parfois décès ; à long terme douleur chronique, infections, problèmes menstruels, sexuels et obstétricaux.",
+        "Traumatisme, anxiété et dépression sont possibles ; il n'existe pas de « petite » excision sûre."
+      ]
+    },
+    {
+      "title": "Mythes et loi",
+      "bullets": [
+        "L'excision ne protège ni la chasteté ni la propreté et n'est pas une condition de mariage ou de religion.",
+        "Elle est criminalisée en Égypte même à la demande des parents ou par un médecin ; une fille en danger doit être protégée tôt."
+      ]
+    },
+    {
+      "title": "Soutien",
+      "bullets": [
+        "La personne excisée n'est pas fautive et mérite soins médicaux et psychologiques respectueux.",
+        "Douleur, infections ou difficultés sexuelles : consulter un médecin respectueux ou contacter Merit sur WhatsApp."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Corps et santé",
+  "title": "Cycle menstruel et humeur",
+  "englishTag": "Period and mood",
+  "shortLabel": "Règles et humeur",
+  "icon": "activity",
+  "summary": "Les hormones du cycle peuvent affecter humeur, énergie, désir et douleur ; comprendre aide à distinguer le normal de ce qui nécessite un médecin.",
+  "subsections": [
+    {
+      "title": "Le cycle",
+      "bullets": [
+        "En général 21 à 35 jours, saignement de deux à sept jours ; les variations sont normales.",
+        "Le désir varie avec les hormones, la fatigue et le stress ; personne ne doit le sexe par peur de déplaire."
+      ]
+    },
+    {
+      "title": "SPM et TDPM",
+      "bullets": [
+        "Le syndrome prémenstruel cause irritabilité, tristesse, ballonnements et fatigue avant les règles.",
+        "Le trouble dysphorique prémenstruel est plus grave et mérite diagnostic et traitement, pas de moquerie."
+      ]
+    },
+    {
+      "title": "Alertes",
+      "bullets": [
+        "Douleur qui empêche de vivre, saignement très abondant, plus d'une semaine, fièvre ou saignement entre les règles : consulter.",
+        "Une douleur intense peut signaler endométriose, fibromes ou infection ; un saignement abondant peut causer une anémie."
+      ]
+    },
+    {
+      "title": "Respect",
+      "bullets": [
+        "« Tu as tes règles ? » ne doit pas annuler une colère légitime ; les sentiments méritent d'être entendus.",
+        "Les règles ne sont ni honteuses ni impures ; en parler avec respect facilite les soins."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Corps et image",
+  "title": "Standards de beauté",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Beauté",
+  "icon": "info",
+  "summary": "Les standards changent selon l'époque et le lieu, et l'industrie cosmétique profite du sentiment de ne pas être assez.",
+  "subsections": [
+    {
+      "title": "Un marché",
+      "bullets": [
+        "Poids, couleur, cheveux et traits « beaux » changent : c'est mode et marché, pas nature.",
+        "Publicités et filtres ne sont pas des visages réels ni des conseils médicaux."
+      ]
+    },
+    {
+      "title": "Peau, cheveux, poids",
+      "bullets": [
+        "La couleur de peau ne mesure ni valeur ni propreté ; les crèmes éclaircissantes peuvent être dangereuses.",
+        "Les poils sont naturels ; le poids dépend aussi de la génétique, des hormones, du sommeil et du stress."
+      ]
+    },
+    {
+      "title": "Image corporelle",
+      "bullets": [
+        "L'obsession du miroir, de la nourriture ou la haine de soi mérite un soutien psychologique.",
+        "Troubles alimentaires, vomissements provoqués ou évanouissements : aide médicale tôt, sans honte."
+      ]
+    },
+    {
+      "title": "Acceptation",
+      "bullets": [
+        "Votre valeur et vos droits au respect, au plaisir et aux soins ne dépendent pas d'une apparence.",
+        "Choisissez librement maquillage, cheveux, vêtements et sport pour le plaisir, pas par peur du rejet."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];

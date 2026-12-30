@@ -507,6 +507,7 @@ export const en: StringDict = {
   'sources.cdcGroup': 'Centers for Disease Control and Prevention (CDC)',
   'sources.aidsmapGroup': 'aidsmap',
   'sources.sexTalkGroup': 'The Sex Talk بالعربي',
+  'sources.transatGroup': 'ترانسات Transat',
   'sources.imageCreditsTitle': 'Medical image sources',
   'sources.imageCreditsNote': 'The guide article images are medical photos of people, shown blurred until you choose to reveal them; the illustrative vaccine and treatment-form photos are shown directly. Each image is from a public source (CDC PHIL, Pexels, or a CC-licensed open-access source) with its source and licence credited; this does not imply endorsement of this site by the source organisation.',
 

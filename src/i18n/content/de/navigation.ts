@@ -50,6 +50,9 @@ export const TOC_GROUPS_DE: TocGroup[] = [
       { id: 'vaginal-health', label: 'Menschen mit Vagina: vaginale Gesundheit', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'Vagina Ausfluss Juckreiz Gesundheit' },
       { id: 'safe-abortion', label: 'Sicherer Schwangerschaftsabbruch', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'Abtreibung ungewollte Schwangerschaft' },
       { id: 'positive-sexual-health', label: 'Positive sexuelle Gesundheit', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'Einwilligung Lust positive sexuelle Gesundheit' },
+      { id: 'female-genital-mutilation', label: 'Weibliche Genitalverstümmelung', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'Genitalverstümmelung FGM' },
+      { id: 'menstrual-cycle-mood', label: 'Menstruationszyklus und Stimmung', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'Periode Zyklus Stimmung PMS' },
+      { id: 'beauty-standards', label: 'Schönheitsstandards', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'Schönheit Körperbild' },
     ],
   },
   {
@@ -101,4 +104,7 @@ export const MOBILE_GUIDE_CHIPS_DE = [
   { id: 'vaginal-health', label: 'Vagina' },
   { id: 'safe-abortion', label: 'Abbruch' },
   { id: 'positive-sexual-health', label: 'Positive Gesundheit' },
+  { id: 'female-genital-mutilation', label: 'FGM' },
+  { id: 'menstrual-cycle-mood', label: 'Periode' },
+  { id: 'beauty-standards', label: 'Schönheit' },
 ];

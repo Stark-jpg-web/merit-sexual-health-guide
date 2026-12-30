@@ -166,4 +166,19 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     testing: 'Regular STI testing according to sexual activity, even without symptoms.',
     treatment: 'Clear communication, ongoing consent, condoms and lubricant, care if pain or anxiety.',
   },
+  'female-genital-mutilation': {
+    symptoms: 'Cutting girls genitals with no medical reason; pain, infections, urinary, menstrual or sexual problems.',
+    testing: 'Respectful medical and psychological assessment if needed, urgent protection for a girl at risk.',
+    treatment: 'No health benefit and criminalised in Egypt; care for complications and non-judgemental support.',
+  },
+  'menstrual-cycle-mood': {
+    symptoms: 'Mood, energy, desire and pain changes around periods; PMS or PMDD for some.',
+    testing: 'Track cycle and mood; assessment for severe pain, heavy bleeding or collapsed mood.',
+    treatment: 'Sleep, movement and balanced food; medical or psychological treatment if life is affected.',
+  },
+  'beauty-standards': {
+    symptoms: 'Anxiety about looks, weight, colour and hair from changing standards and social media.',
+    testing: 'Psychological support for mirror or food obsession or intense self-hatred.',
+    treatment: 'Body acceptance and free choice; caution with lightening products and harmful procedures.',
+  },
 };
