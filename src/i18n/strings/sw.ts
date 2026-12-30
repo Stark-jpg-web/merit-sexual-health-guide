@@ -119,7 +119,6 @@ export const sw: StringDict = {
   "pep.bodyAfter": "inapaswa kuanza haraka iwezekanavyo.",
   "pep.cta": "Nifanye nini sasa?",
   "pep.dismiss": "Ficha tahadhari ya PEP",
-  "quick.vaccine": "Chanjo",
   "transmit.yes": "Njia zinazojulikana za upitishaji",
   "transmit.no": "Haisambazwi kupitia",
   "home.metaDescription": "Mwongozo uliorahisishwa, unaotegemeka wa maambukizi ya magonjwa ya zinaa, upimaji, uzuiaji, na wakati wa kutafuta usaidizi wa matibabu — Merit Initiative.",

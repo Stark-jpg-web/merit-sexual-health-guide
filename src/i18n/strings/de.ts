@@ -130,7 +130,6 @@ export const de: StringDict = {
   'pep.bodyAfter': 'nötig ist, sollte so früh wie möglich beginnen.',
   'pep.cta': 'Was soll ich jetzt tun?',
   'pep.dismiss': 'PEP-Hinweis ausblenden',
-  'quick.vaccine': 'Impfung',
   'transmit.yes': 'Bekannte Übertragungswege',
   'transmit.no': 'Nicht übertragbar durch',
 

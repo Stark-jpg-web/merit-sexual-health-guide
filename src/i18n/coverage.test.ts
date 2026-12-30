@@ -52,7 +52,6 @@ describe('language coverage', () => {
       expect(dict['pep.titleBefore'] + dict['pep.titleAfter']).toContain('72');
       expect(bundle.guideSections.map(s => s.slug)).toEqual(CONTENT_AR.guideSections.map(s => s.slug));
       expect(Object.values(bundle.sectionFallbacks ?? {})).not.toContain('ar');
-      expect(Object.values(bundle.summaryFallbacks ?? {})).not.toContain('ar');
       for (const section of bundle.guideSections) {
         expect(section.category).toBe(CONTENT_AR.guideMap[section.slug].category);
       }
@@ -83,19 +82,16 @@ describe('language coverage', () => {
     expect(sitemap.match(/<url>/g)).toHaveLength(CONTENT_AR.guideSections.length + pages.length + 2);
   });
 
-  it('fills only missing sections and summaries from English', async () => {
+  it('fills only missing sections from English', async () => {
     const fr = await loadContent('fr');
     const en = await loadContent('en');
     const result = await withFallback({
       ...fr,
       guideSections: fr.guideSections.filter(s => s.slug !== 'hiv'),
-      quickSummaries: {},
     }, 'fr');
     expect(result.guideMap.hiv).toBe(en.guideMap.hiv);
     expect(result.sectionFallbacks).toEqual({ hiv: 'en' });
     expect(result.tocGroups.flatMap(group => group.items).filter(item => item.route === '/vaccines')).toHaveLength(1);
     expect(result.guideMap.intro.title).toBe(fr.guideMap.intro.title);
-    expect(result.quickSummaries.hiv).toBe(en.quickSummaries.hiv);
-    expect(result.summaryFallbacks?.hiv).toBe('en');
   });
 });
