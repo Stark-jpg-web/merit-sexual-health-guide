@@ -120,7 +120,6 @@ export const zh: StringDict = {
   "pep.bodyAfter": "评估应尽快开始。",
   "pep.cta": "我现在该怎么办？",
   "pep.dismiss": "隐藏 PEP 警报",
-  "quick.vaccine": "疫苗",
   "transmit.yes": "已知传播途径",
   "transmit.no": "不通过",
   "home.metaDescription": "关于性传播感染、检测、预防以及何时寻求医疗帮助的简化、可靠的指南 — Merit Initiative。",

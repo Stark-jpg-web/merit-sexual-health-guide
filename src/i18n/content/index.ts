@@ -5,7 +5,6 @@ import {
   GUIDE_SECTIONS,
   SYMPTOM_FILTER_CHIPS,
 } from '../../data/guideSections';
-import { QUICK_SUMMARIES, type QuickSummary } from '../../data/quickSummaries';
 import {
   GENERATION_WINDOWS,
   HIV_WINDOW_PERIODS,
@@ -18,7 +17,6 @@ import { loadStrings } from '../strings';
 
 export interface ContentBundle {
   sectionFallbacks?: Record<string, 'ar' | 'en'>;
-  summaryFallbacks?: Record<string, 'ar' | 'en'>;
   guideSections: GuideSection[];
   guideMap: Record<string, GuideSection>;
   categoryMeta: Record<
@@ -26,7 +24,6 @@ export interface ContentBundle {
     { label: string; shortLabel: string; colorVar: string; description: string }
   >;
   symptomChips: readonly { id: string; label: string }[];
-  quickSummaries: Record<string, QuickSummary>;
   windowPeriods: typeof HIV_WINDOW_PERIODS;
   generationWindows: typeof GENERATION_WINDOWS;
   testingMethods: typeof TESTING_METHODS;
@@ -44,7 +41,6 @@ function build(
   guideSections: GuideSection[],
   categoryMeta: ContentBundle['categoryMeta'],
   symptomChips: ContentBundle['symptomChips'],
-  quickSummaries: ContentBundle['quickSummaries'],
   windowPeriods: ContentBundle['windowPeriods'],
   generationWindows: ContentBundle['generationWindows'],
   testingMethods: ContentBundle['testingMethods'],
@@ -57,7 +53,6 @@ function build(
     guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
     categoryMeta,
     symptomChips,
-    quickSummaries,
     windowPeriods,
     generationWindows,
     testingMethods,
@@ -76,7 +71,6 @@ function buildTranslated(data: ContentData): ContentBundle {
     data.guideSections,
     data.categoryMeta,
     data.symptomChips,
-    data.quickSummaries,
     data.windowPeriods,
     data.generationWindows,
     data.testingMethods,
@@ -90,13 +84,8 @@ function buildTranslated(data: ContentData): ContentBundle {
 export async function withFallback(bundle: ContentBundle, lang: LangCode): Promise<ContentBundle> {
   const bySlug = new Map(bundle.guideSections.map((section) => [section.slug, section]));
   const sectionFallbacks: Record<string, 'ar' | 'en'> = {};
-  const summaryFallbacks: Record<string, 'ar' | 'en'> = {};
   const missingSections = GUIDE_SECTIONS.some(({ slug }) => !bySlug.has(slug));
-  const missingSummaries = Object.keys(QUICK_SUMMARIES).filter(key => !bundle.quickSummaries[key]);
-  const [english, summaries] = await Promise.all([
-    lang !== 'en' && missingSections ? loadContent('en') : undefined,
-    lang !== 'en' && missingSummaries.length ? import('./en/quickSummaries') : undefined,
-  ]);
+  const english = lang !== 'en' && missingSections ? await loadContent('en') : undefined;
   const guideSections = GUIDE_SECTIONS.map((ar) => {
     const translated = bySlug.get(ar.slug);
     if (translated) return { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed };
@@ -104,12 +93,6 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
     sectionFallbacks[ar.slug] = fallback === ar ? 'ar' : 'en';
     return fallback;
   });
-  const quickSummaries = { ...bundle.quickSummaries };
-  for (const key of missingSummaries) {
-    const value = summaries?.QUICK_SUMMARIES_EN[key];
-    summaryFallbacks[key] = value ? 'en' : 'ar';
-    quickSummaries[key] = value ?? QUICK_SUMMARIES[key];
-  }
   const sourceById = new Map(bundle.sources.map((source) => [source.id, source]));
   const sources = SOURCES.map((ar) => {
     const translated = sourceById.get(ar.id);
@@ -182,10 +165,8 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
     tocGroups,
     mobileChips,
     sectionFallbacks,
-    summaryFallbacks,
     guideSections,
     guideMap: Object.fromEntries(guideSections.map((section) => [section.slug, section])),
-    quickSummaries,
     sources,
     sourceMap: Object.fromEntries(sources.map((source) => [source.id, source])),
   };
@@ -194,15 +175,13 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
 function createCuratedLoader(
   suffix: 'EN' | 'FR' | 'ES' | 'DE' | 'TR',
   guideLoader: LocaleModuleLoader,
-  summaryLoader: LocaleModuleLoader,
   testingLoader: LocaleModuleLoader,
   sourcesLoader: LocaleModuleLoader,
   navigationLoader: LocaleModuleLoader,
 ): () => Promise<ContentBundle> {
   return async () => {
-    const [guide, summaries, testing, sources, navigation] = await Promise.all([
+    const [guide, testing, sources, navigation] = await Promise.all([
       guideLoader(),
-      summaryLoader(),
       testingLoader(),
       sourcesLoader(),
       navigationLoader(),
@@ -212,7 +191,6 @@ function createCuratedLoader(
       guide[`GUIDE_SECTIONS_${suffix}`],
       guide[`CATEGORY_META_${suffix}`],
       guide[`SYMPTOM_FILTER_CHIPS_${suffix}`],
-      summaries[`QUICK_SUMMARIES_${suffix}`],
       testing[`HIV_WINDOW_PERIODS_${suffix}`],
       testing[`GENERATION_WINDOWS_${suffix}`],
       testing[`TESTING_METHODS_${suffix}`],
@@ -227,7 +205,6 @@ export const CONTENT_AR: ContentBundle = build(
   GUIDE_SECTIONS,
   CATEGORY_META,
   SYMPTOM_FILTER_CHIPS,
-  QUICK_SUMMARIES,
   HIV_WINDOW_PERIODS,
   GENERATION_WINDOWS,
   TESTING_METHODS,
@@ -240,7 +217,6 @@ const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> =
   en: createCuratedLoader(
     'EN',
     () => import('./en/guideSections'),
-    () => import('./en/quickSummaries'),
     () => import('./en/testingData'),
     () => import('./en/sources'),
     () => import('./en/navigation'),
@@ -248,7 +224,6 @@ const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> =
   fr: createCuratedLoader(
     'FR',
     () => import('./fr/guideSections'),
-    () => import('./fr/quickSummaries'),
     () => import('./fr/testingData'),
     () => import('./fr/sources'),
     () => import('./fr/navigation'),
@@ -256,7 +231,6 @@ const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> =
   es: createCuratedLoader(
     'ES',
     () => import('./es/guideSections'),
-    () => import('./es/quickSummaries'),
     () => import('./es/testingData'),
     () => import('./es/sources'),
     () => import('./es/navigation'),
@@ -264,7 +238,6 @@ const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> =
   de: createCuratedLoader(
     'DE',
     () => import('./de/guideSections'),
-    () => import('./de/quickSummaries'),
     () => import('./de/testingData'),
     () => import('./de/sources'),
     () => import('./de/navigation'),
@@ -272,7 +245,6 @@ const CURATED_LOADERS: Partial<Record<LangCode, () => Promise<ContentBundle>>> =
   tr: createCuratedLoader(
     'TR',
     () => import('./tr/guideSections'),
-    () => import('./tr/quickSummaries'),
     () => import('./tr/testingData'),
     () => import('./tr/sources'),
     () => import('./tr/navigation'),

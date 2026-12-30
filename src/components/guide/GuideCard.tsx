@@ -93,9 +93,8 @@ interface GuideCardProps {
 export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
   const { t, lang, dir } = useI18n();
-  const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES, sectionFallbacks, summaryFallbacks } = useContent();
+  const { categoryMeta: CATEGORY_META, sectionFallbacks } = useContent();
   const fallback = sectionFallbacks?.[section.slug];
-  const summaryLang = summaryFallbacks?.[section.slug];
   const cat = CATEGORY_META[section.category];
 
   const FREE_BADGES: Record<string, { key: string; fallback: string }> = {
@@ -329,32 +328,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         </div>
       </div>
 
-      {/* Quick summary — per Ali, no «الأعراض: / الفحص: / العلاج:» labels;
-          the content lines stand on their own in every language. */}
-      {QUICK_SUMMARIES[section.slug] && (
-        <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-base leading-relaxed max-w-[70ch]">
-          {(
-            [
-              [null, QUICK_SUMMARIES[section.slug].symptoms],
-              [null, QUICK_SUMMARIES[section.slug].testing],
-              [
-                QUICK_SUMMARIES[section.slug].treatmentLabel ?? null,
-                QUICK_SUMMARIES[section.slug].treatment,
-              ],
-              [t('quick.vaccine', 'اللقاح'), QUICK_SUMMARIES[section.slug].vaccine],
-            ] as [string | null, string | undefined][]
-          )
-            .filter(([, value]) => Boolean(value && value.trim()))
-            .map(([label, value], i) => (
-            <p key={i} className="m-0">
-              {label && (
-                <strong className="text-primary font-bold">{label}: </strong>
-              )}
-              <bdi lang={summaryLang} className="text-text">{value}</bdi>
-            </p>
-          ))}
-        </div>
-      )}
 
       {/* Opt-in disease image (article page only, hidden until chosen) */}
       {standalone && <DiseaseImage key={section.slug} slug={section.slug} />}

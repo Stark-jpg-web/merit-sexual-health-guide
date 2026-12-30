@@ -130,7 +130,6 @@ export const en: StringDict = {
   'pep.bodyAfter': 'assessment should start as soon as possible.',
   'pep.cta': 'What should I do now?',
   'pep.dismiss': 'Hide the PEP alert',
-  'quick.vaccine': 'Vaccine',
   'transmit.yes': 'Known routes of transmission',
   'transmit.no': 'Not transmitted through',
 
