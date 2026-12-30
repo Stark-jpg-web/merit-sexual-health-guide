@@ -146,4 +146,9 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     testing: 'Examination by a dermatology and venereology doctor to tell it from warts and infections.',
     treatment: 'Soft stools and gentle care; the doctor chooses treatment for the case.',
   },
+  'hormones-transgender': {
+    symptoms: 'Gradual changes depending on the hormone therapy, varying by person.',
+    testing: 'Doctor follow-up and regular blood tests before and during therapy.',
+    treatment: 'Hormone therapy only under medical supervision, never self-dosed.',
+  },
 };

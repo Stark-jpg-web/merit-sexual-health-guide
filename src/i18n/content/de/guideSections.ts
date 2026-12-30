@@ -1117,4 +1117,45 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
     readingMinutes: 4,
     searchKeywords: "Viruslast Kopien nicht nachweisbar nicht übertragbar u=u nach Infektion viral load"
   },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Transgender-Gesundheit",
+    title: "Hormone und Transgender-Gesundheit",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormone",
+    icon: "heart-pulse",
+    summary: "Hormone sind eine persönliche medizinische Entscheidung. Hier sagen wir nicht, was zu nehmen ist — nur die Vorsichtsmaßnahmen. Vor allem: Nehmen Sie keine Hormone ohne Facharzt oder Fachärztin.",
+    subsections: [
+      {
+        title: "Darauf achten:",
+        bullets: [
+          "1) Kontrolle und Labor: ärztliche Begleitung und regelmäßige Tests (Leber, Lipide, Zucker, Blutdruck, Hämoglobin), da Wirkungen und Risiken individuell sind.",
+          "2) Risiken: Manche Hormone können Thromboserisiko oder Blutdicke erhöhen oder Blutdruck, Lipide und Stimmung beeinflussen, besonders bei Rauchen oder Vorerkrankungen.",
+          "3) Wechselwirkungen: möglich mit anderen Medikamenten, auch HIV-, PrEP- und PEP-Mitteln; nennen Sie dem Arzt alles.",
+          "4) Fruchtbarkeit: Sie kann dauerhaft sinken; besprechen Sie das vorher.",
+          "5) Spritzen und Quelle: Spritzbesteck nie teilen; unbekannte Quellen sind gefährlich. Sagen Sie es ehrlich, ohne Urteil.",
+          "6) Psychische Gesundheit: Unterstützung, Akzeptanz und Schutz vor Gewalt gehören zur Gesundheit; bei Belastung spezialisierte Hilfe suchen."
+        ]
+      },
+      {
+        title: "Wichtiger Rat",
+        bullets: [
+          "Nehmen Sie keine Hormone ohne Facharzt/Fachärztin und erhöhen Sie keine Dosis eigenmächtig. Schnell Hilfe bei Beinschmerz/-schwellung, Brustschmerz, Atemnot, plötzlichem starkem Kopfschmerz, Gelbsucht oder schwerer Stimmungsänderung. Hormone schützen nicht vor HIV oder STI."
+        ]
+      },
+      {
+        title: "Mehr Informationen",
+        bullets: [
+          "Wir empfehlen die Seite Transat (ترانسات): arabische Plattform von und für trans Personen im Nahen Osten und Nordafrika. Suchen Sie „Transat ترانسات“ auf Facebook oder Instagram oder kontaktieren Sie Merit vertraulich per WhatsApp."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "Hormone transgender Östrogen Testosteron Hormontherapie trans"
+  },
 ];

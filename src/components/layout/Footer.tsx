@@ -61,7 +61,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <strong className="text-white text-sm font-bold block">
-              {t('footer.contactConfidential', 'تواصل معنا بسرية')}
+              {t('footer.contactConfidential', 'تواصل معنا بكل خصوصية')}
             </strong>
             <div className="space-y-1.5 font-medium">
               <p className="m-0">
@@ -111,7 +111,7 @@ export function Footer() {
               </p>
             </div>
             <p className="m-0 text-[12.5px] font-bold text-white">
-              {t('footer.allFree', 'كل الخدمات مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والمعالج النفسي.')}
+              {t('footer.allFree', 'كل خدمات ميريت مجانية بالكامل.')}
             </p>
             <p className="m-0 text-[12.5px] font-semibold">
               {t('footer.labDiscount', 'خصم حتى 60% على أي تحليل في معمل خارجي.')}
