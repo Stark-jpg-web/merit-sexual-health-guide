@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, SendHorizonal, X } from 'lucide-react';
 import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
+import { usePronouns } from '../../i18n/PronounProvider';
 import { useNewsArticles } from '../../pages/NewsPage';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
@@ -117,6 +118,7 @@ export default function SiteAssistant({ open, setOpen }: {
   setOpen: (open: boolean) => void;
 }) {
   const { t, dir, lang } = useI18n();
+  const { key: pronounKey, ar: pronounAr } = usePronouns();
   const content = useContent();
   const { articles } = useNewsArticles();
   const [input, setInput] = useState('');
@@ -347,8 +349,12 @@ export default function SiteAssistant({ open, setOpen }: {
               <div className="max-w-[92%] rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3 text-[14.5px] leading-relaxed text-text">
                 <p className="m-0">
                   {t(
-                    'assistant.greeting',
-                    'أهلاً، أنا مساعد ميريت. اسألني عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهجاوبك من محتوى الموقع فقط.',
+                    pronounKey('assistant.greeting'),
+                    pronounAr({
+                      feminine: 'أهلاً بيكي، أنا مساعد ميريت. اسأليني عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهجاوبك من محتوى الموقع بس.',
+                      masculine: 'أهلاً بيك، أنا مساعد ميريت. اسألني عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهجاوبك من محتوى الموقع بس.',
+                      neutral: 'أهلاً وسهلاً، أنا مساعد ميريت. اسألونا عن الفحص أو الوقاية أو اللقاحات أو الخدمات أو أي حاجة في الدليل، وهنرد من محتوى الموقع بس.',
+                    }),
                   )}
                 </p>
                 <p className="m-0 mt-2 text-[13px] font-medium leading-relaxed text-text-muted">
@@ -451,12 +457,6 @@ export default function SiteAssistant({ open, setOpen }: {
                   />
                 </button>
               </form>
-              <p className="m-0 mt-2.5 text-center text-[12px] font-medium leading-relaxed text-text-muted">
-                {t(
-                  'assistant.privacy',
-                  'أسئلتك بتتسجل بشكل مجهول (السؤال والإجابة بس، من غير اسم أو بيانات شخصية) عشان نحسّن المساعد، والأسئلة اللي اتجاوب عليها بتتمسح من السجل.',
-                )}
-              </p>
             </div>
           </div>
         </div>
@@ -630,7 +630,7 @@ function AssistantAnswerBubble({
               onClick={onNavigate}
               className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
             >
-              {t('assistant.readMore', 'اقرأ الصفحة كاملة')}: {best.doc.title}
+              {t('assistant.readMore', 'اقرا الصفحة كلها')}: {best.doc.title}
               <ForwardArrow className="h-4 w-4" strokeWidth={2} />
             </Link>
           )}

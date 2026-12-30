@@ -48,7 +48,7 @@ export default function UrgentHelpPage() {
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
-          { label: t('urgent.crumb', 'متى أطلب المساعدة؟') },
+          { label: t('urgent.crumb', 'إمتى أطلب مساعدة؟') },
         ]}
       />
 
@@ -183,7 +183,7 @@ export default function UrgentHelpPage() {
           {t('urgent.contactTitle', 'قنوات التواصل السريع مع مبادرة ميريت')}
         </h2>
         <p className="text-sm text-text-muted m-0">
-          {t('urgent.contactBody', 'في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة أو التوجيه السري المجاني يمكنك التواصل معنا مباشرة:')}
+          {t('urgent.contactBody', 'في حالات الطوارئ الحرجة توجّه إلى أقرب مستشفى أو خدمة طوارئ فوراً. وللاستشارة أو التوجيه السري المجاني يمكنك التواصل معانا مباشرة:')}
         </p>
         <div className="flex flex-wrap gap-3">
           <a

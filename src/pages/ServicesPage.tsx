@@ -37,7 +37,7 @@ export default function ServicesPage() {
         <p className="text-base leading-relaxed text-text-muted m-0">
           {t(
             'services.intro',
-            'تقدّم ميريت خدماتها في أسيوط بسرية تامة، ويُطلب أيٌّ منها عبر واتساب. ويوجد أيضاً خصم على تحاليل المعامل الخارجية.',
+            'تقدّم ميريت خدماتها بسرية تامة، ميريت معاكم في كل مكان، ويُطلب أيٌّ منها عبر واتساب. ويوجد أيضاً خصم على تحاليل المعامل الخارجية.',
           )}
         </p>
       </div>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
           to="/contact"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-text text-sm font-bold hover:border-primary transition"
         >
-          <span>{t('nav.contact', 'تواصل معنا')}</span>
+          <span>{t('nav.contact', 'تواصل معانا')}</span>
           <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
       </div>

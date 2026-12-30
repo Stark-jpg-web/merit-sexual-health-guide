@@ -76,7 +76,7 @@ export const oralSectionTr: GuideSection = {
         'Prezervatif: penise oral seks sırasında prezervatif kullanmak, birçok enfeksiyonun bulaşma olasılığını azaltır.',
         'Dental dam: oral-vajinal veya oral-anal seks sırasında doğrudan teması azaltmak için kullanılan ince lateks veya silikon bariyer.',
         'Aşılar: tıbbi öneriye göre hepatit B ve HPV aşılarını yaptırın.',
-        'Testler: maruz kalma türüne uygun testler yaptırın; gonore veya klamidyadan şüpheleniliyorsa boğaz sürüntüsü de dahil.',
+        'Maruz kalma türüne uygun testler yaptırın; gonore veya klamidyadan şüpheleniliyorsa boğaz sürüntüsü de dahil.',
         'Ağızda veya genital bölgede yara, su toplaması ya da kanama varken, bir hekim kontrol edene kadar oral seksten kaçınmak en iyisidir.',
       ],
     },

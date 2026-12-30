@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, RotateCcw, Sparkles, TriangleAlert } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { useI18n } from '../../i18n/I18nProvider';
+import { usePronouns } from '../../i18n/PronounProvider';
 import { WhatsAppIcon } from '../ui/BrandIcons';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 
@@ -16,6 +17,7 @@ import { buildWhatsappUrl } from '../../utils/whatsapp';
  */
 export default function ServicesQuiz() {
   const { t } = useI18n();
+  const { key: pronounKey, ar: pronounAr } = usePronouns();
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
 
   const toggle = (i: number) =>
@@ -34,7 +36,14 @@ export default function ServicesQuiz() {
       ? t(`site.free.${i}`, SITE_CONFIG.freeServices[i])
       : t('services.labHeading', 'خصم على تحاليل المعامل');
   const list = chosen.map((i) => `${i + 1}) ${serviceName(i)}`).join('، ');
-  const message = t('services.quiz.waMessage', 'لو سمحت، كنت عايز: {list}').replace(
+  const message = t(
+    pronounKey('services.quiz.waMessage'),
+    pronounAr({
+      feminine: 'لو سمحت، كنت عايزة: {list}',
+      masculine: 'لو سمحت، كنت عايز: {list}',
+      neutral: 'لو سمحت، عايزين: {list}',
+    }),
+  ).replace(
     '{list}',
     list,
   );
@@ -47,7 +56,7 @@ export default function ServicesQuiz() {
           <Sparkles className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
         </span>
         <h2 id="services-quiz-heading" className="text-lg font-bold text-text m-0">
-          {t('services.quiz.heading', 'اختار الخدمات اللي عايزها')}
+          {t(pronounKey('services.quiz.heading'), pronounAr({ feminine: 'اختاري الخدمات اللي عايزاها', masculine: 'اختار الخدمات اللي عايزها', neutral: 'اختاروا الخدمات اللي عايزينها' }))}
         </h2>
       </div>
       <p className="m-0 text-sm text-text-muted leading-relaxed">
@@ -57,7 +66,7 @@ export default function ServicesQuiz() {
         )}
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label={t('services.quiz.heading', 'اختار الخدمات اللي عايزها')}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label={t(pronounKey('services.quiz.heading'), pronounAr({ feminine: 'اختاري الخدمات اللي عايزاها', masculine: 'اختار الخدمات اللي عايزها', neutral: 'اختاروا الخدمات اللي عايزينها' }))}>
         {Array.from({ length: optionCount }, (_, i) => {
           const active = selected.has(i);
           return (

@@ -15,13 +15,13 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
   { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
-  { to: '/contact', label: 'تواصل معنا', shortLabel: 'تواصل' },
+  { to: '/contact', label: 'تواصل معانا', shortLabel: 'تواصل' },
 ];
 
 export const MOBILE_FLOAT_NAV_ITEMS: TopNavItem[] = [
   { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', end: true },
   { to: '/urgent', label: 'الطوارئ', shortLabel: 'الطوارئ' },
-  { to: '/contact', label: 'تواصل معنا', shortLabel: 'تواصل معنا' },
+  { to: '/contact', label: 'تواصل معانا', shortLabel: 'تواصل معانا' },
   { to: '/prevention', label: 'الوقاية', shortLabel: 'الوقاية' },
 ];
 
@@ -261,7 +261,7 @@ export const TOC_GROUPS: TocGroup[] = [
     items: [
       {
         id: 'testing',
-        label: 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟',
+        label: 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟',
         route: '/testing',
         isPage: true,
         keywords: 'تحليل فحص متى يجب الفحص بعد 14 يوم NAT NAAT منزلي سريع',
@@ -278,7 +278,7 @@ export const TOC_GROUPS: TocGroup[] = [
       },
       {
         id: 'urgent',
-        label: 'متى أطلب المساعدة؟',
+        label: 'إمتى أطلب مساعدة؟',
         route: '/urgent',
         isPage: true,
         keywords: 'طوارئ عاجل 72 ساعة اعتداء ألم خصية',
@@ -292,7 +292,7 @@ export const TOC_GROUPS: TocGroup[] = [
       },
       {
         id: 'contact',
-        label: 'تواصل معنا',
+        label: 'تواصل معانا',
         route: '/contact',
         isPage: true,
         keywords: 'واتساب اتصال مجاني استشارة X',
@@ -312,10 +312,10 @@ export const TOC_GROUPS: TocGroup[] = [
         keywords: 'أخبار مستجدات HIV حقنة ليناكابافير news',
       },
       { id: 'search', label: 'البحث في الموقع', route: '/search', isPage: true, keywords: 'بحث نتائج البحث search' },
-      { id: 'about', label: 'عن ميريت', route: '/about', isPage: true, keywords: 'عن ميريت من نحن أسيوط about' },
+      { id: 'about', label: 'عن ميريت', route: '/about', isPage: true, keywords: 'عن ميريت إحنا مين؟ أسيوط about' },
       {
         id: 'sources',
-        label: 'المراجع الطبية',
+        label: 'المصادر الطبية',
         route: '/sources',
         isPage: true,
         keywords: 'WHO CDC aidsmap منظمة الصحة العالمية مراجع',

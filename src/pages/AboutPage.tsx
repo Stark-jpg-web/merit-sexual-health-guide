@@ -6,7 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 
 const INTRO = [
-  'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية مقرها أسيوط، تهدف إلى تعزيز الصحة العامة وتحسين الوصول إلى المعلومات والخدمات الصحية، مع التركيز على الصحة الجنسية والإنجابية والوقاية من العدوى المنقولة جنسيًا، بما في ذلك فيروس نقص المناعة البشرية (HIV).',
+  'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية، ميريت معاكم في كل مكان، تهدف إلى تعزيز الصحة العامة وتحسين الوصول إلى المعلومات والخدمات الصحية، مع التركيز على الصحة الجنسية والإنجابية والوقاية من العدوى المنقولة جنسيًا، بما في ذلك فيروس نقص المناعة البشرية (HIV).',
   'نعمل على توفير محتوى صحي موثوق ومبسط، ونشر الوعي الصحي، وتسهيل الوصول إلى خدمات الفحص والإحالة الطبية والدعم الصحي، مع مراعاة خصوصية الأفراد وكرامتهم وحقهم في الحصول على الرعاية دون وصم أو تمييز.',
   'نؤمن بأن المعرفة الصحية حق للجميع، وأن المجتمعات الأكثر وعيًا وقدرة على الوصول إلى الخدمات الصحية هي مجتمعات أكثر صحة وأمانًا.',
 ];
@@ -38,7 +38,7 @@ const MOTTO = 'إنشاء مجتمع يمكنه الوصول إلى حقوقه �
 // This editorial page has two editions, like the news articles.
 const english = {
   intro: [
-    'Merit Health and Development (Merit Health) is a community initiative based in Assiut. We work to improve public health and access to health information and services, with a focus on sexual and reproductive health and the prevention of sexually transmitted infections, including HIV.',
+    'Merit Health and Development (Merit Health) is a community initiative with you everywhere. We work to improve public health and access to health information and services, with a focus on sexual and reproductive health and the prevention of sexually transmitted infections, including HIV.',
     'We provide reliable, easy-to-understand health information, raise awareness and help people access testing, medical referrals and health support. We respect each person’s privacy, dignity and right to care without stigma or discrimination.',
     'We believe everyone has a right to health information. Communities are healthier and safer when people are well informed and can access health services.',
   ],
@@ -75,10 +75,10 @@ export default function AboutPage() {
   const { t, lang } = useI18n();
   const ar = lang === 'ar';
   usePageMeta({
-    title: t('about.title', 'من نحن'),
+    title: t('about.title', 'إحنا مين؟'),
     description: t(
       'about.metaDescription',
-      'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية مقرها أسيوط لتعزيز الصحة العامة والوصول إلى المعلومات والخدمات الصحية.',
+      'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية، ميريت معاكم في كل مكان، لتعزيز الصحة العامة والوصول إلى المعلومات والخدمات الصحية.',
     ),
   });
 
@@ -87,7 +87,7 @@ export default function AboutPage() {
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
-          { label: t('about.title', 'من نحن') },
+          { label: t('about.title', 'إحنا مين؟') },
         ]}
       />
 
@@ -97,7 +97,7 @@ export default function AboutPage() {
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('about.title', 'من نحن')}
+          {t('about.title', 'إحنا مين؟')}
         </h1>
       </div>
 
@@ -151,7 +151,7 @@ export default function AboutPage() {
           to="/contact"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
         >
-          <span>{t('about.contactCta', 'تواصل معنا بسرية')}</span>
+          <span>{t('about.contactCta', 'تواصل معانا بسرية')}</span>
           <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
         <Link

@@ -39,6 +39,52 @@ const TREATMENT_TITLES = new Set([
   '治疗',
 ]);
 
+// Per Ali: hide the «العلاج / الفحص / الأعراض» headings everywhere
+// (headings only — content, anchors, share and assistant indexing stay).
+const HIDDEN_HEADING_TITLES = new Set([
+  ...TREATMENT_TITLES,
+  // Testing / الفحص
+  'الفحص',
+  'الفحص والوقاية',
+  'Testing',
+  'Testing and prevention',
+  'Tests',
+  'Dépistage',
+  'Diagnostic et traitement',
+  'Diagnóstico y tratamiento',
+  'Diagnose und Behandlung',
+  'Tanı ve tedavi',
+  'Testler',
+  'Pruebas',
+  'जाँच',
+  'परीक्षण',
+  'Uchunguzi',
+  'Vipimo',
+  'ٹیسٹ',
+  'جانچ',
+  '检测',
+  '检查',
+  // Symptoms / الأعراض
+  'الأعراض',
+  'الأعراض المحتملة',
+  'الأعراض والعلامات',
+  'المراحل والأعراض',
+  'Possible symptoms',
+  'Symptoms',
+  'Symptômes possibles',
+  'Síntomas posibles',
+  'Mögliche Symptome',
+  'Olası belirtiler',
+  'संभावित लक्षण',
+  'लक्षण',
+  'Dalili zinazowezekana',
+  'Dalili',
+  'ممکنہ علامات',
+  'علامات',
+  '可能的症状',
+  '症状',
+]);
+
 interface GuideCardProps {
   section: GuideSection;
   standalone?: boolean;
@@ -47,9 +93,8 @@ interface GuideCardProps {
 export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { showToast } = useToast();
   const { t, lang, dir } = useI18n();
-  const { categoryMeta: CATEGORY_META, quickSummaries: QUICK_SUMMARIES, sectionFallbacks, summaryFallbacks } = useContent();
+  const { categoryMeta: CATEGORY_META, sectionFallbacks } = useContent();
   const fallback = sectionFallbacks?.[section.slug];
-  const summaryLang = summaryFallbacks?.[section.slug];
   const cat = CATEGORY_META[section.category];
 
   const FREE_BADGES: Record<string, { key: string; fallback: string }> = {
@@ -283,29 +328,6 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         </div>
       </div>
 
-      {/* Quick summary: الأعراض / الفحص / العلاج / اللقاح */}
-      {QUICK_SUMMARIES[section.slug] && (
-        <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-base leading-relaxed max-w-[70ch]">
-          {(
-            [
-              [t('quick.symptoms', 'الأعراض'), QUICK_SUMMARIES[section.slug].symptoms],
-              [t('quick.testing', 'الفحص'), QUICK_SUMMARIES[section.slug].testing],
-              [
-                QUICK_SUMMARIES[section.slug].treatmentLabel ?? t('quick.treatment', 'العلاج'),
-                QUICK_SUMMARIES[section.slug].treatment,
-              ],
-              [t('quick.vaccine', 'اللقاح'), QUICK_SUMMARIES[section.slug].vaccine],
-            ] as [string, string | undefined][]
-          )
-            .filter(([, value]) => Boolean(value && value.trim()))
-            .map(([label, value]) => (
-            <p key={label} className="m-0">
-              <strong className="text-primary font-bold">{label}: </strong>
-              <bdi lang={summaryLang} className="text-text">{value}</bdi>
-            </p>
-          ))}
-        </div>
-      )}
 
       {/* Opt-in disease image (article page only, hidden until chosen) */}
       {standalone && <DiseaseImage key={section.slug} slug={section.slug} />}
@@ -334,9 +356,13 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {section.subsections?.map((sub, i) => (
         <div key={i} id={`sub-${i}`} className="space-y-2.5 max-w-[70ch] pt-1 scroll-anchor">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-lg font-bold text-primary m-0 min-w-0">
-              {sub.title}
-            </h3>
+            {!HIDDEN_HEADING_TITLES.has(sub.title) ? (
+              <h3 className="text-lg font-bold text-primary m-0 min-w-0">
+                {sub.title}
+              </h3>
+            ) : (
+              <span aria-hidden="true" />
+            )}
             <button
               type="button"
               disabled={sharingKey === `sub-${i}`}

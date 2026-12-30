@@ -12,10 +12,10 @@ export default function SourcesPage() {
   const { t } = useI18n();
   const { sources: SOURCES } = useContent();
   usePageMeta({
-    title: t('sources.title', 'المراجع الطبية'),
+    title: t('sources.title', 'المصادر الطبية'),
     description: t(
       'sources.metaDescription',
-      'قائمة المراجع الطبية المعتمدة من منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC) وaidsmap.',
+      'قائمة المصادر الطبية المعتمدة من منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض (CDC) وaidsmap.',
     ),
   });
 
@@ -73,7 +73,7 @@ export default function SourcesPage() {
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
-          { label: t('sources.title', 'المراجع الطبية') },
+          { label: t('sources.title', 'المصادر الطبية') },
         ]}
       />
 
@@ -83,12 +83,12 @@ export default function SourcesPage() {
           <span>{t('sources.kicker', 'المصادر العلمية')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('sources.title', 'المراجع الطبية')} ({SOURCES.length}{' '}
+          {t('sources.title', 'المصادر الطبية')} ({SOURCES.length}{' '}
           {t('sources.countSuffix', 'مرجعاً')})
         </h1>
         <p className="text-base text-text-muted m-0">
           {t('site.statusBadge', SITE_CONFIG.statusBadge)} ·{' '}
-          {t('footer.lastPrepared', 'آخر إعداد')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
+          {t('footer.lastPrepared', 'آخر تحديث')}: {t('site.lastPrepared', SITE_CONFIG.lastPrepared)}
           {SITE_CONFIG.lastMedicalReview && (
             <>
               {' · '}
