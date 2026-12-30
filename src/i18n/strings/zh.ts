@@ -591,7 +591,6 @@ export const zh: StringDict = {
   'assistant.title': '问问 Merit',
   'assistant.subtitle': '仅根据本网站内容作答',
   'assistant.greeting': '你好，我是 Merit 助手。你可以向我询问检测、预防、疫苗、服务或指南中的任何内容，我只会根据本网站的内容回答。',
-  'assistant.privacy': '你的问题会被匿名记录（仅记录问题和答案，不含姓名或个人数据），以帮助改进助手；已回答的问题会从记录中删除。',
   'assistant.placeholder': '在这里写下你的问题…',
   'assistant.send': '发送',
   'assistant.close': '关闭',

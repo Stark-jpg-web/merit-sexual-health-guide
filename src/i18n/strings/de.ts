@@ -672,7 +672,6 @@ export const de: StringDict = {
   'assistant.title': 'Frag Merit',
   'assistant.subtitle': 'Antworten nur aus den Inhalten dieser Website',
   'assistant.greeting': 'Hallo, ich bin der Merit-Assistent. Frag mich zu Tests, Prävention, Impfungen, Angeboten oder allem anderen im Ratgeber – ich antworte nur mit den Inhalten dieser Website.',
-  'assistant.privacy': 'Deine Fragen werden anonym aufgezeichnet (nur die Frage und die Antwort, ohne Namen oder persönliche Daten), um den Assistenten zu verbessern, und beantwortete Fragen werden aus dem Protokoll gelöscht.',
   'assistant.placeholder': 'Schreib deine Frage hier…',
   'assistant.send': 'Senden',
   'assistant.close': 'Schließen',

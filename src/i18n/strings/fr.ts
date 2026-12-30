@@ -672,7 +672,6 @@ export const fr: StringDict = {
   'assistant.title': 'Demander à Merit',
   'assistant.subtitle': 'Réponses tirées uniquement du contenu de ce site',
   'assistant.greeting': 'Bonjour, je suis l’assistant de Merit. Posez-moi vos questions sur le dépistage, la prévention, les vaccins, les services ou tout autre sujet du guide, et je répondrai uniquement à partir du contenu de ce site.',
-  'assistant.privacy': 'Vos questions sont enregistrées de manière anonyme (la question et la réponse uniquement, sans nom ni données personnelles) pour améliorer l’assistant, et les questions ayant reçu une réponse sont supprimées du journal.',
   'assistant.placeholder': 'Écrivez votre question ici…',
   'assistant.send': 'Envoyer',
   'assistant.close': 'Fermer',

@@ -590,7 +590,6 @@ export const sw: StringDict = {
   'assistant.title': 'Uliza Merit',
   'assistant.subtitle': 'Majibu kutoka kwenye maudhui ya tovuti hii pekee',
   'assistant.greeting': 'Habari, mimi ni msaidizi wa Merit. Niulize kuhusu upimaji, kinga, chanjo, huduma au jambo lolote lililomo mwongozoni, nami nitakujibu kutoka kwenye maudhui ya tovuti hii pekee.',
-  'assistant.privacy': 'Maswali yako hurekodiwa bila kujulikana (swali na jibu pekee, bila jina au data binafsi) ili kuboresha msaidizi, na maswali yaliyojibiwa hufutwa kwenye kumbukumbu.',
   'assistant.placeholder': 'Andika swali lako hapa…',
   'assistant.send': 'Tuma',
   'assistant.close': 'Funga',

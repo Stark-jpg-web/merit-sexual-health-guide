@@ -672,7 +672,6 @@ export const en: StringDict = {
   'assistant.title': 'Ask Merit',
   'assistant.subtitle': 'Answers from this site’s content only',
   'assistant.greeting': 'Hello, I am the Merit assistant. Ask me about testing, prevention, vaccines, services or anything in the guide, and I will answer from this site’s content only.',
-  'assistant.privacy': 'Your questions are recorded anonymously (the question and answer only, with no name or personal data) to help improve the assistant, and answered questions are deleted from the log.',
   'assistant.placeholder': 'Write your question here…',
   'assistant.send': 'Send',
   'assistant.close': 'Close',

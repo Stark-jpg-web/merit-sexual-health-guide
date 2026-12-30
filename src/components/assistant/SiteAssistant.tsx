@@ -457,12 +457,6 @@ export default function SiteAssistant({ open, setOpen }: {
                   />
                 </button>
               </form>
-              <p className="m-0 mt-2.5 text-center text-[12px] font-medium leading-relaxed text-text-muted">
-                {t(
-                  'assistant.privacy',
-                  'أسئلتك بتتسجل بشكل مجهول (السؤال والإجابة بس، من غير اسم أو بيانات شخصية) عشان نحسّن المساعد، والأسئلة اللي اتجاوب عليها بتتمسح من السجل.',
-                )}
-              </p>
             </div>
           </div>
         </div>

@@ -670,7 +670,6 @@ export const tr: StringDict = {
   'assistant.title': 'Merit’e Sor',
   'assistant.subtitle': 'Yalnızca bu sitenin içeriğinden yanıtlar',
   'assistant.greeting': 'Merhaba, ben Merit asistanıyım. Test, korunma, aşılar, hizmetler ya da rehberdeki herhangi bir konu hakkında bana soru sor; yalnızca bu sitenin içeriğinden yanıt vereyim.',
-  'assistant.privacy': 'Soruların, asistanı geliştirmek için anonim olarak kaydedilir (yalnızca soru ve yanıt; ad veya kişisel veri olmadan) ve yanıtlanan sorular kayıttan silinir.',
   'assistant.placeholder': 'Sorunu buraya yaz…',
   'assistant.send': 'Gönder',
   'assistant.close': 'Kapat',
