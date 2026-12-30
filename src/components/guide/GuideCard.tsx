@@ -329,24 +329,27 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         </div>
       </div>
 
-      {/* Quick summary: الأعراض / الفحص / العلاج / اللقاح */}
+      {/* Quick summary — per Ali, no «الأعراض: / الفحص: / العلاج:» labels;
+          the content lines stand on their own in every language. */}
       {QUICK_SUMMARIES[section.slug] && (
         <div className="rounded-md bg-surface border border-border p-4 space-y-1.5 text-base leading-relaxed max-w-[70ch]">
           {(
             [
-              [t('quick.symptoms', 'الأعراض'), QUICK_SUMMARIES[section.slug].symptoms],
-              [t('quick.testing', 'الفحص'), QUICK_SUMMARIES[section.slug].testing],
+              [null, QUICK_SUMMARIES[section.slug].symptoms],
+              [null, QUICK_SUMMARIES[section.slug].testing],
               [
-                QUICK_SUMMARIES[section.slug].treatmentLabel ?? t('quick.treatment', 'العلاج'),
+                QUICK_SUMMARIES[section.slug].treatmentLabel ?? null,
                 QUICK_SUMMARIES[section.slug].treatment,
               ],
               [t('quick.vaccine', 'اللقاح'), QUICK_SUMMARIES[section.slug].vaccine],
-            ] as [string, string | undefined][]
+            ] as [string | null, string | undefined][]
           )
             .filter(([, value]) => Boolean(value && value.trim()))
-            .map(([label, value]) => (
-            <p key={label} className="m-0">
-              <strong className="text-primary font-bold">{label}: </strong>
+            .map(([label, value], i) => (
+            <p key={i} className="m-0">
+              {label && (
+                <strong className="text-primary font-bold">{label}: </strong>
+              )}
               <bdi lang={summaryLang} className="text-text">{value}</bdi>
             </p>
           ))}
