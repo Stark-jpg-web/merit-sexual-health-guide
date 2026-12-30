@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { AlertCircle, Printer, Send, TriangleAlert } from 'lucide-react';
+import { AlertCircle, Send, TriangleAlert } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -94,14 +94,6 @@ export default function UrgentHelpPage() {
             {t('urgent.title', 'متى أطلب المساعدة الطبية؟')}
           </h1>
         </div>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="print:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-text hover:border-primary hover:text-primary text-sm font-bold shadow-sm transition shrink-0"
-        >
-          <Printer className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-          <span>{t('urgent.print', 'طباعة / حفظ كـ PDF')}</span>
-        </button>
       </div>
 
       <section

@@ -407,7 +407,6 @@ export const tr: StringDict = {
   'urgent.form.since': 'önce:',
   'urgent.bookSoon': 'Kısa sürede randevu alın',
   'urgent.waNow': 'Şimdi WhatsApp',
-  'urgent.print': 'Yazdır / PDF olarak kaydet',
   'opt.خلال 24 ساعة': '24 saat içinde',
   'opt.24–48 ساعة': '24–48 saat',
   'opt.48–72 ساعة': '48–72 saat',
