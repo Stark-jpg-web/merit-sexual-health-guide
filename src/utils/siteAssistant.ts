@@ -199,8 +199,51 @@ const STOPWORD_SOURCES: string[] = [
   'क्या कैसे कब कहाँ कहां क्यों कौन है हैं मैं आप हम यह वह और या का की के को से पर मुझे चाहिए कृपया धन्यवाद नमस्ते',
 ];
 
+// Street / discourse openers people put before the real question
+// («بص يا سيدي…», "yo listen…", «bon ben…»): understood and stripped so
+// only the content words rank. All site languages (Ali: كلام شوارع).
+const OPENER_SOURCES: string[] = [
+  // Egyptian Arabic — greetings, address, fillers, openers (+ Franco-Arabic)
+  'بص بصي بصوا شوف شوفي شوفوا اسمع اسمعي اسمعوا اسمعني أصل اصل أصلاً اصلا يعني طيب طب بقى بقي ماشي خلاص تمام',
+  'بصراحة الصراحة عارف عارفة عارفين تعرف تعرفي تصدق تصدقي والله وحياتك أقولك اقولك بقولك بقولك ايه',
+  'ازيك إزيك ازيكم عامل ايه عاملة ايه أخبارك اخبارك يا عم يا سيدي يا ريس يا صاحبي يا صديقي يا جماعة يا ناس يا جدعان يا معلم يا باشا يا أستاذ يا استاذ يا دكتور',
+  'هو هوه هيه آه اه أيوه ايوه لأ لاا إيه ده ايه ده يا ساتر يا لطيف يا سلام يا خبر استنى استني ثواني لحظة خد بالك خلي بالك',
+  'قصدي أقصد اقصد فاهمني فاهمة قصدي واخد بالك مركز معايا على العموم عموماً عموما بالمختصر خلاصة سيبك ',
+  'boss bossi ya3ni yaani tayeb tab ba2a aslan asl besara7a besara7a ezayak ezzayak ya3am ya rayyes shoof esma3 2asdy fahemny wallahy 3ala fekra khalas mashi tamam',
+  // English street openers
+  'yo hey listen look well so okay ok um uh erm hmm like honestly basically actually literally',
+  'dude bro mate man guys folks listen up no cap fr tbh imo btw anyway anyways',
+  'whats up wassup sup hows it going you know i mean sort of kind of kinda',
+  // French
+  'bon ben bah bref voilà voila écoute ecoute tiens genre du coup au fait en fait ',
+  'salut coucou hé hein euh bah ouais wesh mec frère frere gros',
+  'tu vois tu sais franchement honnêtement honnetement bref quoi',
+  // Spanish
+  'bueno pues oye mira vale venga hombre tío tio tía tia güey guey eh este',
+  'a ver es que sinceramente o sea ¿sabes sabes entiendes',
+  'hola qué tal que tal cómo estás como estas chaval colega',
+  // German
+  'also naja na ja äh ähm halt eben mal digga digger alter krass geil',
+  'hör mal hör zu schau mal guck mal ehrlich gesagt eigentlich quasi sozusagen',
+  'was geht moin hallo hey yo bruder mann leute',
+  // Turkish
+  'yani şey sey bak dinle şimdi simdi hani ya işte iste aslında aslinda',
+  'abi abla kanka kardeşim kardesim dostum selam merhaba nasılsın nasilsin',
+  'valla billahi açıkçası acikcasi dürüst olmak gerekirse',
+  // Swahili
+  'sasa basi hebu sikiliza angalia jamani bwana dada kaka rafiki',
+  'habari mambo vipi poa sawa kweli ukweli ni kwamba',
+  // Urdu
+  'اچھا تو سنو دیکھو بھائی یار دوست ارے ویسے اصل میں سچ کہوں تو مطلب',
+  'السلام علیکم کیا حال ہے کیسے ہو ٹھیک ہے ہاں جی',
+  // Hindi
+  'अच्छा तो सुनो देखो भाई यार दोस्त अरे वैसे असल में सच कहूँ तो मतलब',
+  'नमस्ते क्या हाल है कैसे हो ठीक है हाँ जी',
+];
 const STOPWORDS = new Set<string>(
-  STOPWORD_SOURCES.flatMap((source) => tokenize(normalizeForSearch(source))),
+  [...STOPWORD_SOURCES, ...OPENER_SOURCES].flatMap((source) =>
+    tokenize(normalizeForSearch(source)),
+  ),
 );
 
 // Chinese has no word spacing, so question words are stripped as substrings
@@ -208,6 +251,7 @@ const STOPWORDS = new Set<string>(
 const ZH_STOPWORD_SUBSTRINGS = [
   '什么时候', '为什么', '有没有', '请问', '怎么', '如何', '什么', '哪里', '哪儿', '可以',
   '谁', '请', '吗', '呢', '的', '了',
+  '那个', '这个', '就是说', '其实', '说实话', '你知道吗', '听我说', '哎', '嗯', '啊', '哦', '兄弟', '朋友', '你好',
 ];
 
 function queryTokens(query: string): string[] {

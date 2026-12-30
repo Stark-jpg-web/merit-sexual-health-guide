@@ -89,6 +89,36 @@ const DOCS: AssistantDoc[] = [
   },
 ];
 
+describe('street openers', () => {
+  it('strips Egyptian openers before the real question', () => {
+    const plain = askSiteAssistant(DOCS, 'ازاي آخد إعفاء من التجنيد لو عندي HIV؟');
+    for (const q of [
+      'بص يا سيدي، أصل يعني طيب ازاي آخد إعفاء من التجنيد لو عندي HIV؟',
+      'ازيك يا عم عامل ايه، بصراحة بقولك ايه ازاي آخد إعفاء من التجنيد لو عندي HIV؟',
+      'boss ya3ni tayeb azay akhod إعفاء من التجنيد لو عندي HIV؟',
+    ]) {
+      const a = askSiteAssistant(DOCS, q);
+      expect(a.hits[0]?.doc.id).toBe(plain.hits[0]?.doc.id);
+      expect(a.confident).toBe(true);
+    }
+  });
+  it('strips street openers in other languages', () => {
+    for (const q of [
+      'yo listen dude, HIV testing window period',
+      'bon ben écoute, HIV testing window period',
+      'bueno oye mira, HIV testing window period',
+      'also digga hör mal, HIV testing window period',
+      'yani şey bak abi, HIV testing window period',
+      'sasa basi sikiliza rafiki, HIV testing window period',
+      'اچھا تو سنو بھائی، HIV testing window period',
+      'अच्छा तो सुनो भाई, HIV testing window period',
+      '那个其实听我说 HIV testing window period',
+    ]) {
+      expect(askSiteAssistant(DOCS, q).hits[0]?.doc.id).toBe('hiv');
+    }
+  });
+});
+
 describe('askSiteAssistant', () => {
   it('answers an Arabic PEP timing question with the prevention doc and flags urgency', () => {
     const answer = askSiteAssistant(
