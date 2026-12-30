@@ -64,6 +64,8 @@ export const zh: StringDict = {
   "nav.mainNav": "主导航",
   "nav.drawerLinks": "菜单链接",
   "nav.theme": "外观",
+  "nav.settings": "设置",
+  "nav.closeSettings": "关闭设置",
   "nav.search": "搜索指南",
   "nav.searchPlaceholder": "搜索指南...",
   "nav.allFree": "Merit 的所有服务免费：PEP、PrEP、安全套、润滑剂、HIV 检测、梅毒检测、咨询、皮肤科、内科医生和心理治疗师。",

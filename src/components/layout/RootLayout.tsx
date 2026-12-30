@@ -4,6 +4,7 @@ import { PepUrgentBar } from './PepUrgentBar';
 import { Navbar } from './Navbar';
 import { MobileSectionStrip } from './MobileSectionStrip';
 import { MobileNavDrawer } from './MobileNavDrawer';
+import { DesktopSettingsDrawer } from './DesktopSettingsDrawer';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
 import MeritAvatar from '../assistant/MeritAvatar';
@@ -56,6 +57,7 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
   const { choice: pronounChoice, form: pronounForm } = usePronouns();
   const { isOnline, offlineReady } = useOfflineStatus();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [tocSheetOpen, setTocSheetOpen] = useState(false);
   const { pathname, hash } = useLocation();
   const isHome = pathname === '/';
@@ -134,6 +136,8 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
       <Navbar
         onOpenSearch={() => openSearch('')}
         onOpenMenu={() => setMenuOpen(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
+        settingsOpen={settingsOpen}
       />
 
       {!isHome && (
@@ -220,6 +224,8 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
       </div>
 
       <MobileNavDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+
+      <DesktopSettingsDrawer open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       <GuideTocSheet open={tocSheetOpen} onClose={() => setTocSheetOpen(false)} />
     </div>

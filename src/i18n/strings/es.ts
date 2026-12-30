@@ -69,6 +69,8 @@ export const es: StringDict = {
   'nav.mainNav': 'Navegación principal',
   'nav.drawerLinks': 'Enlaces del menú',
   'nav.theme': 'Apariencia',
+  'nav.settings': 'Ajustes',
+  'nav.closeSettings': 'Cerrar ajustes',
   'nav.search': 'Buscar en la guía',
   'nav.searchPlaceholder': 'Buscar en la guía...',
   'nav.allFree': 'Todos los servicios de Merit son gratuitos: PEP, PrEP, preservativos, lubricante, prueba del VIH, prueba de sífilis, consulta, dermatólogo, médico internista y psicoterapeuta.',

@@ -69,6 +69,8 @@ export const tr: StringDict = {
   'nav.mainNav': 'Ana gezinme',
   'nav.drawerLinks': 'Menü bağlantıları',
   'nav.theme': 'Görünüm',
+  'nav.settings': 'Ayarlar',
+  'nav.closeSettings': 'Ayarları kapat',
   'nav.search': 'Rehberde ara',
   'nav.searchPlaceholder': 'Rehberde ara...',
   'nav.allFree': 'Merit’in tüm hizmetleri ücretsiz: PEP, PrEP, prezervatif, kayganlaştırıcı, HIV testi, sifiliz testi, danışmanlık, dermatolog, dahiliye doktoru ve terapist.',

@@ -64,6 +64,8 @@ export const ur: StringDict = {
   "nav.mainNav": "مین نیویگیشن",
   "nav.drawerLinks": "مینو لنکس",
   "nav.theme": "ظاہری شکل",
+  "nav.settings": "ترتیبات",
+  "nav.closeSettings": "ترتیبات بند کریں",
   "nav.search": "گائیڈ",
   "nav.searchPlaceholder": "گائیڈ تلاش کریں...",
   "nav.allFree": "میرٹ کی تمام خدمات مفت ہیں: پی ای پی، پی آر ای پی، کنڈوم، لیوبریکنٹ، ایچ آئی وی ٹیسٹ، آتشک کا ٹیسٹ، مشاورت، ماہر امراض جلد، ماہر امراض باطن اور معالجِ نفسیات۔",

@@ -63,6 +63,8 @@ export const sw: StringDict = {
   "nav.mainNav": "Urambazaji mkuu",
   "nav.drawerLinks": "Viungo vya menyu",
   "nav.theme": "Muonekano",
+  "nav.settings": "Mipangilio",
+  "nav.closeSettings": "Funga mipangilio",
   "nav.search": "Tafuta mwongozo",
   "nav.searchPlaceholder": "Tafuta mwongozo...",
   "nav.allFree": "Huduma zote za Merit ni bure: PEP, PrEP, kondomu, lubricant, kipimo cha HIV, kipimo cha kaswende, ushauri, daktari wa ngozi, daktari wa magonjwa ya ndani na mtaalamu wa ushauri wa akili.",
