@@ -39,6 +39,52 @@ const TREATMENT_TITLES = new Set([
   '治疗',
 ]);
 
+// Per Ali: hide the «العلاج / الفحص / الأعراض» headings everywhere
+// (headings only — content, anchors, share and assistant indexing stay).
+const HIDDEN_HEADING_TITLES = new Set([
+  ...TREATMENT_TITLES,
+  // Testing / الفحص
+  'الفحص',
+  'الفحص والوقاية',
+  'Testing',
+  'Testing and prevention',
+  'Tests',
+  'Dépistage',
+  'Diagnostic et traitement',
+  'Diagnóstico y tratamiento',
+  'Diagnose und Behandlung',
+  'Tanı ve tedavi',
+  'Testler',
+  'Pruebas',
+  'जाँच',
+  'परीक्षण',
+  'Uchunguzi',
+  'Vipimo',
+  'ٹیسٹ',
+  'جانچ',
+  '检测',
+  '检查',
+  // Symptoms / الأعراض
+  'الأعراض',
+  'الأعراض المحتملة',
+  'الأعراض والعلامات',
+  'المراحل والأعراض',
+  'Possible symptoms',
+  'Symptoms',
+  'Symptômes possibles',
+  'Síntomas posibles',
+  'Mögliche Symptome',
+  'Olası belirtiler',
+  'संभावित लक्षण',
+  'लक्षण',
+  'Dalili zinazowezekana',
+  'Dalili',
+  'ممکنہ علامات',
+  'علامات',
+  '可能的症状',
+  '症状',
+]);
+
 interface GuideCardProps {
   section: GuideSection;
   standalone?: boolean;
@@ -334,9 +380,13 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
       {section.subsections?.map((sub, i) => (
         <div key={i} id={`sub-${i}`} className="space-y-2.5 max-w-[70ch] pt-1 scroll-anchor">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-lg font-bold text-primary m-0 min-w-0">
-              {sub.title}
-            </h3>
+            {!HIDDEN_HEADING_TITLES.has(sub.title) ? (
+              <h3 className="text-lg font-bold text-primary m-0 min-w-0">
+                {sub.title}
+              </h3>
+            ) : (
+              <span aria-hidden="true" />
+            )}
             <button
               type="button"
               disabled={sharingKey === `sub-${i}`}
