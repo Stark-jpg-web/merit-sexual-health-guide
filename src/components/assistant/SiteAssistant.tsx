@@ -18,6 +18,7 @@ import {
 } from '../../utils/siteAssistant';
 import { logAssistantQuestion } from '../../utils/assistantLog';
 import { buildAssistantDocs } from './buildAssistantDocs';
+import { buildPredefinedReplies } from '../../utils/predefinedReplies';
 import MeritAvatar from './MeritAvatar';
 import { WhatsAppIcon } from '../ui/BrandIcons';
 import { ForwardArrow } from '../ui/DirIcon';
@@ -179,6 +180,13 @@ export default function SiteAssistant({ open, setOpen }: {
     () => buildAssistantDocs(content, articles, t),
     [content, articles, t],
   );
+  // >1,500 predefined replies («ردود مسبقة») for the current language,
+  // generated from the site content above; rebuilt only when the
+  // language/content changes, never shipped as stored Q&A files.
+  const predefinedReplies = useMemo(
+    () => buildPredefinedReplies(docs, lang),
+    [docs, lang],
+  );
 
   useBodyScrollLock(open);
   useFocusTrap({
@@ -203,7 +211,7 @@ export default function SiteAssistant({ open, setOpen }: {
     if (isExplainQuery(question)) {
       // «يعني إيه؟ / مش فاهم / ازاي؟» — explain the previous topic more
       // simply; a topic named in the message itself wins if it matches.
-      const named = askSiteAssistant(docs, question);
+      const named = askSiteAssistant(docs, question, { predefinedReplies });
       const hit =
         named.confident && named.hits[0] ? named.hits[0] : lastHitRef.current;
       if (hit) {
@@ -252,6 +260,7 @@ export default function SiteAssistant({ open, setOpen }: {
     let effectiveQuery = question;
     let answer = askSiteAssistant(docs, effectiveQuery, {
       excludeDocIds: excludedIdsRef.current,
+      predefinedReplies,
     });
     if (context && (rejection || possibilitiesOf(answer).length > 0 || !answer.confident)) {
       // Follow-up with more details (or a rejection): re-rank the original
@@ -261,6 +270,7 @@ export default function SiteAssistant({ open, setOpen }: {
       effectiveQuery = `${context.query} ${question}`;
       answer = askSiteAssistant(docs, effectiveQuery, {
         excludeDocIds: excludedIdsRef.current,
+        predefinedReplies,
       });
     }
     const possibilities = possibilitiesOf(answer);
