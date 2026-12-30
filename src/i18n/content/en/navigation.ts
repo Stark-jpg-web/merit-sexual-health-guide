@@ -47,6 +47,7 @@ export const TOC_GROUPS_EN: TocGroup[] = [
       { id: 'lookalikes', label: 'Conditions resembling infections', tag: 'BV/UTI', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV yeast UTI urinary' },
       { id: 'anal-fissure-hemorrhoids', label: 'Anal fissure and haemorrhoids', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissure hemorrhoids piles rectal bleeding' },
       { id: 'hormones-transgender', label: 'Hormones and transgender health', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
+      { id: 'vaginal-health', label: 'People with a vagina: vaginal sexual health', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vagina vaginal health discharge itching' },
     ],
   },
   {
@@ -95,4 +96,5 @@ export const MOBILE_GUIDE_CHIPS_EN = [
   { id: 'lookalikes', label: 'Look-alikes' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fissure & piles' },
   { id: 'hormones-transgender', label: 'Hormones' },
+  { id: 'vaginal-health', label: 'Vaginal health' },
 ];

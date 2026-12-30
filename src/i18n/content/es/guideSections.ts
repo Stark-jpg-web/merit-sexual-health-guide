@@ -1159,4 +1159,63 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
     readingMinutes: 5,
     searchKeywords: "hormonas transgénero estrógeno testosterona terapia hormonal transgender"
   },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Salud vaginal",
+  "title": "Personas con vagina: salud sexual vaginal",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vagina",
+  "icon": "heart-pulse",
+  "summary": "La vagina se limpia sola y el flujo es parte de su salud. Para todas las personas con vagina, sea cual sea su identidad.",
+  "subsections": [
+    {
+      "title": "Aspecto y sensaciones",
+      "bullets": [
+        "La vulva es el exterior; la vagina es un canal interno flexible. Formas y colores varían mucho y es normal.",
+        "Normalmente sin picor, ardor ni dolor persistente. Lubricante de agua o silicona reduce la fricción.",
+        "Flujo normal: transparente, blanco o cremoso, olor leve, cambia con el ciclo. El aspecto solo no diagnostica: la prueba confirma."
+      ]
+    },
+    {
+      "title": "Flujo normal o no",
+      "bullets": [
+        "Normal: flujo claro/blanco sin picor ni olor fuerte.",
+        "Revisar: olor a pescado, flujo gris, blanco grumoso con picor intenso, amarillo/verde o sangrado fuera de la regla.",
+        "Vaginosis bacteriana: desequilibrio y olor a pescado. Hongos: picor y flujo blanco espeso. Los síntomas se parecen; evita tratamientos repetidos sin diagnóstico."
+      ]
+    },
+    {
+      "title": "Cuidado sin duchas vaginales",
+      "bullets": [
+        "Nada de duchas, jabón ni productos perfumados dentro de la vagina: alteran las bacterias sanas.",
+        "Lava la vulva con agua tibia, seca bien, ropa interior de algodón.",
+        "Nunca pongas ajo, vinagre ni hierbas dentro de la vagina."
+      ]
+    },
+    {
+      "title": "Regla, anticoncepción e ITS",
+      "bullets": [
+        "Cambia compresas/tampones/copa con regularidad y lávate las manos.",
+        "Solo el condón protege también de las ITS; otros métodos previenen el embarazo. Elige con un médico.",
+        "Sexo vaginal: VIH, clamidia, gonorrea, sífilis, VPH, herpes y tricomoniasis, a menudo sin síntomas. Condón, lubricante y pruebas regulares. Tras sexo sin condón, la PEP debe empezar en 72 h."
+      ]
+    },
+    {
+      "title": "Cuándo consultar — en Merit",
+      "bullets": [
+        "Dolor pélvico fuerte, fiebre, sangrado tras sexo, llagas dolorosas, ardor persistente o síntomas en embarazo: consulta pronto.",
+        "En Merit: pruebas de VIH y sífilis cada día, dermatología/venereología el domingo, pregunta por el Dr. Ali en Faisal, calle El Eshreen. Detalles en la página de pruebas.",
+        "Atención respetuosa, confidencial y sin juicio."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vagina salud vaginal flujo picor vaginosis hongos ducha vaginal regla anticoncepción"
+},
 ];

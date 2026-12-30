@@ -151,4 +151,9 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     testing: 'Doctor follow-up and regular blood tests before and during therapy.',
     treatment: 'Hormone therapy only under medical supervision, never self-dosed.',
   },
+  'vaginal-health': {
+    symptoms: 'Normal clear or white discharge; fishy smell, severe itching or yellow/green colour needs a check.',
+    testing: 'Examination and tests to distinguish BV, yeast and sexually transmitted infections.',
+    treatment: 'The vagina cleans itself; no douching, treatment by cause after diagnosis.',
+  },
 };

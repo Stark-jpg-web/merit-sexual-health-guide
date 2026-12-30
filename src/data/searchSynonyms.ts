@@ -5,6 +5,10 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['مهبل', 'المهبل', 'إفرازات مهبلية', 'افرازات مهبلية', 'حكة مهبلية', 'حكه مهبليه', 'صحة المهبل', 'ذوات المهبل', 'ذوي المهبل', 'غسول مهبلي', 'دش مهبلي', 'vaginal health', 'vagina', 'vaginal discharge', 'vaginal itching', 'people with a vagina'],
+    targetIds: ['vaginal-health', 'lookalikes', 'trich'],
+  },
+  {
     terms: ['هرمونات', 'الهرمونات', 'ترانسجندر', 'ترانس', 'متحول', 'متحولة', 'استروجين', 'إستروجين', 'تستوستيرون', 'علاج هرموني', 'transgender', 'hormones', 'estrogen', 'testosterone', 'hormone therapy'],
     targetIds: ['hormones-transgender'],
   },
@@ -74,7 +78,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
   },
   {
     terms: ['bv', 'التهاب بكتيري مهبلي', 'فطريات', 'مبيضات', 'كانديدا', 'candida', 'مسالك بولية', 'uti', 'تشبه العدوى'],
-    targetIds: ['lookalikes'],
+    targetIds: ['lookalikes', 'vaginal-health'],
   },
   {
     terms: ['تحليل', 'فحص', 'نافذة', 'window period', 'nat', 'naat', 'منزلي', 'سريع', 'pcr'],

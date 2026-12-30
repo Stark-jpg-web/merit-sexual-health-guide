@@ -1159,4 +1159,63 @@ export const GUIDE_SECTIONS_FR: GuideSection[] = [
     readingMinutes: 5,
     searchKeywords: "hormones transgenre œstrogène testostérone hormonothérapie transgender"
   },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Santé vaginale",
+  "title": "Personnes avec un vagin : santé sexuelle vaginale",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vagin",
+  "icon": "heart-pulse",
+  "summary": "Le vagin se nettoie seul et les pertes font partie de sa santé. Pour toutes les personnes avec un vagin, quelle que soit leur identité.",
+  "subsections": [
+    {
+      "title": "Aspect et sensations",
+      "bullets": [
+        "La vulve est l’extérieur ; le vagin est un canal interne souple. Formes et couleurs varient beaucoup, c’est normal.",
+        "Normalement pas de démangeaisons, brûlures ou douleurs persistantes. Un lubrifiant à base d’eau ou de silicone réduit les frottements.",
+        "Pertes normales : claires, blanches ou crémeuses, odeur légère, variables selon le cycle. L’aspect seul ne diagnostique pas — le test confirme."
+      ]
+    },
+    {
+      "title": "Pertes normales ou non",
+      "bullets": [
+        "Normal : pertes claires/blanches sans démangeaison ni odeur forte.",
+        "À vérifier : odeur de poisson, pertes grises, blanches épaisses avec fortes démangeaisons, jaunes/vertes, ou saignements hors règles.",
+        "Vaginose bactérienne : déséquilibre, odeur de poisson. Mycose : démangeaisons et pertes blanches épaisses. Les symptômes se ressemblent : évitez les traitements répétés sans diagnostic."
+      ]
+    },
+    {
+      "title": "Soins sans douche vaginale",
+      "bullets": [
+        "Ne mettez ni douche, ni savon, ni produits parfumés dans le vagin : cela perturbe les bonnes bactéries.",
+        "Lavez la vulve à l’eau tiède, séchez bien, sous-vêtements en coton.",
+        "Ne mettez jamais ail, vinaigre ou herbes dans le vagin."
+      ]
+    },
+    {
+      "title": "Règles, contraception, IST",
+      "bullets": [
+        "Changez protections/cup régulièrement et lavez-vous les mains.",
+        "Seul le préservatif protège aussi des IST ; les autres méthodes préviennent la grossesse. Choisissez avec un médecin.",
+        "Sexe vaginal : VIH, chlamydia, gonorrhée, syphilis, HPV, herpès, trichomonase possibles, souvent sans symptômes. Préservatif, lubrifiant et dépistage régulier. Après un rapport sans préservatif, la PEP anti-VIH doit débuter sous 72 h."
+      ]
+    },
+    {
+      "title": "Quand consulter — chez Merit",
+      "bullets": [
+        "Douleur pelvienne forte, fièvre, saignements après rapport, plaies douloureuses, brûlures persistantes ou symptômes pendant une grossesse : consultez vite.",
+        "Chez Merit : dépistage VIH et syphilis chaque jour, dermatologie/vénéréologie le dimanche, demandez le Dr Ali à Faisal, rue El Eshreen. Détails sur la page dépistage.",
+        "Soins respectueux, confidentiels, sans jugement."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vagin santé vaginale pertes démangeaisons vaginose mycose douche vaginale règles contraception"
+},
 ];

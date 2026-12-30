@@ -47,6 +47,7 @@ export const TOC_GROUPS_TR: TocGroup[] = [
       { id: 'lookalikes', label: 'Enfeksiyona benzeyen durumlar', tag: 'BV/İYE', route: '/guide/lookalikes', anchorId: 'lookalikes', keywords: 'BV mantar İYE idrar' },
       { id: 'anal-fissure-hemorrhoids', label: 'Anal fissür ve hemoroid', route: '/guide/anal-fissure-hemorrhoids', anchorId: 'anal-fissure-hemorrhoids', keywords: 'anal fissür hemoroid kanama' },
       { id: 'hormones-transgender', label: 'Hormonlar', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'hormones transgender estrogen testosterone' },
+      { id: 'vaginal-health', label: 'Vajinası olanlar: vajinal sağlık', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'vajina akıntı kaşıntı sağlık' },
     ],
   },
   {
@@ -95,4 +96,5 @@ export const MOBILE_GUIDE_CHIPS_TR = [
   { id: 'lookalikes', label: 'Benzer' },
   { id: 'anal-fissure-hemorrhoids', label: 'Fissür ve hemoroid' },
   { id: 'hormones-transgender', label: 'Hormonlar' },
+  { id: 'vaginal-health', label: 'Vajina' },
 ];

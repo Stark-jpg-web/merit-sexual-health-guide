@@ -2,35 +2,84 @@ import { useEffect, useState } from 'react';
 import { HeartHandshake } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
 
-const OPTIONS = ['she/her', 'he/him', 'they/them'] as const;
+const OPTIONS = [
+  'she/her',
+  'he/him',
+  'they/them',
+  'she/they',
+  'he/they',
+  'any',
+  'name-only',
+] as const;
+type PronounOption = (typeof OPTIONS)[number];
 const STORAGE_KEY = 'merit-pronouns';
 
 /**
  * Respectful pronoun prompt at the top of the hormones/transgender page.
- * The choice is stored only in this browser (localStorage) and reflected
- * in the greeting below; nothing is sent anywhere.
+ * More options than she/he/they, and the greeting's grammatical form
+ * adapts to the chosen identity (Arabic feminine/masculine/neutral).
+ * Stored only in this browser (localStorage); nothing is sent anywhere.
  */
 export function PronounPrompt() {
   const { t } = useI18n();
-  const [choice, setChoice] = useState<string | null>(null);
+  const [choice, setChoice] = useState<PronounOption | null>(null);
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved && (OPTIONS as readonly string[]).includes(saved)) {
-        setChoice(saved);
+        setChoice(saved as PronounOption);
       }
     } catch {
       // storage unavailable — prompt still works for this visit
     }
   }, []);
 
-  const pick = (option: string) => {
+  const pick = (option: PronounOption) => {
     setChoice(option);
     try {
       window.localStorage.setItem(STORAGE_KEY, option);
     } catch {
       // ignore
+    }
+  };
+
+  const label = (option: PronounOption) =>
+    option === 'any'
+      ? t('pronoun.any', 'أي ضمائر')
+      : option === 'name-only'
+        ? t('pronoun.nameOnly', 'الاسم بس، بدون ضمائر')
+        : option;
+
+  const greeting = (option: PronounOption) => {
+    switch (option) {
+      case 'she/her':
+      case 'she/they':
+        return t(
+          'pronoun.greetingFeminine',
+          'تمام، هنكلمك بصيغة المؤنث ({choice}) — أهلاً بيكي في ميريت، إنتي في مكان آمن ومحترمة.',
+        ).replace('{choice}', option);
+      case 'he/him':
+      case 'he/they':
+        return t(
+          'pronoun.greetingMasculine',
+          'تمام، هنكلمك بصيغة المذكر ({choice}) — أهلاً بيك في ميريت، إنت في مكان آمن ومحترم.',
+        ).replace('{choice}', option);
+      case 'any':
+        return t(
+          'pronoun.greetingAny',
+          'تمام، أي ضمائر ماشية معاك/معاكي — أهلاً وسهلاً في ميريت، مكان آمن ومحترم للجميع.',
+        );
+      case 'name-only':
+        return t(
+          'pronoun.greetingNameOnly',
+          'تمام، هنستخدم الاسم بس من غير ضمائر — أهلاً وسهلاً في ميريت، مكان آمن ومحترم للجميع.',
+        );
+      default:
+        return t(
+          'pronoun.greetingNeutral',
+          'تمام، هنكلمك بصيغة محايدة ({choice}) — أهلاً وسهلاً في ميريت، مكان آمن ومحترم للجميع.',
+        ).replace('{choice}', option);
     }
   };
 
@@ -47,7 +96,7 @@ export function PronounPrompt() {
         <span>
           {t(
             'pronoun.prompt',
-            'تحب أكلمك بصيغة إيه؟ she/her، he/him، they/them — أياً كان اللي إنت/إنتي حابه، إحنا هنحترمه.',
+            'تحب/تحبي أكلمك بصيغة إيه؟ she/her، he/him، they/them، she/they، he/they، أي ضمائر، أو الاسم بس بدون ضمائر — أياً كان اللي حابه/حباه، إحنا هنحترمه ونطابق كلامنا مع هويتك.',
           )}
         </span>
       </p>
@@ -58,23 +107,20 @@ export function PronounPrompt() {
             type="button"
             aria-pressed={choice === option}
             onClick={() => pick(option)}
-            dir="ltr"
+            dir={option === 'any' || option === 'name-only' ? undefined : 'ltr'}
             className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-bold transition ${
               choice === option
                 ? 'border-primary bg-primary text-primary-ink'
                 : 'border-border bg-surface text-text hover:border-primary'
             }`}
           >
-            {option}
+            {label(option)}
           </button>
         ))}
       </div>
       {choice && (
         <p className="m-0 text-sm text-text-muted" aria-live="polite">
-          {t(
-            'pronoun.chosen',
-            'تمام، هنكلمك بصيغة {choice} — أهلاً بيك في ميريت، إنت في مكان آمن ومحترم.',
-          ).replace('{choice}', choice)}
+          {greeting(choice)}
         </p>
       )}
     </section>
