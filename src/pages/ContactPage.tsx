@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Lock, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
+import { usePronouns } from '../i18n/PronounProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
@@ -10,12 +11,13 @@ import { WhatsAppIcon, XLogoIcon } from '../components/ui/BrandIcons';
 
 export default function ContactPage() {
   const { t } = useI18n();
+  const { key: pronounKey, ar: pronounAr } = usePronouns();
   usePageMeta({
-    title: t('contact.title', 'تواصل معنا'),
+    title: t('contact.title', 'تواصل معانا'),
     description:
       t(
         'contact.metaDescription',
-        'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بسرية تامة عبر واتساب أو الهاتف أو X.',
+        'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بكل خصوصية على واتساب أو الهاتف أو X.',
       ),
   });
 
@@ -27,7 +29,7 @@ export default function ContactPage() {
       <Breadcrumb
         items={[
       { label: t('crumb.home', 'الرئيسية'), to: '/' },
-      { label: t('contact.title', 'تواصل معنا') },
+      { label: t('contact.title', 'تواصل معانا') },
     ]}
       />
 
@@ -37,10 +39,17 @@ export default function ContactPage() {
           <span>{t('site.initiativeName', SITE_CONFIG.initiativeName)}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('contact.title', 'تواصل معنا')}
+          {t('contact.title', 'تواصل معانا')}
         </h1>
         <p className="text-base text-text-muted m-0 leading-relaxed">
-          {t('contact.lead', 'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بسرية تامة.')}
+          {t(
+            pronounKey('contact.lead'),
+            pronounAr({
+              feminine: 'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة ليكي. بكل خصوصية.',
+              masculine: 'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة ليك. بكل خصوصية.',
+              neutral: 'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة ليكم. بكل خصوصية.',
+            }),
+          )}
         </p>
       </div>
 
@@ -49,7 +58,7 @@ export default function ContactPage() {
         <p className="m-0 text-base text-text leading-relaxed">
           {t(
             'contact.body',
-            'يمكنك استخدام زر واتساب أدناه أو الاتصال مباشرةً في أي وقت. جميع خدمات مبادرة ميريت مجانية بالكامل، وتُقدَّم بسرية تامة.',
+            'تقدر تستخدم زر واتساب أدناه أو الاتصال مباشرةً في أي وقت. كل خدمات ميريت مجانية بالكامل، وبتتقدم بكل خصوصية.',
           )}
         </p>
 
@@ -99,7 +108,7 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <Callout tone="safe" title={t('contact.privacyTitle', 'خصوصيتك أولاً')}>
+      <Callout tone="safe" title={t('contact.privacyTitle', 'خصوصيتك أول حاجة')}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
             {t('site.privacySummary', SITE_CONFIG.privacySummary)}
@@ -109,7 +118,7 @@ export default function ContactPage() {
             className="inline-flex items-center gap-1.5 font-bold underline underline-offset-4 shrink-0"
           >
             <Lock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            <span>{t('contact.readPrivacy', 'اقرأ سياسة الخصوصية')}</span>
+            <span>{t('contact.readPrivacy', 'اقرا سياسة الخصوصية')}</span>
           </Link>
         </div>
       </Callout>

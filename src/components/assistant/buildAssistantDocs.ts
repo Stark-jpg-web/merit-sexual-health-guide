@@ -317,9 +317,9 @@ export function buildAssistantDocs(
 
   docs.push({
     id: 'about',
-    title: t('about.title', 'من نحن'),
+    title: t('about.title', 'إحنا مين؟'),
     route: '/about',
-    keywords: 'ميريت مبادرة أسيوط من نحن تواصل واتساب شعار حقوق صحية قانونية',
+    keywords: 'ميريت مبادرة أسيوط إحنا مين؟ تواصل واتساب شعار حقوق صحية قانونية',
     passages: [
       {
         heading: t('about.motto', 'شعارنا'),
@@ -332,7 +332,7 @@ export function buildAssistantDocs(
         ),
       },
       {
-        heading: t('contact.title', 'تواصل معنا'),
+        heading: t('contact.title', 'تواصل معانا'),
         text: t(
           'contact.lead',
           'تحليل مجاني، أو حزمة وقائية مجانية، أو أي استشارة. بسرية تامة عبر واتساب.',

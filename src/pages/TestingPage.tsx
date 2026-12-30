@@ -7,7 +7,7 @@ import { useI18n } from '../i18n/I18nProvider';
 export default function TestingPage() {
   const { t } = useI18n();
   usePageMeta({
-    title: t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟'),
+    title: t('testing.title', 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟'),
     description: t(
       'testing.metaDescription',
       'اعرف أقرب مكان للفحص ومتى يجب الفحص بعد التعرض، حسب نوع التحليل.',
@@ -18,7 +18,7 @@ export default function TestingPage() {
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
-          { label: t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟') },
+          { label: t('testing.title', 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟') },
         ]}
       />
       <div className="page-intro space-y-2">
@@ -27,7 +27,7 @@ export default function TestingPage() {
           <span>{t('testing.clinicTitle', 'اعرف أقرب مكان للفحص')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('testing.title', 'اعرف أقرب مكان للفحص ومتى يجب الفحص؟')}
+          {t('testing.title', 'اعرف أقرب مكان للفحص وإمتى لازم الفحص؟')}
         </h1>
       </div>
       <TestingInformation />

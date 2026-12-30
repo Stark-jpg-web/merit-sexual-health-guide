@@ -3,6 +3,7 @@ import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './hooks/useToast';
 import { I18nProvider, useI18n } from './i18n/I18nProvider';
+import { PronounProvider } from './i18n/PronounProvider';
 import { RootLayout } from './components/layout/RootLayout';
 import { SectionErrorBoundary } from './components/ui/SectionErrorBoundary';
 
@@ -91,6 +92,7 @@ export default function App() {
 
   return (
     <I18nProvider>
+      <PronounProvider>
       <ThemeProvider>
         <ToastProvider>
         <HashRouter>
@@ -100,6 +102,7 @@ export default function App() {
         </HashRouter>
         </ToastProvider>
       </ThemeProvider>
+      </PronounProvider>
     </I18nProvider>
   );
 }

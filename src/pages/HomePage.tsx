@@ -79,8 +79,8 @@ export default function HomePage({
                 type="search"
                 value={heroQuery}
                 onChange={(e) => setHeroQuery(e.target.value)}
-                placeholder={t('nav.searchPlaceholder', 'ابحث في الدليل...')}
-                aria-label={t('home.searchAria', 'ابحث في دليل الصحة الجنسية')}
+                placeholder={t('nav.searchPlaceholder', 'دوّر في الدليل...')}
+                aria-label={t('home.searchAria', 'دوّر في دليل الصحة الجنسية')}
                 className="flex-1 min-w-0 px-2.5 py-3 text-base outline-none focus-visible:outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
             </div>
@@ -89,7 +89,7 @@ export default function HomePage({
               className="inline-flex items-center justify-center gap-2 min-h-11 px-4 shrink-0 bg-primary hover:bg-primary-hover text-primary-ink text-sm font-bold transition"
             >
               <Search className="w-[18px] h-[18px] sm:hidden" strokeWidth={2} aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">{t('home.searchNow', 'بحث الآن')}</span>
+              <span className="sr-only sm:not-sr-only">{t('home.searchNow', 'دوّر دلوقتي')}</span>
             </button>
           </form>
 
@@ -125,7 +125,7 @@ export default function HomePage({
           <ShieldPlus aria-hidden />
           <span>
             <strong>{t('home.qa.prevention.title', 'PrEP وPEP')}</strong>
-            {t('home.qa.prevention.sub', 'احمِ نفسك بثقة')}
+            {t('home.qa.prevention.sub', 'احمي نفسك بثقة')}
           </span>
           <ForwardArrow />
         </Link>
@@ -261,7 +261,7 @@ export default function HomePage({
           </p>
           <div className="pt-1">
             <Link to="/about" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline underline-offset-4">
-              <span>{t('home.aboutLink', 'اعرف أكثر عن ميريت')}</span>
+              <span>{t('home.aboutLink', 'اعرف أكتر عن ميريت')}</span>
               <ForwardArrow className="w-3.5 h-3.5" strokeWidth={2} />
             </Link>
           </div>
@@ -270,20 +270,20 @@ export default function HomePage({
 
       {/* Gentle Disclaimer & Founder Note */}
       <section className="max-w-[1120px] mx-auto px-4 space-y-4">
-        <Callout tone="note" title={t('home.disclaimerTitle', 'تنبيه طبي لطيف')}>
+        <Callout tone="note" title={t('home.disclaimerTitle', 'تنبيه طبي بسيط')}>
           {t('site.disclaimer', SITE_CONFIG.disclaimer)}
         </Callout>
 
         <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-text-muted">
           <span>
-            {t('home.preparedBy', 'أُعدَّ هذا الدليل بواسطة')}{' '}
+            {t('home.preparedBy', 'الدليل ده اتجهز بواسطة')}{' '}
             <strong className="text-text">{t('site.initiativeName', SITE_CONFIG.initiativeName)}</strong>.
           </span>
           <Link
             to="/about"
             className="text-primary font-bold hover:underline underline-offset-4 inline-flex items-center gap-1"
           >
-            {t('home.readAbout', 'اقرأ عن المبادرة')}
+            {t('home.readAbout', 'اقرا عن المبادرة')}
             <ForwardArrow className="w-4 h-4" strokeWidth={2} />
           </Link>
         </div>

@@ -75,7 +75,7 @@ export default function AboutPage() {
   const { t, lang } = useI18n();
   const ar = lang === 'ar';
   usePageMeta({
-    title: t('about.title', 'من نحن'),
+    title: t('about.title', 'إحنا مين؟'),
     description: t(
       'about.metaDescription',
       'ميريت للصحة والتنمية (Merit Health) مبادرة مجتمعية، ميريت معاكم في كل مكان، لتعزيز الصحة العامة والوصول إلى المعلومات والخدمات الصحية.',
@@ -87,7 +87,7 @@ export default function AboutPage() {
       <Breadcrumb
         items={[
           { label: t('crumb.home', 'الرئيسية'), to: '/' },
-          { label: t('about.title', 'من نحن') },
+          { label: t('about.title', 'إحنا مين؟') },
         ]}
       />
 
@@ -97,7 +97,7 @@ export default function AboutPage() {
           <span>{t('about.kicker', 'عن المبادرة')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-text m-0">
-          {t('about.title', 'من نحن')}
+          {t('about.title', 'إحنا مين؟')}
         </h1>
       </div>
 
@@ -151,7 +151,7 @@ export default function AboutPage() {
           to="/contact"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-primary-ink text-sm font-bold hover:bg-primary-hover transition"
         >
-          <span>{t('about.contactCta', 'تواصل معنا بسرية')}</span>
+          <span>{t('about.contactCta', 'تواصل معانا بسرية')}</span>
           <ForwardArrow className="w-4 h-4" strokeWidth={2} />
         </Link>
         <Link
