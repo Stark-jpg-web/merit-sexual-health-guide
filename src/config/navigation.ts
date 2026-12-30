@@ -74,6 +74,13 @@ export const TOC_GROUPS: TocGroup[] = [
         keywords: 'HIV ايدز AIDS CD4 PrEP PEP نافذة U=U',
       },
       {
+        id: 'living-with-hiv-uu',
+        label: 'ما بعد الإصابة وU=U',
+        route: '/guide/living-with-hiv-uu',
+        anchorId: 'living-with-hiv-uu',
+        keywords: 'الحمل الفيروسي عدد النسخ copies u=u غير قابل للكشف ما بعد الإصابة',
+      },
+      {
         id: 'hav',
         label: 'التهاب الكبد A',
         tag: 'HAV',
@@ -212,6 +219,26 @@ export const TOC_GROUPS: TocGroup[] = [
         anchorId: 'lookalikes',
         keywords: 'BV فطريات مبيضات مسالك بولية UTI',
       },
+      {
+        id: 'anal-fissure-hemorrhoids',
+        label: 'الشرخ الشرجي والبواسير',
+        route: '/guide/anal-fissure-hemorrhoids',
+        anchorId: 'anal-fissure-hemorrhoids',
+        keywords: 'شرخ شرجي بواسير نزيف من الشرج ألم عند التبرز',
+      },
+    ],
+  },
+  {
+    id: 'body-rights',
+    title: 'الجسم والصحة والحقوق',
+    items: [
+      { id: 'hormones-transgender', label: 'الهرمونات والترانسجندر', route: '/guide/hormones-transgender', anchorId: 'hormones-transgender', keywords: 'هرمونات ترانسجندر بروناونس transgender hormones pronouns' },
+      { id: 'vaginal-health', label: 'ذوات وذوي المهبل: الصحة الجنسية بالمهبل', route: '/guide/vaginal-health', anchorId: 'vaginal-health', keywords: 'مهبل إفرازات مهبلية حكة مهبلية صحة المهبل vaginal health' },
+      { id: 'safe-abortion', label: 'الإجهاض الآمن', route: '/guide/safe-abortion', anchorId: 'safe-abortion', keywords: 'إجهاض آمن حمل غير مرغوب safe abortion' },
+      { id: 'positive-sexual-health', label: 'الصحة الجنسية الإيجابية', route: '/guide/positive-sexual-health', anchorId: 'positive-sexual-health', keywords: 'صحة جنسية إيجابية رضا متعة consent pleasure' },
+      { id: 'female-genital-mutilation', label: 'الختان', route: '/guide/female-genital-mutilation', anchorId: 'female-genital-mutilation', keywords: 'ختان ختان البنات تشويه الأعضاء التناسلية FGM' },
+      { id: 'menstrual-cycle-mood', label: 'الدورة الشهرية والمزاج', route: '/guide/menstrual-cycle-mood', anchorId: 'menstrual-cycle-mood', keywords: 'دورة شهرية بيريود مزاج PMS PMDD ألم الدورة' },
+      { id: 'beauty-standards', label: 'معايير الجمال', route: '/guide/beauty-standards', anchorId: 'beauty-standards', keywords: 'معايير الجمال صورة الجسم تفتيح وزن beauty standards' },
     ],
   },
   {
@@ -284,6 +311,8 @@ export const TOC_GROUPS: TocGroup[] = [
         isPage: true,
         keywords: 'أخبار مستجدات HIV حقنة ليناكابافير news',
       },
+      { id: 'search', label: 'البحث في الموقع', route: '/search', isPage: true, keywords: 'بحث نتائج البحث search' },
+      { id: 'about', label: 'عن ميريت', route: '/about', isPage: true, keywords: 'عن ميريت من نحن أسيوط about' },
       {
         id: 'sources',
         label: 'المراجع الطبية',
@@ -297,8 +326,12 @@ export const TOC_GROUPS: TocGroup[] = [
 
 export const MOBILE_GUIDE_CHIPS = [
   { id: 'intro', label: 'المقدمة' },
+  { id: 'sexual-health', label: 'الصحة الجنسية' },
+  { id: 'sti-std', label: 'عدوى أم مرض؟' },
+  { id: 'oral', label: 'الجنس الفموي' },
   { id: 'conscription-exemption', label: 'التجنيد والإعفاء' },
   { id: 'hiv', label: 'HIV' },
+  { id: 'living-with-hiv-uu', label: 'ما بعد الإصابة وU=U' },
   { id: 'hav', label: 'الكبد A' },
   { id: 'hbv', label: 'الكبد B' },
   { id: 'hcv', label: 'الكبد C' },
@@ -315,4 +348,12 @@ export const MOBILE_GUIDE_CHIPS = [
   { id: 'trich', label: 'التريكوموناس' },
   { id: 'other', label: 'جلدية أخرى' },
   { id: 'lookalikes', label: 'حالات مشابهة' },
+  { id: 'anal-fissure-hemorrhoids', label: 'الشرخ والبواسير' },
+  { id: 'hormones-transgender', label: 'الهرمونات' },
+  { id: 'vaginal-health', label: 'صحة المهبل' },
+  { id: 'safe-abortion', label: 'الإجهاض الآمن' },
+  { id: 'positive-sexual-health', label: 'صحة إيجابية' },
+  { id: 'female-genital-mutilation', label: 'الختان' },
+  { id: 'menstrual-cycle-mood', label: 'الدورة والمزاج' },
+  { id: 'beauty-standards', label: 'معايير الجمال' },
 ];

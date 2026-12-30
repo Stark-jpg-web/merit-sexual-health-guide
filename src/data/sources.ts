@@ -143,6 +143,42 @@ export const SOURCES: SourceItem[] = [
     title: 'CDC: الميكوبلازما التناسلية (Mycoplasma genitalium)',
     url: 'https://www.cdc.gov/mgen/about/index.html',
   },
+  {
+    "id": "who-abortion",
+    "org": "WHO",
+    "title": "منظمة الصحة العالمية: الإجهاض (Abortion)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
+  },
+  {
+    "id": "sex-talk-safe-abortion",
+    "org": "The Sex Talk بالعربي",
+    "title": "The Sex Talk بالعربي: وردة تسأل — دليل الإجهاض الآمن بالعربي",
+    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
+  },
+  {
+    "id": "who-fgm",
+    "org": "WHO",
+    "title": "منظمة الصحة العالمية: تشويه الأعضاء التناسلية الأنثوية (FGM)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation"
+  },
+  {
+    "id": "transat-myths",
+    "org": "ترانسات Transat",
+    "title": "ترانسات: خرافات حول الأشخاص الترانس",
+    "url": "https://transatmena.org/%d8%ae%d8%b1%d8%a7%d9%81%d8%a7%d8%aa-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%a3%d8%b4%d8%ae%d8%a7%d8%b5-%d8%a7%d9%84%d8%aa%d8%b1%d8%a7%d9%86%d8%b3/"
+  },
+  {
+    "id": "transat-ally",
+    "org": "ترانسات Transat",
+    "title": "ترانسات: كيف تكون داعمًا للترانس",
+    "url": "https://transatmena.org/productions/%d9%83%d9%8a%d9%81-%d8%aa%d9%83%d9%88%d9%86-%d8%af%d8%a7%d8%b9%d9%85%d9%8b%d8%a7-%d9%84%d9%84%d8%aa%d8%b1%d8%a7%d9%86%d8%b3/"
+  },
+  {
+    "id": "transat-identity",
+    "org": "ترانسات Transat",
+    "title": "ترانسات: دوامات الهوية",
+    "url": "https://transatmena.org/%d8%af%d9%88%d8%a7%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%87%d9%88%d9%8a%d8%a9/"
+  },
 ];
 
 export const SOURCE_MAP: Record<string, SourceItem> = Object.fromEntries(

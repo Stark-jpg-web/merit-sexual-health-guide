@@ -196,19 +196,6 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     ],
     subsections: [
       {
-        title: 'U=U: undetectable = untransmittable',
-        paragraphs: [
-          'U=U stands for Undetectable = Untransmittable. The idea is that a person living with HIV who is on effective treatment and has an undetectable viral load does not pass the virus on sexually.',
-          'Effective treatment lowers the amount of virus in the blood, the viral load. When it falls very low, below 200 copies/ml, the viral load is called undetectable, also known medically as virally suppressed. At that stage, HIV cannot be passed on sexually.',
-        ],
-        bullets: [
-          'The condition: the viral load has been undetectable for at least six months, and the person continues to take treatment as prescribed.',
-          'The studies behind this included thousands of heterosexual and gay couples where one partner had HIV and the other did not, and there was not a single transmission from a partner with an undetectable viral load.',
-          'When the viral load is undetectable, condoms are not required to prevent HIV transmission, but being undetectable does not protect against other sexually transmitted infections.',
-          'U=U applies to transmission through sex only, so it does not cover other routes such as pregnancy, breastfeeding or sharing needles.',
-        ],
-      },
-      {
         title: 'A short history',
         paragraphs: [
           'Preserved samples show HIV in humans since at least the late 1950s. AIDS was recognised medically in 1981, and the virus was isolated and described in the early 1980s.',
@@ -281,6 +268,19 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         ],
       },
       {
+        title: 'HIV versus AIDS, and when does AIDS develop?',
+        paragraphs: [
+          'HIV (human immunodeficiency virus) is the virus that causes AIDS. HIV is the infection itself; AIDS is not another virus or another name for HIV — AIDS is the advanced stage of the infection, when the immune system is severely damaged and can no longer fight infections and illnesses it once could.',
+        ],
+        bullets: [
+          'Without treatment, AIDS usually develops years after HIV infection — often 8 to 10 years or more, and the timing varies from person to person; some progress faster, some slower.',
+          'At this stage the CD4 immune cell count falls very low, and opportunistic infections or certain cancers appear, which define the AIDS stage.',
+          'Not everyone with HIV has AIDS: most people who start treatment early and stay on it never develop AIDS and live a near-normal lifespan.',
+          'Early treatment prevents AIDS: the sooner HIV treatment starts and the viral load stays suppressed, the more the immune system is protected and progression is prevented.',
+          'An anal fissure can increase the risk of acquiring HIV, because broken skin and blood make it easier for the virus to enter, especially during anal sex without a condom.',
+        ],
+      },
+      {
         title: 'Treatment',
         paragraphs: [
           'There is still no treatment that cures HIV completely, but the infection can be controlled to a great extent with antiretroviral therapy. This guide does not set out specific drug regimens; the doctor chooses the regimen that suits each person, and treatment is usually started as soon as possible after diagnosis, without waiting for symptoms or for CD4 cells to fall.',
@@ -298,17 +298,23 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
         },
       },
       {
-        title: 'After the infection',
+        title: 'After infection and U=U',
         paragraphs: [
-          'With consistent treatment and follow-up, many people living with HIV can live a long and healthy life. A diagnosis is not a judgement on a person or their worth, and psychological and social support are an essential part of care, not a luxury.',
+          'Viral load and the number of virus copies in the blood, the U=U principle (undetectable = untransmittable), and healthy life after infection are all in their own guide article: “After infection and U=U” (/guide/living-with-hiv-uu).',
+        ],
+      },
+      {
+        title: 'Women, people with a vagina, and HIV: your rights and health',
+        paragraphs: [
+          'HIV is not a “men’s disease” and not a moral stigma. Women and people with a vagina can acquire HIV, and can live full, healthy lives with treatment. An infection says nothing about your behaviour, and nobody has the right to judge or blame you — your health and rights matter more than gossip.',
         ],
         bullets: [
-          'Keep up regular follow-up visits covering viral load and CD4 cells, monitoring of liver, kidney and heart health as your doctor advises, and testing for other sexually transmitted infections and hepatitis when needed.',
-          'Ask your doctor about the vaccines appropriate for your situation — the hepatitis B vaccine is available free of charge at fever hospitals for people living with HIV.',
-          'Ask about planning a pregnancy if that is relevant, as modern care makes pregnancy and birth much safer.',
-          'Telling partners is a personal and sensitive decision; you can ask your care provider for support on how to tell them safely, and choose the timing and way that suit you.',
-          'Anxiety or depression after diagnosis are common and are not a sign of weakness; seek psychological support or trusted support groups if you need them.',
-          'See a doctor urgently for a persistent fever, noticeable weight loss, a cough or diarrhoea that does not improve, shortness of breath, or any severe or unusual infection.',
+          'You have the right to insist on a condom and to refuse any sex without your full consent. Negotiating condom use is a right; a partner who refuses or pressures you is using coercion, not love — your safety comes first.',
+          'After violence, rape or forced sex, seek a PEP assessment immediately within 72 hours, HIV and other STI testing, and emergency contraception if needed — without blame, and without being forced to share details you do not want to share.',
+          'In pregnancy, testing and treatment greatly reduce the chance of HIV passing to the baby. You have the right to respectful, confidential care and to make pregnancy, birth and breastfeeding decisions with clear information and no coercion.',
+          'Hormonal contraception prevents pregnancy but does not protect against HIV; internal or external condoms protect against infection. Ask about PrEP if your risk is high — prevention is your right, not a privilege.',
+          'Stigma and fear of family or partner reactions stop many people testing and treating. Testing and treatment are confidential, and Merit offers HIV and syphilis testing every day in complete privacy — ask for Dr Ali there.',
+          'If you live with HIV, you have the right to safe, pleasurable sex: with consistent treatment and an undetectable viral load, HIV is not passed on sexually (U=U). Your sexual health is part of your health, not a luxury.',
         ],
       },
       {
@@ -907,12 +913,26 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
           'See a doctor if a growth grows quickly, bleeds or does not heal, or with pain or bleeding after sex, unusual bleeding or discharge, difficulty urinating, or widespread warts with weakened immunity or during pregnancy.',
         ],
       },
+      {
+        title: 'Women, people with a vagina, and HPV: your body, your rights',
+        paragraphs: [
+          'HPV is extremely common — not a shame, not proof of infidelity, and not “poor hygiene”. Most people acquire a type of it in their lifetime, usually without knowing. The real problem is not stigma; it is that cervical cancer is preventable with vaccination and screening, yet many women still cannot access either.',
+        ],
+        bullets: [
+          'Cervical cancer is one of the most preventable cancers: the HPV vaccine plus regular cervical screening protect people with a cervix. You have the right to know where to get both and to ask for them without shame or anyone’s permission.',
+          'A smear test is not a virginity test or a moral judgement, and no examination reveals your “sexual history”. You may refuse any examination, ask for every step to be explained, bring a companion, and ask for a female doctor if that helps.',
+          'The vaccine does not “encourage sex” and is not only for girls: boys and men also acquire and pass on HPV and develop cancers from it. Protecting girls and boys together is health justice, not a burden on women alone.',
+          'Warts or an abnormal smear do not mean a partner cheated: HPV can stay silent for years. Blame and violence are not treatment — medical follow-up is, and if there is violence or threats, seek safe support.',
+          'In pregnancy, warts can grow faster, so follow-up with a doctor matters. Decisions about your body and pregnancy are yours, with clear information and no pressure.',
+          'You have the right to sex with your consent and with a condom if you want one, even if you are married. Marriage is not permanent consent, and your sexual health, pleasure and safety matter as much as anyone’s.',
+        ],
+      },
     ],
     sourceIds: ['aidsmap-hpv'],
     symptomTags: ['rash', 'asymptomatic'],
     readingMinutes: 5,
     searchKeywords:
-      'HPV human papillomavirus genital warts cauliflower bumps vaccine Gardasil cervical cancer',
+      'HPV human papillomavirus genital warts cauliflower bumps vaccine Gardasil cervical cancer women feminist screening rights virginity pregnancy violence',
   },
   {
     id: 'herpes',
@@ -1607,4 +1627,540 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       'look-alike conditions bacterial vaginosis BV candidiasis yeast thrush urinary tract infection UTI burning urine itching discharge',
   },
   { ...oralSectionEn, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Not a sexually transmitted infection",
+    title: "Anal fissure and haemorrhoids",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissure & piles",
+    icon: "stethoscope",
+    summary: "An anal fissure is a small tear in the lining of the anus, and haemorrhoids (piles) are swollen veins around or inside the anus. Both are common and are not sexually transmitted infections, but their symptoms can be confused with STIs, and a doctor’s examination is what tells them apart.",
+    subsections: [
+      {
+        title: "What it looks and feels like",
+        bullets: [
+          "Fissure — look: a small cut or split in the skin of the anus, sometimes with a small skin tag beside it. You may see bright red blood on the paper or on the stool.",
+          "Fissure — feel: sharp pain or burning during and after passing stool, sometimes lasting hours, with itching and fear of going to the toilet because of the pain.",
+          "Haemorrhoids — look: swelling or a soft lump around or coming out of the anus; they may bleed bright red blood without pain, or hurt a lot if a clot forms and the lump becomes hard and painful.",
+          "Haemorrhoids can sometimes look similar to HPV and be confused with genital warts, because both can appear as growths or lumps around the anus; a doctor’s examination is what tells them apart.",
+          "Appearance alone is not enough for diagnosis — fissures, haemorrhoids, warts, herpes and syphilis can look alike, and examination confirms it."
+        ]
+      },
+      {
+        title: "Causes and risk",
+        bullets: [
+          "A fissure usually comes from hard, large stools with constipation and straining, repeated diarrhoea, or friction and irritation. Anal sex without enough lubricant or too roughly can injure the area and make it worse.",
+          "Haemorrhoids are made worse by constipation, straining, sitting long on the toilet, pregnancy and excess weight.",
+          "An anal fissure can increase the risk of acquiring HIV: broken skin and blood make it easier for the virus to enter the body if exposure happens, especially during anal sex without a condom. Treating the fissure and using condoms and lubricant matter.",
+          "Fissures and haemorrhoids themselves do not pass from person to person, but an open wound makes infection easier, so it is best to postpone anal sex until it heals."
+        ]
+      },
+      {
+        title: "Treatment and care",
+        bullets: [
+          "The key step: soft stools without straining — enough fibre and water, movement, not delaying the toilet and not sitting long on it.",
+          "Warm water baths (sitting in warm water) and gentle cleaning with water, without perfumed soap or irritating wipes, help healing and ease pain.",
+          "Do not use creams, suppositories or laxatives on your own for long periods; the doctor chooses the right treatment for your case, and some chronic or severe cases may need a small procedure or surgery.",
+          "We recommend seeing a dermatology and venereology (skin and sexual health) doctor to confirm the diagnosis and rule out warts, herpes, syphilis or other infections, especially with sores, discharge or new lumps."
+        ]
+      },
+      {
+        title: "Afterwards, and when to seek care quickly",
+        bullets: [
+          "With the right care a small fissure usually heals within weeks; haemorrhoids may settle and return if constipation recurs, so preventing constipation is part of treatment.",
+          "Seek care quickly for heavy or ongoing bleeding, severe pain, fever with swelling and redness (possible abscess), a lump that will not go back in, black stools, weight loss, or a fissure not improving after weeks.",
+          "If a possible HIV exposure happened while a fissure was present or sex was without a condom, ask about PEP immediately — every hour counts and the limit is 72 hours."
+        ]
+      },
+      {
+        title: "Visiting our doctor",
+        bullets: [
+          "We recommend a dermatology and venereology visit; our dermatology clinic is on Sunday — ask for Dr Ali there.",
+          "We are in Faisal, El Eshreen Street, Borg El Nour, first upper floor, next to Al Taym jewellery, opposite El Wakeel pharmacy. Details and map are on the “Find your nearest testing place” page (/testing).",
+          "At the visit: the doctor listens to your complaint and asks about symptoms, constipation and bleeding, then a simple external examination, and may request tests if needed to rule out STIs. All confidential and without judgment.",
+          "We offer HIV and syphilis testing every day, so you can test at the same visit if you want reassurance."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "anal fissure hemorrhoids haemorrhoids piles rectal bleeding pain passing stool blood stool warts HPV dermatology"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Living with HIV",
+    title: "After infection and U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "After infection & U=U",
+    icon: "ribbon",
+    summary: "Everything about viral load (the number of virus copies in the blood), the U=U principle — undetectable means untransmittable sexually — and healthy life after HIV infection, in one place.",
+    subsections: [
+      {
+        title: "Viral load: what the number of copies in the blood means",
+        bullets: [
+          "Viral load is the amount of HIV in the blood, measured as the number of virus copies per millilitre of blood (copies/ml). The number shows how actively the virus is multiplying in your body right now.",
+          "A high viral load (thousands, hundreds of thousands of copies or more) means the virus is multiplying actively, which weakens immunity over time and increases the chance of passing HIV on.",
+          "A low viral load means treatment is working and controlling the virus. With regular treatment the viral load falls until it is “undetectable” — below the test’s measurement limit, usually under 200 copies/ml.",
+          "“Undetectable” does not mean the virus has left the body or that you are cured; it means the amount in blood is too small for the test to measure, and treatment must continue to keep it that way.",
+          "Viral load testing is the main way to monitor treatment success: the doctor orders it regularly, and if the number rises after being suppressed, adherence and possible drug resistance are reviewed.",
+          "The CD4 count is something else: it measures the strength of the immune system itself, and while viral load stays suppressed, CD4 cells improve or remain stable."
+        ]
+      },
+      {
+        title: "U=U: undetectable = untransmittable",
+        bullets: [
+          "U=U stands for Undetectable = Untransmittable: a person living with HIV whose viral load is undetectable and who stays on treatment does not pass HIV on sexually to their partner. Large studies of thousands of couples recorded not a single transmission from a partner with a suppressed viral load.",
+          "The key condition: a sustained suppressed viral load — usually under 200 copies/ml for at least 6 months — with daily treatment adherence and regular monitoring tests.",
+          "U=U concerns sexual transmission only; it does not apply to sharing needles and injecting equipment, or to pregnancy, birth and breastfeeding, which have their own precautions with the doctor.",
+          "U=U does not protect against other sexually transmitted infections such as syphilis, gonorrhoea and chlamydia, or against pregnancy; condoms still matter for those.",
+          "If treatment stops or many doses are missed, viral load can rise again and transmission becomes possible again, so adherence is the secret of U=U."
+        ]
+      },
+      {
+        title: "After infection: living well",
+        bullets: [
+          "With regular treatment and follow-up, most people living with HIV live long, healthy lives with near-normal lifespan. A diagnosis is not a judgment on a person or their worth, and psychological and social support is an essential part of care.",
+          "Keep regular follow-up visits including viral load and CD4, liver, kidney and heart health checks as the doctor advises, and STI and hepatitis testing when needed.",
+          "Ask the doctor about vaccines suitable for you — the hepatitis B vaccine is available free of charge at fever hospitals for people living with HIV.",
+          "Ask the doctor about pregnancy planning if relevant; modern care makes pregnancy and birth much safer.",
+          "Telling partners is a personal, sensitive decision; you can ask your care provider for support on how to tell safely and choose the right time and way for you.",
+          "Anxiety or depression after diagnosis are common and not a sign of weakness; seek psychological support or trusted support groups if you need.",
+          "See a doctor urgently for persistent fever, clear weight loss, cough or diarrhoea that does not improve, breathlessness, or any severe or unusual infection."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "viral load copies ml undetectable untransmittable u=u after infection living with hiv cd4"
+  },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Transgender health",
+    title: "Hormones and transgender health",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormones",
+    icon: "heart-pulse",
+    summary: "Hormones are a personal medical decision. Here we will not tell you what to use — only what to watch out for, for your safety. Most importantly: do not take any hormones without a specialist doctor.",
+    subsections: [
+      {
+        title: "Things to watch out for:",
+        bullets: [
+          "1) Monitoring and tests: any hormones need medical follow-up and regular blood tests (such as liver function, lipids, glucose, blood pressure and haemoglobin), because effects and risks differ from person to person.",
+          "2) Health risks: some hormones can raise the risk of clots or blood thickness, or affect blood pressure, lipids and mood, especially with smoking or a medical history. Monitoring matters more than speed of results.",
+          "3) Interactions: hormones can interact with other medicines, including some HIV, PrEP and PEP medicines. Tell the doctor about everything you take so no treatment loses effectiveness.",
+          "4) Fertility: hormones can reduce fertility, and the effect may not fully reverse. If having children later matters to you, discuss it with a doctor before any step.",
+          "5) Injections and source: never share injections or equipment, and unknown sources are dangerous because you do not know what you are really taking. If you use something from a non-medical source, tell the doctor honestly — the goal is your safety, not judgement.",
+          "6) Mental health and support: support, acceptance and protection from violence and discrimination are part of health. With depression, anxiety or thoughts of self-harm, seek specialist support immediately."
+        ]
+      },
+      {
+        title: "Important advice",
+        bullets: [
+          "Do not take any hormones without a specialist doctor, and do not raise any dose on your own for faster results.",
+          "Seek care quickly for pain or swelling in one leg, chest pain or breathlessness, sudden severe headache, yellowing eyes or skin, or severe mood change.",
+          "Hormones do not protect against HIV or sexually transmitted infections; condoms and regular testing still matter. You have the right to respectful, confidential care without judgement."
+        ]
+      },
+      {
+        title: "Identity and support: myths and facts",
+        bullets: [
+          "Gender identity is not sexual orientation: a trans person may be gay, straight, bisexual or otherwise, because identity is about who I am and orientation is about who I am drawn to.",
+          "Being trans is not a mental illness or a hormone disorder. Much psychological distress comes from rejection, violence and discrimination; gender dysphoria is distress from mismatch between body or social perception and identity, physically or socially.",
+          "As Transat puts it, there is no single path to transition. Some people choose medical interventions, some do not need them or cannot access them, and identity is not determined by surgery, hormones or body shape.",
+          "Practical support: use the name and pronouns the person chooses, do not ask curious questions about their body or surgery, and never out them without permission. Respect and confidentiality are real protection, especially where safety is uncertain.",
+          "This content mixes Transat material with general medical guidance; our sources are listed on the sources page. And still: do not take any hormones without a specialist doctor."
+        ]
+      },
+      {
+        title: "For more information",
+        bullets: [
+          "We recommend the Transat page (ترانسات) for more information — an Arabic platform by and for trans people in the Middle East and North Africa, with articles, support and information on gender identity. Search for “Transat ترانسات” on Facebook or Instagram.",
+          "If you need help or a referral to an understanding doctor, contact Merit on WhatsApp and we will help confidentially."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "hormones transgender trans estrogen testosterone hormone therapy feminizing masculinizing"
+  },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Vaginal health",
+  "title": "People with a vagina: vaginal sexual health",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vaginal health",
+  "icon": "heart-pulse",
+  "summary": "The vagina cleans itself, and discharge is a normal part of its health. This page is for everyone with a vagina, whatever their identity: what is normal, when a change matters, and care without internal washing.",
+  "subsections": [
+    {
+      "title": "What it looks and feels like",
+      "bullets": [
+        "Look: the vulva is the outside; the vagina is a flexible internal canal. Vulva shape, colour and labia size vary a lot from person to person — that variation is normal and needs no fixing.",
+        "Feel: normally no persistent itching, burning or pain. Lubrication increases with arousal; dryness can happen with stress, medicines or hormonal changes, and water- or silicone-based lubricant reduces friction and pain.",
+        "Forms: normal discharge is clear, white or creamy, with a mild or no strong smell, changing with the cycle — thinner and stretchier around ovulation, thicker at other times. Appearance alone is not a diagnosis — testing confirms."
+      ]
+    },
+    {
+      "title": "Discharge: normal and not normal",
+      "bullets": [
+        "Usually normal: clear or white discharge with no itching, burning or strong smell, even if the amount changes during the month, with arousal, pregnancy or hormonal contraception.",
+        "Needs a check: a strong fishy smell especially after sex, thin grey discharge, white clumpy cottage-cheese-like discharge with severe itching, yellow/green or frothy discharge, or bleeding unrelated to a period.",
+        "Bacterial vaginosis (BV) is an imbalance of vaginal bacteria, often grey discharge and a fishy smell. Yeast (candida) often causes itching, burning and thick white discharge. Symptoms overlap, so repeated pharmacy treatment without diagnosis can delay the right treatment."
+      ]
+    },
+    {
+      "title": "Daily care without douching",
+      "bullets": [
+        "The vagina cleans itself with discharge; do not use internal douches, washes, soap or scented products inside it — they disturb healthy bacteria and raise inflammation.",
+        "Wash the vulva outside gently with warm water, dry well, and wear cotton underwear and not-too-tight clothes. Avoid scented wipes and sprays if they irritate.",
+        "Never put garlic, vinegar, herbs or anything else inside the vagina to treat or clean it; it can burn, irritate and make things worse."
+      ]
+    },
+    {
+      "title": "Periods and contraception",
+      "bullets": [
+        "Periods vary in length, amount and pain. Change pads, tampons or a cup regularly, wash hands before and after, and clean a reusable cup as instructed.",
+        "Contraception options include external/internal condoms, pills, injections, IUDs and implants. Only condoms also protect against sexually transmitted infections; other methods prevent pregnancy only. Choose with a doctor based on health and preference.",
+        "A late period with possible pregnancy, heavy bleeding, severe pain or dizziness needs prompt medical assessment."
+      ]
+    },
+    {
+      "title": "Sex, infections and pain",
+      "bullets": [
+        "Vaginal sex can transmit HIV, chlamydia, gonorrhoea, syphilis, HPV, herpes and trichomoniasis, often with no symptoms. Condoms, lubricant and regular testing reduce risk; HPV, herpes and syphilis can also pass by skin contact.",
+        "Pain during sex is not something to endure: it may be dryness, infection, pelvic-floor spasm or another cause. Stop if it hurts, use lubricant, and get checked if it repeats.",
+        "After condomless sex or a broken condom: HIV PEP must start within 72 hours and every hour counts — go to the nearest medical facility and message Merit on WhatsApp at the same time. Ask about emergency contraception and testing times."
+      ]
+    },
+    {
+      "title": "When to see a doctor — and at Merit",
+      "bullets": [
+        "Seek care soon for severe pelvic pain or fever, bleeding after sex or between periods, painful sores or bumps, persistent burning when peeing, strong-smelling or changed discharge, or symptoms in pregnancy.",
+        "At Merit we offer HIV and syphilis testing every day, and a dermatology/venereology clinic on Sunday. Ask for Dr Ali there, in Faisal, El Eshreen Street. Details and map are on the testing page.",
+        "You have the right to respectful, confidential care without judgement, whatever your identity, appearance or sex life."
+      ]
+    }
+  ,
+{
+      "title": "More: your body and rights",
+      "bullets": [
+            "The vulva and vagina are not a measure of worth or “virginity”, and no examination can prove sexual history. Hymens vary in shape and stretch; bleeding may not happen at all.",
+            "Itching, odour or changed discharge is not shameful and need not be endured silently; it deserves respectful diagnosis. Do not keep repeating vaginal treatments yourself if symptoms return.",
+            "You may ask why any examination is needed, refuse an uncomfortable examination, request a trusted person present, and ask for explanation before any procedure."
+      ]
+}
+    ,
+{
+      "title": "More precautions to keep in mind:",
+      "bullets": [
+            "7) Privacy and safety: plan who knows your health information and store medicines and reports safely if home is not safe. Do not share photos or data with unknown sources.",
+            "8) Pregnancy and prevention: hormones are not reliable contraception and do not protect against infections. If pregnancy is possible or sex was condomless, ask about contraception, testing and PEP in time.",
+            "9) Mental and physical follow-up: changes in mood, sleep or appetite, or new pain, deserve a doctor conversation, not silent endurance. Trusted community support can help.",
+            "Again: do not take any hormones without a specialist doctor; if you already obtain them non-medically, honesty with a doctor is safer than hiding it."
+      ]
+}
+    ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vagina vaginal health discharge itching BV yeast candida douching period contraception people with a vagina"
+},
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Reproductive health",
+  "title": "Safe abortion",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Safe abortion",
+  "icon": "heart-pulse",
+  "summary": "Safe abortion means ending a pregnancy with a recommended medical method appropriate to its duration, with information, support and aftercare, without judgement. This is general information, not a substitute for medical or legal advice.",
+  "subsections": [
+    {
+      "title": "What safe abortion means",
+      "bullets": [
+        "Abortion ends an ongoing pregnancy. It is safe when done with a recommended method appropriate to pregnancy duration, with correct information and access to care if complications occur.",
+        "Reasons vary: social, economic, health or psychological circumstances, an unplanned pregnancy, or violence. The decision is personal, and everyone deserves respectful, confidential information without stigma.",
+        "Unsafe methods — inserting objects or substances, unknown mixtures or herbs, hitting the abdomen or jumping — are dangerous and unreliable, and can cause severe bleeding, infection, injury or death."
+      ]
+    },
+    {
+      "title": "Medical methods in general",
+      "bullets": [
+        "Medication abortion uses prescribed medicines that cause cramping, bleeding and passage of pregnancy tissue, similar to miscarriage. In early pregnancy it may be managed at home with information and support, but doses and timing must come from a trusted medical source — this page does not give doses.",
+        "Procedural abortion in a clinic or hospital usually uses gentle suction to empty the uterus; later pregnancies may need other procedures by a trained team. Sharp curettage is not preferred when suction is available.",
+        "Choice depends on pregnancy duration, health, preference and service availability. Confirming pregnancy and duration matters; severe one-sided pain or bleeding beforehand needs urgent assessment to exclude ectopic pregnancy."
+      ]
+    },
+    {
+      "title": "What to expect and aftercare",
+      "bullets": [
+        "Bleeding and cramps are expected and vary. A trusted person nearby, rest, food and fluids, pads, and pain relief as medically advised can help.",
+        "Feelings afterwards vary: relief, grief, guilt, anger, or nothing clear. All are understandable; psychological support is a right.",
+        "Fertility can return quickly, even before the first period. Discuss contraception and start it when a provider advises. Resume sex when physically and emotionally ready, with condoms for infection protection."
+      ]
+    },
+    {
+      "title": "Warning signs: seek care now",
+      "bullets": [
+        "Very heavy bleeding, such as soaking two large pads an hour for two hours in a row, or dizziness, fainting or pallor.",
+        "Severe pain that does not improve, fever or chills, foul-smelling discharge, or pain increasing after days instead of easing.",
+        "Continuing pregnancy symptoms, a positive test after the expected follow-up time, or no bleeding after medication abortion — assessment is needed for ongoing or ectopic pregnancy.",
+        "Even if you fear judgement or the law, bleeding and infection are emergencies. Go to the nearest emergency department and ask for confidential, respectful treatment of complications."
+      ]
+    },
+    {
+      "title": "Egypt context and support",
+      "bullets": [
+        "Egyptian law is highly restrictive; the recognised practical exception is saving the pregnant person's life, and application and documentation vary. This is not legal advice — ask a lawyer or trusted rights organisation about your exact position.",
+        "Restrictions and stigma push people towards unsafe methods, which is why correct information and non-judgemental support matter. Do not share personal data or photos with unknown sellers of medicines or services.",
+        "For information, support or referral to respectful care, message Merit on WhatsApp in complete privacy. If there is immediate danger, emergency care comes first."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "safe abortion medication abortion unwanted pregnancy ending pregnancy bleeding after abortion"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Positive sexual health",
+  "title": "Positive sexual health",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Positive health",
+  "icon": "heart-pulse",
+  "summary": "Sexual health is not only absence of disease or pregnancy: it is consent, pleasure, communication, safety, body acceptance and respectful relationships without coercion, fear or stigma.",
+  "subsections": [
+    {
+      "title": "Consent first, always",
+      "bullets": [
+        "Consent is free, clear and enthusiastic agreement to each step, from someone able to agree, without pressure, threats, or intoxication preventing a decision. Silence is not consent, and agreeing once is not agreeing always.",
+        "Anyone may say no or stop at any moment, even after starting, agreeing before, or being in a relationship or marriage. Respecting refusal is central to pleasure and safety.",
+        "Ask and listen: “Is this okay?”, “Shall we continue?”, “What feels good?” These questions build trust."
+      ]
+    },
+    {
+      "title": "Pleasure is for everyone",
+      "bullets": [
+        "Pleasure is not one partner's goal or a performance to prove something. Many bodies need foreplay, time and communication; orgasm may or may not happen, and that is not failure.",
+        "Exploring your body alone or with a consenting partner can help you learn what feels good. There is no single “normal” desire or pleasure.",
+        "Pain is not the price of pleasure. If there is pain, dryness or fear, stop or slow down, use lubricant, and seek care if it repeats."
+      ]
+    },
+    {
+      "title": "Communication and boundaries",
+      "bullets": [
+        "Talk about boundaries, desires, condoms, testing and contraception before sex, not under pressure in the moment. Clear talk reduces anxiety and misunderstanding.",
+        "Jealousy, control, phone monitoring and pressure for condomless sex are signs of an unsafe relationship. Healthy relationships include respect, privacy and room to refuse.",
+        "If boundaries are broken or there is violence or coercion, it is not your fault. Seek trusted medical, psychological and legal support, and HIV PEP within 72 hours if there is HIV risk."
+      ]
+    },
+    {
+      "title": "Body acceptance and difference",
+      "bullets": [
+        "Bodies, genitals, desires and identities vary. Shape, weight, disability, gender identity or orientation do not reduce your right to respect, pleasure and care.",
+        "Myths that pleasure is only for men, or that worth depends on a hymen or sexual experience, cause fear and stigma and are not medical information.",
+        "Compare yourself with your needs, not films or social media. What suits others need not suit you."
+      ]
+    },
+    {
+      "title": "Safety without fear",
+      "bullets": [
+        "Condoms and suitable lubricant, regular testing, vaccines, and PrEP/PEP when needed are safety tools, not signs of distrust.",
+        "Agree testing and results honestly, remembering many infections have no symptoms. Testing is a shared responsibility.",
+        "For non-judgemental talk about consent, pleasure, relationships or safety, message Merit on WhatsApp in complete privacy."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "positive sexual health consent pleasure communication boundaries body acceptance relationships"
+},
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Body and rights",
+  "title": "Female genital mutilation (FGM)",
+  "englishTag": "FGM",
+  "shortLabel": "FGM",
+  "icon": "scale",
+  "summary": "FGM is cutting or injuring girls' and women's external genitals for no medical reason. It is harmful and criminalised in Egypt, has no health benefit, and every girl has the right to bodily integrity.",
+  "subsections": [
+    {
+      "title": "What FGM is and its types",
+      "bullets": [
+        "Female genital mutilation is partial or total removal of the clitoris and/or labia, or other injury to external genitals, with no medical need. WHO classifies four types by what is cut or stitched; all are harmful.",
+        "It usually happens in childhood or adolescence, sometimes by a doctor or nurse — called medicalised FGM — but that is neither safe nor legal, because the harm is the cutting itself, not only the instruments.",
+        "FGM is not male circumcision and not cosmetic surgery freely chosen by an adult; it usually happens to a child unable to consent or refuse."
+      ]
+    },
+    {
+      "title": "Short- and long-term harms",
+      "bullets": [
+        "Immediately: severe pain, bleeding, shock, infection, difficulty or retention of urine, and sometimes death, plus injury to nearby tissue.",
+        "Long term: chronic pain, repeated urinary and vaginal infections, menstrual problems, scars and cysts, painful or difficult sex and reduced sensation, and pregnancy and childbirth complications.",
+        "Psychologically: fear, trauma, anxiety, depression and problems with trust and body image; the memory can stay painful for years. There is no guaranteed 'minor' safe cut."
+      ]
+    },
+    {
+      "title": "Myths and facts",
+      "bullets": [
+        "Myth: FGM protects chastity or reduces 'excess' desire. Fact: desire and behaviour are not controlled by cutting an organ; upbringing, consent and boundaries matter, not injury.",
+        "Myth: FGM is cleanliness, a religious duty or a condition for marriage. Fact: there is no health benefit, official religious institutions in Egypt have rejected it, and a girl's worth is not tied to cutting her body.",
+        "Myth: 'A doctor with anaesthesia means no harm.' Fact: anaesthesia may reduce pain at the moment but cannot restore cut tissue or prevent physical, psychological and sexual complications."
+      ]
+    },
+    {
+      "title": "Egyptian law and your rights",
+      "bullets": [
+        "FGM is criminalised in Egypt even if parents request it and even if a doctor performs it, with severe penalties that increase if disability or death results. This is general information, not legal advice.",
+        "If a girl is at risk, early action protects her: tell a trusted person, child helpline or rights organisation, or message Merit on WhatsApp in complete privacy. Immediate danger needs urgent reporting and protection.",
+        "Someone who was cut is not at fault and lacks nothing. She deserves respectful medical and psychological care without judgement, and may refuse unnecessary examination or ask for explanation and a companion."
+      ]
+    },
+    {
+      "title": "Care and support",
+      "bullets": [
+        "For pain, repeated infections, urinary or menstrual problems, painful sex, or pregnancy and birth complications, seek assessment from a respectful gynaecologist or dermatology/venereology doctor, stating your concerns and examination boundaries clearly.",
+        "Psychological support matters as much as medical care: trauma, fear, anger or grief are understandable. A specialist or safe support group can help, and nobody may pressure you to share details before you are ready.",
+        "Pleasure and consent remain your right after FGM. Many bodies can still feel sensation and pleasure in different ways; partner communication, lubricant and stopping anything painful are basics. Message Merit on WhatsApp for support or referral."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 7,
+  "searchKeywords": "female genital mutilation FGM cutting girls Egypt law"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Body and health",
+  "title": "Menstrual cycle and mood",
+  "englishTag": "Period and mood",
+  "shortLabel": "Period & mood",
+  "icon": "activity",
+  "summary": "A period is not only a few days of bleeding: hormonal changes across the month can affect mood, energy, desire and pain. Understanding them helps distinguish normal from needing a doctor, without stigma or mockery.",
+  "subsections": [
+    {
+      "title": "How the cycle works",
+      "bullets": [
+        "A cycle runs from the first day of bleeding to the first day of the next. For most adults it is 21–35 days, bleeding usually lasts two to seven days, and variation between people is normal.",
+        "Hormones rise and fall across the month: oestrogen rises before ovulation, progesterone after, and without pregnancy hormones fall and bleeding begins. This can affect sleep, appetite, concentration, desire and mood.",
+        "Desire is not constant: it may rise around ovulation for some and fall before a period or with tiredness, stress, poor sleep and medicines. That does not mean love has faded, and nobody owes sex from fear of upsetting a partner."
+      ]
+    },
+    {
+      "title": "Mood before a period: PMS and PMDD",
+      "bullets": [
+        "Premenstrual syndrome (PMS) brings physical and emotional symptoms in the days before bleeding: irritability, sadness, anxiety, bloating, breast pain, headache and tiredness, usually easing as bleeding starts.",
+        "Premenstrual dysphoric disorder (PMDD) is more severe: collapsed mood, intense anger or crying, feeling out of control, affecting work and relationships. It is a medical condition deserving diagnosis and treatment, not 'drama' or weak character.",
+        "Tracking cycle and mood for a few months helps you notice patterns and talk to a doctor with clear information. Sleep, balanced food, movement and less caffeine may ease symptoms for some."
+      ]
+    },
+    {
+      "title": "Pain and bleeding: when to worry",
+      "bullets": [
+        "Mild to moderate cramps in the first days are common; heat, movement and pain relief as medically advised may help. Pain that stops your life every month should not be endured in silence.",
+        "See a doctor for very heavy bleeding or large clots, periods longer than a week, bleeding between periods or after sex, severe or worsening pain, fever, foul discharge, or a late period with possible pregnancy.",
+        "Severe period pain can signal endometriosis, fibroids or infection, and heavy bleeding can cause anaemia. Early diagnosis matters, and you deserve respectful examination, explanation and refusal of any touch without consent."
+      ]
+    },
+    {
+      "title": "'Are you on your period?'",
+      "bullets": [
+        "Asked during an argument, this often cancels anger instead of hearing it, as if feelings were 'hormones' and therefore unreal. Hormones can affect mood, but anger can still have a real cause that deserves listening.",
+        "You may say: 'Hear the issue itself; do not explain my feelings by my period.' If you notice mood is harder before bleeding, that is body information to plan and rest around, not a stigma.",
+        "Periods are not shameful, impure or a disgraceful secret. Respectful talk at home, work and in relationships reduces fear and makes care easier to seek."
+      ]
+    },
+    {
+      "title": "Care and support",
+      "bullets": [
+        "Choose the bleeding product that suits you — pads, tampons, menstrual cup or period underwear — change regularly and wash hands before and after. No product is morally cleaner than another.",
+        "If mood, pain or bleeding affect your life, seek medical and psychological care. For non-judgemental talk or referral to a respectful doctor, message Merit on WhatsApp in complete privacy."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 7,
+  "searchKeywords": "menstrual cycle period mood PMS PMDD period pain bleeding"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Body and image",
+  "title": "Beauty standards",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Beauty standards",
+  "icon": "info",
+  "summary": "Beauty standards are not natural facts: images change by time and place, and cosmetic companies and social media profit when we feel not enough. Your body is not a permanent repair project.",
+  "subsections": [
+    {
+      "title": "Standards change and are sold",
+      "bullets": [
+        "What counts as 'beautiful' has changed across eras and countries: weight, colour, hair, facial features and body size. If a standard changes, it is taste, fashion and market, not a law of nature.",
+        "Cosmetic companies sell the solution after creating the problem: lightening and tanning, slimming and sculpting, hair removal and hair transplant, filler, Botox and 'anti-flaw' products. Advertising is not medical advice, and a filter is not a real face.",
+        "Social media shows selected moments, angles, lighting and edits, then we compare our ordinary day with them. That comparison raises anxiety and dissatisfaction even for people close to the standard."
+      ]
+    },
+    {
+      "title": "Skin, hair and weight",
+      "bullets": [
+        "Skin colour is not a measure of worth or cleanliness. Lightening creams may contain harmful mercury or strong steroids and cause inflammation, skin thinning and worse; ask a dermatologist before any colour-changing product.",
+        "Body hair is natural, and removing it is a personal choice, not a condition of cleanliness, femininity or acceptance. If you choose removal, dye or straightening, use safer methods and watch for allergy and burns.",
+        "Weight and shape are affected by genetics, hormones, medicines, sleep, stress and circumstances, not only 'willpower'. Health is energy, movement, tests, sleep and mood, not a scale number or clothing size."
+      ]
+    },
+    {
+      "title": "Body image and mental health",
+      "bullets": [
+        "Body dissatisfaction is common, but obsession with mirrors, photos or food, or intense self-hatred, deserves psychological support. Eating disorders are serious medical conditions, not successful dieting.",
+        "Warning signs: starving or deliberate vomiting, compulsive exercise, intense fear of weight gain, dizziness or fainting, or repeated cosmetic procedures despite harm. Seek medical and psychological help early, without shame.",
+        "Comments about people's weight, colour, hair and features can wound and stigmatise. Boundaries are a right: 'No comments on my body' is a complete sentence."
+      ]
+    },
+    {
+      "title": "Body acceptance without pressure",
+      "bullets": [
+        "Acceptance does not mean loving everything about yourself daily, nor forbidding care for your appearance. It means worth and rights to respect, pleasure and care are not conditional on one look.",
+        "Choose what suits you: make-up or none, long or short hair, loose or fitted clothes, exercise for pleasure and health not punishment. Free choice differs from fear of rejection.",
+        "Reduce content that makes you feel lacking and follow diverse, real bodies and faces. For supportive, non-judgemental talk, message Merit on WhatsApp in complete privacy."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 7,
+  "searchKeywords": "beauty standards body image skin lightening weight hair cosmetics"
+},
 ];

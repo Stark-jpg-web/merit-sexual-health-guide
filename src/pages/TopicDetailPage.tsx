@@ -7,6 +7,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { GuideCard } from '../components/guide/GuideCard';
+import { PronounPrompt } from '../components/guide/PronounPrompt';
 import { GuideTocSidebar } from '../components/guide/GuideTocSidebar';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { WhatsAppIcon } from '../components/ui/BrandIcons';
@@ -104,6 +105,7 @@ export default function TopicDetailPage() {
         )}
 
         <div className="min-w-0 space-y-6">
+          {section.slug === 'hormones-transgender' && <PronounPrompt />}
           <GuideCard section={section} standalone />
 
           {/* Prev / Next navigation */}

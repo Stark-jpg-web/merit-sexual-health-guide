@@ -1033,4 +1033,418 @@ export const GUIDE_SECTIONS_DE: GuideSection[] = [
       'ähnliche erkrankungen bakterielle vaginose BV candidose pilz harnwegsinfekt HWI brennen beim wasserlassen juckreiz ausfluss',
   },
   { ...oralSectionDe, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Keine sexuell übertragbare Infektion",
+    title: "Analfissur und Hämorrhoiden",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissur & Hämorrhoiden",
+    icon: "stethoscope",
+    summary: "Eine Analfissur ist ein kleiner Riss in der Schleimhaut des Afters, Hämorrhoiden sind geschwollene Venen um oder im After. Beide sind häufig und keine sexuell übertragbaren Infektionen, können aber damit verwechselt werden; die ärztliche Untersuchung unterscheidet sie.",
+    subsections: [
+      {
+        title: "Aussehen und Gefühl",
+        bullets: [
+          "Fissur: kleiner Schnitt, hellrotes Blut auf dem Papier, stechender Schmerz oder Brennen beim und nach dem Stuhlgang. Hämorrhoiden: Schwellung oder weicher Knoten, Blutung manchmal ohne Schmerz, oder sehr schmerzhaft bei einem Blutgerinnsel. Hämorrhoiden sehen manchmal HPV ähnlich und können mit Genitalwarzen verwechselt werden; die Untersuchung unterscheidet sie. Das Aussehen allein reicht nicht zur Diagnose."
+        ]
+      },
+      {
+        title: "Ursachen und Risiko",
+        bullets: [
+          "Eine Fissur entsteht meist durch harten Stuhl, Verstopfung und Pressen, wiederholten Durchfall oder Reibung; Analsex ohne genug Gleitgel kann verletzen. Hämorrhoiden verschlimmern sich durch Verstopfung, Pressen, langes Sitzen auf der Toilette, Schwangerschaft und Übergewicht. Eine Analfissur kann das HIV-Risiko erhöhen: offene Haut und Blut erleichtern dem Virus den Eintritt, besonders bei Analsex ohne Kondom. Analsex bis zur Heilung aufschieben."
+        ]
+      },
+      {
+        title: "Behandlung und Pflege",
+        bullets: [
+          "Weicher Stuhl ohne Pressen: Ballaststoffe, Wasser, Bewegung. Warme Sitzbäder und sanfte Reinigung mit Wasser helfen. Cremes, Zäpfchen oder Abführmittel nicht lange selbst anwenden; der Arzt wählt die Behandlung, manche Fälle brauchen einen Eingriff oder Operation. Wir empfehlen einen Haut- und Geschlechtsarzt zur Bestätigung und zum Ausschluss von Warzen, Herpes, Syphilis oder anderen Infektionen."
+        ]
+      },
+      {
+        title: "Danach, und wann schnell zum Arzt",
+        bullets: [
+          "Eine kleine Fissur heilt meist in Wochen; Hämorrhoiden können bei erneuter Verstopfung wiederkommen. Schnell zum Arzt bei starker oder anhaltender Blutung, starkem Schmerz, Fieber mit Schwellung (möglicher Abszess), nicht zurückschiebbarem Knoten, schwarzem Stuhl, Gewichtsverlust oder Fissur ohne Besserung nach Wochen. Mögliche HIV-Exposition: sofort nach PEP fragen, Grenze 72 Stunden."
+        ]
+      },
+      {
+        title: "Besuch bei unserem Arzt",
+        bullets: [
+          "Wir empfehlen Dermatologie/Venerologie; unsere Hautklinik ist sonntags — fragen Sie nach Dr. Ali. Adresse: Faisal, El-Eshreen-Straße, Borg El Nour, erstes Obergeschoss, neben Al-Taym-Schmuck, gegenüber El-Wakeel-Apotheke; Details und Karte auf der Teststellen-Seite (/testing). Zuhören, Fragen, einfache äußere Untersuchung, Tests bei Bedarf, vertraulich und ohne Urteil. HIV- und Syphilis-Tests jeden Tag."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "Analfissur Hämorrhoiden rektale Blutung Schmerz Stuhlgang Warzen HPV Dermatologie anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Leben mit HIV",
+    title: "Nach der Infektion und U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Nach der Infektion & U=U",
+    icon: "ribbon",
+    summary: "Viruslast, U=U-Prinzip — nicht nachweisbar bedeutet sexuell nicht übertragbar — und gesundes Leben nach HIV, an einem Ort.",
+    subsections: [
+      {
+        title: "Viruslast: was die Kopienzahl im Blut bedeutet",
+        bullets: [
+          "Die Viruslast ist die HIV-Menge im Blut, in Kopien pro Milliliter (copies/ml). Hoch bedeutet aktive Vermehrung, Schwächung der Immunität und höheres Übertragungsrisiko. Niedrig bedeutet, die Behandlung kontrolliert das Virus; mit regelmäßiger Behandlung wird sie „nicht nachweisbar“, meist unter 200 Kopien/ml. Nicht nachweisbar heißt nicht geheilt: die Behandlung muss weitergehen. Sie ist das Hauptmaß für Behandlungserfolg; CD4 misst die Immunstärke."
+        ]
+      },
+      {
+        title: "U=U: nicht nachweisbar = nicht übertragbar",
+        bullets: [
+          "U=U: Eine Person mit HIV, nicht nachweisbarer Viruslast und unter Behandlung überträgt HIV sexuell nicht. Bedingung: anhaltende Unterdrückung, meist unter 200 Kopien/ml seit mindestens 6 Monaten, tägliche Behandlung und regelmäßige Kontrollen. U=U betrifft nur sexuelle Übertragung, nicht Spritzentausch oder Schwangerschaft und Stillen, und schützt nicht vor anderen STI oder Schwangerschaft."
+        ]
+      },
+      {
+        title: "Nach der Infektion: gut leben",
+        bullets: [
+          "Mit regelmäßiger Behandlung und Nachsorge leben die meisten Menschen mit HIV lang und gesund. Kontrollen von Viruslast und CD4, passende Impfungen — Hepatitis-B-Impfung kostenlos in Fieberkrankenhäusern für Menschen mit HIV — psychologische und soziale Unterstützung. Schnell zum Arzt bei anhaltendem Fieber, Gewichtsverlust, nicht besserndem Husten oder Durchfall, Atemnot oder schwerer Infektion."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "Viruslast Kopien nicht nachweisbar nicht übertragbar u=u nach Infektion viral load"
+  },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Transgender-Gesundheit",
+    title: "Hormone und Transgender-Gesundheit",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormone",
+    icon: "heart-pulse",
+    summary: "Hormone sind eine persönliche medizinische Entscheidung. Hier sagen wir nicht, was zu nehmen ist — nur die Vorsichtsmaßnahmen. Vor allem: Nehmen Sie keine Hormone ohne Facharzt oder Fachärztin.",
+    subsections: [
+      {
+        title: "Darauf achten:",
+        bullets: [
+          "1) Kontrolle und Labor: ärztliche Begleitung und regelmäßige Tests (Leber, Lipide, Zucker, Blutdruck, Hämoglobin), da Wirkungen und Risiken individuell sind.",
+          "2) Risiken: Manche Hormone können Thromboserisiko oder Blutdicke erhöhen oder Blutdruck, Lipide und Stimmung beeinflussen, besonders bei Rauchen oder Vorerkrankungen.",
+          "3) Wechselwirkungen: möglich mit anderen Medikamenten, auch HIV-, PrEP- und PEP-Mitteln; nennen Sie dem Arzt alles.",
+          "4) Fruchtbarkeit: Sie kann dauerhaft sinken; besprechen Sie das vorher.",
+          "5) Spritzen und Quelle: Spritzbesteck nie teilen; unbekannte Quellen sind gefährlich. Sagen Sie es ehrlich, ohne Urteil.",
+          "6) Psychische Gesundheit: Unterstützung, Akzeptanz und Schutz vor Gewalt gehören zur Gesundheit; bei Belastung spezialisierte Hilfe suchen."
+        ]
+      },
+      {
+        title: "Wichtiger Rat",
+        bullets: [
+          "Nehmen Sie keine Hormone ohne Facharzt/Fachärztin und erhöhen Sie keine Dosis eigenmächtig. Schnell Hilfe bei Beinschmerz/-schwellung, Brustschmerz, Atemnot, plötzlichem starkem Kopfschmerz, Gelbsucht oder schwerer Stimmungsänderung. Hormone schützen nicht vor HIV oder STI."
+        ]
+      },
+      {
+        title: "Mehr Informationen",
+        bullets: [
+          "Wir empfehlen die Seite Transat (ترانسات): arabische Plattform von und für trans Personen im Nahen Osten und Nordafrika. Suchen Sie „Transat ترانسات“ auf Facebook oder Instagram oder kontaktieren Sie Merit vertraulich per WhatsApp."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "Hormone transgender Östrogen Testosteron Hormontherapie trans"
+  },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Vaginale Gesundheit",
+  "title": "Menschen mit Vagina: vaginale sexuelle Gesundheit",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vagina",
+  "icon": "heart-pulse",
+  "summary": "Die Vagina reinigt sich selbst; Ausfluss gehört zu ihrer Gesundheit. Für alle Menschen mit Vagina, unabhängig von der Identität.",
+  "subsections": [
+    {
+      "title": "Aussehen und Gefühl",
+      "bullets": [
+        "Die Vulva ist außen, die Vagina ein flexibler innerer Kanal. Formen und Farben variieren stark — das ist normal.",
+        "Normalerweise kein anhaltender Juckreiz, Brennen oder Schmerz. Gleitmittel auf Wasser-/Silikonbasis mindert Reibung.",
+        "Normaler Ausfluss: klar, weiß oder cremig, milder Geruch, zyklusabhängig. Aussehen allein diagnostiziert nicht — Tests bestätigen."
+      ]
+    },
+    {
+      "title": "Ausfluss normal oder nicht",
+      "bullets": [
+        "Normal: klarer/weißer Ausfluss ohne Juckreiz oder starken Geruch.",
+        "Prüfen lassen: Fischgeruch, grauer Ausfluss, weiß-klumpiger Ausfluss mit starkem Juckreiz, gelb/grün oder Blutungen außerhalb der Periode.",
+        "Bakterielle Vaginose: Ungleichgewicht, Fischgeruch. Pilz: Juckreiz, dicker weißer Ausfluss. Symptome ähneln sich; keine wiederholte Selbstbehandlung ohne Diagnose."
+      ]
+    },
+    {
+      "title": "Pflege ohne Scheidenspülung",
+      "bullets": [
+        "Keine Spülungen, Seife oder Duftprodukte in der Vagina — sie stören gesunde Bakterien.",
+        "Vulva sanft mit warmem Wasser waschen, gut trocknen, Baumwollunterwäsche.",
+        "Niemals Knoblauch, Essig oder Kräuter in die Vagina geben."
+      ]
+    },
+    {
+      "title": "Periode, Verhütung, STI",
+      "bullets": [
+        "Binden/Tampons/Cup regelmäßig wechseln, Hände waschen.",
+        "Nur Kondome schützen auch vor STI; andere Methoden verhindern Schwangerschaft. Auswahl mit Ärztin/Arzt.",
+        "Vaginalsex: HIV, Chlamydien, Gonorrhö, Syphilis, HPV, Herpes, Trichomoniasis möglich, oft ohne Symptome. Kondom, Gleitmittel, regelmäßige Tests. Nach Sex ohne Kondom PEP innerhalb von 72 Std. beginnen."
+      ]
+    },
+    {
+      "title": "Wann zum Arzt — bei Merit",
+      "bullets": [
+        "Starker Beckenschmerz, Fieber, Blutung nach Sex, schmerzhafte Wunden, anhaltendes Brennen oder Symptome in der Schwangerschaft: schnell abklären.",
+        "Bei Merit: HIV- und Syphilis-Tests täglich, Dermatologie/Venerologie sonntags, nach Dr. Ali fragen, Faisal, El-Eshreen-Straße. Details auf der Testseite.",
+        "Respektvolle, vertrauliche Versorgung ohne Urteil."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "Vagina vaginale Gesundheit Ausfluss Juckreiz Vaginose Pilz Scheidenspülung Periode Verhütung"
+},
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Sicherer Schwangerschaftsabbruch",
+  "title": "Sicherer Schwangerschaftsabbruch",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Abbruch",
+  "icon": "heart-pulse",
+  "summary": "Ein sicherer Abbruch beendet eine Schwangerschaft mit empfohlener Methode passend zur Dauer, mit Information und Nachsorge ohne Urteil.",
+  "subsections": [
+    {
+      "title": "Was es ist",
+      "bullets": [
+        "Empfohlene Methode, richtige Information und Zugang zu Hilfe bei Komplikationen.",
+        "Gefährliche Methoden können Blutung, Infektion oder Tod verursachen."
+      ]
+    },
+    {
+      "title": "Methoden",
+      "bullets": [
+        "Medikamentös mit verschriebenen Mitteln, Krämpfen und Blutung; keine Dosierungen hier.",
+        "In der Klinik meist schonende Absaugung durch geschultes Team."
+      ]
+    },
+    {
+      "title": "Danach",
+      "bullets": [
+        "Blutung und Krämpfe sind erwartbar; Ruhe, Unterstützung, Verhütung besprechen, Fruchtbarkeit kehrt schnell zurück.",
+        "Gefühle variieren; psychologische Unterstützung ist ein Recht."
+      ]
+    },
+    {
+      "title": "Warnzeichen",
+      "bullets": [
+        "Sehr starke Blutung, starker Schmerz, Fieber, übelriechender Ausfluss oder Ohnmacht: sofort Notaufnahme.",
+        "Ägyptens Recht ist sehr restriktiv; keine Rechtsberatung. Merit per WhatsApp vertraulich kontaktieren."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Positive sexuelle Gesundheit",
+  "title": "Positive sexuelle Gesundheit",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Positive Gesundheit",
+  "icon": "heart-pulse",
+  "summary": "Sexuelle Gesundheit heißt Einwilligung, Lust, Kommunikation, Sicherheit und Körperakzeptanz ohne Zwang oder Stigma.",
+  "subsections": [
+    {
+      "title": "Einwilligung",
+      "bullets": [
+        "Freie, klare, begeisterte Zustimmung zu jedem Schritt; Schweigen ist keine Zustimmung.",
+        "Nein sagen oder stoppen geht jederzeit, auch in Beziehung oder Ehe."
+      ]
+    },
+    {
+      "title": "Lust",
+      "bullets": [
+        "Lust ist für alle; Orgasmus kann kommen oder nicht, kein Versagen.",
+        "Schmerz ist nicht normal: stoppen, Gleitmittel, bei Wiederholung Hilfe suchen."
+      ]
+    },
+    {
+      "title": "Kommunikation",
+      "bullets": [
+        "Grenzen, Kondom, Tests und Verhütung vorher besprechen.",
+        "Kontrolle, Eifersucht und Druck sind Warnzeichen."
+      ]
+    },
+    {
+      "title": "Körper und Sicherheit",
+      "bullets": [
+        "Alle Körper verdienen Respekt, Lust und Versorgung.",
+        "Kondom, Tests und Impfungen sind Sicherheitswerkzeuge."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Körper und Rechte",
+  "title": "Weibliche Genitalverstümmelung",
+  "englishTag": "FGM",
+  "shortLabel": "FGM",
+  "icon": "scale",
+  "summary": "Genitalien von Mädchen ohne medizinischen Grund zu schneiden ist schädlich und in Ägypten strafbar, ohne Gesundheitsnutzen.",
+  "subsections": [
+    {
+      "title": "Was es ist",
+      "bullets": [
+        "Teilweise oder vollständige Entfernung von Klitoris und/oder Labien oder andere Verletzung ohne medizinische Notwendigkeit; vier WHO-Typen, alle schädlich.",
+        "Auch durch Ärzte mit Betäubung ist es weder sicher noch legal: Der Schaden ist der Schnitt selbst."
+      ]
+    },
+    {
+      "title": "Schäden",
+      "bullets": [
+        "Schmerz, Blutung, Infektion, Harnprobleme, manchmal Tod; langfristig chronische Schmerzen, Infektionen sowie Menstruations-, Sexual- und Geburtsprobleme.",
+        "Trauma, Angst und Depression sind möglich; es gibt keinen sicheren „kleinen“ Schnitt."
+      ]
+    },
+    {
+      "title": "Mythen und Recht",
+      "bullets": [
+        "Es schützt weder Keuschheit noch Sauberkeit und ist keine Ehe- oder Religionsbedingung.",
+        "In Ägypten strafbar, auch auf Elternwunsch oder durch Ärzte; gefährdete Mädchen früh schützen."
+      ]
+    },
+    {
+      "title": "Unterstützung",
+      "bullets": [
+        "Betroffene sind nicht schuld und verdienen respektvolle medizinische und psychologische Hilfe.",
+        "Bei Schmerz, Infektionen oder sexuellen Problemen respektvolle Ärztin/Arzt suchen oder Merit per WhatsApp kontaktieren."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Körper und Gesundheit",
+  "title": "Menstruationszyklus und Stimmung",
+  "englishTag": "Period and mood",
+  "shortLabel": "Periode & Stimmung",
+  "icon": "activity",
+  "summary": "Zyklushormone können Stimmung, Energie, Lust und Schmerz beeinflussen; Verständnis hilft, Normalem von Behandlungsbedarf zu unterscheiden.",
+  "subsections": [
+    {
+      "title": "Der Zyklus",
+      "bullets": [
+        "Meist 21–35 Tage, Blutung zwei bis sieben Tage; Unterschiede sind normal.",
+        "Lust schwankt mit Hormonen, Müdigkeit und Stress; niemand schuldet Sex aus Angst vor Ärger."
+      ]
+    },
+    {
+      "title": "PMS und PMDD",
+      "bullets": [
+        "Prämenstruelles Syndrom verursacht Reizbarkeit, Traurigkeit, Blähungen und Müdigkeit vor der Periode.",
+        "Prämenstruelle dysphorische Störung ist schwerer und verdient Diagnose und Behandlung, keinen Spott."
+      ]
+    },
+    {
+      "title": "Warnzeichen",
+      "bullets": [
+        "Schmerz, der das Leben stoppt, sehr starke Blutung, über eine Woche, Fieber oder Zwischenblutung: ärztlich abklären.",
+        "Starker Schmerz kann Endometriose, Myome oder Infektion anzeigen; starke Blutung kann Anämie verursachen."
+      ]
+    },
+    {
+      "title": "Respekt",
+      "bullets": [
+        "„Hast du deine Periode?“ darf berechtigte Wut nicht löschen; Gefühle verdienen Gehör.",
+        "Perioden sind nicht beschämend oder unrein; respektvolles Sprechen erleichtert Hilfe."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Körper und Bild",
+  "title": "Schönheitsstandards",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Schönheit",
+  "icon": "info",
+  "summary": "Standards ändern sich mit Zeit und Ort, und die Kosmetikindustrie profitiert vom Gefühl, nicht genug zu sein.",
+  "subsections": [
+    {
+      "title": "Ein Markt",
+      "bullets": [
+        "„Schönes“ Gewicht, Farbe, Haar und Gesichtszüge ändern sich: Mode und Markt, nicht Natur.",
+        "Werbung und Filter sind keine echten Gesichter oder medizinischer Rat."
+      ]
+    },
+    {
+      "title": "Haut, Haar, Gewicht",
+      "bullets": [
+        "Hautfarbe misst weder Wert noch Sauberkeit; Aufhellungscremes können gefährlich sein.",
+        "Körperhaar ist natürlich; Gewicht hängt auch von Genetik, Hormonen, Schlaf und Stress ab."
+      ]
+    },
+    {
+      "title": "Körperbild",
+      "bullets": [
+        "Besessenheit von Spiegel, Essen oder Selbsthass verdient psychologische Unterstützung.",
+        "Essstörungen, selbst ausgelöstes Erbrechen oder Ohnmacht: früh medizinische Hilfe, ohne Scham."
+      ]
+    },
+    {
+      "title": "Akzeptanz",
+      "bullets": [
+        "Wert und Rechte auf Respekt, Lust und Versorgung hängen nicht von einem Aussehen ab.",
+        "Make-up, Haar, Kleidung und Sport frei und aus Freude wählen, nicht aus Angst vor Ablehnung."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];

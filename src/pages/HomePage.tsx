@@ -1,7 +1,7 @@
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, HeartHandshake } from 'lucide-react';
+import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, HeartHandshake, Newspaper, ListChecks } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
@@ -126,6 +126,22 @@ export default function HomePage({
           <span>
             <strong>{t('home.qa.prevention.title', 'PrEP وPEP')}</strong>
             {t('home.qa.prevention.sub', 'احمِ نفسك بثقة')}
+          </span>
+          <ForwardArrow />
+        </Link>
+        <Link to="/services">
+          <ListChecks aria-hidden />
+          <span>
+            <strong>{t('nav.services', 'خدماتنا')}</strong>
+            {t('home.qa.services.sub', 'اختار الخدمات اللي محتاجها')}
+          </span>
+          <ForwardArrow />
+        </Link>
+        <Link to="/news">
+          <Newspaper aria-hidden />
+          <span>
+            <strong>{t('nav.news', 'الأخبار')}</strong>
+            {t('home.qa.news.sub', 'آخر أخبار الصحة الجنسية')}
           </span>
           <ForwardArrow />
         </Link>

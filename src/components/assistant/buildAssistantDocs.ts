@@ -91,12 +91,27 @@ export function buildAssistantDocs(
     });
     if (section.callout) passages.push({ text: section.callout.text });
 
+    // Documented symptoms for compatibility ranking: the look/feel and
+    // possible-symptoms subsections, in whichever language is bundled.
+    const symptomText = (section.subsections ?? [])
+      .filter((sub) =>
+        /شكله|أعراض|symptom|signs|looks and feels|sintoma|síntoma|symptôm|belirti|dalili|علامات|लक्षण|症状/i.test(
+          sub.title,
+        ),
+      )
+      .flatMap((sub) => [
+        ...(sub.paragraphs ?? []),
+        ...(sub.bullets ?? []),
+        ...(sub.note ? [sub.note.text] : []),
+      ])
+      .join(' ');
     docs.push({
       id: section.slug,
       title: section.title,
       route: `/guide/${section.slug}`,
       category: content.categoryMeta[section.category]?.label,
       keywords: `${section.searchKeywords} ${section.englishTag ?? ''} ${section.shortLabel}`,
+      symptoms: symptomText || undefined,
       passages,
     });
   }
@@ -150,7 +165,7 @@ export function buildAssistantDocs(
         'الرفيع أو المضلّع أو بنكهة دي اختيارات راحة؛ المهم علامة جودة (زي CE) وكاندوم هتستخدمه فعلاً كل مرة.',
         'استخدم كاندوم واحد بس في المرة — أبداً اتنين فوق بعض، الاحتكاك ممكن يقطعهم — وكاندوم جديد لكل مرة وعند التبديل بين الجنس المهبلي أو الشرجي أو الفموي.',
       ];
-      passages.push({ heading: title, text: t('prevention.skinToSkinNote', 'في احتمالية للعدوى عن طريق ملامسة الجلد للجلد في فيروسات وبكتيريا جلدية زي الهربس والزهري وHPV، حتى من غير إيلاج، والواقي بيقلل الخطر لكنه ما بيغطيش كل الجلد.') });
+      passages.push({ heading: title, text: t('prevention.skinToSkinNote', 'في احتمالية للعدوى عن طريق ملامسة الجلد للجلد في فيروسات وبكتيريا جلدية زي الهربس والزهري وHPV، حتى من غير إيلاج، والواقي بيقلل الخطر لكنه ما بيغطيش كل الجلد. والشرخ الشرجي ممكن يزود نسبة الإصابة بفيروس نقص المناعة البشري HIV لأن الجلد المفتوح والدم بيخلوا دخول الفيروس أسهل.') });
       chooseAr.forEach((item, j) => {
         passages.push({
           heading: chooseTitle,

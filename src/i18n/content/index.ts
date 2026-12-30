@@ -116,16 +116,71 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
     return translated ? { ...translated, lastReviewed: translated.lastReviewed ?? ar.lastReviewed } : ar;
   });
   const strings = await loadStrings(lang);
-  const tocGroups = bundle.tocGroups.map(group => ({
-    ...group,
-    items: group.items.filter(item => item.id !== 'vaccines').flatMap(item => item.id === 'prevention' ? [
-      { ...item, label: strings['nav.preventionFull'] ?? 'الوقاية', keywords: 'PrEP PEP condom U=U' },
-      { id: 'vaccines', label: strings['nav.vaccines'] ?? 'اللقاحات', route: '/vaccines', isPage: true, keywords: 'HAV HBV HPV Mpox vaccine ' + (strings['nav.vaccines'] ?? 'اللقاحات') },
-    ] : [item]),
-  }));
+  // Index completeness: every guide article and main page appears in the TOC,
+  // grouped sensibly, in every language — new content can never be forgotten.
+  const BODY_RIGHTS = ['hormones-transgender', 'vaginal-health', 'safe-abortion', 'positive-sexual-health', 'female-genital-mutilation', 'menstrual-cycle-mood', 'beauty-standards'];
+  const allItems = bundle.tocGroups.flatMap(group => group.items);
+  const byId = new Map(allItems.map(item => [item.id, item]));
+  for (const section of guideSections) {
+    if (!byId.has(section.slug)) {
+      byId.set(section.slug, {
+        id: section.slug, label: section.title, route: `/guide/${section.slug}`,
+        anchorId: section.slug, keywords: section.searchKeywords ?? section.title,
+      });
+    }
+  }
+  const pageItems: Record<string, { label: string; route: string; keywords: string }> = {
+    testing: { label: strings['footer.testing'] ?? 'Testing', route: '/testing', keywords: 'testing clinic' },
+    prevention: { label: strings['nav.preventionFull'] ?? 'Prevention', route: '/prevention', keywords: 'PrEP PEP condom U=U' },
+    vaccines: { label: strings['nav.vaccines'] ?? 'Vaccines', route: '/vaccines', keywords: 'HAV HBV HPV Mpox vaccine' },
+    urgent: { label: strings['nav.urgent'] ?? 'Urgent', route: '/urgent', keywords: 'urgent 72' },
+    services: { label: strings['nav.services'] ?? 'Services', route: '/services', keywords: 'services quiz' },
+    news: { label: strings['nav.news'] ?? 'News', route: '/news', keywords: 'news' },
+    search: { label: strings['search.title'] ?? 'Search', route: '/search', keywords: 'search' },
+    about: { label: strings['nav.about'] ?? 'About', route: '/about', keywords: 'about Merit' },
+    contact: { label: strings['nav.contact'] ?? 'Contact', route: '/contact', keywords: 'WhatsApp contact' },
+    sources: { label: strings['footer.sources'] ?? 'Sources', route: '/sources', keywords: 'WHO CDC aidsmap' },
+    privacy: { label: strings['footer.privacy'] ?? 'Privacy', route: '/privacy', keywords: 'privacy' },
+  };
+  for (const [id, page] of Object.entries(pageItems)) {
+    if (!byId.has(id)) byId.set(id, { id, ...page, isPage: true });
+  }
+  byId.set('prevention', { ...byId.get('prevention')!, label: pageItems.prevention.label, keywords: pageItems.prevention.keywords });
+  byId.set('vaccines', { ...byId.get('vaccines')!, label: pageItems.vaccines.label });
+  byId.set('search', { ...byId.get('search')!, label: pageItems.search.label });
+  byId.set('about', { ...byId.get('about')!, label: pageItems.about.label });
+  const grouped = new Set<string>();
+  const tocGroups = bundle.tocGroups
+    .filter(group => group.id !== 'body-rights')
+    .map(group => ({
+      ...group,
+      items: group.items
+        .filter(item => !BODY_RIGHTS.includes(item.id))
+        .map(item => { grouped.add(item.id); return byId.get(item.id) ?? item; }),
+    }));
+  const bodyGroup = {
+    id: 'body-rights',
+    title: strings['toc.bodyRights'] ?? 'الجسم والصحة والحقوق',
+    items: BODY_RIGHTS.map(id => { grouped.add(id); return byId.get(id)!; }),
+  };
+  const helpIndex = tocGroups.findIndex(group => group.id === 'help');
+  tocGroups.splice(helpIndex < 0 ? tocGroups.length : helpIndex, 0, bodyGroup);
+  const help = tocGroups.find(group => group.id === 'help');
+  if (help) {
+    for (const id of Object.keys(pageItems)) {
+      if (!grouped.has(id)) { help.items.push(byId.get(id)!); grouped.add(id); }
+    }
+    for (const section of guideSections) {
+      if (!grouped.has(section.slug)) { help.items.push(byId.get(section.slug)!); grouped.add(section.slug); }
+    }
+  }
+  const chipById = new Map(bundle.mobileChips.map(chip => [chip.id, chip]));
+  const mobileChips = guideSections.map(section =>
+    chipById.get(section.slug) ?? { id: section.slug, label: section.shortLabel ?? section.title });
   return {
     ...bundle,
     tocGroups,
+    mobileChips,
     sectionFallbacks,
     summaryFallbacks,
     guideSections,

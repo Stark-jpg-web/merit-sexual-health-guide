@@ -5,6 +5,54 @@ export interface SynonymEntry {
 
 export const SEARCH_SYNONYMS: SynonymEntry[] = [
   {
+    terms: ['ختان', 'ختان البنات', 'تشويه الأعضاء التناسلية', 'طهور البنات', 'fgm', 'female genital mutilation', 'genital cutting'],
+    targetIds: ['female-genital-mutilation', 'vaginal-health'],
+  },
+  {
+    terms: ['دورة شهرية', 'الدورة الشهرية', 'بيريود', 'حيض', 'مزاج قبل الدورة', 'ألم الدورة', 'وجع الدورة', 'pms', 'pmdd', 'period mood', 'menstrual cycle'],
+    targetIds: ['menstrual-cycle-mood', 'vaginal-health'],
+  },
+  {
+    terms: ['معايير الجمال', 'صورة الجسم', 'تفتيح البشرة', 'كريم تفتيح', 'عدم رضا عن الجسم', 'beauty standards', 'body image', 'skin lightening'],
+    targetIds: ['beauty-standards', 'positive-sexual-health'],
+  },
+  {
+    terms: ['ترانسات', 'transat', 'خرافات حول الترانس', 'دعم الترانس', 'حليف الترانس', 'الانزعاج الجندري', 'ديسفوريا', 'gender dysphoria', 'trans ally'],
+    targetIds: ['hormones-transgender'],
+  },
+  {
+    terms: ['نسوية', 'نسوي', 'حقوق النساء', 'حقوق المرأة', 'عنف جنسي', 'اغتصاب', 'إكراه', 'اكراه', 'تفاوض على الواقي', 'مسحة عنق الرحم', 'فحص عنق الرحم', 'عذرية', 'feminist', 'women rights', 'sexual violence', 'rape', 'coercion', 'cervical screening', 'virginity'],
+    targetIds: ['hiv', 'hpv', 'vaginal-health', 'positive-sexual-health'],
+  },
+  {
+    terms: ['إجهاض آمن', 'اجهاض امن', 'إجهاض', 'اجهاض', 'إنهاء حمل', 'انهاء حمل', 'حمل غير مرغوب', 'حبوب إجهاض', 'safe abortion', 'abortion', 'unwanted pregnancy'],
+    targetIds: ['safe-abortion', 'vaginal-health'],
+  },
+  {
+    terms: ['صحة جنسية إيجابية', 'صحه جنسيه ايجابيه', 'رضا', 'الرضا', 'موافقة', 'متعة', 'المتعة', 'حدود', 'قبول الجسم', 'positive sexual health', 'consent', 'pleasure'],
+    targetIds: ['positive-sexual-health'],
+  },
+  {
+    terms: ['مهبل', 'المهبل', 'إفرازات مهبلية', 'افرازات مهبلية', 'حكة مهبلية', 'حكه مهبليه', 'صحة المهبل', 'ذوات المهبل', 'ذوي المهبل', 'غسول مهبلي', 'دش مهبلي', 'vaginal health', 'vagina', 'vaginal discharge', 'vaginal itching', 'people with a vagina'],
+    targetIds: ['vaginal-health', 'lookalikes', 'trich'],
+  },
+  {
+    terms: ['هرمونات', 'الهرمونات', 'ترانسجندر', 'ترانس', 'متحول', 'متحولة', 'استروجين', 'إستروجين', 'تستوستيرون', 'علاج هرموني', 'transgender', 'hormones', 'estrogen', 'testosterone', 'hormone therapy'],
+    targetIds: ['hormones-transgender'],
+  },
+  {
+    terms: ['الحمل الفيروسي', 'عدد النسخ', 'عدد نسخ الفيروس', 'copies', 'viral load', 'u=u', 'غير قابل للكشف', 'غير قابل للانتقال', 'undetectable', 'untransmittable', 'ما بعد الإصابة'],
+    targetIds: ['living-with-hiv-uu', 'hiv'],
+  },
+  {
+    terms: ['شرخ شرجي', 'الشرخ', 'بواسير', 'البواسير', 'نزيف من الشرج', 'دم من الشرج', 'ألم عند التبرز', 'وجع عند التبرز', 'anal fissure', 'hemorrhoids', 'haemorrhoids', 'piles', 'rectal bleeding'],
+    targetIds: ['anal-fissure-hemorrhoids', 'hpv', 'lookalikes'],
+  },
+  {
+    terms: ['الايدز بيظهر امتى', 'الإيدز بيظهر إمتى', 'مسبب الايدز', 'مسبب الإيدز', 'الفرق بين hiv والايدز', 'الفرق بين HIV والإيدز', 'when does aids develop', 'hiv vs aids'],
+    targetIds: ['hiv'],
+  },
+  {
     terms: ['ايدز', 'aids', 'cd4', 'prep', 'pep', 'بريب', 'بيب', '72 ساعة', 'u=u', '2-1-1', 'ناقص المناعة', 'نقص المناعة'],
     targetIds: ['hiv', 'testing', 'prevention', 'urgent'],
   },
@@ -58,7 +106,7 @@ export const SEARCH_SYNONYMS: SynonymEntry[] = [
   },
   {
     terms: ['bv', 'التهاب بكتيري مهبلي', 'فطريات', 'مبيضات', 'كانديدا', 'candida', 'مسالك بولية', 'uti', 'تشبه العدوى'],
-    targetIds: ['lookalikes'],
+    targetIds: ['lookalikes', 'vaginal-health'],
   },
   {
     terms: ['تحليل', 'فحص', 'نافذة', 'window period', 'nat', 'naat', 'منزلي', 'سريع', 'pcr'],

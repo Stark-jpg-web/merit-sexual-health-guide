@@ -10,6 +10,11 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     treatment:
       'PrEP is a preventive medicine taken before a possible exposure by people who may benefit from it (and long-acting injections exist), while PEP is emergency preventive treatment started after a possible exposure within 72 hours. The difference is timing: PrEP before exposure, PEP after it.',
   },
+  'living-with-hiv-uu': {
+    symptoms: 'Viral load, copies of the virus in the blood, and the U=U principle.',
+    testing: 'Regular viral load testing to monitor treatment.',
+    treatment: 'Staying on treatment makes viral load undetectable.',
+  },
   hav: {
     symptoms:
       'Fatigue, nausea, abdominal pain, fever, jaundice and dark urine; the infection is usually temporary and improves in most cases.',
@@ -135,5 +140,45 @@ export const QUICK_SUMMARIES_EN: Record<string, QuickSummary> = {
     testing: 'Medical assessment, and a urine test may be needed.',
     treatment:
       'The doctor determines it according to the cause (bacterial or fungal).',
+  },
+  'anal-fissure-hemorrhoids': {
+    symptoms: 'Pain or burning when passing stool, bright red blood, swelling or a lump around the anus.',
+    testing: 'Examination by a dermatology and venereology doctor to tell it from warts and infections.',
+    treatment: 'Soft stools and gentle care; the doctor chooses treatment for the case.',
+  },
+  'hormones-transgender': {
+    symptoms: 'Gradual changes depending on the hormone therapy, varying by person.',
+    testing: 'Doctor follow-up and regular blood tests before and during therapy.',
+    treatment: 'Hormone therapy only under medical supervision, never self-dosed.',
+  },
+  'vaginal-health': {
+    symptoms: 'Normal clear or white discharge; fishy smell, severe itching or yellow/green colour needs a check.',
+    testing: 'Examination and tests to distinguish BV, yeast and sexually transmitted infections.',
+    treatment: 'The vagina cleans itself; no douching, treatment by cause after diagnosis.',
+  },
+  'safe-abortion': {
+    symptoms: 'Unplanned or unwanted pregnancy, or questions about ending pregnancy safely.',
+    testing: 'Confirm pregnancy and duration, medical assessment, exclude ectopic pregnancy if pain or bleeding.',
+    treatment: 'Recommended medication or procedural method by pregnancy duration, with aftercare and contraception.',
+  },
+  'positive-sexual-health': {
+    symptoms: 'Questions about consent, pleasure, boundaries, communication and body acceptance.',
+    testing: 'Regular STI testing according to sexual activity, even without symptoms.',
+    treatment: 'Clear communication, ongoing consent, condoms and lubricant, care if pain or anxiety.',
+  },
+  'female-genital-mutilation': {
+    symptoms: 'Cutting girls genitals with no medical reason; pain, infections, urinary, menstrual or sexual problems.',
+    testing: 'Respectful medical and psychological assessment if needed, urgent protection for a girl at risk.',
+    treatment: 'No health benefit and criminalised in Egypt; care for complications and non-judgemental support.',
+  },
+  'menstrual-cycle-mood': {
+    symptoms: 'Mood, energy, desire and pain changes around periods; PMS or PMDD for some.',
+    testing: 'Track cycle and mood; assessment for severe pain, heavy bleeding or collapsed mood.',
+    treatment: 'Sleep, movement and balanced food; medical or psychological treatment if life is affected.',
+  },
+  'beauty-standards': {
+    symptoms: 'Anxiety about looks, weight, colour and hair from changing standards and social media.',
+    testing: 'Psychological support for mirror or food obsession or intense self-hatred.',
+    treatment: 'Body acceptance and free choice; caution with lightening products and harmful procedures.',
   },
 };

@@ -1033,4 +1033,418 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
       'benzer durumlar bakteriyel vajinoz BV kandidiyaz mantar idrar yolu enfeksiyonu İYE idrar yaparken yanma kaşıntı akıntı',
   },
   { ...oralSectionTr, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "Cinsel yolla bulaşan bir enfeksiyon değil",
+    title: "Anal fissür ve hemoroid",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fissür ve hemoroid",
+    icon: "stethoscope",
+    summary: "Anal fissür, anüs iç yüzeyinde küçük bir yırtık; hemoroid, anüs çevresinde veya içinde şişmiş damarlardır. İkisi de yaygındır ve cinsel yolla bulaşan enfeksiyon değildir, ancak onlarla karıştırılabilir; ayırt eden doktor muayenesidir.",
+    subsections: [
+      {
+        title: "Görünümü ve hissi",
+        bullets: [
+          "Fissür: küçük kesik, kâğıtta parlak kırmızı kan, dışkılama sırasında ve sonrasında keskin ağrı veya yanma. Hemoroid: şişlik veya yumuşak kitle, bazen ağrısız kanama, pıhtı oluşursa çok ağrılı olabilir. Hemoroid bazen HPV’ye benzer ve genital siğillerle karıştırılabilir; ayırt eden doktor muayenesidir. Görünüm tek başına tanı için yetmez."
+        ]
+      },
+      {
+        title: "Nedenleri ve risk",
+        bullets: [
+          "Fissür çoğunlukla sert dışkı, kabızlık ve ıkınma, tekrarlayan ishal veya sürtünmeden olur; yeterli kayganlaştırıcı olmadan anal seks yaralayabilir. Hemoroid kabızlık, ıkınma, tuvalette uzun oturma, gebelik ve fazla kiloyla kötüleşir. Anal fissür HIV edinme riskini artırabilir: açık deri ve kan virüsün girişini kolaylaştırır, özellikle kondomsuz anal sekste. İyileşene kadar anal seksi erteleyin."
+        ]
+      },
+      {
+        title: "Tedavi ve bakım",
+        bullets: [
+          "Ikınmadan yumuşak dışkı: lif, su, hareket. Ilık su banyoları ve suyla nazik temizlik yardımcı olur. Kremleri, fitilleri veya müshilleri uzun süre kendi kendinize kullanmayın; tedaviyi doktor seçer, bazı vakalarda küçük işlem veya ameliyat gerekebilir. Tanıyı doğrulamak ve siğil, herpes, sifiliz veya başka enfeksiyonu dışlamak için dermatoloji-venereoloji doktorunu öneririz."
+        ]
+      },
+      {
+        title: "Sonrası ve ne zaman hızla başvurmalı",
+        bullets: [
+          "Küçük fissür genellikle haftalar içinde iyileşir; kabızlık dönerse hemoroid dönebilir. Yoğun veya süren kanama, şiddetli ağrı, şişlikle ateş (olası apse), içeri girmeyen kitle, siyah dışkı, kilo kaybı veya haftalarca iyileşmeyen fissürde hızla başvurun. Olası HIV maruziyeti: hemen PEP sorun, sınır 72 saat."
+        ]
+      },
+      {
+        title: "Doktorumuza ziyaret",
+        bullets: [
+          "Dermatoloji-venereoloji öneririz; dermatoloji kliniğimiz pazar günü — Dr. Ali’yi sorun. Adres: Faisal, El Eshreen Caddesi, Borg El Nour, birinci üst kat, Al Taym kuyumcusunun yanı, El Wakeel eczanesinin karşısı; ayrıntılar ve harita test yerleri sayfasında (/testing). Dinleme, sorular, basit dış muayene, gerekirse testler; gizli ve yargısız. Her gün HIV ve sifiliz testi."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "anal fissür hemoroid rektal kanama dışkılama ağrısı siğil HPV dermatoloji anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "HIV ile yaşamak",
+    title: "Enfeksiyon sonrası ve U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Enfeksiyon sonrası ve U=U",
+    icon: "ribbon",
+    summary: "Viral yük, U=U ilkesi — belirlenemeyen cinsel yolla bulaştırmaz demektir — ve HIV sonrası sağlıklı yaşam, tek yerde.",
+    subsections: [
+      {
+        title: "Viral yük: kandaki kopya sayısı ne anlama gelir",
+        bullets: [
+          "Viral yük kandaki HIV miktarıdır, mililitre başına kopya (copies/ml) ile ölçülür. Yüksekse virüs aktif çoğalır, bağışıklığı zayıflatır ve bulaşma riskini artırır. Düşükse tedavi virüsü kontrol eder; düzenli tedaviyle «belirlenemeyen» olur, genellikle 200 kopya/ml altında. Belirlenemeyen iyileşmek demek değildir: tedavi sürmelidir. Tedavi başarısının ana ölçüsüdür; CD4 bağışıklık gücünü ölçer."
+        ]
+      },
+      {
+        title: "U=U: belirlenemeyen = bulaştırmayan",
+        bullets: [
+          "U=U: viral yükü belirlenemeyen ve tedavide olan HIV’li kişi HIV’i cinsel yolla bulaştırmaz. Koşul: kalıcı baskılanma, genellikle en az 6 ay 200 kopya/ml altında, günlük tedavi ve düzenli takip. U=U yalnızca cinsel bulaşmayı ilgilendirir; şırınga paylaşımı, gebelik ve emzirmeyi değil, diğer CYBE’lerden ve gebelikten korumaz."
+        ]
+      },
+      {
+        title: "Enfeksiyon sonrası: iyi yaşamak",
+        bullets: [
+          "Düzenli tedavi ve takiple HIV’li çoğu kişi uzun ve sağlıklı yaşar. Viral yük ve CD4 takibi, uygun aşılar — hepatit B aşısı HIV’li kişiler için humma hastanelerinde ücretsiz — psikolojik ve sosyal destek. Süren ateş, kilo kaybı, iyileşmeyen öksürük veya ishal, nefes darlığı veya ağır enfeksiyonda hızla doktora gidin."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "viral yük kopya belirlenemeyen bulaştırmayan u=u enfeksiyon sonrası viral load"
+  },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Transgender sağlığı",
+    title: "Hormonlar ve transgender sağlığı",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormonlar",
+    icon: "heart-pulse",
+    summary: "Hormonlar kişisel bir tıbbi karardır. Burada ne alınacağını söylemeyeceğiz, sadece dikkat edilecekleri. En önemlisi: uzman doktorsuz hiçbir hormon almayın.",
+    subsections: [
+      {
+        title: "Dikkat edilecekler:",
+        bullets: [
+          "1) Takip ve testler: doktor takibi ve düzenli testler (karaciğer, lipidler, şeker, tansiyon, hemoglobin), çünkü etkiler ve riskler kişiye göre değişir.",
+          "2) Riskler: bazı hormonlar pıhtı riskini veya kan koyuluğunu artırabilir, tansiyon, lipid ve ruh halini etkileyebilir; özellikle sigara veya hastalık öyküsünde.",
+          "3) Etkileşimler: HIV, PrEP ve PEP dahil başka ilaçlarla olabilir; doktora her şeyi söyleyin.",
+          "4) Doğurganlık: kalıcı olarak azalabilir; başlamadan önce konuşun.",
+          "5) Enjeksiyon ve kaynak: malzemeyi asla paylaşmayın; bilinmeyen kaynaklar tehlikelidir. Yargısızca doktora dürüst olun.",
+          "6) Ruh sağlığı: destek, kabul ve şiddetten korunma sağlığın parçasıdır; sıkıntıda uzman yardımı alın."
+        ]
+      },
+      {
+        title: "Önemli tavsiye",
+        bullets: [
+          "Uzman doktorsuz hormon almayın, dozu kendiniz artırmayın. Bacak ağrısı/şişliği, göğüs ağrısı, nefes darlığı, ani şiddetli baş ağrısı, sarılık veya ciddi ruh hali değişiminde hızlı başvurun. Hormonlar HIV veya CYBE'lerden korumaz."
+        ]
+      },
+      {
+        title: "Daha fazla bilgi",
+        bullets: [
+          "Transat (ترانسات) sayfasını öneriyoruz: Orta Doğu ve Kuzey Afrika'da trans kişiler tarafından ve onlar için Arapça bir platform. Facebook veya Instagram'da “Transat ترانسات” arayın ya da Merit'e WhatsApp'tan gizlice ulaşın."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "hormonlar transgender östrojen testosteron hormon tedavisi trans"
+  },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Vajinal sağlık",
+  "title": "Vajinası olanlar: vajinal cinsel sağlık",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vajina",
+  "icon": "heart-pulse",
+  "summary": "Vajina kendini temizler; akıntı sağlığının parçasıdır. Kimliği ne olursa olsun vajinası olan herkes için.",
+  "subsections": [
+    {
+      "title": "Görünüm ve his",
+      "bullets": [
+        "Vulva dış kısımdır; vajina esnek iç kanaldır. Şekil ve renk çok değişir, normaldir.",
+        "Normalde kalıcı kaşıntı, yanma veya ağrı olmaz. Su/silikon bazlı kayganlaştırıcı sürtünmeyi azaltır.",
+        "Normal akıntı: şeffaf, beyaz veya krem, hafif koku, döngüyle değişir. Görünüm tek başına tanı koymaz — test doğrular."
+      ]
+    },
+    {
+      "title": "Akıntı normal mi?",
+      "bullets": [
+        "Normal: kaşıntısız, güçlü kokusuz şeffaf/beyaz akıntı.",
+        "Kontrol gerekir: balık kokusu, gri akıntı, yoğun kaşıntıyla beyaz topaklı akıntı, sarı/yeşil akıntı veya adet dışı kanama.",
+        "Bakteriyel vajinoz: dengesizlik, balık kokusu. Mantar: kaşıntı, kalın beyaz akıntı. Belirtiler benzer; tanısız tekrar tedaviden kaçının."
+      ]
+    },
+    {
+      "title": "Duşsuz bakım",
+      "bullets": [
+        "Vajina içine duş, sabun veya kokulu ürün koymayın; sağlıklı bakterileri bozar.",
+        "Vulvayı ılık suyla nazikçe yıkayın, iyi kurulayın, pamuklu iç çamaşırı giyin.",
+        "Vajinaya asla sarımsak, sirke veya ot koymayın."
+      ]
+    },
+    {
+      "title": "Adet, doğum kontrolü, CYBE",
+      "bullets": [
+        "Ped/tampon/kabı düzenli değiştirin, ellerinizi yıkayın.",
+        "CYBE'den de koruyan tek yöntem kondomdur; diğerleri gebeliği önler. Doktorla seçin.",
+        "Vajinal seks: HIV, klamidya, bel soğukluğu, frengi, HPV, herpes, trikomonas olabilir, çoğu kez belirtisiz. Kondom, kayganlaştırıcı, düzenli test. Kondomsuz seksten sonra PEP 72 saat içinde başlamalı."
+      ]
+    },
+    {
+      "title": "Ne zaman doktora — Merit'te",
+      "bullets": [
+        "Şiddetli kasık ağrısı, ateş, seks sonrası kanama, ağrılı yaralar, kalıcı yanma veya gebelikte belirtiler: hızlı başvurun.",
+        "Merit'te her gün HIV ve frengi testi, pazar dermatoloji/zührevi, Faisal El Eshreen Caddesi'nde Dr. Ali'yi sorun. Ayrıntılar test sayfasında.",
+        "Saygılı, gizli, yargısız bakım."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vajina vajinal sağlık akıntı kaşıntı vajinoz mantar vajinal duş adet doğum kontrolü"
+},
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Güvenli kürtaj",
+  "title": "Güvenli kürtaj",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Kürtaj",
+  "icon": "heart-pulse",
+  "summary": "Güvenli kürtaj, gebeliği süresine uygun önerilen tıbbi yöntemle, bilgi ve yargısız bakımla sonlandırır.",
+  "subsections": [
+    {
+      "title": "Nedir",
+      "bullets": [
+        "Önerilen yöntem, doğru bilgi ve komplikasyonda bakıma erişim.",
+        "Tehlikeli yöntemler kanama, enfeksiyon veya ölüme yol açabilir."
+      ]
+    },
+    {
+      "title": "Yöntemler",
+      "bullets": [
+        "Reçeteli ilaçlarla kramp ve kanama; burada doz yok, güvenilir tıbbi kaynağa uyun.",
+        "Klinikte genellikle eğitimli ekiple nazik vakum aspirasyonu."
+      ]
+    },
+    {
+      "title": "Sonrası",
+      "bullets": [
+        "Kanama ve kramp beklenir; dinlenme, destek, doğum kontrolü, doğurganlık çabuk döner.",
+        "Duygular değişir; psikolojik destek haktır."
+      ]
+    },
+    {
+      "title": "Uyarılar",
+      "bullets": [
+        "Çok yoğun kanama, şiddetli ağrı, ateş, kötü kokulu akıntı veya bayılma: hemen acil.",
+        "Mısır yasası çok kısıtlayıcıdır; bu hukuki danışmanlık değildir. Merit'e WhatsApp'tan gizlice yazın."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Pozitif cinsel sağlık",
+  "title": "Pozitif cinsel sağlık",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Pozitif sağlık",
+  "icon": "heart-pulse",
+  "summary": "Cinsel sağlık; rıza, haz, iletişim, güvenlik ve beden kabulüdür, zorlama ve damga olmadan.",
+  "subsections": [
+    {
+      "title": "Rıza",
+      "bullets": [
+        "Her adımda özgür, açık, istekli onay; sessizlik onay değildir.",
+        "İlişkide veya evlilikte bile her an hayır denebilir, durulabilir."
+      ]
+    },
+    {
+      "title": "Haz",
+      "bullets": [
+        "Haz herkes içindir; orgazm olabilir ya da olmayabilir, başarısızlık değildir.",
+        "Ağrı normal değildir: durun, kayganlaştırıcı kullanın, tekrarlarsa yardım alın."
+      ]
+    },
+    {
+      "title": "İletişim",
+      "bullets": [
+        "Sınırları, kondomu, testleri ve korunmayı önceden konuşun.",
+        "Kontrol, kıskançlık ve baskı güvensizlik işaretidir."
+      ]
+    },
+    {
+      "title": "Beden ve güvenlik",
+      "bullets": [
+        "Tüm bedenler saygı, haz ve bakımı hak eder.",
+        "Kondom, test ve aşılar güvenlik araçlarıdır."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Beden ve haklar",
+  "title": "Kadın genital mutilasyonu",
+  "englishTag": "FGM",
+  "shortLabel": "FGM",
+  "icon": "scale",
+  "summary": "Kızların genitalini tıbbi neden olmadan kesmek zararlıdır ve Mısır'da suçtur; sağlık yararı yoktur.",
+  "subsections": [
+    {
+      "title": "Nedir",
+      "bullets": [
+        "Klitoris ve/veya labiaların kısmen veya tamamen alınması ya da başka yaralanma; DSÖ'nün dört tipi de zararlıdır.",
+        "Doktor ve anesteziyle de güvenli veya yasal değildir: zarar kesmenin kendisidir."
+      ]
+    },
+    {
+      "title": "Zararlar",
+      "bullets": [
+        "Ağrı, kanama, enfeksiyon, idrar sorunları, bazen ölüm; uzun vadede kronik ağrı, enfeksiyonlar, adet, cinsel ve doğum sorunları.",
+        "Travma, kaygı ve depresyon olabilir; güvenli «küçük» kesik yoktur."
+      ]
+    },
+    {
+      "title": "Mitler ve yasa",
+      "bullets": [
+        "Namusu veya temizliği korumaz, evlilik ya da din şartı değildir.",
+        "Mısır'da ebeveyn istese veya doktor yapsa da suçtur; riskteki kızı erken koruyun."
+      ]
+    },
+    {
+      "title": "Destek",
+      "bullets": [
+        "Kesilen kişi suçlu değildir; saygılı tıbbi ve psikolojik bakımı hak eder.",
+        "Ağrı, enfeksiyon veya cinsel zorlukta saygılı doktora gidin ya da Merit'e WhatsApp'tan yazın."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Beden ve sağlık",
+  "title": "Adet döngüsü ve ruh hali",
+  "englishTag": "Period and mood",
+  "shortLabel": "Adet ve ruh hali",
+  "icon": "activity",
+  "summary": "Döngü hormonları ruh halini, enerjiyi, isteği ve ağrıyı etkileyebilir; anlamak normali doktora gidilecekten ayırır.",
+  "subsections": [
+    {
+      "title": "Döngü",
+      "bullets": [
+        "Genellikle 21–35 gün, kanama iki-yedi gün; farklılık normaldir.",
+        "İstek hormonlar, yorgunluk ve stresle değişir; kimse kızdırmamak için seks borçlu değildir."
+      ]
+    },
+    {
+      "title": "PMS ve PMDD",
+      "bullets": [
+        "Premenstrüel sendrom adet öncesi sinirlilik, üzüntü, şişkinlik ve yorgunluk yapar.",
+        "Premenstrüel disforik bozukluk daha ağırdır; tanı ve tedaviyi hak eder, alayı değil."
+      ]
+    },
+    {
+      "title": "Uyarılar",
+      "bullets": [
+        "Hayatı durduran ağrı, çok yoğun kanama, bir haftadan uzun, ateş veya ara kanama: doktora gidin.",
+        "Şiddetli ağrı endometriozis, miyom veya enfeksiyon olabilir; yoğun kanama kansızlık yapabilir."
+      ]
+    },
+    {
+      "title": "Saygı",
+      "bullets": [
+        "«Adetin mi var?» haklı öfkeyi silmemeli; duygular dinlenmeyi hak eder.",
+        "Adet utanç verici veya kirli değildir; saygılı konuşmak bakımı kolaylaştırır."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Beden ve imge",
+  "title": "Güzellik standartları",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Güzellik",
+  "icon": "info",
+  "summary": "Standartlar zaman ve yere göre değişir; kozmetik endüstrisi yetersiz hissetmemizden kazanır.",
+  "subsections": [
+    {
+      "title": "Bir pazar",
+      "bullets": [
+        "«Güzel» kilo, renk, saç ve yüz özellikleri değişir: moda ve pazardır, doğa değil.",
+        "Reklam ve filtreler gerçek yüz veya tıbbi tavsiye değildir."
+      ]
+    },
+    {
+      "title": "Cilt, saç, kilo",
+      "bullets": [
+        "Cilt rengi değer veya temizlik ölçmez; beyazlatıcı kremler tehlikeli olabilir.",
+        "Vücut kılı doğaldır; kilo genetik, hormon, uyku ve stresten de etkilenir."
+      ]
+    },
+    {
+      "title": "Beden imgesi",
+      "bullets": [
+        "Ayna, yemek takıntısı veya kendinden nefret psikolojik desteği hak eder.",
+        "Yeme bozukluğu, kendini kusturma veya bayılma: erken tıbbi yardım, utanç olmadan."
+      ]
+    },
+    {
+      "title": "Kabul",
+      "bullets": [
+        "Değeriniz ve saygı, haz, bakım haklarınız bir görünüme bağlı değildir.",
+        "Makyaj, saç, kıyafet ve sporu reddedilme korkusuyla değil özgürce ve zevkle seçin."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];

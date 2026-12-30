@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { askSiteAssistant, isUrgentQuery, type AssistantDoc } from './siteAssistant';
+import {
+  askSiteAssistant,
+  isExplainQuery,
+  isRejectionQuery,
+  simplifyExcerpt,
+  isUrgentQuery,
+  type AssistantDoc,
+} from './siteAssistant';
 import { buildAssistantDocs } from '../components/assistant/buildAssistantDocs';
 import { GUIDE_SECTIONS, CATEGORY_META } from '../data/guideSections';
 
@@ -322,5 +329,141 @@ describe('assistant look/feel questions use the real guide content', () => {
     expect(answer.confident, query).toBe(true);
     expect(expected, query).toContain(answer.hits[0]?.doc.id);
     expect(answer.hits[0]?.heading).toBe('شكله إيه وبيتحس إزاي؟');
+  });
+});
+
+describe('assistant conversational narrowing', () => {
+  it('recognises short rejections of the previous suggestion', () => {
+    expect(isRejectionQuery('لا')).toBe(true);
+    expect(isRejectionQuery('مش دي')).toBe(true);
+    expect(isRejectionQuery('لا، عندي حرقان في البول')).toBe(true);
+    expect(isRejectionQuery('not that')).toBe(true);
+    expect(isRejectionQuery('عندي حرقان في البول وألم في الخصية')).toBe(false);
+    expect(isRejectionQuery('إيه خدمات ميريت؟')).toBe(false);
+  });
+
+  it('excludes a rejected doc from re-ranking', () => {
+    const answer = askSiteAssistant(DOCS, 'تحليل HIV فترة النافذة', {
+      excludeDocIds: ['hiv'],
+    });
+    expect(answer.hits.map((h) => h.doc.id)).not.toContain('hiv');
+  });
+
+  it('moves to the next possibility after rejecting the top one', () => {
+    const bundle = {
+      guideSections: GUIDE_SECTIONS,
+      categoryMeta: CATEGORY_META,
+      windowPeriods: [],
+      generationWindows: [],
+      testingMethods: [],
+    } as unknown as Parameters<typeof buildAssistantDocs>[0];
+    const docs = buildAssistantDocs(bundle, [], (_key, fallback) => fallback);
+    const query = 'عندي حرقان في البول وألم في الخصية';
+    const first = askSiteAssistant(docs, query);
+    expect(first.confident).toBe(true);
+    const topId = first.hits[0]?.doc.id;
+    expect(['chlamydia', 'gonorrhea']).toContain(topId);
+    const next = askSiteAssistant(docs, query, { excludeDocIds: [topId] });
+    expect(next.hits.map((h) => h.doc.id)).not.toContain(topId);
+    expect(next.hits[0]?.doc.id).not.toBe(topId);
+  });
+});
+
+describe('assistant explain-more follow-ups', () => {
+  it('recognises confusion and bare question words', () => {
+    for (const q of ['يعني إيه؟', 'يعني ايه', 'مش فاهم', 'مش فاهمة', 'مفهمتش', 'ازاي؟', 'ليه؟', 'إيه؟', 'امتى؟', 'فين؟', 'هل؟', 'ماذا؟', 'كيف؟', 'لماذا؟', 'اشرحلي', "I don't understand", 'explain']) {
+      expect(isExplainQuery(q), q).toBe(true);
+    }
+  });
+
+  it('does not hijack full questions with a topic', () => {
+    for (const q of ['إيه هو PrEP ولمين؟', 'امتى تحليل HIV يدي نتيجة موثوقة؟', 'عندي حرقان في البول', 'إيه خدمات ميريت وإزاي أطلب خدمة؟']) {
+      expect(isExplainQuery(q), q).toBe(false);
+    }
+  });
+
+  it('simplifies an excerpt to its first sentence(s)', () => {
+    const long = 'الوقاية بعد التعرض فعالة إذا بدأت خلال 72 ساعة من التعرض. يستمر العلاج عادة 28 يوماً كاملة. وكلما بدأت أبكر كان أفضل بكثير.';
+    const simple = simplifyExcerpt(long);
+    expect(simple).toContain('72 ساعة');
+    expect(simple.length).toBeLessThan(long.length);
+    expect(simplifyExcerpt('جملة واحدة قصيرة.')).toBe('جملة واحدة قصيرة.');
+  });
+});
+
+describe('assistant points-based symptom recommendation', () => {
+  const bundle = {
+    guideSections: GUIDE_SECTIONS,
+    categoryMeta: CATEGORY_META,
+    windowPeriods: [],
+    generationWindows: [],
+    testingMethods: [],
+  } as unknown as Parameters<typeof buildAssistantDocs>[0];
+  const docs = buildAssistantDocs(bundle, [], (_key, fallback) => fallback);
+
+  const cases: [string, string[]][] = [
+    ['عندي إفرازات صفرا سميكة وحرقان في البول ووجع في الخصية', ['gonorrhea']],
+    ['عندي إفرازات رغوية بريحة سمكية وحكة', ['trich']],
+    ['عندي قرحة مش بتوجع وطفح في كف ايدي وباطن رجلي', ['syphilis']],
+    ['حبوب صغيرة متجمعة فيها مية في المنطقة التناسلية وتنميل ووجع', ['genital-herpes']],
+    ['ظهر سنط حوالين الشرج وما بيوجعش', ['hpv']],
+    ['عندي صفرا واصفرار العين وبول غامق وغثيان', ['hav', 'hbv']],
+    ['وجع حاد وقت التبرز ودم أحمر وكتلة حوالين الشرج', ['anal-fissure-hemorrhoids']],
+    ['سخونية ووجع عضلات وطفح على الضهر وقرح في الفم وتضخم غدد', ['hiv']],
+    ['إفرازات شفافة خفيفة وحرقان في البول', ['chlamydia', 'mgen']],
+    ['فقاعات على الشفايف وتنميل', ['herpes']],
+  ];
+
+  it.each(cases)(
+    'strongest recommendation for «%s» is the most compatible condition',
+    (query, expected) => {
+      const answer = askSiteAssistant(docs, query);
+      expect(answer.confident, query).toBe(true);
+      expect(expected, query).toContain(answer.hits[0]?.doc.id);
+      // Points explain the ranking: top hit carries matched symptoms
+      // and at least as many symptom points as any other hit.
+      expect(answer.hits[0]?.matchedSymptoms?.length, query).toBeGreaterThan(0);
+      const topPoints = answer.hits[0]?.symptomScore ?? 0;
+      for (const hit of answer.hits.slice(1)) {
+        expect(topPoints, query).toBeGreaterThanOrEqual(hit.symptomScore ?? 0);
+      }
+      const perSymptom = answer.hits[0]?.symptomPoints ?? [];
+      expect(perSymptom.reduce((sum, e) => sum + e.points, 0)).toBe(topPoints);
+    },
+  );
+
+  it('one distinctive symptom earns more points than several generic ones', () => {
+    const synthetic: AssistantDoc[] = [
+      {
+        id: 'generic',
+        title: 'Generic',
+        route: '/generic',
+        symptoms: 'سخونية وتعب وحكة',
+        passages: [{ text: 'سخونية وتعب وحكة' }],
+      },
+      {
+        id: 'distinctive',
+        title: 'Distinctive',
+        route: '/distinctive',
+        symptoms: 'إفرازات بريحة سمكية',
+        passages: [{ text: 'إفرازات بريحة سمكية' }],
+      },
+    ];
+    const answer = askSiteAssistant(
+      synthetic,
+      'عندي سخونية وتعب وحكة وإفرازات بريحة سمكية',
+    );
+    expect(answer.hits[0]?.doc.id).toBe('distinctive');
+    const fishy = answer.hits[0]?.symptomPoints?.find((e) => e.id === 'fishyOdor');
+    expect(fishy?.points).toBeGreaterThan(15);
+  });
+
+  it('body-location matches add bonus points', () => {
+    const answer = askSiteAssistant(docs, 'فقاعات فيها مية على الشفايف');
+    const herpes = answer.hits.find((h) => h.doc.id === 'herpes');
+    expect(herpes?.matchedSymptoms).toContain('oralArea');
+    expect(
+      herpes?.symptomPoints?.find((e) => e.id === 'oralArea')?.points,
+    ).toBeGreaterThan(0);
   });
 });

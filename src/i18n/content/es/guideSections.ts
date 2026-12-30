@@ -1034,4 +1034,418 @@ export const GUIDE_SECTIONS_ES: GuideSection[] = [
       'afecciones similares vaginosis bacteriana VB candidiasis hongos infección urinaria IU ardor urinario picor flujo',
   },
   { ...oralSectionEs, slug: 'oral' },
+  {
+    id: "anal-fissure-hemorrhoids",
+    slug: "anal-fissure-hemorrhoids",
+    category: "lookalikes",
+    kicker: "No es una infección de transmisión sexual",
+    title: "Fisura anal y hemorroides",
+    englishTag: "Anal fissure / Haemorrhoids",
+    shortLabel: "Fisura y hemorroides",
+    icon: "stethoscope",
+    summary: "La fisura anal es un pequeño desgarro en el revestimiento del ano y las hemorroides son venas hinchadas alrededor o dentro del ano. Son frecuentes y no son infecciones de transmisión sexual, pero pueden confundirse con ellas; el examen médico las distingue.",
+    subsections: [
+      {
+        title: "Aspecto y sensación",
+        bullets: [
+          "Fisura: pequeño corte, sangre roja brillante en el papel, dolor agudo o ardor durante y después de evacuar. Hemorroides: hinchazón o bulto blando, sangrado a veces sin dolor, o muy doloroso si se forma un coágulo. Las hemorroides a veces se parecen al VPH y pueden confundirse con verrugas genitales; el examen del médico las distingue. El aspecto solo no basta para diagnosticar."
+        ]
+      },
+      {
+        title: "Causas y riesgo",
+        bullets: [
+          "La fisura suele venir de heces duras, estreñimiento y esfuerzo, diarrea repetida o fricción; el sexo anal sin suficiente lubricante puede lesionar. Las hemorroides empeoran con estreñimiento, esfuerzo, estar mucho en el inodoro, embarazo y sobrepeso. Una fisura anal puede aumentar el riesgo de adquirir VIH: la piel abierta y la sangre facilitan la entrada del virus, sobre todo en sexo anal sin condón. Pospone el sexo anal hasta que sane."
+        ]
+      },
+      {
+        title: "Tratamiento y cuidado",
+        bullets: [
+          "Heces blandas sin esfuerzo: fibra, agua y movimiento. Baños de agua tibia y limpieza suave con agua ayudan. No uses cremas, supositorios o laxantes por tu cuenta durante mucho tiempo; el médico elige el tratamiento y algunos casos necesitan un procedimiento o cirugía. Recomendamos un médico dermatólogo-venereólogo para confirmar y descartar verrugas, herpes, sífilis u otra infección."
+        ]
+      },
+      {
+        title: "Después, y cuándo consultar rápido",
+        bullets: [
+          "Una fisura pequeña suele sanar en semanas; las hemorroides pueden volver si vuelve el estreñimiento. Consulta rápido si el sangrado es abundante o persistente, dolor intenso, fiebre con hinchazón (posible absceso), bulto que no entra, heces negras, pérdida de peso o fisura sin mejoría tras semanas. Posible exposición al VIH: pregunta por PEP de inmediato, límite 72 horas."
+        ]
+      },
+      {
+        title: "Visita a nuestro médico",
+        bullets: [
+          "Recomendamos dermatología-venereología; nuestra clínica de dermatología es el domingo: pregunta por el Dr. Ali. Estamos en Faisal, calle El Eshreen, Borg El Nour, primer piso superior, junto a joyería Al Taym, frente a farmacia El Wakeel; detalles y mapa en la página de lugares de prueba (/testing). Escucha, preguntas, examen externo simple y pruebas si hacen falta, con confidencialidad y sin juicios. Pruebas de VIH y sífilis todos los días."
+        ]
+      }
+    ],
+    symptomTags: [
+      "pain"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "fisura anal hemorroides sangrado rectal dolor evacuar verrugas VPH dermatología anal fissure hemorrhoids"
+  },
+  {
+    id: "living-with-hiv-uu",
+    slug: "living-with-hiv-uu",
+    category: "viral",
+    kicker: "Vivir con VIH",
+    title: "Después de la infección y U=U",
+    englishTag: "Viral load / U=U",
+    shortLabel: "Después de la infección y U=U",
+    icon: "ribbon",
+    summary: "Carga viral, principio U=U — indetectable significa intransmisible sexualmente — y vida saludable después del VIH, en un solo lugar.",
+    subsections: [
+      {
+        title: "Carga viral: qué significa el número de copias en la sangre",
+        bullets: [
+          "La carga viral es la cantidad de VIH en la sangre, en copias por mililitro (copias/ml). Alta, el virus se multiplica activamente, debilita la inmunidad y aumenta el riesgo de transmisión. Baja, el tratamiento controla el virus; con tratamiento regular se vuelve «indetectable», normalmente menos de 200 copias/ml. Indetectable no significa curado: el tratamiento debe continuar. Es la medida principal del éxito del tratamiento; los CD4 miden la fuerza inmunitaria."
+        ]
+      },
+      {
+        title: "U=U: indetectable = intransmisible",
+        bullets: [
+          "U=U: una persona con VIH, carga viral indetectable y en tratamiento, no transmite el VIH sexualmente. Condición: supresión sostenida, normalmente menos de 200 copias/ml durante al menos 6 meses, tratamiento diario y seguimiento regular. U=U se refiere solo a la transmisión sexual, no a compartir jeringas ni embarazo y lactancia, y no protege de otras ITS ni del embarazo."
+        ]
+      },
+      {
+        title: "Después de la infección: vivir bien",
+        bullets: [
+          "Con tratamiento regular y seguimiento, la mayoría de las personas con VIH viven vidas largas y saludables. Seguimiento de carga viral y CD4, vacunas adecuadas — vacuna de hepatitis B gratuita en hospitales de fiebres para personas con VIH — apoyo psicológico y social. Consulta rápido ante fiebre persistente, pérdida de peso, tos o diarrea que no mejora, falta de aire o infección grave."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 4,
+    searchKeywords: "carga viral copias indetectable intransmisible u=u después infección viral load"
+  },
+  {
+    id: "hormones-transgender",
+    slug: "hormones-transgender",
+    category: "basics",
+    kicker: "Salud transgénero",
+    title: "Hormonas y salud transgénero",
+    englishTag: "Hormones / Transgender health",
+    shortLabel: "Hormonas",
+    icon: "heart-pulse",
+    summary: "Las hormonas son una decisión médica personal. Aquí no diremos qué tomar, solo las precauciones. Sobre todo: no tomes ninguna hormona sin un médico especialista.",
+    subsections: [
+      {
+        title: "Ten en cuenta:",
+        bullets: [
+          "1) Seguimiento y análisis: control médico y análisis periódicos (hígado, lípidos, glucosa, presión arterial, hemoglobina), porque efectos y riesgos varían.",
+          "2) Riesgos: algunas hormonas pueden aumentar el riesgo de coágulos o espesar la sangre, o afectar presión, lípidos y ánimo, sobre todo con tabaco o antecedentes.",
+          "3) Interacciones: posibles con otros medicamentos, incluidos algunos de VIH, PrEP y PEP; cuenta todo al médico.",
+          "4) Fertilidad: puede reducirse de forma duradera; háblalo antes de cualquier paso.",
+          "5) Inyecciones y fuente: nunca compartas material; las fuentes desconocidas son peligrosas. Dilo con honestidad al médico, sin juicio.",
+          "6) Salud mental: apoyo, aceptación y protección frente a la violencia son parte de la salud; ante angustia, busca ayuda especializada."
+        ]
+      },
+      {
+        title: "Consejo importante",
+        bullets: [
+          "No tomes ninguna hormona sin un médico especialista ni aumentes dosis por tu cuenta. Busca atención rápida ante dolor o hinchazón en una pierna, dolor en el pecho, falta de aire, dolor de cabeza brusco, ictericia o cambio grave de ánimo. Las hormonas no protegen del VIH ni de las ITS."
+        ]
+      },
+      {
+        title: "Más información",
+        bullets: [
+          "Recomendamos la página Transat (ترانسات): plataforma árabe por y para personas trans en Oriente Medio y Norte de África. Busca «Transat ترانسات» en Facebook o Instagram, o contacta a Merit por WhatsApp con confidencialidad."
+        ]
+      }
+    ],
+    symptomTags: [
+      "asymptomatic"
+    ],
+    readingMinutes: 5,
+    searchKeywords: "hormonas transgénero estrógeno testosterona terapia hormonal transgender"
+  },
+{
+  id: "vaginal-health",
+  slug: "vaginal-health",
+  "category": "basics",
+  "kicker": "Salud vaginal",
+  "title": "Personas con vagina: salud sexual vaginal",
+  "englishTag": "Vaginal health",
+  "shortLabel": "Vagina",
+  "icon": "heart-pulse",
+  "summary": "La vagina se limpia sola y el flujo es parte de su salud. Para todas las personas con vagina, sea cual sea su identidad.",
+  "subsections": [
+    {
+      "title": "Aspecto y sensaciones",
+      "bullets": [
+        "La vulva es el exterior; la vagina es un canal interno flexible. Formas y colores varían mucho y es normal.",
+        "Normalmente sin picor, ardor ni dolor persistente. Lubricante de agua o silicona reduce la fricción.",
+        "Flujo normal: transparente, blanco o cremoso, olor leve, cambia con el ciclo. El aspecto solo no diagnostica: la prueba confirma."
+      ]
+    },
+    {
+      "title": "Flujo normal o no",
+      "bullets": [
+        "Normal: flujo claro/blanco sin picor ni olor fuerte.",
+        "Revisar: olor a pescado, flujo gris, blanco grumoso con picor intenso, amarillo/verde o sangrado fuera de la regla.",
+        "Vaginosis bacteriana: desequilibrio y olor a pescado. Hongos: picor y flujo blanco espeso. Los síntomas se parecen; evita tratamientos repetidos sin diagnóstico."
+      ]
+    },
+    {
+      "title": "Cuidado sin duchas vaginales",
+      "bullets": [
+        "Nada de duchas, jabón ni productos perfumados dentro de la vagina: alteran las bacterias sanas.",
+        "Lava la vulva con agua tibia, seca bien, ropa interior de algodón.",
+        "Nunca pongas ajo, vinagre ni hierbas dentro de la vagina."
+      ]
+    },
+    {
+      "title": "Regla, anticoncepción e ITS",
+      "bullets": [
+        "Cambia compresas/tampones/copa con regularidad y lávate las manos.",
+        "Solo el condón protege también de las ITS; otros métodos previenen el embarazo. Elige con un médico.",
+        "Sexo vaginal: VIH, clamidia, gonorrea, sífilis, VPH, herpes y tricomoniasis, a menudo sin síntomas. Condón, lubricante y pruebas regulares. Tras sexo sin condón, la PEP debe empezar en 72 h."
+      ]
+    },
+    {
+      "title": "Cuándo consultar — en Merit",
+      "bullets": [
+        "Dolor pélvico fuerte, fiebre, sangrado tras sexo, llagas dolorosas, ardor persistente o síntomas en embarazo: consulta pronto.",
+        "En Merit: pruebas de VIH y sífilis cada día, dermatología/venereología el domingo, pregunta por el Dr. Ali en Faisal, calle El Eshreen. Detalles en la página de pruebas.",
+        "Atención respetuosa, confidencial y sin juicio."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "discharge",
+    "pain"
+  ],
+  "readingMinutes": 6,
+  "searchKeywords": "vagina salud vaginal flujo picor vaginosis hongos ducha vaginal regla anticoncepción"
+},
+{
+  "id": "safe-abortion",
+  slug: "safe-abortion",
+  "category": "basics",
+  "kicker": "Aborto seguro",
+  "title": "Aborto seguro",
+  "englishTag": "Safe abortion",
+  "shortLabel": "Aborto",
+  "icon": "heart-pulse",
+  "summary": "El aborto seguro termina un embarazo con un método médico recomendado y adecuado a su duración, con información y cuidados sin juicio.",
+  "subsections": [
+    {
+      "title": "Qué es",
+      "bullets": [
+        "Método recomendado, información correcta y acceso a atención si hay complicaciones.",
+        "Los métodos peligrosos pueden causar hemorragia, infección o muerte."
+      ]
+    },
+    {
+      "title": "Métodos",
+      "bullets": [
+        "Con medicamentos recetados que causan calambres y sangrado; aquí no hay dosis, sigue una fuente médica fiable.",
+        "En clínica: aspiración suave, por un equipo capacitado."
+      ]
+    },
+    {
+      "title": "Después",
+      "bullets": [
+        "Sangrado y calambres son esperables; descanso, apoyo y anticoncepción, la fertilidad vuelve pronto.",
+        "Las emociones varían; el apoyo psicológico es un derecho."
+      ]
+    },
+    {
+      "title": "Alertas",
+      "bullets": [
+        "Sangrado muy abundante, dolor intenso, fiebre, flujo con mal olor o desmayo: urgencias ya.",
+        "En Egipto la ley es muy restrictiva; esto no es asesoría legal. Escribe a Merit por WhatsApp con privacidad."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "safe abortion abortion unwanted pregnancy"
+},
+{
+  "id": "positive-sexual-health",
+  slug: "positive-sexual-health",
+  "category": "basics",
+  "kicker": "Salud sexual positiva",
+  "title": "Salud sexual positiva",
+  "englishTag": "Positive sexual health",
+  "shortLabel": "Salud positiva",
+  "icon": "heart-pulse",
+  "summary": "La salud sexual es consentimiento, placer, comunicación, seguridad y aceptación del cuerpo, sin coerción ni estigma.",
+  "subsections": [
+    {
+      "title": "Consentimiento",
+      "bullets": [
+        "Acuerdo libre, claro y entusiasta en cada paso; el silencio no es acuerdo.",
+        "Se puede decir no o parar en cualquier momento, también en pareja o matrimonio."
+      ]
+    },
+    {
+      "title": "Placer",
+      "bullets": [
+        "El placer es para todas las personas; el orgasmo puede llegar o no, sin fracaso.",
+        "El dolor no es normal: parar, lubricante y consultar si se repite."
+      ]
+    },
+    {
+      "title": "Comunicación",
+      "bullets": [
+        "Hablar límites, condón, pruebas y anticoncepción antes.",
+        "Control, celos y presión son señales de inseguridad."
+      ]
+    },
+    {
+      "title": "Cuerpo y seguridad",
+      "bullets": [
+        "Todos los cuerpos merecen respeto, placer y atención.",
+        "Condón, pruebas y vacunas son herramientas de seguridad."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "positive sexual health consent pleasure"
+},
+{
+  "id": "female-genital-mutilation",
+  slug: "female-genital-mutilation",
+  "category": "basics",
+  "kicker": "Cuerpo y derechos",
+  "title": "Mutilación genital femenina",
+  "englishTag": "FGM",
+  "shortLabel": "MGF",
+  "icon": "scale",
+  "summary": "Cortar o lesionar los genitales de niñas sin motivo médico es dañino y está criminalizado en Egipto, sin beneficio para la salud.",
+  "subsections": [
+    {
+      "title": "Qué es",
+      "bullets": [
+        "Extirpación parcial o total del clítoris y/o labios, u otra lesión, sin necesidad médica; cuatro tipos según la OMS, todos dañinos.",
+        "Aunque lo haga un médico con anestesia, no es seguro ni legal: el daño es el corte mismo."
+      ]
+    },
+    {
+      "title": "Daños",
+      "bullets": [
+        "Dolor, hemorragia, infección, problemas urinarios y a veces muerte; a largo plazo dolor crónico, infecciones y problemas menstruales, sexuales y obstétricos.",
+        "Puede causar trauma, ansiedad y depresión; no existe un corte «menor» seguro."
+      ]
+    },
+    {
+      "title": "Mitos y ley",
+      "bullets": [
+        "No protege la castidad ni la limpieza ni es condición de matrimonio o religión.",
+        "Está criminalizada en Egipto incluso si lo piden los padres o lo hace un médico; protege pronto a una niña en riesgo."
+      ]
+    },
+    {
+      "title": "Apoyo",
+      "bullets": [
+        "La persona mutilada no tiene la culpa y merece atención médica y psicológica respetuosa.",
+        "Dolor, infecciones o dificultades sexuales: busca un médico respetuoso o escribe a Merit por WhatsApp."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "ختان ختان البنات FGM female genital mutilation"
+},
+{
+  "id": "menstrual-cycle-mood",
+  slug: "menstrual-cycle-mood",
+  "category": "basics",
+  "kicker": "Cuerpo y salud",
+  "title": "Ciclo menstrual y estado de ánimo",
+  "englishTag": "Period and mood",
+  "shortLabel": "Regla y ánimo",
+  "icon": "activity",
+  "summary": "Las hormonas del ciclo pueden afectar ánimo, energía, deseo y dolor; entenderlo ayuda a distinguir lo normal de lo que necesita médico.",
+  "subsections": [
+    {
+      "title": "El ciclo",
+      "bullets": [
+        "Generalmente 21 a 35 días, sangrado de dos a siete días; la variación es normal.",
+        "El deseo varía con hormonas, cansancio y estrés; nadie debe sexo por miedo a molestar."
+      ]
+    },
+    {
+      "title": "SPM y TDPM",
+      "bullets": [
+        "El síndrome premenstrual causa irritabilidad, tristeza, hinchazón y cansancio antes de la regla.",
+        "El trastorno disfórico premenstrual es más grave y merece diagnóstico y tratamiento, no burla."
+      ]
+    },
+    {
+      "title": "Alertas",
+      "bullets": [
+        "Dolor que impide vivir, sangrado muy abundante, más de una semana, fiebre o sangrado entre reglas: consulta.",
+        "El dolor intenso puede indicar endometriosis, fibromas o infección; sangrar mucho puede causar anemia."
+      ]
+    },
+    {
+      "title": "Respeto",
+      "bullets": [
+        "«¿Tienes la regla?» no debe anular un enfado legítimo; los sentimientos merecen escucha.",
+        "La regla no es vergonzosa ni impura; hablar con respeto facilita la atención."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "دورة شهرية بيريود مزاج PMS PMDD period mood"
+},
+{
+  "id": "beauty-standards",
+  slug: "beauty-standards",
+  "category": "basics",
+  "kicker": "Cuerpo e imagen",
+  "title": "Estándares de belleza",
+  "englishTag": "Beauty standards",
+  "shortLabel": "Belleza",
+  "icon": "info",
+  "summary": "Los estándares cambian según época y lugar, y la industria cosmética gana cuando sentimos que no somos suficientes.",
+  "subsections": [
+    {
+      "title": "Un mercado",
+      "bullets": [
+        "Peso, color, pelo y rasgos «bellos» cambian: es moda y mercado, no naturaleza.",
+        "Publicidad y filtros no son rostros reales ni consejo médico."
+      ]
+    },
+    {
+      "title": "Piel, pelo, peso",
+      "bullets": [
+        "El color de piel no mide valor ni limpieza; las cremas blanqueadoras pueden ser peligrosas.",
+        "El vello es natural; el peso también depende de genética, hormonas, sueño y estrés."
+      ]
+    },
+    {
+      "title": "Imagen corporal",
+      "bullets": [
+        "Obsesión con espejo, comida u odio a una misma merece apoyo psicológico.",
+        "Trastornos alimentarios, vómitos provocados o desmayos: ayuda médica pronto, sin vergüenza."
+      ]
+    },
+    {
+      "title": "Aceptación",
+      "bullets": [
+        "Tu valor y derechos al respeto, placer y atención no dependen de una apariencia.",
+        "Elige libremente maquillaje, pelo, ropa y ejercicio por placer, no por miedo al rechazo."
+      ]
+    }
+  ],
+  "symptomTags": [
+    "asymptomatic"
+  ],
+  "readingMinutes": 5,
+  "searchKeywords": "معايير الجمال صورة الجسم beauty standards body image"
+},
 ];
