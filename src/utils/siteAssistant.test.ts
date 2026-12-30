@@ -520,11 +520,17 @@ describe('unanswered-log keywords', () => {
   });
 });
 
-import { egyptianWordCount, egyptianRoot } from './egyptianWords';
+import { egyptianRoot, egyptianRootCount, egyptianWordCount } from './egyptianWords';
 describe('Egyptian vocabulary', () => {
-  it('recognizes at least 10,000 generated Egyptian word forms', () => {
-    expect(egyptianWordCount()).toBeGreaterThanOrEqual(10000);
+  it('recognizes at least 60,000 generated Egyptian word forms', () => {
+    expect(egyptianRootCount()).toBeGreaterThanOrEqual(1000);
+    expect(egyptianWordCount()).toBeGreaterThanOrEqual(60000);
     expect(egyptianRoot('وبالكلام')).toBeTruthy();
     expect(egyptianRoot('وبالبيت')).toBe('بيت');
+    expect(egyptianRoot('وبالمستشفى')).toBe('مستشفي');
+    expect(egyptianRoot('بيوجعني')).toBe('وجع');
+    expect(egyptianRoot('صحتي')).toBe('صحه');
+    expect(egyptianRoot('هكلمك')).toBe('كلم');
+    expect(egyptianRoot('وجعاني')).toBe('وجع');
   });
 });
