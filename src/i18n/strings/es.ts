@@ -4,7 +4,7 @@ export const es: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Iniciativa Merit',
-  'site.guideTitle': 'Guía de salud sexual',
+  'site.guideTitle': 'Guía de salud',
   'site.slogan': 'Construir una comunidad que pueda acceder a sus derechos sanitarios y legales',
   'about.motto': 'Nuestro lema',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const es: StringDict = {
   'home.cta.symptoms': 'Tengo síntomas',
   'home.cta.wantTest': 'Quiero una prueba',
   'home.searchPlaceholder': 'Buscar una infección o un síntoma...',
-  'home.searchAria': 'Buscar en la guía de salud sexual',
+  'home.searchAria': 'Buscar en la guía de salud',
   'home.searchNow': 'Buscar',
   'home.try': 'Prueba con:',
   'home.whereToStart': '¿Por dónde empezar?',
@@ -458,7 +458,7 @@ export const es: StringDict = {
   // ---- about page ----------------------------------------------------------
   'about.title': 'Acerca de',
   'about.metaDescription':
-    'Conoce la Iniciativa Merit, con ustedes en todas partes, y su misión: ofrecer una guía de salud sexual de forma gratuita y con total confidencialidad.',
+    'Conoce la Iniciativa Merit, con ustedes en todas partes, y su misión: ofrecer una guía de salud de forma gratuita y con total confidencialidad.',
   'about.kicker': 'Acerca de la iniciativa',
   'about.missionBody.0':
     'Tras recibir preguntas repetidas sobre qué son las infecciones de transmisión sexual, cómo se transmiten y la diferencia entre una infección y una enfermedad, la Iniciativa Merit preparó esta guía en lenguaje sencillo, para que la información de salud sea más fácil de acceder y de entender.',
@@ -680,6 +680,7 @@ export const es: StringDict = {
   'assistant.possibilitiesNote': "Son solo posibilidades, no un diagnóstico: muchos síntomas se parecen, y la prueba es lo que lo confirma.",
   'assistant.moreDetails': "Escribe más detalles para una respuesta más clara y explora las páginas de la guía en el sitio para saber más.",
   'assistant.related': 'Quizá también te interese:',
+  'assistant.greetingReply': "Hola, bienvenido/a a Merit 👋 ¿En qué puedo ayudar? Pregúntame sobre pruebas, prevención, servicios o la guía.",
   'assistant.noMatch': 'No te entiendo. Puedes preguntarme de otra manera, y si quieres una respuesta más completa y rápida, escríbeme por WhatsApp.',
   'assistant.detailHint': 'Escribe más detalles para obtener una respuesta más precisa, como: ardor al orinar, secreción, granitos rojos en la espalda, picazón en el pubis, una llaga que no duele, se rompió el condón…',
   'assistant.loading': 'Buscando en el contenido del sitio…',

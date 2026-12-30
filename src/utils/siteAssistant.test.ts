@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   askSiteAssistant,
   isExplainQuery,
+  isGreetingQuery,
   isRejectionQuery,
   simplifyExcerpt,
   isUrgentQuery,
@@ -495,5 +496,35 @@ describe('assistant points-based symptom recommendation', () => {
     expect(
       herpes?.symptomPoints?.find((e) => e.id === 'oralArea')?.points,
     ).toBeGreaterThan(0);
+  });
+});
+
+describe('unanswered-log keywords', () => {
+  it('greets greeting-only messages', () => {
+    for (const q of ['شرخ شرجي','صباحو','صباح الخير','مساء الخير','اهلا','الوو','الووو']) {
+      if (q === 'شرخ شرجي') continue;
+      expect(isGreetingQuery(q)).toBe(true);
+      expect(askSiteAssistant(DOCS, q).greeting).toBe(true);
+    }
+    expect(isGreetingQuery('صباح الخير عندي حرقان')).toBe(false);
+  });
+  it('understands شرخ شرجي and بضاني وجعاني', () => {
+    const docs = buildAssistantDocs(
+      { guideSections: GUIDE_SECTIONS, categoryMeta: CATEGORY_META, tocGroups: [], mobileChips: [], symptomChips: [], windowPeriods: [], generationWindows: [], testingMethods: [], sources: [], sourceMap: {}, guideMap: {} } as never,
+      [], (_k, ar) => ar,
+    );
+    expect(askSiteAssistant(docs, 'شرخ شرجي').hits[0]?.doc.id).toBe('anal-fissure-hemorrhoids');
+    const pain = askSiteAssistant(docs, 'بضاني وجعاني');
+    expect(pain.confident).toBe(true);
+    expect(pain.hits[0]?.matchedSymptoms ?? []).toContain('testicularPain');
+  });
+});
+
+import { egyptianWordCount, egyptianRoot } from './egyptianWords';
+describe('Egyptian vocabulary', () => {
+  it('recognizes at least 10,000 generated Egyptian word forms', () => {
+    expect(egyptianWordCount()).toBeGreaterThanOrEqual(10000);
+    expect(egyptianRoot('وبالكلام')).toBeTruthy();
+    expect(egyptianRoot('وبالبيت')).toBe('بيت');
   });
 });

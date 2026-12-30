@@ -4,7 +4,7 @@ export const de: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Merit-Initiative',
-  'site.guideTitle': 'Leitfaden sexuelle Gesundheit',
+  'site.guideTitle': 'Leitfaden Gesundheit',
   'site.slogan': 'Eine Gemeinschaft aufbauen, die Zugang zu ihren gesundheitlichen und rechtlichen Rechten hat',
   'about.motto': 'Unser Motto',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const de: StringDict = {
   'home.cta.symptoms': 'Ich habe Symptome',
   'home.cta.wantTest': 'Ich möchte einen Test',
   'home.searchPlaceholder': 'Infektion oder Symptom suchen...',
-  'home.searchAria': 'Im Leitfaden sexuelle Gesundheit suchen',
+  'home.searchAria': 'Im Leitfaden Gesundheit suchen',
   'home.searchNow': 'Suchen',
   'home.try': 'Versuchen Sie:',
   'home.whereToStart': 'Wo anfangen?',
@@ -458,7 +458,7 @@ export const de: StringDict = {
   // ---- about page ----------------------------------------------------------
   'about.title': 'Über uns',
   'about.metaDescription':
-    'Lernen Sie die Merit-Initiative, überall für euch da, und ihre Aufgabe kennen: einen Leitfaden zur sexuellen Gesundheit kostenlos und vollständig vertraulich bereitzustellen.',
+    'Lernen Sie die Merit-Initiative, überall für euch da, und ihre Aufgabe kennen: einen Leitfaden zur Gesundheit kostenlos und vollständig vertraulich bereitzustellen.',
   'about.kicker': 'Über die Initiative',
   'about.missionBody.0':
     'Nach wiederholten Fragen dazu, was sexuell übertragbare Infektionen sind, wie sie übertragen werden und worin der Unterschied zwischen einer Infektion und einer Krankheit besteht, hat die Merit-Initiative diesen Leitfaden in einfacher Sprache erstellt, damit Gesundheitsinformationen leichter zugänglich und verständlich sind.',
@@ -680,6 +680,7 @@ export const de: StringDict = {
   'assistant.possibilitiesNote': "Das sind nur Möglichkeiten, keine Diagnose — viele Symptome ähneln sich, und der Test bestätigt es.",
   'assistant.moreDetails': "Schreiben Sie mehr Details für eine klarere Antwort und stöbern Sie in den Ratgeberseiten der Website, um mehr zu erfahren.",
   'assistant.related': 'Vielleicht interessiert dich auch:',
+  'assistant.greetingReply': "Hallo und willkommen bei Merit 👋 Wie kann ich helfen? Frag mich zu Tests, Prävention, Angeboten oder dem Leitfaden.",
   'assistant.noMatch': 'Ich verstehe dich nicht. Du kannst mich anders fragen, und wenn du eine ausführlichere und schnellere Antwort möchtest, schreib mir auf WhatsApp.',
   'assistant.detailHint': 'Schreib mehr Details für eine genauere Antwort, zum Beispiel: Brennen beim Wasserlassen, Ausfluss, rote Pickel auf dem Rücken, Jucken im Schambereich, eine schmerzlose Wunde, das Kondom ist gerissen…',
   'assistant.loading': 'Suche in den Inhalten der Website…',

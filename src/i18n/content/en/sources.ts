@@ -145,12 +145,7 @@ export const SOURCES_EN: SourceItem[] = [
     "title": "WHO: Abortion",
     "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
   },
-  {
-    "id": "sex-talk-safe-abortion",
-    "org": "The Sex Talk بالعربي",
-    "title": "The Sex Talk بالعربي: Warda Asks — Safe Abortion Guide in Arabic",
-    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
-  },
+  
   {
     "id": "who-fgm",
     "org": "WHO",
@@ -175,4 +170,22 @@ export const SOURCES_EN: SourceItem[] = [
     "title": "Transat: Whirlpools of identity (Arabic)",
     "url": "https://transatmena.org/%d8%af%d9%88%d8%a7%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%87%d9%88%d9%8a%d8%a9/"
   },
+{
+  "id": "sex-talk-contraception-choices",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Contraception",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-gynecologist-visit",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Gynecologist visit",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-child-marriage",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Child marriage",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
 ];

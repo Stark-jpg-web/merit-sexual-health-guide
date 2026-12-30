@@ -4,7 +4,7 @@ export const tr: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Merit Girişimi',
-  'site.guideTitle': 'Cinsel Sağlık Rehberi',
+  'site.guideTitle': 'Sağlık Rehberi',
   'site.slogan': 'Sağlık ve yasal haklarına erişebilen bir topluluk oluşturmak',
   'about.motto': 'Sloganımız',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const tr: StringDict = {
   'home.cta.symptoms': 'Belirtilerim var',
   'home.cta.wantTest': 'Test yaptırmak istiyorum',
   'home.searchPlaceholder': 'Bir enfeksiyon veya belirti arayın...',
-  'home.searchAria': 'Cinsel sağlık rehberinde ara',
+  'home.searchAria': 'Sağlık rehberinde ara',
   'home.searchNow': 'Ara',
   'home.try': 'Deneyin:',
   'home.whereToStart': 'Nereden başlamalı?',
@@ -458,7 +458,7 @@ export const tr: StringDict = {
   // ---- about page ----------------------------------------------------------
   'about.title': 'Hakkında',
   'about.metaDescription':
-    'Her yerde sizinle olan Merit Girişimi’ni ve amacını tanıyın: cinsel sağlık rehberini ücretsiz ve tam gizlilikle sunmak.',
+    'Her yerde sizinle olan Merit Girişimi’ni ve amacını tanıyın: sağlık rehberini ücretsiz ve tam gizlilikle sunmak.',
   'about.kicker': 'Girişim hakkında',
   'about.mission': 'Amacımız',
   'about.missionBody.0': 'Cinsel yolla bulaşan enfeksiyonların ne olduğu, nasıl yayıldıkları ve enfeksiyon ile hastalık arasındaki fark hakkında tekrarlanan soruların ardından Merit Initiative, sağlık bilgilerine erişimi ve anlamayı kolaylaştırmak için bu rehberi sade bir dille hazırladı.',
@@ -678,6 +678,7 @@ export const tr: StringDict = {
   'assistant.possibilitiesNote': "Bunlar yalnızca olasılıklardır, tanı değildir — birçok belirti birbirine benzer ve doğrulayan testtir.",
   'assistant.moreDetails': "Daha net bir yanıt için daha fazla ayrıntı yazın ve daha fazlasını öğrenmek için sitedeki rehber sayfalarına göz atın.",
   'assistant.related': 'Şunlar da ilgini çekebilir:',
+  'assistant.greetingReply': "Merhaba, Merit’e hoş geldiniz 👋 Nasıl yardımcı olabilirim? Test, korunma, hizmetler veya rehber hakkında sorun.",
   'assistant.noMatch': 'Seni anlamadım. Bana farklı şekilde sorabilirsin; daha güçlü ve hızlı bir yanıt istersen WhatsApp’tan yaz bana.',
   'assistant.detailHint': 'Daha doğru bir yanıt için daha fazla ayrıntı yaz, örneğin: idrar yaparken yanma, akıntı, sırtımda kırmızı sivilceler, kasıkta kaşıntı, ağrımayan bir yara, prezervatif yırtıldı…',
   'assistant.loading': 'Site içeriğinde aranıyor…',

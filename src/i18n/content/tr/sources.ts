@@ -30,10 +30,22 @@ export const SOURCES_TR: SourceItem[] = [
     "title": "WHO: Abortion",
     "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
   },
-  {
-    "id": "sex-talk-safe-abortion",
-    "org": "The Sex Talk بالعربي",
-    "title": "The Sex Talk بالعربي: Warda Asks — Safe Abortion Guide in Arabic",
-    "url": "https://www.instagram.com/reel/DJmQSeXtvGe/"
-  },
+{
+  "id": "sex-talk-contraception-choices",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Contraception",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-gynecologist-visit",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Gynecologist visit",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
+{
+  "id": "sex-talk-child-marriage",
+  "org": "The Sex Talk بالعربي",
+  "title": "The Sex Talk بالعربي: Child marriage",
+  "url": "https://www.instagram.com/thesextalkarabic/"
+},
 ];

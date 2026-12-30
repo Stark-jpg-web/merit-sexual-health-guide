@@ -101,7 +101,7 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
   const strings = await loadStrings(lang);
   // Index completeness: every guide article and main page appears in the TOC,
   // grouped sensibly, in every language — new content can never be forgotten.
-  const BODY_RIGHTS = ['hormones-transgender', 'vaginal-health', 'safe-abortion', 'positive-sexual-health', 'female-genital-mutilation', 'menstrual-cycle-mood', 'beauty-standards'];
+  const BODY_RIGHTS = ['hormones-transgender', 'vaginal-health', 'positive-sexual-health', 'female-genital-mutilation', 'menstrual-cycle-mood', 'contraception-choices', 'gynecologist-visit', 'child-marriage', 'beauty-standards'];
   const allItems = bundle.tocGroups.flatMap(group => group.items);
   const byId = new Map(allItems.map(item => [item.id, item]));
   for (const section of guideSections) {

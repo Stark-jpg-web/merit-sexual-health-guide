@@ -4,7 +4,7 @@ export const en: StringDict = {
   // ---- site identity -------------------------------------------------------
   'site.brandName': 'Merit',
   'site.initiativeName': 'Merit Initiative',
-  'site.guideTitle': 'Sexual Health Guide',
+  'site.guideTitle': 'Health Guide',
   'site.slogan': 'Building a community that can access its health and legal rights',
   'about.motto': 'Our motto',
   'contact.facebookName': 'Merit',
@@ -146,7 +146,7 @@ export const en: StringDict = {
   'home.cta.symptoms': 'I have symptoms',
   'home.cta.wantTest': 'I want to get tested',
   'home.searchPlaceholder': 'Search an infection or symptom...',
-  'home.searchAria': 'Search the sexual health guide',
+  'home.searchAria': 'Search the health guide',
   'home.searchNow': 'Search',
   'home.try': 'Try:',
   'home.whereToStart': 'Where do you start?',
@@ -458,7 +458,7 @@ export const en: StringDict = {
   // ---- about page ----------------------------------------------------------
   'about.title': 'About us',
   'about.metaDescription':
-    'Learn about the Merit Initiative, with you everywhere, and its mission to provide a sexual health guide free of charge and in full confidence.',
+    'Learn about the Merit Initiative, with you everywhere, and its mission to provide a health guide free of charge and in full confidence.',
   'about.kicker': 'About the initiative',
   'about.missionBody.0':
     'After receiving repeated questions about what sexually transmitted infections are, how they spread, and the difference between an infection and a disease, the Merit Initiative prepared this guide in simple language, so that health information is easier to reach and understand.',
@@ -680,6 +680,7 @@ export const en: StringDict = {
   'assistant.possibilitiesNote': "These are only possibilities, not a diagnosis — many symptoms look alike, and testing is what confirms it.",
   'assistant.moreDetails': "Write more details for a clearer answer, and browse the guide pages on the site to learn more.",
   'assistant.related': 'You may also want:',
+  'assistant.greetingReply': "Hello and welcome to Merit 👋 How can I help? Ask me about testing, prevention, services or anything in the guide.",
   'assistant.noMatch': 'I don’t understand you. You can ask me in a different way, and if you want a stronger, faster answer, message me on WhatsApp.',
   'assistant.detailHint': 'Write more details for a more accurate answer, like: burning when urinating, discharge, red pimples on my back, itching in the pubic area, a painless sore, the condom broke…',
   'assistant.loading': 'Searching the site content…',
