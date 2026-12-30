@@ -69,6 +69,8 @@ export const de: StringDict = {
   'nav.mainNav': 'Hauptnavigation',
   'nav.drawerLinks': 'Menülinks',
   'nav.theme': 'Darstellung',
+  'nav.settings': 'Einstellungen',
+  'nav.closeSettings': 'Einstellungen schließen',
   'nav.search': 'Im Leitfaden suchen',
   'nav.searchPlaceholder': 'Im Leitfaden suchen...',
   'nav.allFree': 'Alle Leistungen von Merit sind kostenlos: PEP, PrEP, Kondome, Gleitgel, HIV-Test, Syphilis-Test, Beratung, Hautarzt, Internist und Psychotherapeut.',

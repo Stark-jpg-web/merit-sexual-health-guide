@@ -1,9 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { Info, Menu, MessageCircle, Search } from 'lucide-react';
+import { Info, Menu, MessageCircle, Search, Settings } from 'lucide-react';
 import { TOP_NAV_ITEMS } from '../../config/navigation';
 import { BrandLogo } from '../ui/BrandLogo';
-import { ThemeToggle } from '../ui/ThemeToggle';
-import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { FontSizeControl } from '../ui/FontSizeControl';
 import { useI18n } from '../../i18n/I18nProvider';
 
@@ -22,9 +20,11 @@ const NAV_LABEL_KEYS: Record<string, string> = {
 interface NavbarProps {
   onOpenSearch: () => void;
   onOpenMenu: () => void;
+  onOpenSettings: () => void;
+  settingsOpen: boolean;
 }
 
-export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
+export function Navbar({ onOpenSearch, onOpenMenu, onOpenSettings, settingsOpen }: NavbarProps) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
 
@@ -108,13 +108,24 @@ export function Navbar({ onOpenSearch, onOpenMenu }: NavbarProps) {
             </kbd>
           </button>
 
-          <LanguageSwitcher />
-
-          <div className="hidden sm:block">
+          {/* Below lg, font size stays in the navbar and language + theme
+              live in the mobile sidebar under «الإعدادات». On larger
+              screens all three move to the left settings sidebar. */}
+          <div className="hidden sm:block lg:hidden">
             <FontSizeControl />
           </div>
 
-          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            aria-haspopup="dialog"
+            aria-expanded={settingsOpen}
+            aria-label={t('nav.settings', 'الإعدادات')}
+            title={t('nav.settings', 'الإعدادات')}
+            className="hidden lg:inline-flex w-10 h-10 rounded-xl items-center justify-center text-text-muted hover:text-text hover:bg-surface-muted transition shrink-0"
+          >
+            <Settings className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </header>

@@ -69,6 +69,8 @@ export const en: StringDict = {
   'nav.mainNav': 'Main navigation',
   'nav.drawerLinks': 'Menu links',
   'nav.theme': 'Appearance',
+  'nav.settings': 'Settings',
+  'nav.closeSettings': 'Close settings',
   'nav.search': 'Search the guide',
   'nav.searchPlaceholder': 'Search the guide...',
   'nav.allFree': 'All Merit services are free: PEP, PrEP, condoms, lubricant, HIV test, syphilis test, consultation, dermatologist, internal medicine doctor and therapist.',

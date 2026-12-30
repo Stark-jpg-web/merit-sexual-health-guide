@@ -64,6 +64,8 @@ export const hi: StringDict = {
   "nav.mainNav": "मुख्य नेविगेशन",
   "nav.drawerLinks": "मेनू लिंक",
   "nav.theme": "उपस्थिति",
+  "nav.settings": "सेटिंग्स",
+  "nav.closeSettings": "सेटिंग्स बंद करें",
   "nav.search": "गाइड",
   "nav.searchPlaceholder": "गाइड खोजें...",
   "nav.allFree": "Merit की सभी सेवाएँ निःशुल्क हैं: PEP, PrEP, कंडोम, लुब्रिकेंट, एचआईवी जांच, सिफलिस जांच, परामर्श, त्वचा रोग विशेषज्ञ, इंटरनल मेडिसिन डॉक्टर और मनोचिकित्सक।",

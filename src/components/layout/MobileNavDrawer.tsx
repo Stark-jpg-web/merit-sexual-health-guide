@@ -11,7 +11,6 @@ import {
   ShieldPlus,
   Syringe,
   TriangleAlert,
-  ArrowUp,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -20,7 +19,6 @@ import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
-import { FontSizeControl } from '../ui/FontSizeControl';
 import { useI18n } from '../../i18n/I18nProvider';
 
 interface MobileNavDrawerProps {
@@ -105,36 +103,26 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
         </nav>
 
         <div className="p-4 border-t border-border bg-band space-y-3">
-          <div>
-            <span className="block text-xs font-bold text-text-muted mb-2">
-              {t('nav.theme', 'مظهر الموقع')}
-            </span>
-            <ThemeToggle variant="segmented" />
-          </div>
-          <div>
-            <span className="block text-xs font-bold text-text-muted mb-2">
-              {t('font.label', 'حجم الخط')}
-            </span>
-            <FontSizeControl variant="segmented" />
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-              onClose();
-            }}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-text text-[13px] font-bold hover:border-primary transition"
-          >
-            <ArrowUp className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-            <span>{t('nav.backToTop', 'العودة إلى أعلى الصفحة')}</span>
-          </button>
-          <div>
-            <span className="block text-xs font-bold text-text-muted mb-2">
-              {t('switcher.label', 'اللغة')}
-            </span>
-            <LanguageSwitcher variant="full" />
-          </div>
+          <section aria-labelledby="drawer-settings-heading" className="space-y-3">
+            <h2
+              id="drawer-settings-heading"
+              className="m-0 text-sm font-bold text-text"
+            >
+              {t('nav.settings', 'الإعدادات')}
+            </h2>
+            <div>
+              <span className="block text-xs font-bold text-text-muted mb-2">
+                {t('nav.theme', 'مظهر الموقع')}
+              </span>
+              <ThemeToggle variant="segmented" />
+            </div>
+            <div>
+              <span className="block text-xs font-bold text-text-muted mb-2">
+                {t('switcher.label', 'اللغة')}
+              </span>
+              <LanguageSwitcher variant="full" />
+            </div>
+          </section>
           <p className="m-0 text-xs text-text-subtle leading-relaxed">
             {t('nav.allFree', 'كل خدمات مبادرة ميريت مجانية: PEP، PrEP، الواقي، المزلق، تحليل HIV، تحليل الزهري، الاستشارة، وطبيب الجلدية والباطنة والنفسي.')}
           </p>
