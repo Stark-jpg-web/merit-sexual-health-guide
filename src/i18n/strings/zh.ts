@@ -426,7 +426,6 @@ export const zh: StringDict = {
   "sources.lastReview": "最后一次医疗审查：",
   "sources.itemLastReviewed": "最后审查",
   "sources.notReviewedYet": "尚未完成",
-  "urgent.print": "打印 / 保存为 PDF",
   "sources.callout": "该版本借鉴了世界卫生组织和疾病控制与预防中心和 aidsmap 的情况说明书和指南。",
   "sources.whoGroup": "世界卫生组织 (WHO)",
   "sources.cdcGroup": "疾病控制与预防中心 (CDC)",

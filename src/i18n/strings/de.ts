@@ -409,7 +409,6 @@ export const de: StringDict = {
   'urgent.form.since': 'vor',
   'urgent.bookSoon': 'Bald einen Termin vereinbaren',
   'urgent.waNow': 'Jetzt WhatsApp',
-  'urgent.print': 'Drucken / Als PDF speichern',
   'opt.خلال 24 ساعة': 'Innerhalb von 24 Stunden',
   'opt.24–48 ساعة': '24–48 Stunden',
   'opt.48–72 ساعة': '48–72 Stunden',

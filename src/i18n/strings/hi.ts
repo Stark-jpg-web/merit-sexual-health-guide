@@ -426,7 +426,6 @@ export const hi: StringDict = {
   "sources.lastReview": "अंतिम चिकित्सा समीक्षा:",
   "sources.itemLastReviewed": "अंतिम समीक्षा",
   "sources.notReviewedYet": "अभी तक पूरा नहीं हुआ",
-  "urgent.print": "प्रिंट करें / PDF के रूप में सहेजें",
   "sources.callout": "यह संस्करण विश्व स्वास्थ्य संगठन और रोग नियंत्रण और रोकथाम केंद्रों और aidsmap के तथ्य पत्रों और दिशानिर्देशों पर आधारित है।",
   "sources.whoGroup": "विश्व स्वास्थ्य संगठन (WHO)",
   "sources.cdcGroup": "रोग नियंत्रण और रोकथाम केंद्र (सीडीसी)",

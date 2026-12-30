@@ -8,6 +8,7 @@ import { buildAssistantDocs } from '../components/assistant/buildAssistantDocs';
 import { newsForLanguage } from '../pages/NewsPage';
 import { NEWS_ARTICLES } from '../data/news';
 import { NEWS_ARTICLES_EN } from './content/en/news';
+import sitemapXml from '../../public/sitemap.xml?raw';
 
 describe('language coverage', () => {
   it('offers all ten languages in production', () => {
@@ -60,6 +61,27 @@ describe('language coverage', () => {
       }
     });
   }
+
+  // Ali: «مع كل تحديث الفهرس» — the index is updated with every update.
+  it('index (TOC + chips + sitemap) includes every article and page exactly once', async () => {
+    const pages = ['testing','prevention','vaccines','urgent','services','news','search','about','contact','sources','privacy'];
+    const latest = ['female-genital-mutilation','menstrual-cycle-mood','beauty-standards'];
+    for (const { code } of LANGUAGES) {
+      const bundle = await loadContent(code);
+      const tocIds = bundle.tocGroups.flatMap(group => group.items).map(item => item.id);
+      expect(new Set(tocIds).size).toBe(tocIds.length);
+      expect(tocIds.sort()).toEqual([...bundle.guideSections.map(s => s.slug), ...pages].sort());
+      for (const slug of latest) expect(tocIds).toContain(slug);
+      expect(bundle.mobileChips.map(c => c.id).sort())
+        .toEqual(bundle.guideSections.map(s => s.slug).sort());
+    }
+    const sitemap = sitemapXml as string;
+    for (const section of CONTENT_AR.guideSections) {
+      expect(sitemap).toContain(`#/guide/${section.slug}</loc>`);
+    }
+    for (const page of pages) expect(sitemap).toContain(`#/${page}</loc>`);
+    expect(sitemap.match(/<url>/g)).toHaveLength(CONTENT_AR.guideSections.length + pages.length + 2);
+  });
 
   it('fills only missing sections and summaries from English', async () => {
     const fr = await loadContent('fr');
