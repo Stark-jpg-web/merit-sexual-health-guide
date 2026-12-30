@@ -7,6 +7,10 @@
  * network calls, so it is fully deterministic and unit-testable.
  */
 import { SEARCH_SYNONYMS } from '../data/searchSynonyms';
+import {
+  matchPredefinedReply,
+  type PredefinedReply,
+} from './predefinedReplies';
 import { normalizeArabic } from './normalizeArabic';
 
 export interface AssistantPassage {
@@ -52,6 +56,13 @@ export interface AssistantAnswer {
 export interface AssistantOptions {
   /** Doc ids to leave out of ranking (e.g. a possibility the user rejected). */
   excludeDocIds?: Iterable<string>;
+  /**
+   * Predefined replies («ردود مسبقة», >1,500 per language) generated from
+   * this site's content. An exact predefined question returns its reply
+   * directly; a strong keyword match refines the excerpt of the ranked
+   * hit for the same doc. Answers stay verbatim site excerpts.
+   */
+  predefinedReplies?: PredefinedReply[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -887,6 +898,26 @@ export function askSiteAssistant(
   if (tokens.length === 0 || availableDocs.length === 0) {
     return { urgent, hits: [], confident: false };
   }
+  const predefined = options?.predefinedReplies?.length
+    ? matchPredefinedReply(options.predefinedReplies, query, excluded)
+    : null;
+  if (predefined?.exact) {
+    const doc = availableDocs.find((d) => d.id === predefined.reply.docId);
+    if (doc) {
+      return {
+        urgent,
+        confident: true,
+        hits: [
+          {
+            doc,
+            excerpt: predefined.reply.answer,
+            heading: predefined.reply.heading,
+            score: 100,
+          },
+        ],
+      };
+    }
+  }
   const contentPhrase = tokens.length >= 2 ? tokens.join(' ') : '';
   const synonyms = matchSynonyms(tokens, normalizeForSearch(query));
   const symptomRanking = rankSymptoms(availableDocs, query);
@@ -1068,5 +1099,31 @@ export function askSiteAssistant(
         (top.hit.symptomScore ?? 0) >= 18),
   );
 
-  return { urgent, hits: ranked.slice(0, MAX_HITS).map((entry) => entry.hit), confident };
+  const hits = ranked.slice(0, MAX_HITS).map((entry) => entry.hit);
+  if (predefined && !predefined.exact) {
+    const sameDoc = hits.find((hit) => hit.doc.id === predefined.reply.docId);
+    if (sameDoc && confident) {
+      // Keyword-matched predefined reply: use its precise passage excerpt.
+      sameDoc.excerpt = predefined.reply.answer;
+      sameDoc.heading = predefined.reply.heading ?? sameDoc.heading;
+    } else if (!confident && predefined.coverage >= 0.75) {
+      const doc = availableDocs.find((d) => d.id === predefined.reply.docId);
+      if (doc) {
+        return {
+          urgent,
+          confident: true,
+          hits: [
+            {
+              doc,
+              excerpt: predefined.reply.answer,
+              heading: predefined.reply.heading,
+              score: Math.round(predefined.coverage * 100),
+            },
+            ...hits.filter((hit) => hit.doc.id !== doc.id),
+          ].slice(0, MAX_HITS),
+        };
+      }
+    }
+  }
+  return { urgent, hits, confident };
 }
