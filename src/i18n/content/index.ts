@@ -118,6 +118,7 @@ export async function withFallback(bundle: ContentBundle, lang: LangCode): Promi
     vaccines: { label: strings['nav.vaccines'] ?? 'Vaccines', route: '/vaccines', keywords: 'HAV HBV HPV Mpox vaccine' },
     urgent: { label: strings['nav.urgent'] ?? 'Urgent', route: '/urgent', keywords: 'urgent 72' },
     services: { label: strings['nav.services'] ?? 'Services', route: '/services', keywords: 'services quiz' },
+    booking: { label: strings['booking.title'] ?? 'Book an appointment', route: '/booking', keywords: 'booking appointment register' },
     news: { label: strings['nav.news'] ?? 'News', route: '/news', keywords: 'news' },
     search: { label: strings['search.title'] ?? 'Search', route: '/search', keywords: 'search' },
     about: { label: strings['nav.about'] ?? 'About', route: '/about', keywords: 'about Merit' },
