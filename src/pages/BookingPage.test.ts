@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyBooking, maxIso, normalizePhone, servicesConflict, todayIso, validateBooking } from './BookingPage';
+import { calendarDates, emptyBooking, isBookingDateAvailable, maxIso, normalizePhone, displayContact, serviceWeekdays, servicesConflict, todayIso, validateBooking, validatePhone, visitWeekdays, weekdayName } from './BookingPage';
 const today = new Date('2026-12-31T10:00:00'); // Thursday
 const ok = { ...emptyBooking, name:'علي', age:'25', contact:'01155890128', services:[4], date:'2027-01-03', time:'15:00' }; // Sunday
 describe('booking', () => {
@@ -19,6 +19,33 @@ describe('booking', () => {
   it('two visits validate both days', () => {
     expect(validateBooking({...ok,services:[7,8],comeTwice:true,date2:'2027-01-04',time2:'12:00'},today)).toEqual({});
     expect(validateBooking({...ok,services:[7,8],comeTwice:true,date2:'2027-01-01',time2:'12:00'},today).date2).toBe('date'); });
+  it('calendar highlights only the chosen service days (PrEP Wednesday only)', () => {
+    expect(serviceWeekdays([1])).toEqual([3]);
+    expect(serviceWeekdays([7,4])).toEqual([0]); // derm Sun + daily service
+    expect(serviceWeekdays([7,8])).toEqual([]); // conflict: no shared day
+    expect(visitWeekdays([7,8], true)).toEqual([0,1]); // two visits: Sun or Mon
+    expect(isBookingDateAvailable('2027-01-06', [1], false, today)).toBe(true); // Wednesday
+    expect(isBookingDateAvailable('2027-01-03', [1], false, today)).toBe(false); // Sunday, PrEP off
+    expect(isBookingDateAvailable('2027-01-01', [4], false, today)).toBe(false); // Friday off
+    expect(isBookingDateAvailable('2027-01-02', [4], false, today)).toBe(false); // Saturday off
+    expect(calendarDates(today, 7)[0]).toBe('2026-12-27'); // Sunday of that week
+    expect(weekdayName(3, 'ar')).toContain('الأربعاء'); });
+  it('two visits must together cover both services', () => {
+    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date:'2027-01-03',date2:'2027-01-10',time2:'12:00'},today).date2).toBe('closed'); });
+  it('validates phone numbers and international codes', () => {
+    expect(validatePhone('01155890128', '+20')).toBe('');
+    expect(validatePhone('01012345678', '+20')).toBe('');
+    expect(validatePhone('01312345678', '+20')).toBe('phone'); // 013 is not an Egyptian mobile prefix
+    expect(validatePhone('0115589012', '+20')).toBe('phone'); // too short
+    expect(validatePhone('+966501234567', '+20')).toBe('international'); // دا لو رقم دولي اختار المفتاح
+    expect(validatePhone('+966501234567', '+966')).toBe('');
+    expect(validatePhone('00966501234567', '+966')).toBe('');
+    expect(validatePhone('966501234567', '+20')).toBe('international'); // code without +
+    expect(validatePhone('0501234567', '+966')).toBe('');
+    expect(validatePhone('@merit_user', '+20', 'telegram')).toBe('');
+    expect(validateBooking({...ok, contact:'+966501234567'}, today).contact).toBe('international');
+    expect(validateBooking({...ok, contact:'+966501234567', countryCode:'+966'}, today)).toEqual({});
+    expect(displayContact({...ok, contact:'01155890128'})).toBe('+201155890128'); });
   it('window/time bounds', () => {
     expect(validateBooking({...ok,date:maxIso(today)},today).date).toBeUndefined();
     expect(validateBooking({...ok,time:'03:00'},today).time).toBe('time');
