@@ -298,7 +298,7 @@ export const TOC_GROUPS: TocGroup[] = [
         label: 'حجز معاد',
         route: '/booking',
         isPage: true,
-        keywords: 'حجز معاد موعد تسجيل booking appointment',
+        keywords: 'طلب خدمة حجز معاد موعد تسجيل سيجنال تليجرام واتساب booking appointment service request signal telegram whatsapp',
       },
       {
         id: 'contact',

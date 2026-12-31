@@ -1,3 +1,2 @@
-// Paste the deployed Google Apps Script web-app URL here (see docs/booking-setup.md).
-// Empty = form shows a WhatsApp fallback instead of pretending to register.
+// Booking is frontend-only: WhatsApp prefilled link, no backend endpoint.
 export const BOOKING_ENDPOINT = '';

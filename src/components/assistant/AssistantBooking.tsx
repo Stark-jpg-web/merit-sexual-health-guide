@@ -1,74 +1,71 @@
 import { FormEvent, useState } from 'react';
-import { Copy } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nProvider';
-import { BOOKING_ENDPOINT } from '../../config/booking';
-import { validateBooking, normalizePhone, todayIso, maxIso } from '../../pages/BookingPage';
+import { SITE_CONFIG } from '../../config/siteConfig';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
+import { BookingValues, emptyBooking, maxIso, servicesConflict, todayIso, validateBooking } from '../../pages/BookingPage';
 
-/** In-chat booking, same simple shape/backend as /booking: WhatsApp number + day + time only.
- *  No name/service/health detail, no simulated success, PII never logged to assistant sheet. */
+/** In-chat service request, same 3 steps as /booking. Frontend only:
+ *  opens WhatsApp prefilled; nothing is sent or logged by the site. */
 export default function AssistantBooking() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState({ phone: '', date: '', time: '' });
-  const [state, setState] = useState<'idle'|'sending'|'done'|'fallback'|'unavailable'|'error'>('idle');
-  const [reference, setReference] = useState('');
+  const [form, setForm] = useState<BookingValues>(emptyBooking);
   const [errors, setErrors] = useState<Record<string,string>>({});
-  const field = 'w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-base text-text outline-none focus:border-primary';
-  const set = (k: string) => (e: any) => setForm(f => ({ ...f, [k]: e.target.value }));
-  const valid = () => { const e = validateBooking(form); return step === 0 ? !e.date && !e.time : !e.phone; };
-  const next = () => valid() ? (setErrors({}), setStep(s => Math.min(2, s + 1))) : setErrors(validateBooking(form));
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    const errs = validateBooking(form); setErrors(errs);
-    if (Object.keys(errs).length) return;
-    if (!BOOKING_ENDPOINT.startsWith('https://')) { setState('fallback'); return; }
-    setState('sending');
-    try {
-      const res = await fetch(BOOKING_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: JSON.stringify({ action: 'book', ...form, phone: normalizePhone(form.phone), language: lang }) });
-      const data = await res.json().catch(() => null);
-      if (data?.ok) { setReference(typeof data.reference === 'string' ? data.reference : ''); setState('done'); }
-      else setState(data?.error === 'unavailable' ? 'unavailable' : 'error');
-    } catch { setState('error'); }
-  }
-  if (state === 'done') return (
-    <div role="status" className="rounded-2xl border border-note-border bg-note-bg p-4 text-center space-y-3">
-      <p className="font-bold m-0">{t('booking.confirmed','اتأكد الحجز. خلي المرجع خاص بيك.')}</p>
-      {reference && <>
-        <p className="text-xl font-black tracking-widest m-0" dir="ltr">{reference}</p>
-        <button type="button" onClick={() => navigator.clipboard?.writeText(reference)} className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 font-bold text-sm">
-          <Copy className="w-4 h-4" aria-hidden="true" />{t('booking.copy','انسخ المرجع')}</button>
-      </>}
-    </div>);
-  const err = (k: string) => errors[k] ? <span role="alert" className="text-sm text-red-600 dark:text-red-400">{t('booking.error','راجع الخانة دي من فضلك.')}</span> : null;
+  const field='w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-base text-text outline-none focus:border-primary';
+  const set=(k:keyof BookingValues)=>(e:{target:{value:string}})=>setForm(f=>({...f,[k]:e.target.value}));
+  const serviceName=(i:number)=> i<SITE_CONFIG.freeServices.length ? t(`site.free.${i}`,SITE_CONFIG.freeServices[i]) : t('services.labHeading','خصم على تحاليل المعامل');
+  const conflict=servicesConflict(form.services);
+  const err=(k:string)=>errors[k]?<span role="alert" className="text-sm text-red-600 dark:text-red-400">{errors[k]==='closed'?t('booking.closedDay','مش شغالين في اليوم ده. اختار يوم تاني.'):t('booking.error','راجع الخانة دي من فضلك.')}</span>:null;
+  const stepValid=(s:number)=>{const e=validateBooking(form);return s===0?!e.name&&!e.age&&!e.contact:s===1?!e.services&&(!conflict||form.comeTwice):Object.keys(e).length===0;};
+  const next=()=>stepValid(step)?(setErrors({}),setStep(s=>Math.min(2,s+1))):setErrors(validateBooking(form));
+  const message=[`${t('booking.title','طلب خدمة / حجز معاد')} — ميريت`,`${t('booking.name','الاسم')}: ${form.name}`,`${t('booking.age','السن')}: ${form.age}`,
+    `${t('booking.contactMethod','طريقة التواصل')}: ${form.contactMethod} — ${form.contact}`,
+    `${t('booking.service','طلب الخدمة')}: ${form.services.map(serviceName).join('، ')}`,`${t('booking.date','اليوم')}: ${form.date} ${form.time}`,
+    ...(form.comeTwice?[`${t('booking.secondVisit','الزيارة التانية')}: ${form.date2} ${form.time2}`]:[])].join('\n');
+  const submit=(e:FormEvent)=>{e.preventDefault();const errs=validateBooking(form);setErrors(errs);
+    if(Object.keys(errs).length) return; window.open(buildWhatsappUrl(message),'_blank','noopener,noreferrer');};
+  const L=({children}:{children:React.ReactNode})=><label className="block space-y-1">{children}</label>;
+  const T=({children}:{children:React.ReactNode})=><span className="text-sm font-bold">{children}</span>;
   return (
-    <form onSubmit={submit} noValidate className="rounded-2xl border border-border bg-surface p-4 space-y-3" aria-label={t('booking.title','حجز معاد')}>
-      <p className="font-bold m-0">{t('booking.title','حجز معاد')}</p>
-      <p className="text-sm text-text-muted m-0">{t('booking.intro','اختار يوم ووقت يناسبك وسيب رقم واتساب. فريق ميريت هيكمل معاك على واتساب لتأكيد المعاد. مش محتاج تكتب اسمك.')}</p>
-      {step === 0 && <>
-        <label className="block space-y-1"><span className="text-sm font-bold">{t('booking.date','اليوم')}</span>
-          <input type="date" min={todayIso()} max={maxIso()} value={form.date} onChange={set('date')} className={field} />{err('date')}</label>
-        <label className="block space-y-1"><span className="text-sm font-bold">{t('booking.time','المعاد')}</span>
-          <input type="time" min="08:00" max="21:59" value={form.time} onChange={set('time')} className={field} />{err('time')}</label>
+    <form onSubmit={submit} noValidate className="rounded-2xl border border-border bg-surface p-4 space-y-3" aria-label={t('booking.title','طلب خدمة / حجز معاد')}>
+      <p className="font-bold m-0">{t('booking.title','طلب خدمة / حجز معاد')} — {step+1}/3</p>
+      {step===0 && <>
+        <L><T>{t('booking.name','الاسم')}</T><input value={form.name} onChange={set('name')} className={field}/>{err('name')}</L>
+        <L><T>{t('booking.age','السن')}</T><input type="number" inputMode="numeric" value={form.age} onChange={set('age')} className={field}/>{err('age')}</L>
+        <L><T>{t('booking.contactMethod','طريقة التواصل')}</T>
+          <select value={form.contactMethod} onChange={set('contactMethod')} className={field}>
+            <option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="signal">Signal</option></select></L>
+        <L><T>{t('booking.contactHandle','اليوزر أو رقم التواصل')}</T><input value={form.contact} onChange={set('contact')} dir="ltr" className={field}/>{err('contact')}</L>
       </>}
-      {step === 1 && <label className="block space-y-1"><span className="text-sm font-bold">{t('booking.phone','رقم واتساب')}</span>
-        <input type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} className={field} />{err('phone')}</label>}
-      {step === 2 && <dl className="space-y-1.5 text-sm m-0">
-        {[[t('booking.date','اليوم'),form.date],[t('booking.time','المعاد'),form.time],[t('booking.phone','رقم واتساب'),form.phone]]
-          .map(([k,v]) => <div key={k} className="flex justify-between gap-3 border-b border-border pb-1.5"><dt className="text-text-muted">{k}</dt><dd className="font-bold m-0">{v}</dd></div>)}
-      </dl>}
-      <p className="text-xs text-text-muted m-0">{t('booking.privacy','طلبك بيروح لجدول حجز ميريت الخاص، ومفيش حاجة بتتخزن على الموقع.')}</p>
-      {state==='unavailable' && <p role="alert" className="font-bold text-red-600 dark:text-red-400 m-0">{t('booking.unavailable','المعاد ده محجوز. اختار وقت تاني.')}</p>}
-      {state==='error' && <p role="alert" className="font-bold text-red-600 dark:text-red-400 m-0">{t('booking.error','راجع الخانة دي من فضلك.')}</p>}
-      {state==='fallback' && <p role="alert" className="text-sm font-bold m-0">{t('booking.fallback','الحجز الإلكتروني لسه مش متفعل، ابعتلنا على واتساب وهنسجلك.')}{' '}
-        <a className="underline text-primary" target="_blank" rel="noopener noreferrer" href={buildWhatsappUrl(`${t('booking.title','حجز معاد')} — ${form.date} ${form.time}`)}>WhatsApp</a></p>}
+      {step===1 && <>
+        <p className="text-sm font-bold m-0">{t('booking.step2','طلب الخدمة')}</p>
+        <div className="grid grid-cols-1 gap-2" role="group" aria-label={t('booking.step2','طلب الخدمة')}>
+          {Array.from({length:SITE_CONFIG.freeServices.length+1},(_,i)=>{const a=form.services.includes(i);return (
+            <button key={i} type="button" aria-pressed={a} onClick={()=>setForm(f=>({...f,comeTwice:false,services:a?f.services.filter(s=>s!==i):[...f.services,i]}))}
+              className={`text-start rounded-xl border px-3 py-2.5 text-sm font-bold ${a?'border-primary bg-accent-soft':'border-border'}`}>{i+1}. {serviceName(i)}</button>);})}
+        </div>{err('services')}
+        {conflict && <div role="alert" className="rounded-xl border border-note-border bg-note-bg p-3 space-y-2">
+          <p className="m-0 font-bold text-sm">{t('booking.conflict','في تعارض في المواعيد تحب تيجي مرتين؟')}</p>
+          <div className="flex gap-2">
+            <button type="button" aria-pressed={form.comeTwice} onClick={()=>setForm(f=>({...f,comeTwice:true}))} className="rounded-full border border-border px-3 py-2 text-sm font-bold">{t('booking.comeTwice','أيوه، آجي مرتين')}</button>
+            <button type="button" onClick={()=>setForm(f=>({...f,comeTwice:false,services:[]}))} className="rounded-full border border-border px-3 py-2 text-sm font-bold">{t('booking.adjustServices','لا، أغيّر الخدمات')}</button>
+          </div></div>}
+      </>}
+      {step===2 && <>
+        <p className="text-xs text-text-muted m-0">{t('booking.noPersonal','مفيش أي بيانات شخصية تانية مطلوبة. الحجز باليوم والساعة، وأي يوم مش شغالين فيه بيترفض تلقائياً.')}</p>
+        <L><T>{t('booking.date','اليوم')}</T><input type="date" min={todayIso()} max={maxIso()} value={form.date} onChange={set('date')} className={field}/>{err('date')}</L>
+        <L><T>{t('booking.time','الساعة')}</T><input type="time" min="08:00" max="21:59" value={form.time} onChange={set('time')} className={field}/>{err('time')}</L>
+        {form.comeTwice && <>
+          <L><T>{t('booking.secondVisit','الزيارة التانية')} — {t('booking.date','اليوم')}</T><input type="date" min={todayIso()} max={maxIso()} value={form.date2} onChange={set('date2')} className={field}/>{err('date2')}</L>
+          <L><T>{t('booking.secondVisit','الزيارة التانية')} — {t('booking.time','الساعة')}</T><input type="time" min="08:00" max="21:59" value={form.time2} onChange={set('time2')} className={field}/>{err('time2')}</L>
+        </>}
+      </>}
       <div className="flex gap-2">
-        {step > 0 && <button type="button" onClick={() => setStep(s=>s-1)} className="rounded-xl border border-border px-4 py-2.5 font-bold">{t('booking.back','رجوع')}</button>}
-        {step < 2
+        {step>0 && <button type="button" onClick={()=>setStep(s=>s-1)} className="rounded-xl border border-border px-4 py-2.5 font-bold">{t('booking.back','رجوع')}</button>}
+        {step<2
           ? <button type="button" onClick={next} className="flex-1 rounded-xl bg-primary text-primary-ink px-4 py-2.5 font-bold">{t('booking.next','التالي')}</button>
-          : <button type="submit" disabled={state==='sending'} aria-busy={state==='sending'} className="flex-1 rounded-xl bg-primary text-primary-ink px-4 py-2.5 font-bold disabled:opacity-70">
-              {state==='sending' ? t('booking.sending','بيتسجل…') : t('booking.confirm','تأكيد الحجز')}</button>}
+          : <button type="submit" className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-ink px-4 py-2.5 font-bold"><MessageCircle className="w-4 h-4" aria-hidden="true"/>{t('booking.confirm','ابعت على واتساب')}</button>}
       </div>
     </form>);
 }

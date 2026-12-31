@@ -346,7 +346,7 @@ export function buildAssistantDocs(
     title: t('booking.title', 'حجز معاد'),
     route: '/booking',
     keywords:
-      'حجز معاد احجز موعد تسجيل حجز خدمة الغاء إلغاء تعديل موعد booking appointment book register cancel reschedule',
+      'طلب خدمة حجز معاد احجز موعد تسجيل خدمة سيجنال تليجرام واتساب booking appointment service request signal telegram whatsapp',
     passages: [
       {
         heading: t('booking.title', 'حجز معاد'),
