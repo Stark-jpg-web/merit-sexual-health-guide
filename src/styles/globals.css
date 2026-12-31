@@ -893,3 +893,54 @@ main table tr:nth-child(even) td { background-color: var(--surface-muted); }
   .motion-skeleton { animation: none; }
   .motion-search-expand:hover, .motion-search-expand:focus-visible { min-width: 2.75rem; }
 }
+
+/* Public-health editorial refine (feat/public-health-refine): a human-led
+   community initiative, not a SaaS dashboard. Flat surfaces, restrained
+   colour, hairline rules instead of floating cards, no decorative gradients
+   or hover theatrics. Structure, brand, RTL and all languages preserved.
+   Sex Talk article variant intentionally untouched (owner-directed). */
+.site-nav { box-shadow: none; border-bottom: 1px solid var(--border); }
+.merit-card { border-radius: .75rem; box-shadow: none; }
+.page-intro, .welcome, .services-panel {
+  background: var(--band);
+  border-radius: .75rem;
+}
+.home-layout .welcome { background: var(--band); border-radius: .75rem; }
+.welcome-art { filter: none; }
+.welcome form { border-radius: .75rem; box-shadow: none; }
+.welcome form button { border-radius: .5rem; }
+.suggested-search button { border-radius: .5rem; }
+.quick-access a, .featured-reading a {
+  border-radius: .75rem; box-shadow: none;
+}
+.quick-access a > svg:first-child, .featured-reading a > svg:first-child {
+  border-radius: .5rem; height: 2.6rem; width: 2.6rem; padding: .6rem;
+}
+.featured-reading a { background: var(--surface); border: 1px solid var(--border); }
+.category-card {
+  border-radius: .75rem;
+  border-top: .2rem solid var(--ink);
+  background: var(--surface);
+  background-image: none;
+}
+.category-symbol { border-radius: .5rem; }
+.home-layout .services-panel { box-shadow: none; border-radius: .75rem; }
+.mission > div { border-radius: .75rem; }
+.page-transition aside { border-radius: .75rem; box-shadow: none; }
+main a.bg-primary, main a.bg-wa-green { border-radius: .625rem; }
+main .rounded-md { border-radius: .625rem; }
+.skip-link { border-radius: .5rem; box-shadow: none; }
+/* Editorial reading measure: health information is the focus. */
+main article p, main article li { max-width: 68ch; }
+.home-layout h2:not(.sr-only) { letter-spacing: 0; }
+html[dir='ltr'] .home-layout h2:not(.sr-only) { letter-spacing: -.01em; }
+/* Motion only where it aids orientation: gentler, shorter, no lift/rotate. */
+.page-transition { animation-duration: .18s; }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+.reveal { transform: translateY(6px); transition-duration: .45s, .45s; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .category-card, .quick-access a, .featured-reading a { transition: border-color .18s, background-color .18s; }
+  .quick-access a:hover, .featured-reading a:hover { transform: none; box-shadow: none; border-color: var(--primary); }
+  .category-card:hover .category-symbol { transform: none; }
+}
+@media print { .merit-card, .quick-access a { box-shadow: none; } }
