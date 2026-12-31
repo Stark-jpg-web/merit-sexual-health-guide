@@ -346,11 +346,11 @@ export function buildAssistantDocs(
     title: t('booking.title', 'حجز معاد'),
     route: '/booking',
     keywords:
-      'طلب خدمة حجز معاد احجز موعد تسجيل خدمة سيجنال تليجرام واتساب booking appointment service request signal telegram whatsapp',
+      'طلب خدمة حجز معاد احجز موعد تسجيل خدمة سيجنال تليجرام واتساب كلندر تقويم أيام الشغل مواعيد الخدمات هتيجي مرتين تعارض booking appointment service request signal telegram whatsapp calendar working days',
     passages: [
       {
         heading: t('booking.title', 'حجز معاد'),
-        text: `${t('booking.intro', 'احجز مع ميريت بسرية تامة وهنكلمك للتأكيد.')} ${t('booking.privacy', 'بياناتك تُستخدم بس للتواصل معاك وتأكيد المعاد، ومش بتتشارك مع حد.')}`,
+        text: `${t('booking.intro', 'احجز مع ميريت بسرية تامة وهنكلمك للتأكيد.')} ${t('booking.workingDays', 'أيام الشغل: من الأحد للخميس.')} ${t('booking.calendarHint', 'في الكالندر، اليوم المظلّل هو اللي الخدمة اللي اخترتها متوفرة فيه، وباقي الأيام مظلّلة ومش متاحة للخدمة دي.')} ${t('booking.conflictWhy', 'لو الخدمات اللي اخترتها مش بتتقدم في نفس اليوم، هنسألك تحب تيجي مرتين ولا لأ، لأن كل خدمة ليها أيامها ومش هينفع يتعملوا كلهم في زيارة واحدة.')}`,
       },
     ],
   });
