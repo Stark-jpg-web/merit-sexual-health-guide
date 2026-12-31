@@ -33,7 +33,7 @@ describe('language coverage', () => {
       // Index completeness: every article + main page, every language.
       const tocIds = toc.map(item => item.id);
       for (const section of bundle.guideSections) expect(tocIds).toContain(section.slug);
-      for (const id of ['testing','prevention','vaccines','urgent','services','news','search','about','contact','sources','privacy']) {
+      for (const id of ['testing','prevention','vaccines','urgent','services','booking','news','search','about','contact','sources','privacy']) {
         expect(tocIds).toContain(id);
       }
       expect(bundle.tocGroups.find(g => g.id === 'body-rights')?.items.map(i => i.id))
@@ -63,7 +63,7 @@ describe('language coverage', () => {
 
   // Ali: «مع كل تحديث الفهرس» — the index is updated with every update.
   it('index (TOC + chips + sitemap) includes every article and page exactly once', async () => {
-    const pages = ['testing','prevention','vaccines','urgent','services','news','search','about','contact','sources','privacy'];
+    const pages = ['testing','prevention','vaccines','urgent','services','booking','news','search','about','contact','sources','privacy'];
     const latest = ['female-genital-mutilation','menstrual-cycle-mood','contraception-choices','gynecologist-visit','child-marriage','beauty-standards'];
     for (const { code } of LANGUAGES) {
       const bundle = await loadContent(code);

@@ -293,6 +293,13 @@ export const TOC_GROUPS: TocGroup[] = [
         keywords: 'خدمات PEP PrEP واقي مزلق تحليل استشارة طبيب خصم معامل',
       },
       {
+        id: 'booking',
+        label: 'حجز معاد',
+        route: '/booking',
+        isPage: true,
+        keywords: 'حجز معاد موعد تسجيل booking appointment',
+      },
+      {
         id: 'contact',
         label: 'تواصل معانا',
         route: '/contact',
