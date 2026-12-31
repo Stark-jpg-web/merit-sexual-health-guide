@@ -12,6 +12,7 @@ import {
   Syringe,
   TriangleAlert,
   Sparkles,
+  CalendarCheck,
   X,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/siteConfig';
@@ -33,6 +34,7 @@ const DRAWER_LINKS: { to: string; label: string; icon: typeof Home; end?: boolea
   { to: '/vaccines', label: 'اللقاحات', icon: Syringe, key: 'nav.vaccines' },
   { to: '/urgent', label: 'إمتى أطلب مساعدة؟ (طوارئ)', icon: TriangleAlert, urgent: true, key: 'nav.urgentFull' },
   { to: '/services', label: 'خدماتنا', icon: Sparkles, key: 'nav.services' },
+  { to: '/booking', label: 'حجز معاد', icon: CalendarCheck, key: 'booking.title' },
   { to: '/news', label: 'الأخبار', icon: Newspaper, key: 'nav.news' },
   { to: '/sources', label: 'المصادر الطبية', icon: BookCheck, key: 'nav.sources' },
   { to: '/about', label: 'إحنا مين؟', icon: Info, key: 'nav.about' },

@@ -1,7 +1,7 @@
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, HeartHandshake, Newspaper, ListChecks } from 'lucide-react';
+import { Search, ShieldCheck, FlaskConical, ShieldPlus, BookOpenText, HeartHandshake, Newspaper, ListChecks, CalendarCheck } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useContent } from '../i18n/useContent';
@@ -126,6 +126,14 @@ export default function HomePage({
           <span>
             <strong>{t('home.qa.prevention.title', 'PrEP وPEP')}</strong>
             {t('home.qa.prevention.sub', 'احمي نفسك بثقة')}
+          </span>
+          <ForwardArrow />
+        </Link>
+        <Link to="/booking">
+          <CalendarCheck aria-hidden />
+          <span>
+            <strong>{t('booking.title', 'حجز معاد')}</strong>
+            {t('booking.intro', 'احجز مع ميريت بسرية تامة وهنكلمك للتأكيد.')}
           </span>
           <ForwardArrow />
         </Link>

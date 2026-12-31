@@ -11,6 +11,7 @@ const NAV_LABEL_KEYS: Record<string, string> = {
   '/prevention': 'nav.prevention',
   '/vaccines': 'nav.vaccines',
   '/services': 'nav.services',
+  '/booking': 'booking.title',
   '/urgent': 'nav.urgent',
   '/contact': 'nav.contact',
   '/about': 'nav.about',

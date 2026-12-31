@@ -13,6 +13,7 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/prevention', label: 'الوقاية' },
   { to: '/vaccines', label: 'اللقاحات' },
   { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
+  { to: '/booking', label: 'حجز معاد', shortLabel: 'حجز معاد' },
   { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
   { to: '/contact', label: 'تواصل معانا', shortLabel: 'تواصل' },

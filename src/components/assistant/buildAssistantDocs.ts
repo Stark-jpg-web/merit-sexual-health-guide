@@ -341,5 +341,19 @@ export function buildAssistantDocs(
     ],
   });
 
+  docs.push({
+    id: 'booking',
+    title: t('booking.title', 'حجز معاد'),
+    route: '/booking',
+    keywords:
+      'حجز معاد احجز موعد تسجيل حجز خدمة الغاء إلغاء تعديل موعد booking appointment book register cancel reschedule',
+    passages: [
+      {
+        heading: t('booking.title', 'حجز معاد'),
+        text: `${t('booking.intro', 'احجز مع ميريت بسرية تامة وهنكلمك للتأكيد.')} ${t('booking.privacy', 'بياناتك تُستخدم بس للتواصل معاك وتأكيد المعاد، ومش بتتشارك مع حد.')}`,
+      },
+    ],
+  });
+
   return docs;
 }
