@@ -729,7 +729,7 @@ export const es: StringDict = {
   'assistant.loading': 'Buscando en el contenido del sitio…',
   'assistant.typing': "Merit está escribiendo…",
   'assistant.tellMore': "Cuéntame más: ¿qué sientes? O explica más",
-  'assistant.bestMatch': "Lo más compatible con tus síntomas: podría ser",
+  'assistant.bestMatch': "Podría ser",
   'assistant.whyMatch': "¿Por qué esta sugerencia? Mencionaste:",
   'assistant.otherPossibilities': "Otras posibilidades:",
   'assistant.symptom.burningUrination': "ardor al orinar",

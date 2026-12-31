@@ -727,7 +727,7 @@ export const tr: StringDict = {
   'assistant.loading': 'Site içeriğinde aranıyor…',
   'assistant.typing': "Merit yazıyor…",
   'assistant.tellMore': "Biraz daha anlatın — ne hissediyorsunuz? Ya da daha ayrıntılı açıklayın",
-  'assistant.bestMatch': "Belirtilerinizle en uyumlu olan: şu olabilir",
+  'assistant.bestMatch': "Şu olabilir",
   'assistant.whyMatch': "Neden bu öneri? Şunları belirttiniz:",
   'assistant.otherPossibilities': "Diğer olasılıklar:",
   'assistant.symptom.burningUrination': "idrar yaparken yanma",

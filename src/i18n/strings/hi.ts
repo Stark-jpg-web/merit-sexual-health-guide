@@ -648,7 +648,7 @@ export const hi: StringDict = {
   'assistant.loading': 'साइट की सामग्री में खोजा जा रहा है…',
   'assistant.typing': "Merit लिख रहा है…",
   'assistant.tellMore': "और बताइए — आप क्या महसूस कर रहे हैं? या और विस्तार से समझाइए",
-  'assistant.bestMatch': "आपके लक्षणों से सबसे अधिक मेल खाने वाला: यह हो सकता है",
+  'assistant.bestMatch': "यह हो सकता है",
   'assistant.whyMatch': "यह सुझाव क्यों? आपने बताया:",
   'assistant.otherPossibilities': "अन्य संभावनाएँ:",
   'assistant.symptom.burningUrination': "पेशाब में जलन",

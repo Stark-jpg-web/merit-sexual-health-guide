@@ -613,103 +613,60 @@ function AssistantAnswerBubble({
         </div>
       ) : answer.confident && best ? (
         <div className="rounded-2xl rounded-ss-md bg-surface-muted px-4 py-3">
-          <p className="m-0 text-[12px] font-bold text-primary">
-            {explain
-              ? t('assistant.explainIntro', 'تحب أشرحلك أكتر؟ ببساطة:')
-              : t('assistant.fromSite', 'حسب محتوى الموقع:')}
-          </p>
-          {best.heading && (
-            <p className="m-0 mt-1.5 text-[13px] font-bold text-text">
-              {best.heading}
-            </p>
-          )}
-          <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">
-            {best.excerpt}
-          </p>
-          {possibilities.length > 0 ? (
-            <div className="mt-2.5">
-              {(possibilities[0].matchedSymptoms?.length ?? 0) > 0 ? (
-                <>
-                  <p className="m-0">
-                    <Link
-                      to={possibilities[0].doc.route}
-                      onClick={onNavigate}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-bold text-primary hover:underline underline-offset-4"
-                    >
-                      {t(
-                        'assistant.bestMatch',
-                        'أكتر حاجة متوافقة مع أعراضك: قد تكون',
-                      )}{' '}
-                      {possibilities[0].doc.title}
-                      <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-                    </Link>
-                  </p>
-                  <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-text-muted">
-                    {t('assistant.whyMatch', 'ليه الترشيح ده؟ لأنك ذكرت:')}{' '}
-                    {possibilities[0]
-                      .matchedSymptoms!.map((id) =>
-                        t(
-                          `assistant.symptom.${id}`,
-                          SYMPTOM_LABELS_AR[id] ?? id,
-                        ),
-                      )
-                      .join('، ')}
-                    .
-                  </p>
-                  {possibilities.length > 1 && (
-                    <>
-                      <p className="m-0 mt-2 text-[12.5px] font-bold text-text-muted">
-                        {t('assistant.otherPossibilities', 'احتمالات تانية:')}
-                      </p>
-                      <ul className="m-0 list-none space-y-1 p-0">
-                        {possibilities.slice(1).map((h) => (
-                          <li key={h.doc.id}>
-                            <Link
-                              to={h.doc.route}
-                              onClick={onNavigate}
-                              className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-                            >
-                              {t('assistant.maybe', 'قد تكون')} {h.doc.title}
-                              <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </>
-              ) : (
-                <ul className="m-0 list-none space-y-1 p-0">
+          {possibilities.length > 0 && (possibilities[0].matchedSymptoms?.length ?? 0) > 0 ? (
+            <>
+              <p className="m-0">
+                <Link to={possibilities[0].doc.route} onClick={onNavigate} className="inline-flex items-center gap-1.5 text-[15px] font-bold text-primary hover:underline underline-offset-4">
+                  {t('assistant.bestMatch', 'قد تكون')} {possibilities[0].doc.title}
+                  <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                </Link>
+              </p>
+              <p className="m-0 mt-1 text-[12.5px] leading-relaxed text-text-muted">
+                {t('assistant.whyMatch', 'ليه الترشيح ده؟ لأنك ذكرت:')}{' '}
+                {possibilities[0].matchedSymptoms!.map((id) => t(`assistant.symptom.${id}`, SYMPTOM_LABELS_AR[id] ?? id)).join('، ')}.
+              </p>
+              {best.heading && <p className="m-0 mt-2 text-[13px] font-bold text-text">{best.heading}</p>}
+              <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">{best.excerpt}</p>
+              {possibilities.slice(1).map((h) => (
+                <p key={h.doc.id} className="m-0 mt-1.5">
+                  <Link to={h.doc.route} onClick={onNavigate} className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4">
+                    {t('assistant.maybe', 'قد تكون')} {h.doc.title}
+                    <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                  </Link>
+                </p>
+              ))}
+              <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
+                {t('assistant.possibilitiesNote', 'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.')}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="m-0 text-[12px] font-bold text-primary">
+                {explain ? t('assistant.explainIntro', 'تحب أشرحلك أكتر؟ ببساطة:') : t('assistant.fromSite', 'حسب محتوى الموقع:')}
+              </p>
+              {best.heading && <p className="m-0 mt-1.5 text-[13px] font-bold text-text">{best.heading}</p>}
+              <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-text">{best.excerpt}</p>
+              {possibilities.length > 0 ? (
+                <div className="mt-2.5">
                   {possibilities.map((h) => (
-                    <li key={h.doc.id}>
-                      <Link
-                        to={h.doc.route}
-                        onClick={onNavigate}
-                        className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-                      >
+                    <p key={h.doc.id} className="m-0 mt-1">
+                      <Link to={h.doc.route} onClick={onNavigate} className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4">
                         {t('assistant.maybe', 'قد تكون')} {h.doc.title}
                         <ForwardArrow className="h-4 w-4" strokeWidth={2} />
                       </Link>
-                    </li>
+                    </p>
                   ))}
-                </ul>
+                  <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
+                    {t('assistant.possibilitiesNote', 'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.')}
+                  </p>
+                </div>
+              ) : (
+                <Link to={best.doc.route} onClick={onNavigate} className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4">
+                  {t('assistant.readMore', 'اقرا الصفحة كلها')}: {best.doc.title}
+                  <ForwardArrow className="h-4 w-4" strokeWidth={2} />
+                </Link>
               )}
-              <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-text-muted">
-                {t(
-                  'assistant.possibilitiesNote',
-                  'دي احتمالات بس مش تشخيص — أعراض كتير بتتشابه، والتحليل هو اللي بيأكد.',
-                )}
-              </p>
-            </div>
-          ) : (
-            <Link
-              to={best.doc.route}
-              onClick={onNavigate}
-              className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-primary hover:underline underline-offset-4"
-            >
-              {t('assistant.readMore', 'اقرا الصفحة كلها')}: {best.doc.title}
-              <ForwardArrow className="h-4 w-4" strokeWidth={2} />
-            </Link>
+            </>
           )}
           {answer.timeContext && (
             <p className="m-0 mt-2 rounded-xl bg-accent-soft px-3 py-2 text-[13px] leading-relaxed text-text">

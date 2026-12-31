@@ -647,7 +647,7 @@ export const sw: StringDict = {
   'assistant.loading': 'Inatafuta katika maudhui ya tovuti…',
   'assistant.typing': "Merit anaandika…",
   'assistant.tellMore': "Niambie zaidi — unahisi nini? Au eleza zaidi",
-  'assistant.bestMatch': "Kinacholingana zaidi na dalili zako: inaweza kuwa",
+  'assistant.bestMatch': "Inaweza kuwa",
   'assistant.whyMatch': "Kwa nini pendekezo hili? Ulitaja:",
   'assistant.otherPossibilities': "Uwezekano mwingine:",
   'assistant.symptom.burningUrination': "kuwaka wakati wa kukojoa",

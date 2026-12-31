@@ -681,8 +681,8 @@ const SYMPTOM_CONCEPTS: SymptomConcept[] = [
   { id: 'clearDischarge', points: 11, groups: [['إفرازات', 'افرازات', 'discharge'], ['شفافة', 'شفاف', 'بيضا', 'خفيفة', 'clear', 'white', 'light']] },
   { id: 'fishyOdor', points: 20, phrases: ['ريحة سمكية', 'رائحة سمكية', 'ريحتها وحشة', 'رائحة كريهة', 'fishy'] },
   { id: 'frothyDischarge', points: 18, groups: [['إفرازات', 'افرازات', 'discharge'], ['رغوية', 'رغوة', 'frothy', 'foamy']] },
-  { id: 'painlessSore', points: 19, phrases: ['قرحة مش بتوجع', 'قرحة ما بتوجعش', 'قرحة غير مؤلمة', 'قرحة بدون ألم', 'قرحة من غير وجع', 'painless sore', 'painless ulcer'] },
-  { id: 'painfulSore', points: 14, phrases: ['قرحة مؤلمة', 'قرح مؤلمة', 'قرحة بتوجع', 'painful sore', 'painful ulcer'] },
+  { id: 'painlessSore', points: 19, groups: [['قرحة','قرح','قروح','تقرحات','sore','ulcer'],['غير','painless']], phrases: ['قرحة مش بتوجع', 'قرحة ما بتوجعش', 'قرحة غير مؤلمة', 'قرح غير مؤلمة', 'قروح غير مؤلمة', 'تقرحات غير مؤلمة', 'غير مؤلمة', 'غير مؤلم', 'قرحة بدون ألم', 'قرحة من غير وجع', 'painless sore', 'painless ulcer'] },
+  { id: 'painfulSore', points: 14, groups: [['قرحة','قرح','قروح','تقرحات','sore','ulcer'],['مؤلمة','مؤلم','بتوجع','painful']], phrases: ['قرحة مؤلمة', 'قرح مؤلمة', 'قروح مؤلمة', 'تقرحات مؤلمة', 'فقاعات مؤلمة', 'قرحة بتوجع', 'painful sore', 'painful ulcer'] },
   { id: 'blisters', points: 15, groups: [['فقاعات', 'فقاعة', 'blisters', 'blister']], phrases: ['حبوب فيها مية', 'حبة فيها مية', 'حبوب صغيرة متجمعة', 'حبة صفرا', 'حبوب صفرا'] },
   { id: 'warts', points: 18, groups: [['سنط', 'ثآليل', 'ثؤلول', 'warts', 'wart']], phrases: ['زوائد جلدية', 'شبه القرنبيط'] },
   { id: 'rash', points: 6, groups: [['طفح', 'rash']] },
@@ -767,7 +767,7 @@ function conceptMatchStrength(concept: SymptomConcept, field: FieldIndex): numbe
       qualities.push(nearest.quality);
     }
     const span = high - low;
-    const spanFactor = span <= 5 ? 1 : span <= 10 ? 0.8 : 0.6;
+    const spanFactor = span <= 5 ? 1 : span <= 10 ? 0.8 : 0; // far co-occurrence in a long list is not this symptom
     // Exact wording («إفرازات شفافة خفيفة») earns full points;
     // approximate forms («إفراز خفيف شفاف») earn slightly fewer.
     const qualityFactor =
@@ -821,7 +821,11 @@ function rankSymptoms(docs: AssistantDoc[], query: string): SymptomRanking {
   }
 
   const total = Math.max(symptomDocs.length, 1);
+  const hasBlisters = queryConcepts.some((c) => c.id === 'blisters');
   for (const doc of symptomDocs) {
+    // Herpes is only suggested for clustered blisters («حبوب صغيرة
+    // متجمعة فيها مية»); generic حكة/حرقان/وجع/إفرازات must not rank it.
+    if ((doc.id === 'genital-herpes' || doc.id === 'herpes') && !hasBlisters) continue;
     const present = docConcepts.get(doc.id) ?? new Map<string, number>();
     const scored = queryConcepts
       .filter((concept) => present.has(concept.id))
@@ -1160,7 +1164,7 @@ export function askSiteAssistant(
       // Symptom descriptions should excerpt the documented-symptoms
       // passage («شكله إيه وبيتحس إزاي؟» / "Possible symptoms").
       if (
-        symptomRanking.queryConcepts.length > 0 &&
+        (symptomRanking.queryConcepts.length > 0 || tokens.some((t) => ['حبوب','حبة','حباية','حكة','هرش','وجع','حرقان','قرحة','طفح'].includes(t))) &&
         /شكله|أعراض|symptom|signs|looks and feels|sintoma|síntoma|symptôm|belirti|dalili/.test(
           passages[passageIndex].heading ?? '',
         )
@@ -1197,12 +1201,20 @@ export function askSiteAssistant(
     // Symptom points count double in the overall ranking, so the
     // condition with the most points is the strongest recommendation
     // even when generic text matching slightly favours another doc.
-    const score =
+    const explicitHerpes = tokens.some((t) => ['هربس','الهربس','هيربس','الهيربس','herpes','hsv'].includes(t));
+    const herpesDemotion =
+      (doc.id === 'genital-herpes' || doc.id === 'herpes') &&
+      (symptomRanking.queryConcepts.length > 0 || tokens.some((t) => ['حبوب','حبة','حباية','حكة','هرش','وجع','حرقان','قرحة','طفح'].includes(t))) &&
+      !symptomRanking.queryConcepts.includes('blisters') &&
+      !explicitHerpes
+        ? 0.4
+        : 1;
+    const score = (
       (tokenScore + phraseScore + coherence) * coverageMultiplier +
       synonymBoost +
       (symptomMatch?.score ?? 0) * 2 +
       (followUp && lastDoc && doc.id === lastDoc.id ? 12 : 0) +
-      (urgent && /(pep|urgent)/.test(doc.id) ? 30 : 0);
+      (urgent && /(pep|urgent)/.test(doc.id) ? 30 : 0)) * herpesDemotion;
 
     if (score < HIT_SCORE_FLOOR) return;
 
