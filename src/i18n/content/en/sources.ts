@@ -41,7 +41,7 @@ export const SOURCES_EN: SourceItem[] = [
     id: 'who-hbv-2024',
     org: 'WHO',
     title: 'World Health Organization: 2024 guidelines on chronic hepatitis B',
-    url: 'https://www.who.int/publications/i/item/9789240087645',
+    url: 'https://www.who.int/news/item/29-03-2024-who-publishes-updated-guidelines-on-hepatitis-b',
   },
   {
     id: 'who-hav',

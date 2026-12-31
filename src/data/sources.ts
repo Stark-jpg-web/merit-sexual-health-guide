@@ -43,7 +43,7 @@ export const SOURCES: SourceItem[] = [
     id: 'who-hbv-2024',
     org: 'WHO',
     title: 'منظمة الصحة العالمية: إرشادات 2024 لالتهاب الكبد B المزمن',
-    url: 'https://www.who.int/publications/i/item/9789240087645',
+    url: 'https://www.who.int/news/item/29-03-2024-who-publishes-updated-guidelines-on-hepatitis-b',
   },
   {
     id: 'who-hav',
@@ -142,12 +142,6 @@ export const SOURCES: SourceItem[] = [
     org: 'CDC',
     title: 'CDC: الميكوبلازما التناسلية (Mycoplasma genitalium)',
     url: 'https://www.cdc.gov/mgen/about/index.html',
-  },
-  {
-    "id": "who-abortion",
-    "org": "WHO",
-    "title": "منظمة الصحة العالمية: الإجهاض (Abortion)",
-    "url": "https://www.who.int/news-room/fact-sheets/detail/abortion"
   },
   
   {

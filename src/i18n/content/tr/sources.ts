@@ -7,7 +7,7 @@ export const SOURCES_TR: SourceItem[] = [
   { id: 'who-hcv', org: 'WHO', title: 'Dünya Sağlık Örgütü: hepatit C', url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-c' },
   { id: 'who-mpox', org: 'WHO', title: 'Dünya Sağlık Örgütü: mpox', url: 'https://www.who.int/news-room/fact-sheets/detail/mpox' },
   { id: 'who-hbv-treatment', org: 'WHO', title: 'Dünya Sağlık Örgütü: hepatit B — tedavi', url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-b' },
-  { id: 'who-hbv-2024', org: 'WHO', title: 'Dünya Sağlık Örgütü: kronik hepatit B için 2024 önerileri', url: 'https://www.who.int/publications/i/item/9789240087645' },
+  { id: 'who-hbv-2024', org: 'WHO', title: 'Dünya Sağlık Örgütü: kronik hepatit B için 2024 önerileri', url: 'https://www.who.int/news/item/29-03-2024-who-publishes-updated-guidelines-on-hepatitis-b' },
   { id: 'who-hav', org: 'WHO', title: 'Dünya Sağlık Örgütü: hepatit A', url: 'https://www.who.int/news-room/fact-sheets/detail/hepatitis-a' },
   { id: 'aidsmap-hiv-testing', org: 'aidsmap', title: 'aidsmap: HIV testi ve pencere dönemi', url: 'https://aidsmap.com/about-hiv/testing-health-monitoring/what-is-the-window-period-for-hiv-testing/' },
   { id: 'aidsmap-pep', org: 'aidsmap', title: 'aidsmap: temas sonrası korunma (PEP)', url: 'https://aidsmap.com/about-hiv/transmission-prevention/post-exposure-prophylaxis-pep/' },

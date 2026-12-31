@@ -201,6 +201,10 @@ const STOPWORD_SOURCES: string[] = [
   'مثلا مثلاً الخ إلخ حد واحد حاجة حاجه موضوع سؤال استفسار حوالين حول على طول بسرعة',
   'اعمل أعمل بعمل تعمل وانا وانت نفسي ظهر طلع جالي حصل واخده واخدها اعمله',
   'شو شنو وش بغيت بدي داير أبغى ابغى نعرف كتعرف احكيلي احجيلي وريني علمني عاود ليا زول',
+  // Emotion / talk-to-me framing is handled separately (fearful flag +
+  // reassurance in the UI); it must not dilute the actual topic, e.g.
+  // «أنا خايف، كلمني عن PrEP» is a PrEP question, not an HIV/testing one.
+  'خايف خايفة خايفه قلقان قلقانة مرعوب مرعوبة متوتر متوترة بخاف خوف قلق كلمني كلمنا احكي احكولي اشرح اشرحلي قولي قولولي',
   // English
   'what how when where why who which can could should would will i you he she we they me my your',
   'the a an is are was were be been being am do does did to of in on for with at by from about into',
@@ -308,8 +312,12 @@ const URGENT_PHRASES = [
   'كاندوم اتقطع', 'اتقطع الكاندوم', 'واقي اتقطع', 'اتقطع الواقي', 'كاندوم اتخرم',
   'كاندوم وقع', 'كاندوم انزلق', 'انزلق الكاندوم', 'الواقي اتمزق',
   'بدون واقي', 'من غير واقي', 'بدون كاندوم', 'من غير كاندوم', 'علاقة بدون حماية', 'جنس بدون حماية', 'مارست بدون', 'حصلت علاقة بدون',
+  // Dialects (Levantine/Gulf/Iraqi/Moroccan/Sudanese) + common typos
+  'انقطع الواقي', 'انقطع الكندوم', 'الكندوم تمزق', 'تمزق الكندوم', 'انشك الكندوم', 'تقطع الواقي', 'الكابوت تقطع', 'الكندوم اتقطع', 'الكندوم اتخرم', 'الواقي وقع', 'الواقي انزلق', 'انزلق الواقي', 'الواقي تزحلق', 'بلا واقي', 'بدون حماية', 'ما استعملنا واقي', 'جامعت بدون', 'تعرضت لخطر', 'تعرضت للخطر', 'محتاج بيب', 'عايز بيب', 'بدي بيب', 'أبغى بيب', 'داير بيب',
+  // Franco-Arabic
+  'condom et2ata3', 'et2ata3 el condom', 'condom et5aram', 'men gher condom', 'men gheir condom', 'bedoun waqy', 'el waqy waqa3', 'et3aradt', 'me7tag pep', '3ayez pep', 'a7tag pep',
   // English
-  'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed',
+  'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed', 'need pep', 'want pep', 'préservatif a craqué', 'se rompió el condón', 'kondom gerissen',
   'exposed to', 'post-exposure', 'post exposure', 'postexposure', 'needle stick', 'needlestick',
   'condom broke', 'condom slipped', 'condom torn', 'broken condom', 'unprotected sex', 'without a condom', 'no condom',
   // French / Spanish / German / Turkish / Swahili
@@ -989,9 +997,9 @@ export function politeKind(query: string): 'thanks'|'apology'|undefined {
   return undefined;
 }
 const CRISIS: { kind: 'self-harm'|'violence'|'assault'; phrases: string[] }[] = [
-  { kind: 'self-harm', phrases: ['انتحار','أقتل نفسي','اقتل نفسي','أذي نفسي','اذي نفسي','أؤذي نفسي','عايز أموت','عايزة أموت','مش عايز أعيش','suicide','kill myself','hurt myself','self harm','self-harm'] },
+  { kind: 'self-harm', phrases: ['انتحار','أقتل نفسي','اقتل نفسي','أذي نفسي','اذي نفسي','أؤذي نفسي','عايز أموت','عايزة أموت','مش عايز أعيش','بدي أموت','ما بدي أعيش','عايز اموت','3ayez amoot','mesh 3ayez a3eesh','suicide','kill myself','hurt myself','self harm','self-harm'] },
   { kind: 'assault', phrases: ['اعتداء جنسي','اغتصاب','اتعرضت لاعتداء','sexual assault','raped','rape'] },
-  { kind: 'violence', phrases: ['ضربني','بيضربني','عنف منزلي','عنف أسري','بيهددني','domestic violence','hits me','beating me'] },
+  { kind: 'violence', phrases: ['ضربني','بيضربني','عنف منزلي','عنف أسري','بيهددني','يضربني','زوجي يضربني','domestic violence','hits me','beating me'] },
 ];
 export function detectCrisis(query: string): 'self-harm'|'violence'|'assault'|undefined {
   const n = normalizeForSearch(query);

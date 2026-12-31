@@ -587,7 +587,7 @@ function AssistantAnswerBubble({
       )}
       {answer.fearful && (
         <p className="m-0 rounded-2xl bg-accent-soft px-4 py-2.5 text-[13.5px] leading-relaxed text-text">
-          {t('assistant.reassure', 'خد نفسك، أنا معاك خطوة بخطوة 🌿 الخوف مفهوم، وهنمشي على المعلومة الصح من الموقع بهدوء.')}
+          {t('assistant.reassure', 'خد نفسك، أنا معاك 🌿')}
         </p>
       )}
       {askWhat ? (
