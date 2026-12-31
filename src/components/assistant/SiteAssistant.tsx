@@ -21,11 +21,13 @@ import { buildAssistantDocs } from './buildAssistantDocs';
 import { buildPredefinedReplies, type PredefinedReply } from '../../utils/predefinedReplies';
 import { loadAssistantLanguagePack } from '../../data/assistantDialects';
 import MeritAvatar from './MeritAvatar';
+import AssistantBooking from './AssistantBooking';
 import { WhatsAppIcon } from '../ui/BrandIcons';
 import { ForwardArrow } from '../ui/DirIcon';
 
 type Message =
   | { role: 'user'; text: string }
+  | { role: 'booking' }
   | { role: 'loading' }
   | {
       role: 'assistant';
@@ -221,6 +223,12 @@ export default function SiteAssistant({ open, setOpen }: {
   const ask = (raw: string) => {
     const question = raw.trim();
     if (!question || loading) return;
+    if (/حجز|احجز|موعد|booking|book an appointment|appointment/i.test(question) && !/PEP|72|تعرض/i.test(question)) {
+      // Booking inside chat; never log booking intent/PII to assistant sheet.
+      setMessages((prev) => [...prev, { role: 'user', text: question }, { role: 'booking' }]);
+      setInput('');
+      return;
+    }
     if (isExplainQuery(question)) {
       // «يعني إيه؟ / مش فاهم / ازاي؟» — explain the previous topic more
       // simply; a topic named in the message itself wins if it matches.
@@ -419,6 +427,8 @@ export default function SiteAssistant({ open, setOpen }: {
                       />
                     ))}
                   </div>
+                ) : message.role === 'booking' ? (
+                  <div key={i} className="max-w-[96%]"><AssistantBooking /></div>
                 ) : message.role === 'user' ? (
                   <div key={i} className="flex justify-end">
                     <div className="max-w-[88%] rounded-2xl rounded-se-md bg-primary px-4 py-3 text-[14.5px] leading-relaxed text-primary-ink">
@@ -453,6 +463,9 @@ export default function SiteAssistant({ open, setOpen }: {
                       {t(`assistant.faq.${k}`, ar)}
                     </button>
                   ))}
+                  <button type="button" disabled={loading} onClick={() => ask(t('booking.title', 'حجز معاد'))} className="rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-primary-ink transition hover:opacity-95">
+                    {t('booking.title', 'حجز معاد')}
+                  </button>
                 </div>
                 <div className="rounded-2xl border border-border px-3.5 py-3">
                   <p className="m-0 text-[13px] font-bold text-text">{t('assistant.quickCheck', 'فحص سريع (من غير تشخيص)')}</p>

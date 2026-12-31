@@ -13,6 +13,7 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   { to: '/prevention', label: 'الوقاية' },
   { to: '/vaccines', label: 'اللقاحات' },
   { to: '/services', label: 'خدماتنا', shortLabel: 'خدماتنا' },
+  { to: '/booking', label: 'حجز معاد', shortLabel: 'حجز معاد' },
   { to: '/news', label: 'الأخبار', shortLabel: 'الأخبار' },
   { to: '/about', label: 'عن ميريت', shortLabel: 'عن ميريت' },
   { to: '/contact', label: 'تواصل معانا', shortLabel: 'تواصل' },
@@ -297,7 +298,7 @@ export const TOC_GROUPS: TocGroup[] = [
         label: 'حجز معاد',
         route: '/booking',
         isPage: true,
-        keywords: 'حجز معاد موعد تسجيل booking appointment',
+        keywords: 'طلب خدمة حجز معاد موعد تسجيل سيجنال تليجرام واتساب booking appointment service request signal telegram whatsapp',
       },
       {
         id: 'contact',

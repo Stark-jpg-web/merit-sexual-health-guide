@@ -341,5 +341,19 @@ export function buildAssistantDocs(
     ],
   });
 
+  docs.push({
+    id: 'booking',
+    title: t('booking.title', 'حجز معاد'),
+    route: '/booking',
+    keywords:
+      'طلب خدمة حجز معاد احجز موعد تسجيل خدمة سيجنال تليجرام واتساب booking appointment service request signal telegram whatsapp',
+    passages: [
+      {
+        heading: t('booking.title', 'حجز معاد'),
+        text: `${t('booking.intro', 'احجز مع ميريت بسرية تامة وهنكلمك للتأكيد.')} ${t('booking.privacy', 'بياناتك تُستخدم بس للتواصل معاك وتأكيد المعاد، ومش بتتشارك مع حد.')}`,
+      },
+    ],
+  });
+
   return docs;
 }
