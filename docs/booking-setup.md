@@ -70,3 +70,14 @@ export const TELEGRAM_BOT_USERNAME = 'merit_booking_bot'; // من غير @
 - **الشيت فيه بيانات حساسة** (اسم، رقم، الخدمة اللي طلبها). سيبه خاص على حساب ميريت، ومتشاركوش غير مع فريق ميريت.
 - **حدود Apps Script المجانية**: المؤقت كل دقيقة بيستهلك حصة صغيرة، والحد اليومي للاستدعاءات في الحساب الشخصي 20,000 — أكتر من كفاية لحجز ميريت.
 - **اللينك في الموقع العام**: الـ`/exec` URL عام بطبيعته (زي أي endpoint)، بيقبل `start` و`verify` بس. مفيش فيه أي بيانات بتترجع لحد.
+
+## الحالة الحالية (تم النشر)
+
+- المشروع: **Merit booking bot** على حساب `alibarakathammam@gmail.com` (Apps Script).
+- البوت: **@Merithealthchatbot**.
+- رابط تطبيق الويب (اللي في `src/config/booking.ts`):
+  `https://script.google.com/macros/s/AKfycbxf72EfJrnkMkmXf_8UJ_ghgLpGfSjQVN_qnH_0BDY8-QKL4Bt0cxODYs3fKsVjhuF_Iw/exec`
+- الشيت: "Merit bookings — Telegram confirmations" في درايف نفس الحساب (الـID محفوظ في Script Properties).
+- المؤقت: `pollBot` كل دقيقة.
+- للفحص السريع: افتح `<رابط التطبيق>?action=health` — لازم يرجّع `"bot_token":"set"` واسم البوت.
+- تنبيهات الفريق: لسه مش مفعّلة (`ADMIN_CHAT_ID` فاضي). لتفعيلها: ابعت `/id` للبوت من حساب الفريق، وحط الرقم في Script Properties باسم `ADMIN_CHAT_ID`.

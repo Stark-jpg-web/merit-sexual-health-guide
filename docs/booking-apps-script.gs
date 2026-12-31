@@ -109,6 +109,7 @@ function startBooking_(body) {
   if (startsLastHour_(sh) >= MAX_STARTS_PER_HOUR) return { ok: false, error: 'busy' };
 
   var id = newId_();
+  for (var attempt = 0; attempt < 5 && findRow_(sh, id); attempt++) id = newId_();
   sh.appendRow([
     id, new Date(), 'pending', name, clean_(body.age, 3), method, contact,
     services.join(' | '), date, time, date2, time2, '', '', 0, '', '', '', '',
