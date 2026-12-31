@@ -51,3 +51,24 @@ describe('booking', () => {
     expect(validateBooking({...ok,time:'03:00'},today).time).toBe('time');
     expect(todayIso(today)).toBe('2026-12-31'); });
 });
+
+describe('booking validation regressions',()=>{
+ it('rejects missing fields, numeric names and invalid services',()=>{
+   expect(validateBooking({},today)).toHaveProperty('name');
+   expect(validateBooking({...ok,name:'123'},today)).toHaveProperty('name');
+   expect(validateBooking({...ok,services:[999]},today)).toHaveProperty('services');
+   expect(validateBooking({...ok,services:[4,4]},today)).toHaveProperty('services');
+ });
+ it('accepts Arabic and Persian digits',()=>{
+   expect(validatePhone('٠١١٥٥٨٩٠١٢٨')).toBe('');
+   expect(validateBooking({...ok,age:'۲۵'},today)).toEqual({});
+ });
+ it('rejects impossible dates, off-grid times and same-day duplicate visits',()=>{
+   expect(validateBooking({...ok,date:'2027-02-30'},today)).toHaveProperty('date');
+   expect(validateBooking({...ok,time:'15:07'},today)).toHaveProperty('time');
+   expect(validateBooking({...ok,comeTwice:true,date2:ok.date,time2:'16:00'},today)).toHaveProperty('date2');
+ });
+ it('rejects combinations which cannot be covered by two visits',()=>{
+   expect(validateBooking({...ok,services:[7,8,1],comeTwice:true,date2:'2027-01-04',time2:'12:00'},today)).toHaveProperty('services');
+ });
+});

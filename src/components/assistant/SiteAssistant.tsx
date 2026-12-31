@@ -12,6 +12,8 @@ import {
   askSiteAssistant,
   isExplainQuery,
   isRejectionQuery,
+  isUrgentQuery,
+  detectCrisis,
   simplifyExcerpt,
   type AssistantAnswer,
   type AssistantHit,
@@ -220,16 +222,31 @@ export default function SiteAssistant({ open, setOpen }: {
     if (open && !loading && messages.length > 0) inputRef.current?.focus();
   }, [open, loading, messages.length]);
 
-  const ask = (raw: string) => {
-    const question = raw.trim();
+  const ask = (raw: string, choiceId?: string) => {
+    const command = raw.startsWith('choice:') ? raw.slice(7) : undefined;
+    const question = command ? (docs.find(d=>d.id===command)?.title || '') : raw.trim();
+    choiceId = choiceId ?? command;
     if (!question || loading) return;
-    if (/حجز|احجز|موعد|booking|book an appointment|appointment/i.test(question) && !/PEP|72|تعرض/i.test(question)) {
+    const last = [...messages].reverse().find(m=>m.role==='assistant');
+    const choices = last?.role==='assistant' ? last.answer.clarifying : undefined;
+    const ordinal = /^(?:2|٢|التاني|الثاني|second)$/i.test(question) ? 1 : /^(?:1|١|الاول|الأول|first)$/i.test(question) ? 0 : /^(?:3|٣|التالت|الثالث|third)$/i.test(question) ? 2 : -1;
+    const selectedId = choiceId ?? choices?.[ordinal]?.docId;
+    if (selectedId) {
+      const doc=docs.find(d=>d.id===selectedId);
+      if(doc) {
+        const hit={doc,excerpt:doc.passages[0]?.text || doc.title,score:100};
+        lastHitRef.current=hit;lastTopicRef.current=doc.id;
+        setMessages(prev=>[...prev,{role:'user',text:question},{role:'assistant',answer:{urgent:false,confident:true,hits:[hit]}}]);
+        setInput('');return;
+      }
+    }
+    if (/حجز|احجز|موعد|booking|book an appointment|appointment/i.test(question) && !isUrgentQuery(question) && !detectCrisis(question) && !/PEP|72|تعرض/i.test(question)) {
       // Booking inside chat; never log booking intent/PII to assistant sheet.
       setMessages((prev) => [...prev, { role: 'user', text: question }, { role: 'booking' }]);
       setInput('');
       return;
     }
-    if (isExplainQuery(question)) {
+    if (!isUrgentQuery(question) && !detectCrisis(question) && isExplainQuery(question)) {
       // «يعني إيه؟ / مش فاهم / ازاي؟» — explain the previous topic more
       // simply; a topic named in the message itself wins if it matches.
       const named = askSiteAssistant(docs, question, { predefinedReplies, lastTopicId: lastTopicRef.current });
@@ -325,7 +342,8 @@ export default function SiteAssistant({ open, setOpen }: {
       { role: 'loading' },
     ]);
     setInput('');
-    answerTimerRef.current = window.setTimeout(finishLoading, ANSWER_DELAY_MS);
+    if(answer.greeting || answer.polite) answerTimerRef.current = window.setTimeout(finishLoading, 0);
+    else answerTimerRef.current = window.setTimeout(finishLoading, 150);
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -738,21 +756,22 @@ function AssistantAnswerBubble({
           <p className="m-0 text-[14.5px] leading-relaxed text-text">
             {t(
               'assistant.noMatch',
-              'مش فاهمك. ممكن تسألني بشكل مختلف، ولو عايز إجابة أقوى وأسرع كلمني على الواتساب.',
+              'ملقيتش إجابة دقيقة للسؤال ده في الدليل.',
             )}
           </p>
           <p className="m-0 mt-2 text-[13px] font-medium leading-relaxed text-text-muted">
             {t(
               'assistant.noMatchHint',
-              'اكتب المزيد من التفاصيل للحصول على إجابة أدق: العرض، ومكانه في الجسم، ومن إمتى — زي «حرقان في البول من يومين» أو «حبوب حمرا في الضهر» أو «حكة في العانة».',
+              'اختار موضوع قريب من سؤالك، أو دوّر في الدليل، أو كلّم ميريت.',
             )}
           </p>
+          <Link to="/search" onClick={onNavigate} className="inline-block mt-2 underline font-bold text-primary">{t('nav.searchPlaceholder','دوّر في الدليل...')}</Link>
           {(answer.clarifying?.length ?? 0) > 0 && (
             <div className="mt-3">
               <p className="m-0 text-[13px] font-bold text-text">{t('assistant.clarifying', 'قصدك أنهي موضوع؟ اختار:')}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {answer.clarifying!.map((option) => (
-                  <button key={option.docId} type="button" onClick={() => onAsk(option.question)} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-start text-[13px] font-bold text-primary transition hover:bg-accent-soft">
+                  <button key={option.docId} type="button" onClick={() => onAsk('choice:'+option.docId)} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-start text-[13px] font-bold text-primary transition hover:bg-accent-soft">
                     {option.title}
                   </button>
                 ))}
@@ -776,6 +795,7 @@ function AssistantAnswerBubble({
 }
 
 function greetingVariant(t: (k: string, ar: string) => string, answer: AssistantAnswer, seed: number): string {
+  if(answer.greetingKind==='checkin') return t('assistant.checkIn','تمام، شكرًا لسؤالك 😊 أقدر أساعدك في إيه؟');
   const variants = [
     t('assistant.greetingReply', 'أهلاً بيك في ميريت 👋 قولي، أقدر أساعدك في إيه؟ اسألني عن الفحص أو الوقاية أو الخدمات أو أي حاجة في الدليل.'),
     t('assistant.greetingReply2', 'أهلاً وسهلاً بيك 🌿 أنا مساعد ميريت، اسألني براحتك وهجاوبك من محتوى الموقع.'),

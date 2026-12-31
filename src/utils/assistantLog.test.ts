@@ -116,3 +116,14 @@ describe('logAssistantQuestion', () => {
     await Promise.resolve();
   });
 });
+
+describe('booking privacy',()=>{
+ it('does not send contact details or booking questions to logging',()=>{
+   const sendBeacon=vi.fn(()=>true);
+   vi.stubGlobal('navigator',{onLine:true,sendBeacon});
+   for(const question of ['احجزلي تحليل','my phone is 01012345678','contact me at test@example.com']){
+     logAssistantQuestion({...ENTRY,question},'https://example.test/log');
+   }
+   expect(sendBeacon).not.toHaveBeenCalled();
+ });
+});

@@ -1,3 +1,4 @@
+import { ReservationNotice } from '../components/ui/ReservationNotice';
 import { Lock } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useI18n } from '../i18n/I18nProvider';
@@ -51,6 +52,7 @@ export default function PrivacyPage() {
     ]}
       />
 
+      <section className="rounded-xl border border-border bg-surface p-5"><ReservationNotice /></section>
       <div className="page-intro space-y-2">
         <div className="inline-flex items-center gap-2 text-sm font-bold text-primary">
           <Lock className="w-5 h-5" strokeWidth={2} aria-hidden="true" />

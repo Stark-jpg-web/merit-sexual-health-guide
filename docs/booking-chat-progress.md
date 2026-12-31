@@ -1,0 +1,43 @@
+# Booking and Ask Merit progress
+
+Local branch: fix/booking-chat-flow. Baseline: cached upstream/main 74d38fc. No remote changes or deployment.
+
+Priority order: booking, chat, privacy, final verification.
+
+Implemented
+- Shared booking form for page and assistant, avoiding the previous unstable inline input wrappers.
+- Reached-step navigation with prerequisite validation.
+- Clear service names instead of service indices; weekly grid replaced by availability summaries.
+- Month/year calendar navigation across the supported date window, with two-visit coverage filtering.
+- Unicode names, localized digits, phone formats, age, known service IDs, genuine dates, Cairo date/time, 15-minute increments and distinct visits validated.
+- Explicit final submission and editable validation errors, including error associations.
+- Handoff hides step controls and provides internal links plus a WhatsApp recovery link.
+- Booking-manager notice in all ten locales, retaining the third-party platform explanation.
+- Greeting/check-in variants, mixed greeting/question handling, direct clarification choices and ordinal replies.
+- Unrelated canned article suggestions removed. Search and human-contact exits retained.
+- Contact-like and reservation messages skipped by the assistant logger.
+- Existing repository portrait restored for favicon, Apple icon and application icons.
+- Contact and Sources long-link wrapping.
+
+Operational checks still required
+- The reservation-manager-only wording is the owner-supplied access policy. WhatsApp permissions and linked devices cannot be verified from this repository.
+- Google Apps Script receipt and spreadsheet contents remain unverified.
+- Translations added in this change need fluent-speaker review.
+- Matching remains deterministic. No model API was added. The held-out dataset is synthetic and does not establish clinical accuracy.
+- Two held-out top-three misses remain for a generic Mycoplasma introduction question and a generic Merit services question.
+- The production application still emits its existing large-chunk warning.
+- No real reservations were submitted in tests.
+
+Verification
+- Browser booking navigation: 1→2→3→1→3 and 3→2→3, then mocked final handoff.
+- 60 layout cases: ten languages × two themes × 320/768/1280px with largest font setting, reduced motion and a touch-capable browser.
+- Browser logging blocked and WhatsApp opening mocked.
+- Full checks and final results recorded at completion below.
+
+
+Final verification
+- TypeScript, translation parity (100%), production build and git diff checks passed.
+- Full suite: 154 tests passed across ten files.
+- Final focused suite: 35 tests passed after the greeting-order refinement.
+- Final browser run passed 60 layouts, backward/forward booking navigation, mocked handoff, check-in reply, continuous typing in embedded booking and a successful request for the repository favicon.
+- No changes were pushed. A local commit contains this implementation.

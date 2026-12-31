@@ -37,7 +37,7 @@ export default function SourcesPage() {
               href={src.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+              className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition min-w-0 [overflow-wrap:anywhere]"
             >
               <ExternalLink
                 className="w-4 h-4 shrink-0 mt-1 text-primary"
@@ -139,7 +139,7 @@ export default function SourcesPage() {
                 href={image.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+                className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition min-w-0 [overflow-wrap:anywhere]"
               >
                 <ExternalLink
                   className="w-4 h-4 shrink-0 mt-1 text-primary"
@@ -167,7 +167,7 @@ export default function SourcesPage() {
                   href={image.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition break-words"
+                  className="inline-flex items-start gap-2 text-sm sm:text-base font-bold text-text hover:text-primary hover:underline underline-offset-4 transition min-w-0 [overflow-wrap:anywhere]"
                 >
                   <ExternalLink
                     className="w-4 h-4 shrink-0 mt-1 text-primary"
