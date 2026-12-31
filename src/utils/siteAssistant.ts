@@ -201,6 +201,10 @@ const STOPWORD_SOURCES: string[] = [
   'مثلا مثلاً الخ إلخ حد واحد حاجة حاجه موضوع سؤال استفسار حوالين حول على طول بسرعة',
   'اعمل أعمل بعمل تعمل وانا وانت نفسي ظهر طلع جالي حصل واخده واخدها اعمله',
   'شو شنو وش بغيت بدي داير أبغى ابغى نعرف كتعرف احكيلي احجيلي وريني علمني عاود ليا زول',
+  // Emotion / talk-to-me framing is handled separately (fearful flag +
+  // reassurance in the UI); it must not dilute the actual topic, e.g.
+  // «أنا خايف، كلمني عن PrEP» is a PrEP question, not an HIV/testing one.
+  'خايف خايفة خايفه قلقان قلقانة مرعوب مرعوبة متوتر متوترة بخاف خوف قلق كلمني كلمنا احكي احكولي اشرح اشرحلي قولي قولولي',
   // English
   'what how when where why who which can could should would will i you he she we they me my your',
   'the a an is are was were be been being am do does did to of in on for with at by from about into',
@@ -308,8 +312,12 @@ const URGENT_PHRASES = [
   'كاندوم اتقطع', 'اتقطع الكاندوم', 'واقي اتقطع', 'اتقطع الواقي', 'كاندوم اتخرم',
   'كاندوم وقع', 'كاندوم انزلق', 'انزلق الكاندوم', 'الواقي اتمزق',
   'بدون واقي', 'من غير واقي', 'بدون كاندوم', 'من غير كاندوم', 'علاقة بدون حماية', 'جنس بدون حماية', 'مارست بدون', 'حصلت علاقة بدون',
+  // Dialects (Levantine/Gulf/Iraqi/Moroccan/Sudanese) + common typos
+  'انقطع الواقي', 'انقطع الكندوم', 'الكندوم تمزق', 'تمزق الكندوم', 'انشك الكندوم', 'تقطع الواقي', 'الكابوت تقطع', 'الكندوم اتقطع', 'الكندوم اتخرم', 'الواقي وقع', 'الواقي انزلق', 'انزلق الواقي', 'الواقي تزحلق', 'بلا واقي', 'بدون حماية', 'ما استعملنا واقي', 'جامعت بدون', 'تعرضت لخطر', 'تعرضت للخطر', 'محتاج بيب', 'عايز بيب', 'بدي بيب', 'أبغى بيب', 'داير بيب',
+  // Franco-Arabic
+  'condom et2ata3', 'et2ata3 el condom', 'condom et5aram', 'men gher condom', 'men gheir condom', 'bedoun waqy', 'el waqy waqa3', 'et3aradt', 'me7tag pep', '3ayez pep', 'a7tag pep',
   // English
-  'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed',
+  'sexual assault', 'recent exposure', 'recently exposed', 'was exposed', 'got exposed', 'need pep', 'want pep', 'préservatif a craqué', 'se rompió el condón', 'kondom gerissen',
   'exposed to', 'post-exposure', 'post exposure', 'postexposure', 'needle stick', 'needlestick',
   'condom broke', 'condom slipped', 'condom torn', 'broken condom', 'unprotected sex', 'without a condom', 'no condom',
   // French / Spanish / German / Turkish / Swahili
@@ -673,8 +681,8 @@ const SYMPTOM_CONCEPTS: SymptomConcept[] = [
   { id: 'clearDischarge', points: 11, groups: [['إفرازات', 'افرازات', 'discharge'], ['شفافة', 'شفاف', 'بيضا', 'خفيفة', 'clear', 'white', 'light']] },
   { id: 'fishyOdor', points: 20, phrases: ['ريحة سمكية', 'رائحة سمكية', 'ريحتها وحشة', 'رائحة كريهة', 'fishy'] },
   { id: 'frothyDischarge', points: 18, groups: [['إفرازات', 'افرازات', 'discharge'], ['رغوية', 'رغوة', 'frothy', 'foamy']] },
-  { id: 'painlessSore', points: 19, phrases: ['قرحة مش بتوجع', 'قرحة ما بتوجعش', 'قرحة غير مؤلمة', 'قرحة بدون ألم', 'قرحة من غير وجع', 'painless sore', 'painless ulcer'] },
-  { id: 'painfulSore', points: 14, phrases: ['قرحة مؤلمة', 'قرح مؤلمة', 'قرحة بتوجع', 'painful sore', 'painful ulcer'] },
+  { id: 'painlessSore', points: 19, groups: [['قرحة','قرح','قروح','تقرحات','sore','ulcer'],['غير','painless']], phrases: ['قرحة مش بتوجع', 'قرحة ما بتوجعش', 'قرحة غير مؤلمة', 'قرح غير مؤلمة', 'قروح غير مؤلمة', 'تقرحات غير مؤلمة', 'غير مؤلمة', 'غير مؤلم', 'قرحة بدون ألم', 'قرحة من غير وجع', 'painless sore', 'painless ulcer'] },
+  { id: 'painfulSore', points: 14, groups: [['قرحة','قرح','قروح','تقرحات','sore','ulcer'],['مؤلمة','مؤلم','بتوجع','painful']], phrases: ['قرحة مؤلمة', 'قرح مؤلمة', 'قروح مؤلمة', 'تقرحات مؤلمة', 'فقاعات مؤلمة', 'قرحة بتوجع', 'painful sore', 'painful ulcer'] },
   { id: 'blisters', points: 15, groups: [['فقاعات', 'فقاعة', 'blisters', 'blister']], phrases: ['حبوب فيها مية', 'حبة فيها مية', 'حبوب صغيرة متجمعة', 'حبة صفرا', 'حبوب صفرا'] },
   { id: 'warts', points: 18, groups: [['سنط', 'ثآليل', 'ثؤلول', 'warts', 'wart']], phrases: ['زوائد جلدية', 'شبه القرنبيط'] },
   { id: 'rash', points: 6, groups: [['طفح', 'rash']] },
@@ -759,7 +767,7 @@ function conceptMatchStrength(concept: SymptomConcept, field: FieldIndex): numbe
       qualities.push(nearest.quality);
     }
     const span = high - low;
-    const spanFactor = span <= 5 ? 1 : span <= 10 ? 0.8 : 0.6;
+    const spanFactor = span <= 5 ? 1 : span <= 10 ? 0.8 : 0; // far co-occurrence in a long list is not this symptom
     // Exact wording («إفرازات شفافة خفيفة») earns full points;
     // approximate forms («إفراز خفيف شفاف») earn slightly fewer.
     const qualityFactor =
@@ -813,7 +821,11 @@ function rankSymptoms(docs: AssistantDoc[], query: string): SymptomRanking {
   }
 
   const total = Math.max(symptomDocs.length, 1);
+  const hasBlisters = queryConcepts.some((c) => c.id === 'blisters');
   for (const doc of symptomDocs) {
+    // Herpes is only suggested for clustered blisters («حبوب صغيرة
+    // متجمعة فيها مية»); generic حكة/حرقان/وجع/إفرازات must not rank it.
+    if ((doc.id === 'genital-herpes' || doc.id === 'herpes') && !hasBlisters) continue;
     const present = docConcepts.get(doc.id) ?? new Map<string, number>();
     const scored = queryConcepts
       .filter((concept) => present.has(concept.id))
@@ -989,9 +1001,9 @@ export function politeKind(query: string): 'thanks'|'apology'|undefined {
   return undefined;
 }
 const CRISIS: { kind: 'self-harm'|'violence'|'assault'; phrases: string[] }[] = [
-  { kind: 'self-harm', phrases: ['انتحار','أقتل نفسي','اقتل نفسي','أذي نفسي','اذي نفسي','أؤذي نفسي','عايز أموت','عايزة أموت','مش عايز أعيش','suicide','kill myself','hurt myself','self harm','self-harm'] },
+  { kind: 'self-harm', phrases: ['انتحار','أقتل نفسي','اقتل نفسي','أذي نفسي','اذي نفسي','أؤذي نفسي','عايز أموت','عايزة أموت','مش عايز أعيش','بدي أموت','ما بدي أعيش','عايز اموت','3ayez amoot','mesh 3ayez a3eesh','suicide','kill myself','hurt myself','self harm','self-harm'] },
   { kind: 'assault', phrases: ['اعتداء جنسي','اغتصاب','اتعرضت لاعتداء','sexual assault','raped','rape'] },
-  { kind: 'violence', phrases: ['ضربني','بيضربني','عنف منزلي','عنف أسري','بيهددني','domestic violence','hits me','beating me'] },
+  { kind: 'violence', phrases: ['ضربني','بيضربني','عنف منزلي','عنف أسري','بيهددني','يضربني','زوجي يضربني','domestic violence','hits me','beating me'] },
 ];
 export function detectCrisis(query: string): 'self-harm'|'violence'|'assault'|undefined {
   const n = normalizeForSearch(query);
@@ -1152,7 +1164,7 @@ export function askSiteAssistant(
       // Symptom descriptions should excerpt the documented-symptoms
       // passage («شكله إيه وبيتحس إزاي؟» / "Possible symptoms").
       if (
-        symptomRanking.queryConcepts.length > 0 &&
+        (symptomRanking.queryConcepts.length > 0 || tokens.some((t) => ['حبوب','حبة','حباية','حكة','هرش','وجع','حرقان','قرحة','طفح'].includes(t))) &&
         /شكله|أعراض|symptom|signs|looks and feels|sintoma|síntoma|symptôm|belirti|dalili/.test(
           passages[passageIndex].heading ?? '',
         )
@@ -1189,12 +1201,20 @@ export function askSiteAssistant(
     // Symptom points count double in the overall ranking, so the
     // condition with the most points is the strongest recommendation
     // even when generic text matching slightly favours another doc.
-    const score =
+    const explicitHerpes = tokens.some((t) => ['هربس','الهربس','هيربس','الهيربس','herpes','hsv'].includes(t));
+    const herpesDemotion =
+      (doc.id === 'genital-herpes' || doc.id === 'herpes') &&
+      (symptomRanking.queryConcepts.length > 0 || tokens.some((t) => ['حبوب','حبة','حباية','حكة','هرش','وجع','حرقان','قرحة','طفح'].includes(t))) &&
+      !symptomRanking.queryConcepts.includes('blisters') &&
+      !explicitHerpes
+        ? 0.4
+        : 1;
+    const score = (
       (tokenScore + phraseScore + coherence) * coverageMultiplier +
       synonymBoost +
       (symptomMatch?.score ?? 0) * 2 +
       (followUp && lastDoc && doc.id === lastDoc.id ? 12 : 0) +
-      (urgent && /(pep|urgent)/.test(doc.id) ? 30 : 0);
+      (urgent && /(pep|urgent)/.test(doc.id) ? 30 : 0)) * herpesDemotion;
 
     if (score < HIT_SCORE_FLOOR) return;
 

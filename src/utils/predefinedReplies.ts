@@ -188,7 +188,22 @@ export function buildPredefinedReplies(
     templates.forEach((_, templateIndex) => {
       add(0, docIndex, 0, templateIndex, doc, passages[0].heading, passages[0].text);
     });
-    // Phase 1: sentence-level replies (distinct question + answer each).
+    // Phase 1: dialect/colloquial question forms for this topic
+    // (Egyptian/Levantine/Gulf/Iraqi/Moroccan/Sudanese/Franco for Arabic,
+    // colloquial forms for the other languages), classified by dialect.
+    pack.dialectTemplates.forEach((template, dialectIndex) => {
+      add(
+        1,
+        docIndex,
+        0,
+        200 + dialectIndex,
+        doc,
+        passages[0].heading,
+        passages[0].text,
+        template.replace('{topic}', doc.title).replace('{heading}', passages[0].heading ?? doc.title),
+      );
+    });
+    // Phase 2: sentence-level replies (distinct question + answer each).
     const sentenceTemplates = pack.sentenceTemplates;
     passages.forEach((passage, passageIndex) => {
       sentencesOf(passage.text).forEach((sentence, sentenceIndex) => {

@@ -729,7 +729,7 @@ export const en: StringDict = {
   'assistant.loading': 'Searching the site content…',
   'assistant.typing': "Merit is typing…",
   'assistant.tellMore': "Tell me more — what are you feeling? Or explain more",
-  'assistant.bestMatch': "Most compatible with your symptoms: it could be",
+  'assistant.bestMatch': "It could be",
   'assistant.whyMatch': "Why this suggestion? You mentioned:",
   'assistant.otherPossibilities': "Other possibilities:",
   'assistant.symptom.burningUrination': "burning when urinating",

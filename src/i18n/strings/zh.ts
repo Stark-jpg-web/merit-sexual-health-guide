@@ -648,7 +648,7 @@ export const zh: StringDict = {
   'assistant.loading': '正在网站内容中搜索……',
   'assistant.typing': "Merit 正在输入……",
   'assistant.tellMore': "多告诉我一些——你有什么感觉？或者再详细说明一下",
-  'assistant.bestMatch': "与你的症状最相符的：可能是",
+  'assistant.bestMatch': "可能是",
   'assistant.whyMatch': "为什么这样建议？你提到了：",
   'assistant.otherPossibilities': "其他可能性：",
   'assistant.symptom.burningUrination': "排尿灼痛",
