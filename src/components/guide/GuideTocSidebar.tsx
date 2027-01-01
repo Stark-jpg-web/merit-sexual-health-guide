@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, PanelRightClose, Search } from 'lucide-react';
 import { ForwardChevron } from '../ui/DirIcon';
@@ -6,6 +6,7 @@ import { useContent } from '../../i18n/useContent';
 import { useI18n } from '../../i18n/I18nProvider';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { normalizeArabic } from '../../utils/normalizeArabic';
+import { buildTocSearchIndex, matchesTocSearch } from '../../utils/tocSearch';
 import { ReadingProgress } from './ReadingProgress';
 import { diseaseThumb } from '../../data/diseaseImages';
 
@@ -16,7 +17,8 @@ interface GuideTocSidebarProps {
 
 export function GuideTocSidebar({ activeId, onCollapse }: GuideTocSidebarProps) {
   const { t } = useI18n();
-  const { tocGroups: TOC_GROUPS } = useContent();
+  const { tocGroups: TOC_GROUPS, guideSections } = useContent();
+  const searchIndex=useMemo(()=>buildTocSearchIndex(TOC_GROUPS,guideSections),[TOC_GROUPS,guideSections]);
   const [filter, setFilter] = useState('');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const { pathname } = useLocation();
@@ -68,8 +70,8 @@ export function GuideTocSidebar({ activeId, onCollapse }: GuideTocSidebarProps) 
             type="search"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder={t('toc.filterPlaceholder', 'صفّي الفهرس...')}
-            aria-label={t('toc.filterAria', 'تصفية أقسام الفهرس')}
+            placeholder={t('toc.filterPlaceholder', 'ابحث في نصوص الدليل...')}
+            aria-label={t('toc.filterAria', 'البحث في عناوين ونصوص الدليل')}
             className="w-full ps-9 pe-3 py-2 rounded-xl border border-border bg-surface-muted text-[13px] text-text placeholder:text-text-subtle outline-none focus:border-primary transition"
           />
         </div>
@@ -79,8 +81,7 @@ export function GuideTocSidebar({ activeId, onCollapse }: GuideTocSidebarProps) 
         {TOC_GROUPS.map((group) => {
           const items = group.items.filter(
             (it) =>
-              !q ||
-              normalizeArabic(`${it.label} ${it.tag || ''} ${it.keywords}`).includes(q),
+              matchesTocSearch(searchIndex,it,q),
           );
           if (!items.length) return null;
           const isCollapsed = !q && collapsedGroups[group.id];

@@ -86,3 +86,11 @@ Telegram local-development repair
 - A read-only health GET reported ok=true, bot token set, bot username Merithealthchatbot and sheet set. No live reservation or OTP was sent.
 - Arabic/English browser tests ran on the actual Vite development server with StrictMode. They checked one start request per mount, startup failure/retry, bot deep link, wrong/correct OTP, no automatic WhatsApp opening and narrow-screen layout. All passed.
 - Final checks: TypeScript, all 190 tests, production build and diff validation passed.
+
+Guide index full-text search
+- Desktop index and mobile/tablet sheet share a memoized index of active-language article content.
+- Searches include titles, keywords, summaries, paragraphs, transmission lists, subsections, bullets, tables, callouts and test-copy labels/values. Technical source IDs are not indexed as body text.
+- Arabic normalization is preserved. Every query word must occur somewhere in the indexed article.
+- Placeholder and accessible search labels updated in Arabic and English only.
+- Twelve dedicated tests cover body-only matches, nested fields, normalization and unrelated content. Twelve browser cases verified actual article-body matches on desktop, tablet and mobile, both themes and Arabic/English.
+- Final checks: all 202 tests, TypeScript, production build and diff validation passed.
