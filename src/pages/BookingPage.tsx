@@ -195,6 +195,9 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
   const move = (offset:number)=>{const d=new Date(shown);d.setMonth(d.getMonth()+offset);setMonth(isoDay(d));};
   const monthText = new Intl.DateTimeFormat(LOCALES[lang],{month:'long',year:'numeric'}).format(shown);
   const dates=calendarDates(shown,42);
+  const serviceName=(id:number)=>id<SITE_CONFIG.freeServices.length
+    ? t(`site.free.${id}`,SITE_CONFIG.freeServices[id])
+    : t('services.labHeading','خصم على تحاليل المعامل');
   return (
     <div className="space-y-2">
       <p className="m-0 text-sm font-bold">{label}</p>
@@ -211,17 +214,21 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
           const covers = !firstDate || (date>firstDate && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(firstDate)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(date))));
           const futureCoverage=!comeTwice || firstDate || calendarDates(today,70).some(second=>second>date && second<=maxIso(today) && dateOk(second,today) && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(date)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(second))));
           const available = sameMonth && Boolean(futureCoverage) && covers && isBookingDateAvailable(date, services, comeTwice, today);
+          const dateServices=available
+            ? services.filter(id=>(SERVICE_DAYS[id] ?? []).includes(weekdayOf(date))).map(serviceName)
+            : [];
           const off = !WORKING.includes(weekdayOf(date));
           const selected = value === date;
           const state = available ? t('booking.available','متاح') : off ? t('booking.dayOff','إجازة — مش شغالين') : t('booking.serviceUnavailable','الخدمة مش متوفرة في اليوم ده');
           return (
             <button key={date} type="button" disabled={!available} aria-pressed={selected}
-              aria-label={`${fullDate(date, lang)} — ${state}`} title={state} onClick={()=>onChange(date)}
-              className={`min-h-[2.75rem] rounded-lg border text-sm font-bold ${selected
+              aria-label={`${fullDate(date, lang)} — ${state}${dateServices.length ? ' — '+dateServices.join('، ') : ''}`} title={state} onClick={()=>onChange(date)}
+              className={`min-w-0 min-h-[2.75rem] rounded-lg border px-0.5 py-2 text-sm font-bold ${selected
                 ? 'border-primary bg-primary text-primary-ink'
                 : available ? 'border-primary bg-accent-soft text-text'
                 : 'border-border bg-surface-muted text-text-muted opacity-50 cursor-not-allowed line-through'}`}>
-              {sameMonth ? Number(date.slice(8,10)) : '·'}
+              <span className="block">{sameMonth ? Number(date.slice(8,10)) : '·'}</span>
+              {dateServices.map(name=><span key={name} className="mt-1 block text-[11px] font-normal leading-snug [overflow-wrap:anywhere]">{name}</span>)}
             </button>);
         })}
       </div>

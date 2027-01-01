@@ -45,3 +45,9 @@ Final verification
 Age and name refinement
 - Minimum age is now 17. Numeric names and names with fewer than two letters have separate localized errors. Combining marks and punctuation do not count as additional letters.
 - Verified 36 booking tests, TypeScript, translation parity, production build, git diff and 20 browser cases covering all locales in both themes at 320px with enlarged text.
+
+Calendar service labels
+- Available dates now list the selected services offered on that date below the day number, with matching accessible labels.
+- Long labels wrap within seven calendar columns.
+- Arabic and English only, as requested. No translation files changed.
+- Verified 36 booking tests, typecheck, translation parity, production build and twelve Arabic/English viewport/theme cases, including a dermatology plus PrEP split visit.
