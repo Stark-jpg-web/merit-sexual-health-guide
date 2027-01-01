@@ -70,3 +70,10 @@ Visit order refinement
 Service summary emphasis
 - Selected service names are highlighted with theme-aware teal badges, separate from their weekday text.
 - Arabic/English, both themes and three widths checked (twelve cases). TypeScript, production build, forty booking tests and diff checks passed.
+
+Upstream pull and merge
+- Pulled upstream/main at 55f61ae and retained the local booking, chat, schedule, icons and service emphasis.
+- Imported upstream's optional Telegram confirmation, its configured endpoint, backend script and translations. Existing translated values were preserved on overlapping keys. No new translations were authored in the merge.
+- Shared booking creates the Telegram payload after successful validation and retains local handoff navigation.
+- Earlier frontend-only descriptions in this progress history predate Telegram integration. Optional Telegram confirmation sends booking details to the configured backend; see booking-setup.md.
+- Verified TypeScript, 190 automated tests, production build and twelve mocked booking/browser layouts with external requests blocked. No live Telegram code or production storage was tested.
