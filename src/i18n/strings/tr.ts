@@ -890,4 +890,7 @@ export const tr: StringDict = {
   "booking.previousMonth": "Önceki ay",
   "booking.nextMonth": "Sonraki ay",
   'assistant.checkIn': "Sorduğun için teşekkürler 😊 Nasıl yardımcı olabilirim?",
+  "booking.nameNumber": "İsim rakam içeremez.",
+  "booking.nameShort": "İsim en az 2 harf içermelidir.",
+  "booking.ageMinimum": "En az 17 yaşında olmalısınız.",
 };

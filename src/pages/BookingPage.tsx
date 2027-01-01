@@ -125,8 +125,11 @@ function dateOk(date:string, today:Date){ return /^\d{4}-\d{2}-\d{2}$/.test(date
 function timeOk(time:string){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(time||'') && time>='08:00' && time<='21:45' && Number(time.slice(3))%15===0; }
 export function validateBooking(v: Partial<BookingValues> & {phone?:string}, today = clinicNow()): Record<string,string> {
   const errors: Record<string,string> = {};
-  if (!v.name || v.name.trim().length < 2 || v.name.length>100 || !/^[\p{L}\p{M} '’-]+$/u.test(v.name)) errors.name='name';
-  { const age=normalizeDigits(v.age||''); const a=Number(age); if(!/^\d{1,3}$/.test(age) || a<10 || a>120) errors.age='age'; }
+  const name=(v.name || '').trim();
+  if (/\p{N}/u.test(name)) errors.name='nameNumber';
+  else if (name && (name.match(/\p{L}/gu)?.length ?? 0)<2) errors.name='nameShort';
+  else if (!name || name.length>100 || !/^[\p{L}\p{M} '’-]+$/u.test(name)) errors.name='name';
+  { const age=normalizeDigits(v.age||''); const a=Number(age); if(!/^\d{1,3}$/.test(age) || a<17 || a>120) errors.age=/^\d{1,3}$/.test(age) && a<17 ? 'ageMinimum' : 'age'; }
   const contact = (v.contact ?? v.phone ?? '').trim();
   if(v.contactMethod && !['whatsapp','telegram','signal'].includes(v.contactMethod)) errors.contact='phone';
   if(v.countryCode && !COUNTRY_CODES.some(c=>c.code===v.countryCode))errors.contact='international';
@@ -249,11 +252,14 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
   const toggleService=(i:number)=>setForm(f=>({...f,comeTwice:false,date:'',time:'',date2:'',time2:'',services:f.services.includes(i)?f.services.filter(s=>s!==i):[...f.services,i].sort((a,b)=>a-b)}));
   const conflict=servicesConflict(form.services);
   const err=(k:string)=>shownErrors[k]?<span id={errorId+k} role="alert" className="text-sm font-bold text-note-text">{
-    shownErrors[k]==='closed'?t('booking.closedDay','مش شغالين في اليوم ده، أو خدمة من اللي اخترتها مش متاحة فيه. اختار يوم تاني.')
+    shownErrors[k]==='nameNumber'?t('booking.nameNumber','الاسم مينفعش يحتوي على أرقام.')
+    :shownErrors[k]==='nameShort'?t('booking.nameShort','الاسم مينفعش يكون أقل من حرفين.')
+    :shownErrors[k]==='ageMinimum'?t('booking.ageMinimum','لازم السن يكون 17 سنة على الأقل.')
+    :shownErrors[k]==='closed'?t('booking.closedDay','مش شغالين في اليوم ده، أو خدمة من اللي اخترتها مش متاحة فيه. اختار يوم تاني.')
     :shownErrors[k]==='international'?t('booking.internationalHint','دا لو رقم دولي اختار المفتاح — اختار مفتاح الدولة من القائمة اللي جنب الرقم، أو اكتب الرقم من غير مفتاح الدولة.')
     :shownErrors[k]==='phone'?t('booking.phoneError','رقم الهاتف مش مظبوط. اكتبه صح، زي 01xxxxxxxxx، أو اختار مفتاح الدولة لو الرقم دولي.')
     :t('booking.error','راجع الخانة دي من فضلك.')}</span>:null;
-  // Live phone check so the hint appears while typing, not only on Next.
+  // Shared errors are used by both booking entry points.
 
   const shownErrors: Record<string,string> = errors;
   const stepValid=(s:number)=>{ const e=validateBooking(form);
@@ -306,7 +312,7 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
         {step===0 && <fieldset className="space-y-5 border-0 p-0 m-0"><legend className="text-xl font-bold mb-4">{steps[0]}</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={label}><span className={labelText}>{t('booking.name','الاسم')}</span><input value={form.name} onChange={set('name')} autoComplete="name" className={field} aria-describedby={errors.name?errorId+"name":undefined} aria-invalid={!!errors.name}/>{err('name')}</label>
-            <label className={label}><span className={labelText}>{t('booking.age','السن')}</span><input type="text" inputMode="numeric" min={10} max={120} value={normalizeDigits(form.age)} onChange={set('age')} className={field} aria-describedby={errors.age?errorId+"age":undefined} aria-invalid={!!errors.age}/>{err('age')}</label>
+            <label className={label}><span className={labelText}>{t('booking.age','السن')}</span><input type="text" inputMode="numeric" min={17} max={120} value={normalizeDigits(form.age)} onChange={set('age')} className={field} aria-describedby={errors.age?errorId+"age":undefined} aria-invalid={!!errors.age}/>{err('age')}</label>
             <label className={label}><span className={labelText}>{t('booking.contactMethod','طريقة التواصل')}</span>
               <select value={form.contactMethod} onChange={set('contactMethod')} className={field}>
                 <option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="signal">Signal</option>

@@ -810,4 +810,7 @@ export const sw: StringDict = {
   "booking.previousMonth": "Mwezi uliopita",
   "booking.nextMonth": "Mwezi ujao",
   'assistant.checkIn': "Asante kwa kuuliza 😊 Ninaweza kukusaidiaje?",
+  "booking.nameNumber": "Jina haliwezi kuwa na nambari.",
+  "booking.nameShort": "Jina lazima liwe na angalau herufi 2.",
+  "booking.ageMinimum": "Lazima uwe na umri wa angalau miaka 17.",
 };

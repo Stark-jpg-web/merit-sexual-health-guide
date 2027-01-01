@@ -41,3 +41,7 @@ Final verification
 - Final focused suite: 35 tests passed after the greeting-order refinement.
 - Final browser run passed 60 layouts, backward/forward booking navigation, mocked handoff, check-in reply, continuous typing in embedded booking and a successful request for the repository favicon.
 - No changes were pushed. A local commit contains this implementation.
+
+Age and name refinement
+- Minimum age is now 17. Numeric names and names with fewer than two letters have separate localized errors. Combining marks and punctuation do not count as additional letters.
+- Verified 36 booking tests, TypeScript, translation parity, production build, git diff and 20 browser cases covering all locales in both themes at 320px with enlarged text.

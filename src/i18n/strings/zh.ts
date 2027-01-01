@@ -811,4 +811,7 @@ export const zh: StringDict = {
   "booking.previousMonth": "上个月",
   "booking.nextMonth": "下个月",
   'assistant.checkIn': "谢谢关心 😊 我能帮您什么？",
+  "booking.nameNumber": "姓名不能包含数字。",
+  "booking.nameShort": "姓名至少需要2个文字字符。",
+  "booking.ageMinimum": "您必须年满17岁。",
 };

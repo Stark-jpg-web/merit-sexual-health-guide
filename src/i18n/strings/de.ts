@@ -892,4 +892,7 @@ export const de: StringDict = {
   "booking.previousMonth": "Vorheriger Monat",
   "booking.nextMonth": "Nächster Monat",
   'assistant.checkIn': "Danke der Nachfrage 😊 Wie kann ich helfen?",
+  "booking.nameNumber": "Der Name darf keine Zahlen enthalten.",
+  "booking.nameShort": "Der Name muss mindestens 2 Buchstaben enthalten.",
+  "booking.ageMinimum": "Sie müssen mindestens 17 Jahre alt sein.",
 };

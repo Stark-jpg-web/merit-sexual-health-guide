@@ -811,4 +811,7 @@ export const hi: StringDict = {
   "booking.previousMonth": "पिछला महीना",
   "booking.nextMonth": "अगला महीना",
   'assistant.checkIn': "पूछने के लिए धन्यवाद 😊 मैं आपकी कैसे मदद कर सकता हूँ?",
+  "booking.nameNumber": "नाम में अंक नहीं हो सकते।",
+  "booking.nameShort": "नाम में कम से कम 2 अक्षर होने चाहिए।",
+  "booking.ageMinimum": "आपकी उम्र कम से कम 17 वर्ष होनी चाहिए।",
 };

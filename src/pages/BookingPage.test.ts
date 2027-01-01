@@ -72,3 +72,21 @@ describe('booking validation regressions',()=>{
    expect(validateBooking({...ok,services:[7,8,1],comeTwice:true,date2:'2027-01-04',time2:'12:00'},today)).toHaveProperty('services');
  });
 });
+
+describe('minimum age and specific name messages',()=>{
+ it.each(['15','16','١٦','۱۶'])('rejects underage %s',age=>{
+   expect(validateBooking({...ok,age},today).age).toBe('ageMinimum');
+ });
+ it.each(['17','١٧','۱۷'])('accepts minimum age %s',age=>{
+   expect(validateBooking({...ok,age},today)).toEqual({});
+ });
+ it.each(['6','123','٦','۶','Ali6'])('reports numbers in name %s',name=>{
+   expect(validateBooking({...ok,name},today).name).toBe('nameNumber');
+ });
+ it.each(['ع','A','عَ','A-'])('requires two actual letters %s',name=>{
+   expect(validateBooking({...ok,name},today).name).toBe('nameShort');
+ });
+ it.each(['علي','Al','Li Wei','أحمد علي'])('accepts valid name %s',name=>{
+   expect(validateBooking({...ok,name},today)).toEqual({});
+ });
+});
