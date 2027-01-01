@@ -4,12 +4,14 @@ import { useI18n } from '../i18n/I18nProvider';
 
 interface PageMeta {
   title: string;
+  enabled?: boolean;
   description?: string;
 }
 
-export function usePageMeta({ title, description }: PageMeta) {
+export function usePageMeta({ title, description, enabled = true }: PageMeta) {
   const { t, lang } = useI18n();
   useEffect(() => {
+    if (!enabled) return;
     const initiative = t('site.initiativeName', SITE_CONFIG.initiativeName);
     const guideTitle = t('site.guideTitle', SITE_CONFIG.guideTitle);
     document.title = title ? `${title} | ${initiative}` : `${guideTitle} | ${initiative}`;
@@ -23,5 +25,5 @@ export function usePageMeta({ title, description }: PageMeta) {
       }
       meta.setAttribute('content', description);
     }
-  }, [title, description, t, lang]);
+  }, [title, description, t, lang, enabled]);
 }

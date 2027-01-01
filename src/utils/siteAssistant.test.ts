@@ -204,7 +204,7 @@ describe('askSiteAssistant', () => {
     expect(stopwordsOnly.hits).toEqual([]);
 
     const empty = askSiteAssistant(DOCS, '   ');
-    expect(empty.urgent).toBe(false); expect(empty.hits).toEqual([]); expect(empty.confident).toBe(false); expect(empty.clarifying?.length).toBeGreaterThan(0);
+    expect(empty.urgent).toBe(false); expect(empty.hits).toEqual([]); expect(empty.confident).toBe(false); expect(empty.clarifying?.length).toBe(0);
   });
 
   it('keeps a weak single passage match as an unconfident hit', () => {

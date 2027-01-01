@@ -71,6 +71,7 @@ export function logAssistantQuestion(
 ): void {
   try {
     if (!endpoint.startsWith('https://')) return;
+    if (stripPersonalData(entry.question) !== entry.question || /حجز|احجز|موعد|booking|appointment/i.test(entry.question)) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       return;
     }

@@ -115,7 +115,7 @@ export default function ContactPage() {
           </span>
           <Link
             to="/privacy"
-            className="inline-flex items-center gap-1.5 font-bold underline underline-offset-4 shrink-0"
+            className="inline-flex items-center gap-1.5 font-bold underline underline-offset-4 min-w-0 [overflow-wrap:anywhere]"
           >
             <Lock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             <span>{t('contact.readPrivacy', 'اقرا سياسة الخصوصية')}</span>

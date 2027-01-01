@@ -54,7 +54,7 @@ export interface AssistantAnswer {
   confident: boolean;
   /** Greeting-only message («صباحو» / «الوو» / «اهلا») — reply with a greeting. */
   greeting?: boolean;
-  greetingKind?: 'morning' | 'evening' | 'general';
+  greetingKind?: 'morning' | 'evening' | 'general' | 'checkin';
   /** User sounds afraid — reassure gently before the answer. */
   fearful?: boolean;
   /** Last-topic memory: doc id this answer is about. */
@@ -960,16 +960,17 @@ export function simplifyExcerpt(text: string, maxChars = 200): string {
 // «صباح الخير» is recognised even though صباح/الخير would otherwise be
 // treated as filler. A greeting followed by a question answers the
 // question and flags greeting so the UI can greet back first.
-const GREETING_PHRASES: { kind: 'morning' | 'evening' | 'general'; phrases: string[] }[] = [
+const GREETING_PHRASES: { kind: 'morning' | 'evening' | 'general' | 'checkin'; phrases: string[] }[] = [
   { kind: 'morning', phrases: ['صباح الخير', 'صباح النور', 'صباحو', 'sabah el kheir', 'sabah alkhair', 'good morning', 'bonjour', 'buenos días', 'buenos dias', 'guten morgen', 'günaydın', 'gunaydin', 'habari za asubuhi', 'صبح بخیر', 'सुप्रभात', '早上好'] },
   { kind: 'evening', phrases: ['مساء الخير', 'مساء النور', 'good evening', 'bonsoir', 'buenas tardes', 'guten abend', 'iyi akşamlar', 'iyi aksamlar', 'habari za jioni', 'شام بخیر', 'शुभ संध्या', '晚上好'] },
-  { kind: 'general', phrases: ['السلام عليكم', 'سلام عليكم', 'اهلا وسهلا', 'أهلا وسهلا', 'اهلا', 'أهلا', 'مرحبا', 'هلا', 'الووو', 'الوو', 'الو', 'hello', 'hi there', 'hey there', 'salut', 'hola', 'hallo', 'merhaba', 'selam', 'habari', 'jambo', 'السلام علیکم', 'नमस्ते', '你好'] },
+  { kind: 'checkin', phrases: ['how are you', 'how r u', 'how are u', 'how is it going', 'hows it going', 'عامل ايه', 'عامله ايه', 'عاملة ايه', 'عاملين ايه', 'ازيك', 'إزيك', 'ازيكم', 'اخبارك ايه', 'اخبارك', '3amel eh', '3amla eh', 'ezyak', 'ezayak'] },
+  { kind: 'general', phrases: ['hi', 'hey', 'السلام عليكم', 'سلام عليكم', 'اهلا وسهلا', 'أهلا وسهلا', 'اهلا', 'أهلا', 'مرحبا', 'هلا', 'الووو', 'الوو', 'الو', 'hello', 'hi there', 'hey there', 'salut', 'hola', 'hallo', 'merhaba', 'selam', 'habari', 'jambo', 'السلام علیکم', 'नमस्ते', '你好'] },
 ];
-export function detectGreeting(query: string): { kind: 'morning' | 'evening' | 'general'; rest: string } | null {
-  const normalized = normalizeForSearch(query).trim();
+export function detectGreeting(query: string): { kind: 'morning' | 'evening' | 'general' | 'checkin'; rest: string } | null {
+  const normalized = normalizeForSearch(query).replace(/([اوييه])\1{2,}/g,'$1').replace(/[!?؟.،]+$/,'').trim();
   if (!normalized) return null;
   for (const group of GREETING_PHRASES) {
-    for (const phrase of group.phrases) {
+    for (const phrase of [...group.phrases].sort((a,b)=>b.length-a.length)) {
       const p = normalizeForSearch(phrase);
       if (normalized === p) return { kind: group.kind, rest: '' };
       if (normalized.startsWith(p) && /[\s،,.!؟?؟]/.test(normalized[p.length] ?? ' ')) {
@@ -1031,13 +1032,19 @@ export function askSiteAssistant(
   const timeContext = parseTimeContext(query);
   const urgent = isUrgentQuery(query) || Boolean(timeContext && timeContext.days <= 3 && /(بدون واقي|من غير واقي|تعرض|كاندوم|unprotected|condom)/.test(normalizeForSearch(query)));
   const fearful = isFearfulQuery(query);
-  const greetingInfo = detectGreeting(query);
+  let greetingInfo = detectGreeting(query);
+  if (greetingInfo) {
+    let rest = greetingInfo.rest.replace(/^(?:[،,.!?؟ ]|يا ميريت|يا مريت|يا صديقي|يا صاحبي|يا باشا|يا دكتور|merit)+/gi,'').trim();
+    const second = detectGreeting(rest);
+    if(second) rest=second.rest;
+    greetingInfo={...greetingInfo,rest};
+  }
   const effectiveQuery = greetingInfo?.rest ? greetingInfo.rest : query;
   let tokens = [...new Set(queryTokens(effectiveQuery))];
   // Last-topic memory: bare follow-ups («وعلاجه إيه؟», "and its treatment?")
   // inherit the previous topic title as context.
   const lastDoc = options?.lastTopicId ? docs.find((d) => d.id === options.lastTopicId) : undefined;
-  const followUp = Boolean(lastDoc) && tokens.length <= 4;
+  const followUp = Boolean(lastDoc) && tokens.length <= 4 && /^(and |what about|where |when |وعلاج|وعلاجه|وطب|وفي |وامتى|وفين|ده |دا |هي |هو )/i.test(normalizeForSearch(effectiveQuery));
   if (followUp && lastDoc) {
     tokens = [...new Set([...tokens, ...queryTokens(lastDoc.title)])];
   }
@@ -1045,9 +1052,9 @@ export function askSiteAssistant(
   const availableDocs = excluded.size
     ? docs.filter((doc) => !excluded.has(doc.id))
     : docs;
-  if (greetingInfo && !greetingInfo.rest) return { urgent: false, hits: [], confident: true, greeting: true, greetingKind: greetingInfo.kind, fearful };
+  if (!urgent && greetingInfo && !greetingInfo.rest) return { urgent: false, hits: [], confident: true, greeting: true, greetingKind: greetingInfo.kind, fearful };
   const polite = politeKind(effectiveQuery);
-  if (polite && tokens.length <= 2) return { urgent: false, hits: [], confident: true, polite };
+  if (!urgent && polite && tokens.length <= 2) return { urgent: false, hits: [], confident: true, polite };
   if (tokens.length === 0 || availableDocs.length === 0) {
     return { urgent, hits: [], confident: false, fearful, greeting: Boolean(greetingInfo), greetingKind: greetingInfo?.kind, clarifying: clarifyingOptions(availableDocs, []) };
   }
@@ -1312,7 +1319,7 @@ export function askSiteAssistant(
   };
 }
 
-function clarifyingOptions(docs: AssistantDoc[], hits: AssistantHit[]) {
+function clarifyingOptions(_docs: AssistantDoc[], hits: AssistantHit[]) {
   const seen = new Set<string>();
   const options: { docId: string; title: string; question: string }[] = [];
   const push = (doc?: AssistantDoc) => {
@@ -1321,9 +1328,5 @@ function clarifyingOptions(docs: AssistantDoc[], hits: AssistantHit[]) {
     options.push({ docId: doc.id, title: doc.title, question: doc.title });
   };
   hits.forEach((h) => push(h.doc));
-  ['testing', 'prevention-pep', 'prevention-prep', 'services', 'hiv'].forEach((id) =>
-    push(docs.find((d) => d.id === id) ?? docs.find((d) => d.id.startsWith(`${id}-`))),
-  );
-  docs.slice(0, 8).forEach(push);
   return options;
 }

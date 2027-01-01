@@ -1,7 +1,7 @@
 # تأكيد الحجز على تليجرام (بوت + كود من 6 أرقام)
 
-صفحة الحجز في الموقع بتفضل زي ما هي: الفورم بيجهّز رسالة واتساب والمستخدم بيبعتها بنفسه.
-اللي بيضاف: تأكيد اختياري على تليجرام — المستخدم بيفتح البوت، بيدوس Start، البوت بيبعتله كود من 6 أرقام، وهو بيكتب الكود في الصفحة فيتأكد الحجز ويتسجل في شيت عند ميريت.
+لو المستخدم اختار تليجرام، إرسال الطلب بيفتح خطوة التأكيد جوه الصفحة، من غير فتح واتساب. المستخدم بيفتح بوت ميريت من الزرار، بيدوس Start، وبعدين بيرجع يكتب الكود المكوّن من 6 أرقام لتأكيد الحجز.
+لو اختار واتساب، الفورم بيجهّز رسالة والمستخدم بيبعتها بنفسه، وبيفضل تأكيد تليجرام متاح كخطوة اختيارية.
 
 الموقع ثابت على GitHub Pages، فالباك إند كله Google Apps Script على حساب ميريت على جوجل: ملف `docs/booking-apps-script.gs`.
 
@@ -102,3 +102,15 @@ export const TELEGRAM_BOT_USERNAME = 'merit_booking_bot'; // من غير @
 - طريقة التواصل المقبولة: whatsapp / phone / telegram / signal / email.
 - بعد أي تعديل: شغّل `setup()` مرة، وبعدين **Deploy → Manage deployments → تعديل → إصدار جديد** على نفس الـdeployment، عشان لينك الـ/exec يفضل زي ما هو والموقع ميقفش.
 - فحص سريع: `<رابط التطبيق>?action=health`.
+
+
+## Appointment request hours
+
+Sunday–Thursday, 15:00–21:00 Cairo time, confirmed by the owner. Slot starts are every 15 minutes, with the last start at 20:45. The shared configuration is in `src/config/booking.ts`. The picker and validator use `src/utils/bookingTime.ts`. Appointment dates may be entered in either order.
+
+
+## Local development verification
+
+Telegram startup reuses the pending request during React StrictMode effect replay and attaches a fresh response handler after cleanup. A failed start has an explicit retry button. Choosing Telegram does not open WhatsApp automatically.
+
+The endpoint health check reported the configured bot and sheet present. Browser tests mock start and verify responses; they do not send production reservations or real OTP messages. A successful mocked verification does not establish live bot delivery.
