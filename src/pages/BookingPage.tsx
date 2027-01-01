@@ -5,6 +5,9 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { buildWhatsappUrl } from '../utils/whatsapp';
+import { TELEGRAM_CONFIRM_READY } from '../config/booking';
+import TelegramConfirm from '../components/booking/TelegramConfirm';
+import type { TelegramBookingPayload } from '../utils/bookingTelegram';
 
 export type ContactMethod = 'whatsapp' | 'telegram' | 'signal';
 export interface BookingValues {
@@ -231,11 +234,14 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
 }
 
 export default function BookingPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<BookingValues>(emptyBooking);
   const [errors, setErrors] = useState<Record<string,string>>({});
   const [sent, setSent] = useState(false);
+  // Built once, when the request goes out, so the Telegram step always posts
+  // exactly what the visitor saw on the review screen.
+  const [tgPayload, setTgPayload] = useState<TelegramBookingPayload | null>(null);
   usePageMeta({ title: t('booking.title','طلب خدمة / حجز معاد'), description: t('booking.intro','اكتب الاسم وطريقة التواصل واختار الخدمة والمعاد، وهنبعت الطلب على واتساب.') });
   const field='w-full rounded-xl border border-border bg-surface px-3.5 py-3.5 text-base text-text outline-none focus:border-primary';
   const label='block space-y-1.5'; const labelText='text-sm font-bold text-text'; const hint='text-xs leading-relaxed text-text-muted';
@@ -268,7 +274,14 @@ export default function BookingPage() {
   ].join('\n');
   const submit=(e:FormEvent)=>{ e.preventDefault(); const errs=validateBooking(form); setErrors(errs);
     if(Object.keys(errs).length||!stepValid(2)) return;
-    window.open(buildWhatsappUrl(message),'_blank','noopener,noreferrer'); setSent(true); };
+    window.open(buildWhatsappUrl(message),'_blank','noopener,noreferrer'); setSent(true);
+    if (TELEGRAM_CONFIRM_READY) setTgPayload({
+      name: form.name.trim(), age: form.age, contactMethod: form.contactMethod,
+      contact: displayContact(form), services: form.services.map(serviceName),
+      date: form.date, time: form.time,
+      ...(form.comeTwice ? { date2: form.date2, time2: form.time2 } : {}),
+      language: lang,
+    }); };
   const steps=[t('booking.step1','الاسم والتواصل'),t('booking.step2','طلب الخدمة'),t('booking.step3','معاد الحجز')];
   return (
     <div className="max-w-[960px] mx-auto px-4 pt-6 pb-28 sm:py-10 space-y-6 min-h-[80vh]">
@@ -285,6 +298,7 @@ export default function BookingPage() {
         <div role="status" className="rounded-2xl border border-safe-border bg-safe-soft p-6 space-y-3">
           <p className="flex items-center gap-2 font-bold m-0"><Check className="w-5 h-5" aria-hidden="true"/>{t('booking.confirmed','فتحنا واتساب برسالتك جاهزة — دوس إرسال هناك عشان طلبك يوصلنا.')}</p>
           <a href={buildWhatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 font-bold"><MessageCircle className="w-5 h-5" aria-hidden="true"/>WhatsApp</a>
+          {TELEGRAM_CONFIRM_READY && tgPayload && <TelegramConfirm payload={tgPayload} />}
         </div>
       ) : (
       <form onSubmit={submit} noValidate className="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-8">
