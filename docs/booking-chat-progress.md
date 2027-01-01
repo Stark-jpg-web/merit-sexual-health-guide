@@ -77,3 +77,12 @@ Upstream pull and merge
 - Shared booking creates the Telegram payload after successful validation and retains local handoff navigation.
 - Earlier frontend-only descriptions in this progress history predate Telegram integration. Optional Telegram confirmation sends booking details to the configured backend; see booking-setup.md.
 - Verified TypeScript, 190 automated tests, production build and twelve mocked booking/browser layouts with external requests blocked. No live Telegram code or production storage was tested.
+
+Telegram local-development repair
+- Selecting Telegram now uses OTP as the primary flow and does not open WhatsApp. Submit/status labels match the selected channel. A WhatsApp fallback remains an explicit link.
+- Replaced the startup boolean with a shared promise and per-effect subscription, fixing React StrictMode cleanup leaving the component stuck in its starting state.
+- Added explicit retry after startup failure and showed Telegram storage disclosure before Telegram submission.
+- OTP copy describes Telegram account verification, not verification of a separately typed phone number.
+- A read-only health GET reported ok=true, bot token set, bot username Merithealthchatbot and sheet set. No live reservation or OTP was sent.
+- Arabic/English browser tests ran on the actual Vite development server with StrictMode. They checked one start request per mount, startup failure/retry, bot deep link, wrong/correct OTP, no automatic WhatsApp opening and narrow-screen layout. All passed.
+- Final checks: TypeScript, all 190 tests, production build and diff validation passed.

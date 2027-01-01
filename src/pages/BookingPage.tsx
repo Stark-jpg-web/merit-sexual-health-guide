@@ -4,7 +4,7 @@ import { appointmentTimes, clinicNow } from '../utils/bookingTime';
 import { ReservationNotice } from '../components/ui/ReservationNotice';
 import { FormEvent, useState, useId } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarCheck, Check, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarCheck, Check, MessageCircle, Send, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
@@ -250,6 +250,7 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
   const [form, setForm] = useState<BookingValues>(emptyBooking);
   const [errors, setErrors] = useState<Record<string,string>>({});
   const [sent, setSent] = useState(false);
+  const [telegramUnavailable,setTelegramUnavailable]=useState(false);
   const [tgPayload, setTgPayload] = useState<TelegramBookingPayload | null>(null);
   usePageMeta({ enabled: !embedded, title: t('booking.title','طلب خدمة / حجز معاد'), description: t('booking.intro','اكتب الاسم وطريقة التواصل واختار الخدمة والمعاد، وهنبعت الطلب على واتساب.') });
   const field='min-w-0 w-full rounded-xl border border-border bg-surface px-3.5 py-3.5 text-base text-text outline-none focus:border-primary';
@@ -312,6 +313,8 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
       if(errs.name||errs.age||errs.contact)setStep(0);else if(errs.services)setStep(1);
       return;
     }
+    if(form.contactMethod==='telegram' && !TELEGRAM_CONFIRM_READY){setTelegramUnavailable(true);return;}
+    setTelegramUnavailable(false);
     if (TELEGRAM_CONFIRM_READY) setTgPayload({
       name: form.name.trim(), age: normalizeDigits(form.age), contactMethod: form.contactMethod,
       contact: displayContact(form), services: form.services.map(serviceName),
@@ -319,7 +322,8 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
       ...(form.comeTwice ? { date2: form.date2, time2: form.time2 } : {}),
       language: lang,
     });
-    window.open(buildWhatsappUrl(message),'_blank','noopener,noreferrer'); setSent(true); };
+    if(form.contactMethod!=='telegram')window.open(buildWhatsappUrl(message),'_blank','noopener,noreferrer');
+    setSent(true); };
   const steps=[t('booking.step1','الاسم والتواصل'),t('booking.step2','طلب الخدمة'),t('booking.step3','معاد الحجز')];
   return (
     <div className="max-w-[960px] mx-auto px-4 pt-6 pb-28 sm:py-10 space-y-6 min-w-0">
@@ -334,11 +338,11 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
       </ol>}
       {sent ? (
         <div role="status" className="rounded-2xl border border-safe-border bg-safe-soft p-6 space-y-3">
-          <p className="flex items-center gap-2 font-bold m-0"><Check className="w-5 h-5" aria-hidden="true"/>{t('booking.confirmed','رسالتك جاهزة. دوس إرسال في واتساب علشان طلبك يوصل لميريت. المعاد محتاج تأكيد من الفريق.')}</p>
+          <p className="flex items-center gap-2 font-bold m-0"><Check className="w-5 h-5" aria-hidden="true"/>{form.contactMethod==='telegram'?t('booking.tgContinue','كمّل تأكيد الحجز مع بوت ميريت. افتح تليجرام من الزرار واكتب الكود هنا.') : t('booking.confirmed','رسالتك جاهزة. دوس إرسال في واتساب علشان طلبك يوصل لميريت. المعاد محتاج تأكيد من الفريق.')}</p>
           <div className="flex flex-wrap gap-4">
             {[['/','nav.home'],['/services','nav.services'],['/guide','nav.guide'],['/contact','nav.contact']].map(([to,key])=><Link key={to} to={to} className="font-bold underline">{t(key,key)}</Link>)}
           </div>
-          <a href={buildWhatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="inline-block text-sm underline">{t('booking.retry','WhatsApp did not open? Try again')}</a>
+          <a href={buildWhatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="inline-block text-sm underline">{form.contactMethod==='telegram'?t('booking.whatsappAlternative','استخدم واتساب بدل تليجرام'):t('booking.retry','WhatsApp did not open? Try again')}</a>
           {TELEGRAM_CONFIRM_READY && tgPayload && <TelegramConfirm payload={tgPayload} />}
         </div>
       ) : (
@@ -394,7 +398,8 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
               .map(([k,v])=>(<div key={k} className="flex justify-between gap-3 border-b border-border pb-1.5"><dt className="text-text-muted">{k}</dt><dd className="font-bold m-0 text-end">{v}</dd></div>))}
           </dl>
         </fieldset>}
-<ReservationNotice />
+ {form.contactMethod==='telegram'?<p className="m-0 text-sm leading-relaxed text-text-muted">{t('booking.tgPrivacy','بيانات الحجز بتتخزن في حساب ميريت على جوجل عشان الفريق يتابع، ومش بتظهر لحد تاني.')}</p>:<ReservationNotice />}
+        {telegramUnavailable && <p role="alert" className="text-sm font-bold text-note-text">{t('booking.telegramUnavailable','تأكيد تليجرام مش متاح دلوقتي. جرّب تاني أو اختار واتساب.')}</p>}
         {!stepValid(step) && <p className="m-0 text-sm font-bold text-text-muted" role="status">{t('booking.completeStep','كمّل الخانات المطلوبة. اضغط التالي علشان تعرف إيه اللي محتاج تعديل.')}</p>}
         <div className="flex flex-wrap gap-3">
           {step>0&&<button type="button" onClick={()=>setStep(s=>s-1)} className="rounded-xl border border-border px-5 py-3.5 font-bold">{t('booking.back','رجوع')}</button>}
@@ -402,7 +407,7 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
             ?<button type="button" onClick={next}
                 className="flex-1 min-w-[180px] rounded-xl bg-primary px-5 py-3.5 font-bold text-primary-ink disabled:opacity-40 disabled:cursor-not-allowed">{t('booking.next','التالي')}</button>
             :<button type="submit"
-                className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-bold text-primary-ink disabled:opacity-40 disabled:cursor-not-allowed"><MessageCircle className="w-5 h-5" aria-hidden="true"/>{t('booking.confirm','ابعت طلب الخدمة على واتساب')}</button>}
+                className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-bold text-primary-ink disabled:opacity-40 disabled:cursor-not-allowed">{form.contactMethod==='telegram'?<Send className="w-5 h-5" aria-hidden="true"/>:<MessageCircle className="w-5 h-5" aria-hidden="true"/>}{form.contactMethod==='telegram'?t('booking.telegramSubmit','كمّل على تليجرام لتأكيد الحجز'):t('booking.confirm','ابعت طلب الخدمة على واتساب')}</button>}
         </div>
       </form>)}
     </div>

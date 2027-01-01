@@ -901,7 +901,7 @@ export const en: StringDict = {
   'booking.chooseTime': 'Choose an appointment time',
   'booking.timeError': 'Choose a time from the available options.',
   "booking.tgTitle": "Confirm on Telegram",
-  "booking.tgIntro": "A quick check that the number is really yours: open the bot and press Start, and a 6-digit code arrives in Telegram. Type it here.",
+  "booking.tgIntro": "Open the Merit bot and press Start. It sends a 6-digit code to your Telegram account. Return here and enter it to confirm the booking.",
   "booking.tgOpen": "1. Open Telegram and press Start",
   "booking.tgCodeLabel": "2. Type the code you received",
   "booking.tgVerify": "Confirm booking",
@@ -913,4 +913,9 @@ export const en: StringDict = {
   "booking.tgPrivacy": "The booking is stored in Merit's Google account so the team can follow up. It is not shown to anyone else.",
   "booking.tgSkip": "If you cannot open Telegram, that is fine — message us on WhatsApp as usual.",
   "booking.tgPreparing": "Preparing the confirmation…",
+  'booking.tgContinue': 'Complete confirmation with the Merit bot. Open Telegram below, then enter the code here.',
+  'booking.whatsappAlternative': 'Use WhatsApp instead',
+  'booking.telegramUnavailable': 'Telegram confirmation is unavailable. Try again or choose WhatsApp.',
+  'booking.telegramSubmit': 'Continue to Telegram verification',
+  'booking.tgRetry': 'Try again',
 };

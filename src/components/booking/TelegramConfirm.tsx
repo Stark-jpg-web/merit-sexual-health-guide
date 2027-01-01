@@ -12,13 +12,9 @@ import {
 type Phase = 'starting' | 'ready' | 'failed' | 'verifying' | 'done';
 
 /**
- * Optional second confirmation for a booking: the Merit bot sends a 6-digit
- * code inside the person's own Telegram chat, and they type it here.
- *
- * Telegram bots cannot start a conversation, so the first step is the person
- * pressing Start on the bot — the deep link carries the booking id, which is
- * how the bot knows which booking to send a code for. Nobody is forced
- * through this: the WhatsApp request already went out, and the copy says so.
+ * The Merit bot sends a code to the visitor's Telegram account after Start.
+ * This is the primary confirmation for Telegram bookings and remains an
+ * optional confirmation after a WhatsApp handoff.
  */
 export default function TelegramConfirm({ payload }: { payload: TelegramBookingPayload }) {
   const { t } = useI18n();
@@ -28,15 +24,17 @@ export default function TelegramConfirm({ payload }: { payload: TelegramBookingP
   const [code, setCode] = useState('');
   const [reference, setReference] = useState('');
   const [error, setError] = useState('');
-  const started = useRef(false);
+  const request = useRef<{payload:TelegramBookingPayload;promise:ReturnType<typeof startTelegramConfirmation>} | null>(null);
+  const [attempt,setAttempt]=useState(0);
 
   useEffect(() => {
-    // Guard against a second run (React strict mode, re-render): one booking,
-    // one row in the sheet.
-    if (started.current) return;
-    started.current = true;
+    // StrictMode replays effects. Reuse the request, but subscribe again so
+    // the replayed effect can update the UI after the first cleanup.
+    if(!request.current || request.current.payload!==payload){
+      request.current={payload,promise:startTelegramConfirmation(payload)};
+    }
     let alive = true;
-    startTelegramConfirmation(payload)
+    request.current.promise
       .then((result) => {
         if (!alive) return;
         if (result.ok) {
@@ -53,7 +51,7 @@ export default function TelegramConfirm({ payload }: { payload: TelegramBookingP
     return () => {
       alive = false;
     };
-  }, [payload]);
+  }, [payload,attempt]);
 
   const verify = async () => {
     if (!isValidCode(code) || phase === 'verifying') return;
@@ -96,6 +94,7 @@ export default function TelegramConfirm({ payload }: { payload: TelegramBookingP
           <p role="alert" className="m-0 text-sm font-bold text-note-text">
             {t('booking.tgStartFail', 'مش قادرين نبدأ التأكيد دلوقتي. جرّب تاني، أو كمّل على واتساب زي العادي.')}
           </p>
+          <button type="button" onClick={()=>{request.current=null;setPhase('starting');setAttempt(n=>n+1);}} className="min-h-11 rounded-xl border border-primary px-4 py-2 font-bold text-text">{t('booking.tgRetry','حاول تاني')}</button>
           <p className="m-0 text-xs leading-relaxed text-text-muted">
             {t('booking.tgSkip', 'لو مش عارف تفتح تليجرام، مش مشكلة — ابعتلنا على واتساب زي العادي.')}
           </p>
@@ -105,7 +104,7 @@ export default function TelegramConfirm({ payload }: { payload: TelegramBookingP
       {(phase === 'ready' || phase === 'verifying') && (
         <>
           <p className="m-0 text-sm leading-relaxed text-text-muted">
-            {t('booking.tgIntro', 'تأكيد سريع إن الرقم بتاعك حقيقي: هتفتح البوت وتدوس Start، وهيوصلك كود من 6 أرقام تكتبه هنا.')}
+            {t('booking.tgIntro', 'افتح بوت ميريت ودوس Start. هيبعت لك كود من 6 أرقام في حسابك على تليجرام. ارجع اكتبه هنا لتأكيد الحجز.')}
           </p>
           <a
             href={deepLink}

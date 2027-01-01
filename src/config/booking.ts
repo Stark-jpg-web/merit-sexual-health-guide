@@ -1,6 +1,6 @@
-// Booking reaches Merit through WhatsApp: the site is static, so the visitor's
-// own app sends the message. Telegram confirmation (a 6-digit code) is an
-// optional extra that needs the Apps Script backend in
+// Telegram bookings use the code-confirmation flow without opening WhatsApp.
+// WhatsApp bookings use a prefilled message, with optional Telegram confirmation.
+// Telegram confirmation needs the Apps Script backend in
 // docs/booking-apps-script.gs; see docs/booking-setup.md.
 //
 // Leave both values empty and the Telegram block never renders.
