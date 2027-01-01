@@ -1,3 +1,4 @@
+import { deferredEnglishFallback } from './translationFallback';
 import {
   createContext,
   useCallback,
@@ -135,7 +136,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const t = useCallback(
     (key: string, ar: string) => {
       if (lang === DEFAULT_LANG) return ar;
-      return dictionary[key] ?? (key === 'root.loading' ? LOADING_LABELS[lang] : undefined) ?? ar;
+      return dictionary[key] ?? deferredEnglishFallback(lang,key) ?? (key === 'root.loading' ? LOADING_LABELS[lang] : undefined) ?? ar;
     },
     [lang, dictionary],
   );

@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npm run typecheck
+      - name: Verify translation fallback guard
+        run: node scripts/verify-i18n-gate.mjs
       - run: npm run build:app
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -94,3 +94,11 @@ Guide index full-text search
 - Placeholder and accessible search labels updated in Arabic and English only.
 - Twelve dedicated tests cover body-only matches, nested fields, normalization and unrelated content. Twelve browser cases verified actual article-body matches on desktop, tablet and mobile, both themes and Arabic/English.
 - Final checks: all 202 tests, TypeScript, production build and diff validation passed.
+
+Published-site deployment repair
+- Confirmed upstream main 626df78 contains the booking fixes, but GitHub Actions run 53065023140 failed in build:app because ten English booking labels were missing from the eight deferred locales. Deployment was skipped, leaving the older published build.
+- Added an exact pending-translation manifest and matching runtime English fallback, without editing the deferred language dictionaries.
+- Kept validation failures for unrelated missing/empty translations and missing articles. Strict mode still rejects pending translations.
+- Added regression verification of that gate and made the Pages entry-copy command portable across Windows and Linux.
+- The exact npm run build:app command now passes locally. Publication still requires the deployment repair to be merged and the Pages workflow to complete.
+- Verified 204 passing tests, the translation-gate regression script, TypeScript and the actual Pages build. A browser check confirmed English fallback labels in the built French booking view.
