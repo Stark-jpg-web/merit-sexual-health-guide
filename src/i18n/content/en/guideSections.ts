@@ -335,7 +335,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
     callout: {
       tone: 'urgent',
       title: 'Possible exposure in the last 72 hours?',
-      text: 'Go now to the nearest medical facility that can assess whether you need PEP, without waiting for symptoms or a test result, and message us on WhatsApp 01155890128 at the same time, because Merit provides PEP free of charge and every hour counts.',
+      text: 'Message us quickly on WhatsApp at 01155890128 so we can assess whether you need PEP, without waiting for symptoms or a test result, because Merit provides PEP free of charge and every hour counts.',
     },
     testNameCopy: [
       { label: 'Nucleic acid test', value: 'HIV NAT' },
@@ -1843,7 +1843,7 @@ export const GUIDE_SECTIONS_EN: GuideSection[] = [
       "bullets": [
         "Vaginal sex can transmit HIV, chlamydia, gonorrhoea, syphilis, HPV, herpes and trichomoniasis, often with no symptoms. Condoms, lubricant and regular testing reduce risk; HPV, herpes and syphilis can also pass by skin contact.",
         "Pain during sex is not something to endure: it may be dryness, infection, pelvic-floor spasm or another cause. Stop if it hurts, use lubricant, and get checked if it repeats.",
-        "After condomless sex or a broken condom: HIV PEP must start within 72 hours and every hour counts — go to the nearest medical facility and message Merit on WhatsApp at the same time. Ask about emergency contraception and testing times."
+        "After condomless sex or a broken condom: HIV PEP must start within 72 hours and every hour counts — message us quickly on WhatsApp at 01155890128. Ask about emergency contraception and testing times."
       ]
     },
     {

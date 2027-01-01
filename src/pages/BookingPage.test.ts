@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDates, emptyBooking, isBookingDateAvailable, maxIso, normalizePhone, displayContact, serviceWeekdays, servicesConflict, todayIso, validateBooking, validatePhone, visitWeekdays, weekdayName } from './BookingPage';
+import { MAX_BOOKING_REQUESTS_PER_DAY, bookingSlotStatus, calendarDates, countBookingRequests, fullBookingDates, loadBookingRequests, recordBookingRequests, emptyBooking, isBookingDateAvailable, maxIso, normalizePhone, displayContact, serviceWeekdays, servicesConflict, todayIso, validateBooking, validatePhone, visitWeekdays, weekdayName } from './BookingPage';
 const today = new Date('2026-12-31T10:00:00'); // Thursday
 const ok = { ...emptyBooking, name:'علي', age:'25', contact:'01155890128', services:[4], date:'2027-01-03', time:'15:00' }; // Sunday
 describe('booking', () => {
@@ -113,4 +113,21 @@ describe('visits can be entered in either order',()=>{
  it('still rejects dates before today',()=>{
    expect(validateBooking({...ok,services:[1,7],comeTwice:true,date:'2027-01-13',date2:'2026-12-27',time2:'16:00'},today).date2).toBe('date');
  });
+
+  it('caps requests per device: one per slot, max per day, full dates listed', () => {
+    const slot={date:'2027-01-03',time:'15:00'};
+    expect(bookingSlotStatus([],slot.date,slot.time)).toBe('ok');
+    const one=recordBookingRequests([],[slot]);
+    expect(countBookingRequests(one,slot.date)).toBe(1);
+    expect(bookingSlotStatus(one,slot.date,slot.time)).toBe('slotFull');
+    expect(bookingSlotStatus(one,slot.date,'16:00')).toBe('ok');
+    expect(recordBookingRequests(one,[slot])).toEqual(one);
+    const full=recordBookingRequests(one,[{date:slot.date,time:'16:00'},{date:slot.date,time:'17:00'}]);
+    expect(countBookingRequests(full,slot.date)).toBe(MAX_BOOKING_REQUESTS_PER_DAY);
+    expect(bookingSlotStatus(full,slot.date,'18:00')).toBe('dayFull');
+    expect(fullBookingDates(full)).toEqual([slot.date]);
+    expect(bookingSlotStatus(full,'2027-01-04','15:00')).toBe('ok');
+    expect(loadBookingRequests({getItem:()=>'not json'})).toEqual([]);
+    expect(loadBookingRequests({getItem:()=>JSON.stringify([slot,{date:'x',time:'y'}])})).toEqual([slot]);
+  });
 });

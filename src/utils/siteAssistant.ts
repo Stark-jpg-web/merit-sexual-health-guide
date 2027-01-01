@@ -963,7 +963,7 @@ export function simplifyExcerpt(text: string, maxChars = 200): string {
 const GREETING_PHRASES: { kind: 'morning' | 'evening' | 'general' | 'checkin'; phrases: string[] }[] = [
   { kind: 'morning', phrases: ['صباح الخير', 'صباح النور', 'صباحو', 'sabah el kheir', 'sabah alkhair', 'good morning', 'bonjour', 'buenos días', 'buenos dias', 'guten morgen', 'günaydın', 'gunaydin', 'habari za asubuhi', 'صبح بخیر', 'सुप्रभात', '早上好'] },
   { kind: 'evening', phrases: ['مساء الخير', 'مساء النور', 'good evening', 'bonsoir', 'buenas tardes', 'guten abend', 'iyi akşamlar', 'iyi aksamlar', 'habari za jioni', 'شام بخیر', 'शुभ संध्या', '晚上好'] },
-  { kind: 'checkin', phrases: ['how are you', 'how r u', 'how are u', 'how is it going', 'hows it going', 'عامل ايه', 'عامله ايه', 'عاملة ايه', 'عاملين ايه', 'ازيك', 'إزيك', 'ازيكم', 'اخبارك ايه', 'اخبارك', '3amel eh', '3amla eh', 'ezyak', 'ezayak'] },
+  { kind: 'checkin', phrases: ['how are you', 'how r u', 'how are u', 'how is it going', 'hows it going', 'ايه الاخبار', 'إيه الأخبار', "what's up", 'whats up', 'عامل ايه', 'عامله ايه', 'عاملة ايه', 'عاملين ايه', 'ازيك', 'إزيك', 'ازيكم', 'اخبارك ايه', 'اخبارك', '3amel eh', '3amla eh', 'ezyak', 'ezayak'] },
   { kind: 'general', phrases: ['hi', 'hey', 'السلام عليكم', 'سلام عليكم', 'اهلا وسهلا', 'أهلا وسهلا', 'اهلا', 'أهلا', 'مرحبا', 'هلا', 'الووو', 'الوو', 'الو', 'hello', 'hi there', 'hey there', 'salut', 'hola', 'hallo', 'merhaba', 'selam', 'habari', 'jambo', 'السلام علیکم', 'नमस्ते', '你好'] },
 ];
 export function detectGreeting(query: string): { kind: 'morning' | 'evening' | 'general' | 'checkin'; rest: string } | null {
