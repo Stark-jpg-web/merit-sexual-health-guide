@@ -895,4 +895,9 @@ export const en: StringDict = {
   "booking.nameNumber": "Name cannot contain numbers.",
   "booking.nameShort": "Name cannot be fewer than 2 letters.",
   "booking.ageMinimum": "You must be at least 17 years old.",
+  'booking.chooseDateFirst': 'Choose a date first to see appointment times.',
+  'booking.noTimes': 'No times remain for this date. Choose another day.',
+  'booking.timeZone': 'Sunday–Thursday, 3–9 pm Cairo time. Last appointment start is 8:45 pm. Merit will confirm your appointment.',
+  'booking.chooseTime': 'Choose an appointment time',
+  'booking.timeError': 'Choose a time from the available options.',
 };

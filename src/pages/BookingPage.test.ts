@@ -17,8 +17,8 @@ describe('booking', () => {
   it('detects day conflict derm(Sun)+internal(Mon), not derm+HIV', () => {
     expect(servicesConflict([7,8])).toBe(true); expect(servicesConflict([7,4])).toBe(false); });
   it('two visits validate both days', () => {
-    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date2:'2027-01-04',time2:'12:00'},today)).toEqual({});
-    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date2:'2027-01-01',time2:'12:00'},today).date2).toBe('date'); });
+    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date2:'2027-01-04',time2:'16:00'},today)).toEqual({});
+    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date2:'2027-01-01',time2:'16:00'},today).date2).toBe('date'); });
   it('calendar highlights only the chosen service days (PrEP Wednesday only)', () => {
     expect(serviceWeekdays([1])).toEqual([3]);
     expect(serviceWeekdays([7,4])).toEqual([0]); // derm Sun + daily service
@@ -31,7 +31,7 @@ describe('booking', () => {
     expect(calendarDates(today, 7)[0]).toBe('2026-12-27'); // Sunday of that week
     expect(weekdayName(3, 'ar')).toContain('الأربعاء'); });
   it('two visits must together cover both services', () => {
-    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date:'2027-01-03',date2:'2027-01-10',time2:'12:00'},today).date2).toBe('closed'); });
+    expect(validateBooking({...ok,services:[7,8],comeTwice:true,date:'2027-01-03',date2:'2027-01-10',time2:'16:00'},today).date2).toBe('closed'); });
   it('validates phone numbers and international codes', () => {
     expect(validatePhone('01155890128', '+20')).toBe('');
     expect(validatePhone('01012345678', '+20')).toBe('');
@@ -69,7 +69,7 @@ describe('booking validation regressions',()=>{
    expect(validateBooking({...ok,comeTwice:true,date2:ok.date,time2:'16:00'},today)).toHaveProperty('date2');
  });
  it('rejects combinations which cannot be covered by two visits',()=>{
-   expect(validateBooking({...ok,services:[7,8,1],comeTwice:true,date2:'2027-01-04',time2:'12:00'},today)).toHaveProperty('services');
+   expect(validateBooking({...ok,services:[7,8,1],comeTwice:true,date2:'2027-01-04',time2:'16:00'},today)).toHaveProperty('services');
  });
 });
 
@@ -88,5 +88,17 @@ describe('minimum age and specific name messages',()=>{
  });
  it.each(['علي','Al','Li Wei','أحمد علي'])('accepts valid name %s',name=>{
    expect(validateBooking({...ok,name},today)).toEqual({});
+ });
+});
+
+describe('working-time submission',()=>{
+ it('accepts each offered quarter-hour and rejects out-of-hours and malformed values',()=>{
+   for(let minute=15*60;minute<21*60;minute+=15){
+    const time=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+    expect(validateBooking({...ok,time},today).time).toBeUndefined();
+   }
+   for(const time of ['02:15','14:45','21:00','15:16','15:15:00','']){
+    expect(validateBooking({...ok,time},today).time).toBe('time');
+   }
  });
 });

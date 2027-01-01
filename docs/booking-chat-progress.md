@@ -51,3 +51,12 @@ Calendar service labels
 - Long labels wrap within seven calendar columns.
 - Arabic and English only, as requested. No translation files changed.
 - Verified 36 booking tests, typecheck, translation parity, production build and twelve Arabic/English viewport/theme cases, including a dermatology plus PrEP split visit.
+
+Themed appointment times
+- Owner confirmed working hours: Sunday–Thursday, 15:00–21:00 in Cairo.
+- Shared slot configuration offers 24 quarter-hour starts on a full working day, from 15:00 through 20:45. Closing time is exclusive.
+- Replaced native time inputs in both booking entry points with a theme-aware, keyboard-operable expandable slot grid. Selected times close the grid and restore focus. Escape also closes it.
+- Picker and final validator use the same slot list. Past dates, closed days, elapsed starts, off-grid values and out-of-hours times cannot be submitted.
+- Invalid second dates and times clear when the first date changes. Time errors clear after a valid selection.
+- Added Arabic and English labels only. The translation checker reports five new keys missing from each of the other eight languages, intentionally left for the owner's translation agent.
+- TypeScript and production build passed. 41 focused tests passed. Browser checks covered four complete two-visit handoffs and twelve layout/theme cases in Arabic/English, including largest text and Escape.

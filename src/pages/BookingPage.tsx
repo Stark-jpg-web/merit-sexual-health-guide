@@ -1,3 +1,6 @@
+import { APPOINTMENT_HOURS } from '../config/booking';
+import { AppointmentTimePicker } from '../components/ui/AppointmentTimePicker';
+import { appointmentTimes, clinicNow } from '../utils/bookingTime';
 import { ReservationNotice } from '../components/ui/ReservationNotice';
 import { FormEvent, useState, useId } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,7 +20,7 @@ export interface BookingValues {
 }
 export const emptyBooking: BookingValues = { name:'', age:'', contactMethod:'whatsapp', countryCode:'+20', contact:'', services:[], date:'', time:'', date2:'', time2:'', comeTwice:false };
 const DAYS_AHEAD = 60;
-const WORKING = [0,1,2,3,4]; // Sunday-Thursday
+const WORKING: number[] = [...APPOINTMENT_HOURS.workingDays]; // Sunday-Thursday
 export const WORKING_DAYS = WORKING;
 /** Days each service runs (0=Sunday). Daily services = all working days. */
 export const SERVICE_DAYS: Record<number, number[]> = {
@@ -30,11 +33,6 @@ export const SERVICE_DAYS: Record<number, number[]> = {
   10: WORKING,       // lab discount
 };
 function isoDay(d: Date): string { return `${d.getFullYear()}-${`${d.getMonth()+1}`.padStart(2,'0')}-${`${d.getDate()}`.padStart(2,'0')}`; }
-export function clinicNow(): Date {
-  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-  const get=(key:string)=>parts.find(p=>p.type===key)?.value;
-  return new Date(Number(get("year")),Number(get("month"))-1,Number(get("day")),Number(get("hour")),Number(get("minute")),Number(get("second")));
-}
 export function todayIso(today = clinicNow()): string { return isoDay(today); }
 export function maxIso(today = clinicNow()): string { const d=new Date(today.getTime()); d.setDate(d.getDate()+DAYS_AHEAD); return isoDay(d); }
 export function normalizeDigits(raw: string): string {
@@ -114,7 +112,7 @@ export function visitWeekdays(services: number[], comeTwice = false): number[] {
     : serviceWeekdays(services);
 }
 export function isBookingDateAvailable(date: string, services: number[], comeTwice = false, today = clinicNow()): boolean {
-  return dateOk(date, today) && visitWeekdays(services, comeTwice).includes(weekdayOf(date));
+  return dateOk(date, today) && appointmentTimes(date,today).length>0 && visitWeekdays(services, comeTwice).includes(weekdayOf(date));
 }
 /** Calendar cells from the Sunday of the current week, `count` days. */
 export function calendarDates(today = clinicNow(), count = 35): string[] {
@@ -122,7 +120,6 @@ export function calendarDates(today = clinicNow(), count = 35): string[] {
   return Array.from({length: count}, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return isoDay(d); });
 }
 function dateOk(date:string, today:Date){ return /^\d{4}-\d{2}-\d{2}$/.test(date||'') && isoDay(new Date(date+'T12:00:00'))===date && date>=todayIso(today) && date<=maxIso(today) && isWorkingDay(date); }
-function timeOk(time:string){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(time||'') && time>='08:00' && time<='21:45' && Number(time.slice(3))%15===0; }
 export function validateBooking(v: Partial<BookingValues> & {phone?:string}, today = clinicNow()): Record<string,string> {
   const errors: Record<string,string> = {};
   const name=(v.name || '').trim();
@@ -140,12 +137,12 @@ export function validateBooking(v: Partial<BookingValues> & {phone?:string}, tod
   else if (v.services?.length && !(v.comeTwice
       ? v.services.some((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date!)))
       : v.services.every((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date!))))) errors.date='closed';
-  if (!timeOk(v.time||'') || (v.date===todayIso(today) && v.time!<=today.toTimeString().slice(0,5))) errors.time='time';
+  if (!appointmentTimes(v.date||'',today).includes(v.time||'')) errors.time='time';
   if (v.comeTwice) {
     if (!dateOk(v.date2||'', today) || v.date2!<=v.date!) errors.date2='date';
     else if (v.services?.length && (!v.services.some((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date2!)))
       || !v.services.every((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date||'')) || (SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date2!))))) errors.date2='closed';
-    if (!timeOk(v.time2||'')) errors.time2='time';
+    if (!appointmentTimes(v.date2||'',today).includes(v.time2||'')) errors.time2='time';
   }
   return errors;
 }
@@ -255,6 +252,21 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
     setErrors(prev=>{const next={...prev};delete next[k];return next;});
     setForm(f=>({...f,[k]:value}));
   };
+  const changeDate=(date:string,second=false)=>{
+    setForm(f=>{
+      const next={...f,...(second?{date2:date}:{date})};
+      if(!appointmentTimes(next.date).includes(next.time))next.time='';
+      if(!appointmentTimes(next.date2).includes(next.time2))next.time2='';
+      if(!second && next.comeTwice && validateBooking(next).date2){next.date2='';next.time2='';}
+      return next;
+    });
+    setErrors(prev=>{const next={...prev};for(const k of ['date','date2','time','time2'])delete next[k];return next;});
+  };
+  const changeTime=(value:string,second=false)=>{
+    const key=second?'time2':'time';
+    setForm(f=>({...f,[key]:value}));
+    setErrors(prev=>{const next={...prev};delete next[key];return next;});
+  };
   const serviceName=(i:number)=> i<SITE_CONFIG.freeServices.length ? t(`site.free.${i}`,SITE_CONFIG.freeServices[i]) : t('services.labHeading','خصم على تحاليل المعامل');
   const toggleService=(i:number)=>setForm(f=>({...f,comeTwice:false,date:'',time:'',date2:'',time2:'',services:f.services.includes(i)?f.services.filter(s=>s!==i):[...f.services,i].sort((a,b)=>a-b)}));
   const conflict=servicesConflict(form.services);
@@ -355,11 +367,11 @@ export default function BookingPage({ embedded = false }: { embedded?: boolean }
         {step===2 && <fieldset className="space-y-5 border-0 p-0 m-0"><legend className="text-xl font-bold mb-4">{steps[2]}</legend>
           <p className="m-0 text-sm leading-relaxed text-text-muted">{t('booking.noPersonal','اختار معاد مناسب. المعاد المطلوب محتاج تأكيد من فريق ميريت.')} {t('booking.workingDays','أيام الشغل: من الأحد للخميس.')}</p>
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-2"><BookingCalendar label={t('booking.date','اليوم')} value={form.date} services={form.services} comeTwice={form.comeTwice} onChange={(date)=>setForm(f=>({...f,date}))} />{err('date')}</div>
-            <label className={label}><span className={labelText}>{t('booking.time','الساعة')}</span><input type="time" value={form.time} min="08:00" max="21:45" step={900} onChange={set('time')} className={field} aria-describedby={errors.time?errorId+"time":undefined} aria-invalid={!!errors.time}/>{err('time')}</label>
+            <div className="sm:col-span-2"><BookingCalendar label={t('booking.date','اليوم')} value={form.date} services={form.services} comeTwice={form.comeTwice} onChange={date=>changeDate(date)} />{err('date')}</div>
+            <AppointmentTimePicker date={form.date} value={form.time} label={t('booking.time','الساعة')} onChange={value=>changeTime(value)} error={errors.time?t('booking.timeError','اختار ساعة من المواعيد المتاحة.'):undefined} />
             {form.comeTwice && <>
-              <div className="sm:col-span-2"><BookingCalendar label={`${t('booking.secondVisit','الزيارة التانية')} — ${t('booking.date','اليوم')}`} value={form.date2} services={form.services} comeTwice firstDate={form.date} onChange={(date2)=>setForm(f=>({...f,date2}))} />{err('date2')}</div>
-              <label className={label}><span className={labelText}>{t('booking.secondVisit','الزيارة التانية')} — {t('booking.time','الساعة')}</span><input type="time" value={form.time2} min="08:00" max="21:45" step={900} onChange={set('time2')} className={field} aria-describedby={errors.time2?errorId+"time2":undefined} aria-invalid={!!errors.time2}/>{err('time2')}</label>
+              <div className="sm:col-span-2"><BookingCalendar label={`${t('booking.secondVisit','الزيارة التانية')} — ${t('booking.date','اليوم')}`} value={form.date2} services={form.services} comeTwice firstDate={form.date} onChange={date=>changeDate(date,true)} />{err('date2')}</div>
+              <AppointmentTimePicker date={form.date2} value={form.time2} label={t('booking.secondVisit','الزيارة التانية')+' — '+t('booking.time','الساعة')} onChange={value=>changeTime(value,true)} error={errors.time2?t('booking.timeError','اختار ساعة من المواعيد المتاحة.'):undefined} />
             </>}
           </div>
           <dl className="space-y-1.5 text-sm m-0">
