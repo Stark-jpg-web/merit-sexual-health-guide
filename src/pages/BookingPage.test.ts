@@ -102,3 +102,15 @@ describe('working-time submission',()=>{
    }
  });
 });
+
+describe('visits can be entered in either order',()=>{
+ it('accepts January 13 followed by January 3 when both selected services are covered',()=>{
+   expect(validateBooking({...ok,services:[1,7],comeTwice:true,date:'2027-01-13',date2:'2027-01-03',time2:'16:00'},today)).toEqual({});
+ });
+ it('still rejects an earlier date which does not cover the missing service',()=>{
+   expect(validateBooking({...ok,services:[1,7],comeTwice:true,date:'2027-01-13',date2:'2027-01-06',time2:'16:00'},today).date2).toBe('closed');
+ });
+ it('still rejects dates before today',()=>{
+   expect(validateBooking({...ok,services:[1,7],comeTwice:true,date:'2027-01-13',date2:'2026-12-27',time2:'16:00'},today).date2).toBe('date');
+ });
+});

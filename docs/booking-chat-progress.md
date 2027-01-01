@@ -60,3 +60,9 @@ Themed appointment times
 - Invalid second dates and times clear when the first date changes. Time errors clear after a valid selection.
 - Added Arabic and English labels only. The translation checker reports five new keys missing from each of the other eight languages, intentionally left for the owner's translation agent.
 - TypeScript and production build passed. 41 focused tests passed. Browser checks covered four complete two-visit handoffs and twelve layout/theme cases in Arabic/English, including largest text and Escape.
+
+Visit order refinement
+- Appointment 1 and appointment 2 are selection labels, not chronological restrictions.
+- Both dates may be chosen in either order within the valid booking window. They must remain distinct and together cover all selected services.
+- An earlier second date now remains selected when it is still valid after a first-date edit.
+- Verified the exact January 13 / January 3 example through mocked submission in Arabic and English, both themes, with twelve viewport checks. All 44 focused tests, TypeScript, build and diff checks passed.

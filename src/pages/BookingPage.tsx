@@ -139,7 +139,7 @@ export function validateBooking(v: Partial<BookingValues> & {phone?:string}, tod
       : v.services.every((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date!))))) errors.date='closed';
   if (!appointmentTimes(v.date||'',today).includes(v.time||'')) errors.time='time';
   if (v.comeTwice) {
-    if (!dateOk(v.date2||'', today) || v.date2!<=v.date!) errors.date2='date';
+    if (!dateOk(v.date2||'', today) || v.date2===v.date) errors.date2='date';
     else if (v.services?.length && (!v.services.some((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date2!)))
       || !v.services.every((s)=>(SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date||'')) || (SERVICE_DAYS[s]??WORKING).includes(weekdayOf(v.date2!))))) errors.date2='closed';
     if (!appointmentTimes(v.date2||'',today).includes(v.time2||'')) errors.time2='time';
@@ -208,9 +208,9 @@ export function BookingCalendar({ value, onChange, services, comeTwice = false, 
         {[0,1,2,3,4,5,6].map((d)=><span key={d} className="text-center text-xs font-bold text-text-muted truncate">{weekdayName(d, lang, 'short')}</span>)}
         {dates.map((date) => {
           const sameMonth=date.slice(0,7)===month.slice(0,7);
-          const covers = !firstDate || (date>firstDate && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(firstDate)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(date))));
-          const futureCoverage=!comeTwice || firstDate || calendarDates(today,70).some(second=>second>date && second<=maxIso(today) && dateOk(second,today) && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(date)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(second))));
-          const available = sameMonth && Boolean(futureCoverage) && covers && isBookingDateAvailable(date, services, comeTwice, today);
+          const covers = !firstDate || (date!==firstDate && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(firstDate)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(date))));
+          const pairCoverage=!comeTwice || firstDate || calendarDates(today,70).some(second=>second!==date && isBookingDateAvailable(second,services,true,today) && services.every(s=>(SERVICE_DAYS[s]??[]).includes(weekdayOf(date)) || (SERVICE_DAYS[s]??[]).includes(weekdayOf(second))));
+          const available = sameMonth && Boolean(pairCoverage) && covers && isBookingDateAvailable(date, services, comeTwice, today);
           const dateServices=available
             ? services.filter(id=>(SERVICE_DAYS[id] ?? []).includes(weekdayOf(date))).map(serviceName)
             : [];
