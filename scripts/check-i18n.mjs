@@ -65,6 +65,15 @@ if (!dicts.en) {
 
 const baselineKeys = Object.keys(dicts.en).sort();
 const baselineSet = new Set(baselineKeys);
+const pending = JSON.parse(fs.readFileSync(path.join(rootDir,'src/i18n/pendingTranslations.json'),'utf8'));
+if (!Array.isArray(pending.keys) || !Array.isArray(pending.locales) ||
+    pending.keys.some(key => !baselineSet.has(key)) ||
+    pending.locales.some(lang => lang === 'en' || !dicts[lang])) {
+  throw new Error('Invalid pending translation policy: use existing English keys and non-English locales only.');
+}
+const pendingKeys = new Set(pending.keys);
+const pendingLocales = new Set(pending.locales);
+
 const unionSet = new Set();
 for (const lang of langs) {
   for (const key of Object.keys(dicts[lang])) unionSet.add(key);
@@ -108,9 +117,15 @@ for (const lang of langs) {
   const secLabel = slugs ? `${arSlugs.size - missingSlugs.length}/${arSlugs.size}` : 'n/a';
 
   const notes = [];
-  if (missingFromBaseline.length) {
+  const deferred = missingFromBaseline.filter(key => pendingLocales.has(lang) && pendingKeys.has(key));
+  const blockingMissing = missingFromBaseline.filter(key => !deferred.includes(key));
+  if (deferred.length) {
+    if (strict) hasErrors = true;
+    notes.push('English fallback pending translation: '+deferred.join(', '));
+  }
+  if (blockingMissing.length) {
     hasErrors = true;
-    notes.push(`missing vs en: ${missingFromBaseline.join(', ')}`);
+    notes.push(`missing vs en: ${blockingMissing.join(', ')}`);
   }
   if (emptyKeys.length) {
     hasErrors = true;

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useContent } from '../../i18n/useContent';
@@ -6,6 +6,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { normalizeArabic } from '../../utils/normalizeArabic';
+import { buildTocSearchIndex, matchesTocSearch } from '../../utils/tocSearch';
 
 interface GuideTocSheetProps {
   open: boolean;
@@ -15,7 +16,8 @@ interface GuideTocSheetProps {
 
 export function GuideTocSheet({ open, onClose, activeId }: GuideTocSheetProps) {
   const { t } = useI18n();
-  const { tocGroups: TOC_GROUPS } = useContent();
+  const { tocGroups: TOC_GROUPS, guideSections } = useContent();
+  const searchIndex=useMemo(()=>buildTocSearchIndex(TOC_GROUPS,guideSections),[TOC_GROUPS,guideSections]);
   const [filter, setFilter] = useState('');
   const { pathname } = useLocation();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -77,8 +79,8 @@ export function GuideTocSheet({ open, onClose, activeId }: GuideTocSheetProps) {
               type="search"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              placeholder={t('toc.filterSectionsPlaceholder', 'صفّي أقسام الفهرس...')}
-              aria-label={t('toc.filterAria', 'تصفية أقسام الفهرس')}
+              placeholder={t('toc.filterSectionsPlaceholder', 'ابحث في نصوص الدليل...')}
+              aria-label={t('toc.filterAria', 'البحث في عناوين ونصوص الدليل')}
               className="w-full ps-10 pe-3.5 py-2.5 rounded-xl border border-border bg-surface text-sm text-text placeholder:text-text-subtle outline-none focus:border-primary"
             />
           </div>
@@ -88,8 +90,7 @@ export function GuideTocSheet({ open, onClose, activeId }: GuideTocSheetProps) {
           {TOC_GROUPS.map((group) => {
             const items = group.items.filter(
               (it) =>
-                !q ||
-                normalizeArabic(`${it.label} ${it.tag || ''} ${it.keywords}`).includes(q),
+                matchesTocSearch(searchIndex,it,q),
             );
             if (!items.length) return null;
 

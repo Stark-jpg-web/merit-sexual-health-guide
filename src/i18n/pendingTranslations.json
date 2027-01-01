@@ -1,0 +1,25 @@
+{
+  "reason": "The owner requested Arabic and English changes only. These exact booking UI keys use English until the translation agent supplies them.",
+  "locales": [
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "sw",
+    "tr",
+    "ur",
+    "zh"
+  ],
+  "keys": [
+    "booking.chooseDateFirst",
+    "booking.chooseTime",
+    "booking.noTimes",
+    "booking.telegramSubmit",
+    "booking.telegramUnavailable",
+    "booking.tgContinue",
+    "booking.tgRetry",
+    "booking.timeError",
+    "booking.timeZone",
+    "booking.whatsappAlternative"
+  ]
+}

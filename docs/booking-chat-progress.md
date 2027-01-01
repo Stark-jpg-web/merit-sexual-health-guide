@@ -86,3 +86,24 @@ Telegram local-development repair
 - A read-only health GET reported ok=true, bot token set, bot username Merithealthchatbot and sheet set. No live reservation or OTP was sent.
 - Arabic/English browser tests ran on the actual Vite development server with StrictMode. They checked one start request per mount, startup failure/retry, bot deep link, wrong/correct OTP, no automatic WhatsApp opening and narrow-screen layout. All passed.
 - Final checks: TypeScript, all 190 tests, production build and diff validation passed.
+
+Guide index full-text search
+- Desktop index and mobile/tablet sheet share a memoized index of active-language article content.
+- Searches include titles, keywords, summaries, paragraphs, transmission lists, subsections, bullets, tables, callouts and test-copy labels/values. Technical source IDs are not indexed as body text.
+- Arabic normalization is preserved. Every query word must occur somewhere in the indexed article.
+- Placeholder and accessible search labels updated in Arabic and English only.
+- Twelve dedicated tests cover body-only matches, nested fields, normalization and unrelated content. Twelve browser cases verified actual article-body matches on desktop, tablet and mobile, both themes and Arabic/English.
+- Final checks: all 202 tests, TypeScript, production build and diff validation passed.
+
+Published-site deployment repair
+- Confirmed upstream main 626df78 contains the booking fixes, but GitHub Actions run 53065023140 failed in build:app because ten English booking labels were missing from the eight deferred locales. Deployment was skipped, leaving the older published build.
+- Added an exact pending-translation manifest and matching runtime English fallback, without editing the deferred language dictionaries.
+- Kept validation failures for unrelated missing/empty translations and missing articles. Strict mode still rejects pending translations.
+- Added regression verification of that gate and made the Pages entry-copy command portable across Windows and Linux.
+- The exact npm run build:app command now passes locally. Publication still requires the deployment repair to be merged and the Pages workflow to complete.
+- Verified 204 passing tests, the translation-gate regression script, TypeScript and the actual Pages build. A browser check confirmed English fallback labels in the built French booking view.
+
+Publication follow-up
+- PR #118 opened after explicit owner approval.
+- The CLI token cannot modify workflow files. The translation-gate regression guard now runs inside build:app instead, leaving the upstream workflow unchanged.
+- Re-ran the exact Pages build successfully after that adjustment.
