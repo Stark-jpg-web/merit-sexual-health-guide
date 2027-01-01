@@ -163,7 +163,10 @@ function fullDate(date: string, lang: string): string {
 export function ServiceWeekCalendar({ services, serviceName }: { services: number[]; serviceName: (i:number)=>string }) {
   const { lang } = useI18n();
   return <div className="space-y-1 text-sm text-text-muted" role="status">
-    {services.map(x=><p className="m-0" key={x}><strong>{serviceName(x)}</strong> — {(SERVICE_DAYS[x] ?? WORKING).map(d=>weekdayName(d,lang)).join('، ')}</p>)}
+    {services.map(x=><p className="m-0 flex flex-wrap items-center gap-2" key={x}>
+      <strong className="inline-block max-w-full rounded-md border border-border-strong bg-accent-soft px-2 py-1 font-bold text-primary [overflow-wrap:anywhere]">{serviceName(x)}</strong>
+      <span className="text-text">— {(SERVICE_DAYS[x] ?? WORKING).map(d=>weekdayName(d,lang)).join('، ')}</span>
+    </p>)}
   </div>;
 }
 

@@ -66,3 +66,7 @@ Visit order refinement
 - Both dates may be chosen in either order within the valid booking window. They must remain distinct and together cover all selected services.
 - An earlier second date now remains selected when it is still valid after a first-date edit.
 - Verified the exact January 13 / January 3 example through mocked submission in Arabic and English, both themes, with twelve viewport checks. All 44 focused tests, TypeScript, build and diff checks passed.
+
+Service summary emphasis
+- Selected service names are highlighted with theme-aware teal badges, separate from their weekday text.
+- Arabic/English, both themes and three widths checked (twelve cases). TypeScript, production build, forty booking tests and diff checks passed.
