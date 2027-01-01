@@ -102,3 +102,8 @@ Published-site deployment repair
 - Added regression verification of that gate and made the Pages entry-copy command portable across Windows and Linux.
 - The exact npm run build:app command now passes locally. Publication still requires the deployment repair to be merged and the Pages workflow to complete.
 - Verified 204 passing tests, the translation-gate regression script, TypeScript and the actual Pages build. A browser check confirmed English fallback labels in the built French booking view.
+
+Publication follow-up
+- PR #118 opened after explicit owner approval.
+- The CLI token cannot modify workflow files. The translation-gate regression guard now runs inside build:app instead, leaving the upstream workflow unchanged.
+- Re-ran the exact Pages build successfully after that adjustment.
