@@ -524,7 +524,7 @@ describe('assistant points-based symptom recommendation', () => {
 
 describe('unanswered-log keywords', () => {
   it('greets greeting-only messages', () => {
-    for (const q of ['شرخ شرجي','صباحو','صباح الخير','مساء الخير','اهلا','الوو','الووو']) {
+    for (const q of ['شرخ شرجي','صباحو','صباح الخير','مساء الخير','اهلا','الوو','الووو','ايه الاخبار','إيه الأخبار',"what's up"]) {
       if (q === 'شرخ شرجي') continue;
       expect(isGreetingQuery(q)).toBe(true);
       expect(askSiteAssistant(DOCS, q).greeting).toBe(true);

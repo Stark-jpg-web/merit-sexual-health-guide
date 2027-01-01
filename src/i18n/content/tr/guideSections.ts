@@ -272,7 +272,7 @@ export const GUIDE_SECTIONS_TR: GuideSection[] = [
     callout: {
       tone: 'urgent',
       title: 'Son 72 saat içinde olası maruz kalma mı oldu?',
-      text: 'Belirtileri veya test sonucunu beklemeden, PEP gerekip gerekmediğini değerlendirebilecek en yakın sağlık kuruluşuna hemen gidin ve aynı anda WhatsApp’tan 01155890128 numarasına yazın, çünkü Merit PEP’i ücretsiz sağlıyor ve her saat önemlidir.',
+      text: 'Belirtileri veya test sonucunu beklemeden, PEP gerekip gerekmediğini değerlendirebilmemiz için WhatsApp’tan 01155890128 numarasına hemen yazın, çünkü Merit PEP’i ücretsiz sağlıyor ve her saat önemli.',
     },
     testNameCopy: [
       { label: 'Nükleik asit testi', value: 'HIV NAT' },

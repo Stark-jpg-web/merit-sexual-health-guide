@@ -346,7 +346,7 @@ export function buildAssistantDocs(
     title: t('booking.title', 'حجز معاد'),
     route: '/booking',
     keywords:
-      'طلب خدمة حجز معاد احجز موعد تسجيل خدمة سيجنال تليجرام واتساب كلندر تقويم أيام الشغل مواعيد الخدمات هتيجي مرتين تعارض booking appointment service request signal telegram whatsapp calendar working days',
+      'استمارة الوصول الاسم المفضل طلب خدمة حجز معاد احجز موعد تسجيل خدمة سيجنال تليجرام واتساب كلندر تقويم أيام الشغل مواعيد الخدمات هتيجي مرتين جلدية الأحد باطنة الاثنين نفسية الثلاثاء الخميس عدد الطلبات مليان تعارض access form preferred name booking appointment service request signal telegram whatsapp calendar working days',
     passages: [
       {
         heading: t('booking.title', 'حجز معاد'),

@@ -298,7 +298,7 @@ export const TOC_GROUPS: TocGroup[] = [
         label: 'حجز معاد',
         route: '/booking',
         isPage: true,
-        keywords: 'طلب خدمة حجز معاد موعد تسجيل سيجنال تليجرام واتساب كلندر تقويم أيام الشغل مواعيد الخدمات هتيجي مرتين booking appointment service request signal telegram whatsapp calendar working days service days',
+        keywords: 'استمارة الوصول الاسم المفضل طلب خدمة حجز معاد موعد تسجيل سيجنال تليجرام واتساب كلندر تقويم أيام الشغل مواعيد الخدمات هتيجي مرتين جلدية الأحد باطنة الاثنين نفسية الثلاثاء الخميس عدد الطلبات مليان access form preferred name booking appointment service request signal telegram whatsapp calendar working days service days',
       },
       {
         id: 'contact',
