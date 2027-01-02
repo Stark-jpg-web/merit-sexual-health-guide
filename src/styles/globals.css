@@ -944,3 +944,56 @@ html[dir='ltr'] .home-layout h2:not(.sr-only) { letter-spacing: -.01em; }
   .category-card:hover .category-symbol { transform: none; }
 }
 @media print { .merit-card, .quick-access a { box-shadow: none; } }
+
+/* Nut's sky scrolls with the layout. The two tiles repeat at different
+   intervals, while the central wash keeps unboxed text easy to read. */
+@media screen and (forced-colors: none) {
+  .nut-sky {
+    --sky-base: #faf7ef;
+    --sky-edge: #faf7ef73;
+    --sky-center: #faf7efda;
+    --sky-light: #c1dfe37a;
+    --sky-halo: #ffdfa452;
+    --sky-margin: max(24px, 50% - 520px);
+    --sky-stars: url('./nut-stars.svg?inline');
+    --sky-dust: url('./nut-dust.svg');
+    --sky-size: 744px 848px, 481px 523px;
+    background-color: var(--sky-base);
+    background-image:
+      linear-gradient(to right, var(--sky-edge), var(--sky-center) var(--sky-margin) calc(100% - var(--sky-margin)), var(--sky-edge)),
+      var(--sky-stars), var(--sky-dust),
+      radial-gradient(ellipse at 0% 42%, var(--sky-light), transparent 63%),
+      radial-gradient(ellipse at 100% 60%, var(--sky-light), transparent 62%);
+    background-size: auto, var(--sky-size), 100% 1170px, 100% 1630px;
+    background-position: center top, center top, left top, left top, right top;
+  }
+  [data-theme='dark'] .nut-sky {
+    --sky-base: #060f27;
+    --sky-edge: #06102a21;
+    --sky-center: #091733cc;
+    --sky-light: #174b99;
+    --sky-halo: #347ac45c;
+  }
+
+  /* Carry the motif into the illustration side of the welcome panel. */
+  .nut-sky .welcome {
+    --art-side: right;
+    --art-center: 78% 50%;
+    background: linear-gradient(to var(--art-side), var(--band) 52%, transparent 88%),
+      radial-gradient(ellipse 32% 80% at var(--art-center), var(--sky-halo), transparent);
+  }
+  [dir='rtl'] .nut-sky .welcome { --art-side: left; --art-center: 22% 50%; }
+  .nut-sky footer {
+    /* Let the same star field continue behind a high-contrast footer. */
+    background-color: #081b34c9;
+  }
+
+  @media (max-width: 850px) {
+    .nut-sky { --sky-size: 580px 661px, 410px 446px; }
+    .nut-sky .welcome,
+    [dir='rtl'] .nut-sky .welcome {
+      --art-side: bottom;
+      --art-center: 50% 93%;
+    }
+  }
+}
