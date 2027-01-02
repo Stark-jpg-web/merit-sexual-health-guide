@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="848" viewBox="0 0 744 848">
+  <defs>
+    <path id="reed" d="M0-8Q1-7 1.6-2.1L7.6-2.5Q6-1 2.3.8L4.6 6.6Q3 6 0 2.6L-4.8 6.4Q-4.5 5-2.2.7L-7.5-2.4Q-6.5-3-1.5-2Z"/>
+    <path id="bloom" d="M0-7 1.8-2.4 6.8-2.1 2.7.9 4 5.7 0 3-4.2 5.6-2.8.8-6.7-2.3-1.7-2.4Z"/>
+  </defs>
+  <g fill="#f3ce82" opacity=".65">
+    <use href="#reed" transform="translate(131 38) rotate(8) scale(0.66)"/>
+    <use href="#reed" transform="translate(205 19) rotate(-5) scale(1)"/>
+    <use href="#reed" transform="translate(289 49) rotate(2) scale(0.85)"/>
+    <use href="#bloom" transform="translate(402 56) rotate(7) scale(0.55)"/>
+    <use href="#bloom" transform="translate(479 39) rotate(4) scale(0.73)"/>
+    <use href="#reed" transform="translate(679 40) rotate(-2) scale(0.73)"/>
+  </g>
+  <g fill="#d39c48" opacity=".78">
+    <use href="#bloom" transform="translate(62 121) rotate(-7) scale(0.55)"/>
+    <use href="#reed" transform="translate(152 104) rotate(-9) scale(0.55)"/>
+    <use href="#bloom" transform="translate(357 123) rotate(-7) scale(0.66)"/>
+    <use href="#bloom" transform="translate(429 125) rotate(-9) scale(0.73)"/>
+    <use href="#reed" transform="translate(533 129) rotate(2) scale(0.44)"/>
+    <use href="#bloom" transform="translate(638 108) rotate(-10) scale(0.44)"/>
+    <use href="#reed" transform="translate(705 118) rotate(7) scale(0.85)"/>
+  </g>
+  <g fill="#d39c48" opacity=".88">
+    <use href="#reed" transform="translate(17 215) rotate(-10) scale(1)"/>
+    <use href="#bloom" transform="translate(127 211) rotate(12) scale(0.73)"/>
+    <use href="#bloom" transform="translate(198 214) rotate(-11) scale(0.73)"/>
+    <use href="#reed" transform="translate(312 204) rotate(5) scale(1)"/>
+    <use href="#reed" transform="translate(383 214) rotate(-3) scale(0.73)"/>
+    <use href="#reed" transform="translate(476 190) rotate(-8) scale(1)"/>
+    <use href="#reed" transform="translate(675 208) rotate(11) scale(0.44)"/>
+  </g>
+  <g fill="#f3ce82" opacity=".88">
+    <use href="#reed" transform="translate(53 305) rotate(9) scale(0.85)"/>
+    <use href="#reed" transform="translate(165 296) rotate(-4) scale(0.85)"/>
+    <use href="#reed" transform="translate(260 307) rotate(-5) scale(0.73)"/>
+    <use href="#bloom" transform="translate(355 306) rotate(-13) scale(0.55)"/>
+    <use href="#reed" transform="translate(442 275) rotate(0) scale(0.55)"/>
+    <use href="#reed" transform="translate(534 283) rotate(0) scale(1)"/>
+    <use href="#bloom" transform="translate(627 284) rotate(5) scale(0.73)"/>
+    <use href="#bloom" transform="translate(718 312) rotate(-10) scale(0.85)"/>
+  </g>
+  <g fill="#d39c48" opacity=".88">
+    <use href="#bloom" transform="translate(26 362) rotate(-5) scale(0.55)"/>
+    <use href="#bloom" transform="translate(129 376) rotate(-6) scale(1)"/>
+    <use href="#reed" transform="translate(219 379) rotate(0) scale(0.44)"/>
+    <use href="#bloom" transform="translate(308 360) rotate(-9) scale(0.85)"/>
+    <use href="#reed" transform="translate(391 366) rotate(10) scale(0.85)"/>
+    <use href="#reed" transform="translate(480 382) rotate(4) scale(0.85)"/>
+    <use href="#reed" transform="translate(569 370) rotate(-2) scale(0.85)"/>
+    <use href="#reed" transform="translate(679 395) rotate(1) scale(1)"/>
+  </g>
+  <g fill="#d39c48" opacity=".65">
+    <use href="#bloom" transform="translate(68 461) rotate(4) scale(0.85)"/>
+    <use href="#reed" transform="translate(155 456) rotate(-6) scale(0.73)"/>
+    <use href="#reed" transform="translate(254 466) rotate(5) scale(0.44)"/>
+    <use href="#bloom" transform="translate(331 475) rotate(12) scale(0.85)"/>
+    <use href="#bloom" transform="translate(422 453) rotate(-7) scale(0.44)"/>
+    <use href="#bloom" transform="translate(544 457) rotate(11) scale(0.66)"/>
+    <use href="#bloom" transform="translate(637 445) rotate(7) scale(0.73)"/>
+    <use href="#reed" transform="translate(716 464) rotate(-9) scale(0.73)"/>
+  </g>
+  <g fill="#e4b15b" opacity=".88">
+    <use href="#bloom" transform="translate(12 534) rotate(7) scale(0.73)"/>
+    <use href="#reed" transform="translate(126 541) rotate(-13) scale(0.73)"/>
+    <use href="#reed" transform="translate(207 542) rotate(10) scale(0.73)"/>
+    <use href="#reed" transform="translate(500 532) rotate(-1) scale(0.66)"/>
+    <use href="#reed" transform="translate(598 547) rotate(-11) scale(0.85)"/>
+    <use href="#reed" transform="translate(685 549) rotate(9) scale(0.44)"/>
+  </g>
+  <g fill="#d39c48" opacity=".65">
+    <use href="#bloom" transform="translate(65 644) rotate(-5) scale(0.66)"/>
+    <use href="#reed" transform="translate(352 614) rotate(-1) scale(0.44)"/>
+    <use href="#bloom" transform="translate(440 626) rotate(-2) scale(0.73)"/>
+    <use href="#bloom" transform="translate(519 629) rotate(1) scale(0.44)"/>
+    <use href="#bloom" transform="translate(637 640) rotate(1) scale(0.55)"/>
+    <use href="#reed" transform="translate(720 642) rotate(-2) scale(0.44)"/>
+  </g>
+  <g fill="#e4b15b" opacity=".65">
+    <use href="#bloom" transform="translate(13 733) rotate(6) scale(0.85)"/>
+    <use href="#reed" transform="translate(110 721) rotate(4) scale(0.44)"/>
+    <use href="#reed" transform="translate(228 709) rotate(8) scale(0.66)"/>
+    <use href="#bloom" transform="translate(312 704) rotate(-3) scale(0.66)"/>
+    <use href="#reed" transform="translate(414 721) rotate(4) scale(0.66)"/>
+    <use href="#reed" transform="translate(478 727) rotate(-11) scale(0.85)"/>
+    <use href="#bloom" transform="translate(577 736) rotate(6) scale(0.73)"/>
+    <use href="#bloom" transform="translate(662 721) rotate(-13) scale(1)"/>
+  </g>
+  <g fill="#e4b15b" opacity=".78">
+    <use href="#bloom" transform="translate(81 795) rotate(-1) scale(0.66)"/>
+    <use href="#reed" transform="translate(157 822) rotate(-1) scale(0.73)"/>
+    <use href="#reed" transform="translate(250 805) rotate(-10) scale(0.85)"/>
+    <use href="#reed" transform="translate(336 820) rotate(-13) scale(0.73)"/>
+    <use href="#bloom" transform="translate(423 802) rotate(-11) scale(1)"/>
+    <use href="#reed" transform="translate(516 798) rotate(-9) scale(0.44)"/>
+    <use href="#reed" transform="translate(627 793) rotate(-9) scale(0.85)"/>
+    <use href="#reed" transform="translate(714 816) rotate(-5) scale(0.44)"/>
+  </g>
+</svg>

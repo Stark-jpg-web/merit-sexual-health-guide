@@ -119,7 +119,7 @@ export function RootLayout({ children, onOpenSearchRef }: RootLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg text-text">
+    <div className="min-h-screen flex flex-col nut-sky text-text">
       <a href="#main-content" className="skip-link print:hidden"
         onClick={(event) => {
           // Let keyboard users skip navigation without changing the hash route.
