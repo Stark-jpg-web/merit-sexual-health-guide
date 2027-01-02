@@ -953,9 +953,9 @@ html[dir='ltr'] .home-layout h2:not(.sr-only) { letter-spacing: -.01em; }
     --sky-edge: #faf7ef73;
     --sky-center: #faf7efda;
     --sky-light: #c1dfe37a;
-    --sky-halo: #fff1cf;
+    --sky-halo: #ffdfa452;
     --sky-margin: max(24px, 50% - 520px);
-    --sky-stars: url('./nut-stars.svg');
+    --sky-stars: url('./nut-stars.svg?inline');
     --sky-dust: url('./nut-dust.svg');
     --sky-size: 744px 848px, 481px 523px;
     background-color: var(--sky-base);
@@ -972,23 +972,20 @@ html[dir='ltr'] .home-layout h2:not(.sr-only) { letter-spacing: -.01em; }
     --sky-edge: #06102a21;
     --sky-center: #091733cc;
     --sky-light: #174b99;
-    --sky-halo: #204c82;
+    --sky-halo: #347ac45c;
   }
 
   /* Carry the motif into the illustration side of the welcome panel. */
   .nut-sky .welcome {
     --art-side: right;
     --art-center: 78% 50%;
-    background-image: linear-gradient(to var(--art-side), var(--band) 52%, transparent 84%),
-      var(--sky-stars), var(--sky-dust),
+    background: linear-gradient(to var(--art-side), var(--band) 52%, transparent 88%),
       radial-gradient(ellipse 32% 80% at var(--art-center), var(--sky-halo), transparent);
-    background-size: auto, var(--sky-size), auto;
   }
   [dir='rtl'] .nut-sky .welcome { --art-side: left; --art-center: 22% 50%; }
   .nut-sky footer {
-    background-image: linear-gradient(#071736bd, #07173694), var(--sky-stars), var(--sky-dust);
-    background-size: auto, var(--sky-size);
-    background-position: center bottom;
+    /* Let the same star field continue behind a high-contrast footer. */
+    background-color: #081b34c9;
   }
 
   @media (max-width: 850px) {
