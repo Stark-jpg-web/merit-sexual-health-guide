@@ -1,3 +1,5 @@
+import { usePronouns } from '../../i18n/PronounProvider';
+import { articleAddress } from '../../i18n/articleAddress';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Copy, Link2, Share2 } from 'lucide-react';
@@ -95,6 +97,8 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
   const { t, lang, dir } = useI18n();
   const { categoryMeta: CATEGORY_META, sectionFallbacks } = useContent();
   const fallback = sectionFallbacks?.[section.slug];
+  const { form } = usePronouns();
+  const bodyText = (text: string) => articleAddress(text, fallback ?? lang, form);
   const cat = CATEGORY_META[section.category];
 
   const FREE_BADGES: Record<string, { key: string; fallback: string }> = {
@@ -337,7 +341,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
         <p className="m-0">{section.summary}</p>
         {section.paragraphs?.map((p, i) => (
           <p key={i} className="m-0">
-            {p}
+            {bodyText(p)}
           </p>
         ))}
       </div>
@@ -403,11 +407,11 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           {sub.paragraphs?.map((p, idx) =>
             /^\d+\.\s/.test(p) ? (
               <strong key={idx} className="block text-[15.5px] font-bold text-text mt-1">
-                {p}
+                {bodyText(p)}
               </strong>
             ) : (
               <p key={idx} className="m-0 text-base leading-[1.9] text-text">
-                {p}
+                {bodyText(p)}
               </p>
             ),
           )}
@@ -427,7 +431,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           {sub.bullets && (
             <ul className="list-disc ps-6 m-0 space-y-1.5 text-base leading-[1.85] text-text">
               {sub.bullets.map((b, idx) => (
-                <li key={idx}>{b}</li>
+                <li key={idx}>{bodyText(b)}</li>
               ))}
             </ul>
           )}
@@ -483,7 +487,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           )}
           {sub.note && (
             <Callout tone={sub.note.tone} title={sub.note.title} className="mt-2">
-              {sub.note.text}
+              {bodyText(sub.note.text)}
             </Callout>
           )}
         </div>
@@ -498,7 +502,7 @@ export function GuideCard({ section, standalone = false }: GuideCardProps) {
           title={section.callout.title}
           className="max-w-[70ch]"
         >
-          {section.callout.text}
+          {bodyText(section.callout.text)}
         </Callout>
       )}
 

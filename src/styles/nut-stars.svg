@@ -3,7 +3,7 @@
     <path id="reed" d="M0-8Q1-7 1.6-2.1L7.6-2.5Q6-1 2.3.8L4.6 6.6Q3 6 0 2.6L-4.8 6.4Q-4.5 5-2.2.7L-7.5-2.4Q-6.5-3-1.5-2Z"/>
     <path id="bloom" d="M0-7 1.8-2.4 6.8-2.1 2.7.9 4 5.7 0 3-4.2 5.6-2.8.8-6.7-2.3-1.7-2.4Z"/>
   </defs>
-  <g fill="#f3ce82" opacity=".65">
+  <g fill="#d9a83e" opacity=".65">
     <use href="#reed" transform="translate(131 38) rotate(8) scale(0.66)"/>
     <use href="#reed" transform="translate(205 19) rotate(-5) scale(1)"/>
     <use href="#reed" transform="translate(289 49) rotate(2) scale(0.85)"/>
@@ -29,7 +29,7 @@
     <use href="#reed" transform="translate(476 190) rotate(-8) scale(1)"/>
     <use href="#reed" transform="translate(675 208) rotate(11) scale(0.44)"/>
   </g>
-  <g fill="#f3ce82" opacity=".88">
+  <g fill="#d9a83e" opacity=".88">
     <use href="#reed" transform="translate(53 305) rotate(9) scale(0.85)"/>
     <use href="#reed" transform="translate(165 296) rotate(-4) scale(0.85)"/>
     <use href="#reed" transform="translate(260 307) rotate(-5) scale(0.73)"/>

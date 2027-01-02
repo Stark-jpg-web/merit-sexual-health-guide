@@ -1,3 +1,5 @@
+import { identityStory } from '../i18n/identityStory';
+import { IdentityArt } from '../components/ui/IdentityArt';
 import { Link } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { ForwardArrow } from '../components/ui/DirIcon';
@@ -145,6 +147,18 @@ export default function AboutPage() {
           <p className="m-0 text-lg font-bold leading-[1.8] text-text">{ar ? MOTTO : 'Building a community that can access its health and legal rights.'}</p>
         </section>
       </div>
+
+      <section className="merit-card p-5 sm:p-6 space-y-4" aria-labelledby="identity-story">
+        <h2 id="identity-story" className="merit-heading text-xl font-bold">
+          <span>{identityStory[lang][0]}</span><IdentityArt pose="guide" />
+        </h2>
+        <p>{identityStory[lang][1]}</p>
+        <p>{identityStory[lang][2]}</p>
+        <div className="flex flex-wrap gap-4 text-sm text-primary underline">
+          <a href="https://egymonuments.gov.eg/en/monuments/statue-of-queen-meritamun/" lang="en" dir="ltr">Meritamun · Egyptian Ministry of Tourism and Antiquities</a>
+          <a href="https://www.metmuseum.org/art/collection/search/329776" lang="en" dir="ltr">Nut · The Metropolitan Museum of Art</a>
+        </div>
+      </section>
 
       <div className="flex flex-wrap gap-3">
         <Link

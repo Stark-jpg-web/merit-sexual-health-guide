@@ -1,3 +1,4 @@
+import { IdentityArt } from '../components/ui/IdentityArt';
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
@@ -171,7 +172,7 @@ export default function PreventionPage({ vaccinesOnly = false }: { vaccinesOnly?
         </div>
         <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
           <span>{vaccinesOnly ? t('nav.vaccines', 'اللقاحات') : t('prevention.heading', 'الوقاية وتقليل احتمالات انتقال العدوى')}</span>
-          <img src="./images/merit/prevention.webp" width="102" height="102" alt="" />
+          <IdentityArt pose="prevention" />
         </h1>
       </div>
 

@@ -1,3 +1,4 @@
+import { IdentityArt } from '../components/ui/IdentityArt';
 import { ReservationNotice } from '../components/ui/ReservationNotice';
 import { Lock } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -60,7 +61,7 @@ export default function PrivacyPage() {
         </div>
         <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
           <span>{t('privacy.title', 'سياسة الخصوصية')}</span>
-          <img src="./images/merit/privacy.webp" width="102" height="102" alt="" />
+          <IdentityArt pose="privacy" />
         </h1>
         <p className="text-base text-text-muted m-0">
           {t('site.privacySummary', SITE_CONFIG.privacySummary)}

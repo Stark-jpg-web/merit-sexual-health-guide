@@ -1,3 +1,4 @@
+import { IdentityArt } from '../components/ui/IdentityArt';
 import { BottlePhoto } from '../components/ui/BottlePhoto';
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -106,7 +107,7 @@ export default function HomePage({
             ))}
           </div>
         </div>
-        <img src="./images/merit/welcome.webp" width="336" height="768" alt="" className="welcome-art" />
+        <IdentityArt pose="welcome" className="welcome-art" />
       </section>
 
       <section className="quick-access" aria-labelledby="quick-access-heading">

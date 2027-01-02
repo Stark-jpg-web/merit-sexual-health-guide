@@ -1,3 +1,4 @@
+import { IdentityArt } from '../components/ui/IdentityArt';
 import { Link } from 'react-router-dom';
 import { Percent } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -32,7 +33,7 @@ export default function ServicesPage() {
       <div className="page-intro space-y-2">
         <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
           <span>{t('services.title', 'خدماتنا')}</span>
-          <img src="./images/merit/support.webp" width="102" height="102" alt="" />
+          <IdentityArt pose="support" />
         </h1>
         <p className="text-base leading-relaxed text-text-muted m-0">
           {t(

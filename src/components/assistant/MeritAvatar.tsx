@@ -1,3 +1,4 @@
+import { IdentityArt } from '../ui/IdentityArt';
 export type MeritAvatarState = 'waiting' | 'typing' | 'talking';
 
 export default function MeritAvatar({
@@ -10,12 +11,6 @@ export default function MeritAvatar({
   const portrait = { waiting: 'smile', typing: 'thinking', talking: 'explaining' }[state];
 
   return (
-    <img
-      src={`./images/merit/${portrait}.webp`}
-      alt=""
-      width={size}
-      height={size}
-      className="shrink-0 rounded-full bg-accent-soft"
-    />
+    <IdentityArt pose={portrait as "smile" | "thinking" | "explaining"} size={size} className="shrink-0 rounded-full bg-accent-soft" />
   );
 }

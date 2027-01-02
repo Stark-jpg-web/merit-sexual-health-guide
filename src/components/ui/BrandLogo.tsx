@@ -23,6 +23,7 @@ export function BrandLogo({
       aria-label={`${t('site.initiativeName', SITE_CONFIG.initiativeName)} — ${t('site.guideTitle', SITE_CONFIG.guideTitle)}`}
     >
    
+      <img src="./images/merit/identity-mark.svg" width="32" height="32" alt="" className="shrink-0" />
       <span className="leading-tight">
         <span
           className={`block font-brand font-bold text-[22px] ${

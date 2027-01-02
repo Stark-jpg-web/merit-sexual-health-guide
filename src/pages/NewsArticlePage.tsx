@@ -1,3 +1,5 @@
+import { usePronouns } from '../i18n/PronounProvider';
+import { articleAddress } from '../i18n/articleAddress';
 import { Link, useParams } from 'react-router-dom';
 import { CalendarDays, ExternalLink, MapPin } from 'lucide-react';
 import { useI18n } from '../i18n/I18nProvider';
@@ -10,6 +12,8 @@ import { formatNewsDate, useNewsArticles } from './NewsPage';
 export default function NewsArticlePage() {
   const { slug } = useParams();
   const { t, lang } = useI18n();
+  const { form } = usePronouns();
+  const bodyText = (text: string) => articleAddress(text, lang === "ar" ? "ar" : "en", form);
   const { articles, isFallback } = useNewsArticles();
   const story = isFallback ? { lang: 'en', dir: 'ltr' } : {};
   const article = articles.find((item) => item.slug === slug);
@@ -118,13 +122,13 @@ export default function NewsArticlePage() {
         <div {...story} className="space-y-4 max-w-[70ch] mx-auto">
           {article.body.map((paragraph, i) => (
             <p key={i} className="text-base text-text-muted leading-[1.85] m-0">
-              {paragraph}
+              {bodyText(paragraph)}
             </p>
           ))}
           {article.bullets && article.bullets.length > 0 && (
             <ul className="m-0 ps-5 list-disc space-y-1.5 text-base text-text-muted leading-relaxed">
               {article.bullets.map((bullet, i) => (
-                <li key={i}>{bullet}</li>
+                <li key={i}>{bodyText(bullet)}</li>
               ))}
             </ul>
           )}
@@ -136,7 +140,7 @@ export default function NewsArticlePage() {
         >
           <span className="inline-flex items-start gap-2">
             <MapPin className="w-4 h-4 shrink-0 mt-1" strokeWidth={2} aria-hidden="true" />
-            <span {...story}>{article.egyptBox}</span>
+            <span {...story}>{bodyText(article.egyptBox)}</span>
           </span>
         </Callout>
 

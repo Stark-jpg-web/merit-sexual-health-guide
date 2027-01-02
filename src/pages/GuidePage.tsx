@@ -1,3 +1,4 @@
+import { IdentityArt } from '../components/ui/IdentityArt';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ListTree, SlidersHorizontal } from 'lucide-react';
@@ -113,7 +114,7 @@ export default function GuidePage() {
         <div>
           <h1 className="merit-heading text-2xl sm:text-3xl font-bold text-text m-0">
             <span>{t('guide.title', 'دليل العدوى المنقولة جنسياً')}</span>
-            <img src="./images/merit/guide.webp" width="102" height="102" alt="" />
+            <IdentityArt pose="guide" />
           </h1>
           <p className="text-sm sm:text-base text-text-muted m-0 mt-1.5">
             {t(
